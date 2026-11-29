@@ -17,7 +17,17 @@ Four things sit beside the search box. The **allowance chip** reads, for example
 
 In **Live** mode (the default) a change applies by itself after a short pause that you can use to discard it; there is nothing to review. A change that needs the four keys waits until you leave the field you are typing in, then asks for them. If you cancel the keys the change stays in the pending-changes bar, where **Apply now** tries again and **Details** shows the exact old and new values. In **Review** mode the same bar shows **Review and apply**, and you check the preview first. In both modes **Later** schedules the change for a set time or for when the house is quiet (nobody's devices on the home Wi-Fi).
 
-After a live change an **Undo** toast stays for eight seconds.
+After a live change an **Undo** toast stays for eight seconds. The screen you are on reads the router
+again behind what you see and swaps the new picture in when it is ready, without a loading flash and
+without closing the sections you opened.
+
+## Screens that refresh by themselves
+
+Overview, the traffic screens, logs, the maps and canvases, Wi-Fi diagnostics and the other screens
+that keep reading the router change only what is different: numbers update where they are, meters
+glide, and new rows arrive one by one. What you typed, the box you are in, your scroll position and
+open sections stay as they are. When the router answers the same as before, maps and canvases are not
+redrawn at all.
 
 ## Undo and redo
 

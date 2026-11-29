@@ -19,6 +19,11 @@ real browser. Unticked items say what is still missing.
 - [x] The four keys are asked only above the level the household chose or above what it allows right now; a reboot always takes them
 - [x] Reboot only through the launch sequence
 - [x] Start-up failures show the error and a way out instead of a blank page; a loading card shows progress after sign-in
+- [x] Screens that refresh by themselves change only what differs: no flicker, no replayed entrance animations and no loading flash after a live change (all 127 screens of the demo measured while idle, and clicks checked after refreshes, on 2026-11-29)
+- [ ] The same flicker check on the real router's own readings, signed in on the live host
+- [ ] Wi-Fi diagnostics device table: at 1440 pixels with the screen tab column open, narrow columns break words apart
+- [ ] Device traffic total chart: the top axis label is cut off
+- [ ] Reboot launch: the retry while both keys are held calls a message helper that does not exist, so an unexpected refusal there shows no message
 
 - [ ] On-demand diagnostics API for router logs, packet loss and latency. Live deployment readback pending.
 

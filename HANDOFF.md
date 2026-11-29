@@ -17,6 +17,19 @@ State of the project for whoever picks it up next. See `ROADMAP.md` for the full
 - `GET /api/diagnostics` uses the existing session and viewer permissions to return recent router logs and a bounded, read-only ping round. It does not update the latency monitor history.
 - See `docs/api/README.md` for use and interpretation. Live deployment readback is tracked separately.
 
+## Redrawing without flicker
+
+- Anything already on screen is redrawn with `ctx.patch` (`public/js/patch.js`), never emptied and
+  refilled. The rules, with `data-keep`, `data-fresh` and `data-stable`, are in
+  `public/js/features/README.md`; `tests/redraw.test.mjs` covers the helper and lists the timed
+  screens.
+- Checked on 2026-11-29 against the demo router in a headless browser: all 127 screens idle with no
+  replayed entrance animation (before the change every screen redrew something, at least the top
+  bar), and 15 click-through checks pass across refreshes. Not checked against the real router's own
+  readings.
+- Open layout defects seen during that check, present before it: the Wi-Fi diagnostics device table
+  breaks words apart in narrow columns, and the Device traffic total chart cuts off its top label.
+
 ## Decisions to keep
 
 - The router-hosted form is an Asuswrt-Merlin add-on, not a custom firmware (`firmware/README.md`).
