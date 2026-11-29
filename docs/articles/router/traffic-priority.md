@@ -71,3 +71,9 @@ Giving a device a higher or lower priority, and limiting a single device's bandw
 
 - [Traffic priority modes](../connect/qos-modes.md)
 - [Speed test](../tools/speed-test.md)
+
+## Schedule a device limit
+
+In **Network > Priority and limits**, enable bandwidth limiter mode and apply a download and upload limit for the device. As the owner, open **Automatic per-device limits** in the Bandwidth limiter section and select that saved device. Choose starting weekdays and a start and end time in the displayed server time zone. A Monday window from 22:00 to 07:00 ends on Tuesday morning.
+
+To use Home Assistant, configure the connection under Household, then load the entities or enter an entity ID and its exact, case-sensitive state. Leave the times empty for a state-only rule. With both conditions set, the device is limited only while both match. Save the conditions and keep the management server running. It checks every 30 seconds and uses the normal router change protections. If the entity cannot be read during an eligible window, the current switch stays in place. Removing the conditions returns the switch to manual control at its current setting.

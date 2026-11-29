@@ -14,7 +14,7 @@
 // presence is ever stored: every answer is read fresh and thrown away.
 import { randomUUID } from "node:crypto";
 import { isMac } from "../router/shell.mjs";
-import { cleanUrl, isEntityId, listEntities, readPresence } from "./homeassistant.mjs";
+import { cleanUrl, isEntityId, listEntities, readPresence, readEntityState } from "./homeassistant.mjs";
 import { L } from "../features/kit.mjs";
 
 export const HA_TOKEN_KEY = "household.ha.token";
@@ -245,6 +245,11 @@ export class Household {
   async haEntities() {
     const { url, token } = this.#ha();
     return { entities: await listEntities(url, token, this.fetch) };
+  }
+
+  async haState(entity) {
+    const { url, token } = this.#ha();
+    return readEntityState(url, token, entity, this.fetch);
   }
 
   // ---- reading the router --------------------------------------------------

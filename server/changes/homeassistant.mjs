@@ -50,10 +50,14 @@ export async function listEntities(base, token, fetchImpl = fetch) {
 }
 
 // "home", "away" or "unknown" for one entity, read right now.
-export async function readPresence(base, token, entityId, fetchImpl = fetch) {
+export async function readEntityState(base, token, entityId, fetchImpl = fetch) {
   if (!isEntityId(entityId)) throw bad("That is not a Home Assistant entity.");
   const data = await call(base, token, `/api/states/${entityId}`, fetchImpl);
-  const state = String(data?.state ?? "").toLowerCase().slice(0, 40);
+  return String(data?.state ?? "");
+}
+
+export async function readPresence(base, token, entityId, fetchImpl = fetch) {
+  const state = (await readEntityState(base, token, entityId, fetchImpl)).toLowerCase().slice(0, 40);
   return { entityId, state, presence: presenceOf(entityId.split(".")[0], state) };
 }
 

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { COOKIE, Sessions, checkPassword, hashPassword } from "./auth.mjs";
 import { ACTIONS, generateKey, installKeyChange, publicKey, runAction, runFeatureAction, uploadKey } from "./actions.mjs";
 import { ChangeEngine, validateRaw } from "./changes/engine.mjs";
+import { createLimitConditions } from "./features/qos-pro/conditions.mjs";
 import { impactOfEntry } from "./changes/impact.mjs";
 import { defineSafetyRoutes } from "./changes/routes.mjs";
 import { SafetyService } from "./changes/safety.mjs";
@@ -83,6 +84,7 @@ export async function createApp(options = {}) {
   }
   if (options.preconfigure) await saveRouter(app, options.preconfigure);
 
+  app.limitConditions = createLimitConditions(app);
   const routes = [];
   const route = (method, pattern, handler, flags = {}) => {
     const names = [];
@@ -116,6 +118,7 @@ export async function createApp(options = {}) {
         }),
       ),
     async close() {
+      app.limitConditions.close();
       app.safety.close();
       engine.close();
       session.close();

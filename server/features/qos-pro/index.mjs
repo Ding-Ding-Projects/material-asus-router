@@ -8,6 +8,7 @@
 // qos_ibw) and the method (qos_type) stay in the stock catalogue.
 import { L, parseRows } from "../kit.mjs";
 import { DEFAULT_ORDER, priorityOrder } from "./priority.mjs";
+import { mountConditions } from "./conditions.mjs";
 
 const ADAPTIVE = L("Adaptive QoS", "自適應 QoS");
 const TRADITIONAL = L("Traditional QoS rules", "傳統 QoS 規則");
@@ -97,6 +98,7 @@ export default {
   },
 
   routes(api) {
+    mountConditions(api);
     // What the router is set to do right now, in one place.
     api.get("/plan", async ({ live }) => {
       const { nvram } = await live();

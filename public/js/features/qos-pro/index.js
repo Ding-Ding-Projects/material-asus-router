@@ -85,6 +85,8 @@ function speedCard(ctx, data, byId) {
   return { el: h("div", { class: "qp-speedcard" }, line, h("div", { class: "ctl" }, measure), reason, result), off };
 }
 
+import { limitConditions } from "./conditions.js";
+
 export default {
   id: "qos-pro",
 
@@ -117,6 +119,7 @@ export default {
         const groups = ctx.controls.settingGroups(data.entries);
         for (const group of groups) {
           const card = ctx.controls.groupCard(group.label, group.entries);
+          if (group.id === "limiter" && ctx.state.me?.role === "owner") card.append(await limitConditions(ctx));
           if (group.id === "cake") card.append(h("div", { class: "note warn" }, icon("construction"), t("In progress: choosing Cake as the method is not offered yet, because the Method setting above does not list it. The two settings here are ready for when it is.", "進行中：暫時未能將 Cake 揀做方式，因為上面嘅「方式」未列出佢。呢兩個設定已經準備好。")));
           page.append(card);
         }
