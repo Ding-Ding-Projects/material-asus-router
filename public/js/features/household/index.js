@@ -4,7 +4,7 @@
 // and from Home Assistant entities the owner picks; nothing is tracked or kept.
 // It also carries the "Who is using the most" tab, which ranks devices and
 // people by upload and download.
-import { api, bus, clear, h, icon, request, t, tt, toast } from "../../core.js";
+import { api, bus, clear, h, icon, patch, request, t, tt, toast } from "../../core.js";
 import { levelBadge, loadSafety, refreshAllowance, safety } from "../change-safety/safety.js";
 import { LEVEL_WORDS, presenceText, wiredOnlyNote } from "./model.js";
 import { memberCard } from "./people.js";
@@ -120,14 +120,16 @@ async function render(ctx, start = "people") {
     return host;
   }
 
-  async function drawBody() {
+  // again: the timed re-read of the same tab. The old picture stays until the new one is ready.
+  async function drawBody({ again = false } = {}) {
     stopTalkers?.();
     stopTalkers = null;
     clear(tabs).append(...TABS.map(([id, ic, en, yue]) => h("button", { role: "tab", "aria-selected": String(state.tab === id), class: state.tab === id ? "on" : "", onClick: () => { state.tab = id; drawBody(); } }, icon(ic, "sm"), t(en, yue))));
-    clear(body);
+    if (!again) clear(body);
     const view = { people: peopleView, presence: presenceView, homeassistant: haView, networks: networksView, talkers: talkersView }[state.tab];
     const out = await view();
-    body.append(...[out].flat(Infinity).filter(Boolean));
+    if (again) patch(body, out);
+    else body.append(...[out].flat(Infinity).filter(Boolean));
   }
   async function reloadAll() {
     try { await load(); } catch (error) { toast(errText(error), "bad"); }
@@ -138,7 +140,7 @@ async function render(ctx, start = "people") {
   page.append(h("div", { class: "rise" }, h("h1", { class: "disp" }, tt(label)), h("p", { class: "lede" }, t("Who lives here, when they are at work, asleep or home, and how much disturbance they will put up with. The router only looks at which home Wi-Fi a device is on.", "屋企有邊個、佢幾時返工、瞓覺或者喺屋企，以及佢可以接受幾多滋擾。路由器只睇裝置連住邊個屋企 Wi-Fi。"))), tabs, body);
   await loadSafety();
   await reloadAll();
-  timer = setInterval(() => { if (state.tab === "presence") load().then(drawBody).catch(() => {}); }, 15000);
+  timer = setInterval(() => { if (state.tab === "presence") load().then(() => drawBody({ again: true })).catch(() => {}); }, 15000);
   const off = bus.on("lang", () => {});
   return () => { clearInterval(timer); stopTalkers?.(); off(); };
 }

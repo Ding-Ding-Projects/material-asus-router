@@ -60,6 +60,10 @@ id may not equal a stock screen id or another feature's.
 | `ctx.h(tag, props, ...kids)` | Builds an element. Props: `class`, `onClick` (any `on...` event), `value`, `checked`, `disabled`, `hidden`, other attributes as strings. Kids may be nodes, strings or arrays. |
 | `ctx.icon(name, size?)` | A Material Symbols icon (`"sm"` or `"lg"`). |
 | `ctx.clear(el)` | Empties an element. |
+| `ctx.patch(el, ...kids)` | Gives `el` these children, changing only what differs. Use it for every redraw of something already on screen (see below). |
+| `ctx.arrange(el, nodes)` | Puts elements the screen keeps between readings in this order, moving only the ones out of place. |
+| `ctx.fingerprint(reading, ignore?)` | A comparable form of a reading without its clock fields (`at`, `now`, `readAt`), to skip a redraw that would change nothing. |
+| `ctx.settle(el)` | Jumps entry animations under `el` to their end. |
 | `ctx.page(title, lede, ...children)` | A page with the stock heading and lede. `title` and `lede` are `{ en, yue }`. |
 | `ctx.state` | The shared app state: `me` (name and role), `canWrite`, `router`, `catalog` (`info`, `domains`, `entries`), `route`, `notices`. Read it; change it only through the other helpers. |
 | `ctx.dock` | The pending-changes dock. `setEntry(entry, value)` queues a catalogue edit, `setRaw(key, value, original, label)` a raw one, `addOp(op, summary)` a list edit, `has(id)`, `value(id)`, `count()`, `clear()`. Nothing reaches the router until the person reviews and applies the changes. |
@@ -70,6 +74,23 @@ id may not equal a stock screen id or another feature's.
 | `ctx.navigate(id)` | Goes to a screen. |
 | `ctx.controls` | The controls library below (`settingRow`, `groupCard`, `settingGroups`). |
 | `ctx.root`, `ctx.el` | Only in `render`: the element to draw into. |
+
+## Redrawing without flicker
+
+A screen that reads the router again on a timer, or after a change, must not empty a box and fill it
+again: that replays entry animations and drops focus, typed text, scroll position and opened
+sections. Draw into the box with `ctx.patch` instead (`public/js/patch.js`):
+
+- Plain display elements stay; their text and attributes change in place.
+- Elements that do something (a listener, a form field) are replaced by the new ones, so a press
+  always acts on the newest reading. Typed text, focus and scroll position move across.
+- A listener may only reach other elements that also do something. Mark a plain element it needs
+  (a read-out, an error line) with `data-fresh`.
+- A button whose listener depends on one fixed name only (a sort column, a device address) can carry
+  `data-stable="that name"` and then stays on screen across redraws.
+- An element another feature adds to a box it does not draw carries `data-keep`.
+- Rows a screen keeps between readings go in order with `ctx.arrange`.
+- When the router answers the same as last time, compare `ctx.fingerprint` results and skip the draw.
 
 ## The rich controls
 

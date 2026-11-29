@@ -2,7 +2,7 @@
 // people they belong to) taken from the router's connection table, refreshed
 // every few seconds while the tab is open. The household's devices carry their
 // owner's name. Nothing here is presence: it never tells where anyone is.
-import { api, clear, h, icon, t, tt } from "../../core.js";
+import { api, clear, h, icon, patch, t, tt } from "../../core.js";
 import { METRICS, rankPeople, rankTalkers, rateText } from "./model.js";
 
 const errText = (e) => e?.message ?? String(e);
@@ -20,18 +20,17 @@ export async function talkersPanel(root, { members = [] } = {}) {
     h("button", { type: "button", class: "btn t sm", onClick: () => { state.paused = !state.paused; drawHead(); if (!state.paused) poll(); } }, icon(state.paused ? "play_arrow" : "pause", "sm"), state.paused ? t("Resume", "繼續") : t("Pause", "暫停")));
 
   function draw() {
-    clear(body);
-    if (state.error) return body.append(h("div", { class: "note warn" }, icon("info"), h("div", {}, state.error)));
+    if (state.error) return patch(body, h("div", { class: "note warn" }, icon("info"), h("div", {}, state.error)));
     const view = state.view;
-    if (!view) return body.append(h("div", { class: "row" }, h("div", { class: "spin" }), t("Reading the router…", "讀緊路由器…")));
+    if (!view) return patch(body, h("div", { class: "row" }, h("div", { class: "spin" }), t("Reading the router…", "讀緊路由器…")));
     if (view.accounting === false)
-      return body.append(h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router lists connections but does not count their bytes, so nobody can be ranked. Turn on connection accounting on the router and reload.", "路由器有列出連線但冇計位元組，所以排唔到名。請喺路由器開啟連線計數，之後重新載入。"))));
+      return patch(body, h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router lists connections but does not count their bytes, so nobody can be ranked. Turn on connection accounting on the router and reload.", "路由器有列出連線但冇計位元組，所以排唔到名。請喺路由器開啟連線計數，之後重新載入。"))));
     const total = METRICS[state.metric].total;
     const average = !total && state.window === "recent";
     const rows = rankTalkers(view, members, state.metric, { average });
     const people = rankPeople(view, members, state.metric);
     const unit = "bits";
-    body.append(
+    patch(body,
       view.warm ? h("div", { class: "muted" }, t("Warming up: speeds appear after the second reading.", "預熱中：第二次讀取之後先有速度。")) : null,
       h("div", { class: "grid2" },
         h("section", { class: "card rise" },

@@ -11,7 +11,6 @@ function add(el, ...kids) {
   for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return el;
 }
-const fill = (el, ...kids) => (el.replaceChildren(), add(el, ...kids));
 
 const label = { en: "DHCP address map", yue: "DHCP 地址地圖" };
 const lede = { en: "Every address of your home network. Drag the pool's ends to resize it, or drag a device onto a free address to keep it.", yue: "屋企網絡嘅每個地址。拖動地址池兩端就可以改大細，將裝置拖去空閒地址就可以留住佢。" };
@@ -80,15 +79,14 @@ async function screen(ctx) {
   }
 
   function drawPanel() {
-    ctx.clear(panel);
     const c = selected ? cellOf(selected) : null;
-    if (!c) return void add(panel, h("div", { class: "empty" }, icon("touch_app", "lg"), t("Pick an address on the map.", "喺地圖揀一個地址。")));
+    if (!c) return void ctx.patch(panel, h("div", { class: "empty" }, icon("touch_app", "lg"), t("Pick an address on the map.", "喺地圖揀一個地址。")));
     const free = cells.filter((x) => x.kind === "free" && x.n > 0).slice(0, 60);
     const kind = { free: t("Free", "空閒"), leased: t("Leased to a device", "借咗俾裝置"), reserved: t("Kept for a device", "留咗俾裝置"), router: t("The router", "路由器"), edge: "" }[c.kind];
     const left = c.kind === "leased" ? leaseLeft(c.ends, data.now) : null;
     const move = h("select", { class: "field", "aria-label": t("Move to another address", "搬去另一個地址"), disabled: !canWrite }, h("option", { value: "" }, t("Keep at another address…", "留喺另一個地址…")), free.map((x) => h("option", { value: x.ip }, x.ip)));
     move.addEventListener("change", () => move.value && keep(c, move.value));
-    add(panel, h("div", { class: "k" }, c.ip), h("h2", { class: "h2" }, c.name || kind), h("div", { class: "t2" }, `${kind}${c.mac ? ` · ${c.mac}` : ""}${c.inPool ? ` · ${t("in the pool", "喺地址池入面")}` : ""}`),
+    ctx.patch(panel, h("div", { class: "k" }, c.ip), h("h2", { class: "h2" }, c.name || kind), h("div", { class: "t2" }, `${kind}${c.mac ? ` · ${c.mac}` : ""}${c.inPool ? ` · ${t("in the pool", "喺地址池入面")}` : ""}`),
       left ? h("div", { class: "t2" }, t(`The lease ends in ${left.hours} h ${left.minutes} min.`, `租約仲有 ${left.hours} 小時 ${left.minutes} 分鐘。`)) : null,
       c.kind === "leased" ? h("button", { type: "button", class: "btn t sm", disabled: !canWrite, onClick: () => keep(c, c.ip) }, icon("push_pin", "sm"), t("Keep this address", "留住呢個地址")) : null,
       c.kind === "reserved" ? h("button", { type: "button", class: "btn o sm", disabled: !canWrite, onClick: () => release(c) }, icon("link_off", "sm"), t("Release this address", "放開呢個地址")) : null,
@@ -117,16 +115,16 @@ async function screen(ctx) {
     cells = applyPool(cells, state.start, state.end);
     const count = (k) => cells.filter((c) => c.kind === k).length;
     const poolSize = Math.max(0, ipNumber(state.end) - ipNumber(state.start) + 1);
-    fill(summary, h("span", { class: "tag" }, icon("router", "sm"), `${t("Router", "路由器")} 1`), h("span", { class: "tag good" }, icon("push_pin", "sm"), `${t("Kept", "留住")} ${count("reserved")}`), h("span", { class: "tag" }, icon("devices", "sm"), `${t("Leased", "借出")} ${count("leased")}`), h("span", { class: "tag" }, icon("check_box_outline_blank", "sm"), `${t("Free", "空閒")} ${count("free")}`), h("span", { class: "tag warn" }, icon("grid_view", "sm"), `${t("Pool", "地址池")} ${poolSize}`));
-    fill(poolBar, stepper("start", t("First address", "第一個地址")), stepper("end", t("Last address", "最後一個地址")));
+    ctx.patch(summary, h("span", { class: "tag" }, icon("router", "sm"), `${t("Router", "路由器")} 1`), h("span", { class: "tag good" }, icon("push_pin", "sm"), `${t("Kept", "留住")} ${count("reserved")}`), h("span", { class: "tag" }, icon("devices", "sm"), `${t("Leased", "借出")} ${count("leased")}`), h("span", { class: "tag" }, icon("check_box_outline_blank", "sm"), `${t("Free", "空閒")} ${count("free")}`), h("span", { class: "tag warn" }, icon("grid_view", "sm"), `${t("Pool", "地址池")} ${poolSize}`));
+    ctx.patch(poolBar, stepper("start", t("First address", "第一個地址")), stepper("end", t("Last address", "最後一個地址")));
     const notes = warnings(cells, state);
-    fill(warn, ...notes.map((w) => h("div", { class: "note warn" }, icon("warning"), {
+    ctx.patch(warn, ...notes.map((w) => h("div", { class: "note warn" }, icon("warning"), {
       "empty-pool": t("The last address is before the first, so the router has nothing to hand out.", "最後地址喺第一個地址之前，路由器冇地址可派。"),
       "small-pool": t("The pool has fewer addresses than there are devices holding one now. Some devices will not get an address.", "地址池嘅地址少過而家有地址嘅裝置，部分裝置會攞唔到地址。"),
       "router-in-pool": t("The router's own address is inside the pool. Move the pool's ends so it is outside.", "路由器自己嘅地址喺地址池入面。請移動地址池兩端，令佢喺外面。"),
     }[w])));
-    fill(grid, ...rowsOf(cells, COLUMNS).map((row) => h("div", { class: "dm-row", role: "presentation" }, row.map((c) => cellButton(c, state)))));
-    if (!data.block.whole) add(grid, h("div", { class: "t2" }, t(`This network has ${data.block.networkSize} addresses, so the map shows the block of 256 around the router.`, `呢個網絡有 ${data.block.networkSize} 個地址，所以地圖顯示路由器周圍嗰 256 個。`)));
+    ctx.patch(grid, ...rowsOf(cells, COLUMNS).map((row) => h("div", { class: "dm-row", role: "presentation" }, row.map((c) => cellButton(c, state)))),
+      data.block.whole ? null : h("div", { class: "t2" }, t(`This network has ${data.block.networkSize} addresses, so the map shows the block of 256 around the router.`, `呢個網絡有 ${data.block.networkSize} 個地址，所以地圖顯示路由器周圍嗰 256 個。`)));
     drawPanel();
   }
 
@@ -137,18 +135,28 @@ async function screen(ctx) {
     panel);
   draw();
 
-  const refresh = async () => {
+  // Lease end times move on every renewal and only the side panel shows them.
+  const picture = (reading) => ctx.fingerprint(reading, ["at", "now", "ends"]);
+  let shown = picture(data);
+  // again: draw even when the router says the same, because the map is showing a discarded edit.
+  const refresh = async (again) => {
     if (ctx.dock.count() > 0 || document.hidden) return;
     try {
-      data = await api.get("/api/domain/dhcp-map");
+      const next = await api.get("/api/domain/dhcp-map");
+      const print = picture(next);
+      data = next;
       cells = data.cells;
+      // Same map as before: bring only the lease time in the side panel up to date.
+      // Left alone while the person is using the panel.
+      if (again !== true && print === shown) return panel.contains(document.activeElement) ? undefined : drawPanel();
+      shown = print;
       draw();
     } catch {
       /* The next refresh tries again. */
     }
   };
   const timer = setInterval(refresh, REFRESH_MS);
-  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh());
+  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh(true));
   return () => (clearInterval(timer), off());
 }
 

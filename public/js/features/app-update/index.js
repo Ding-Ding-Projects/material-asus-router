@@ -30,14 +30,18 @@ async function screen(ctx) {
   let data = null;
   let timer = null;
 
+  let shown = "";
   async function load() {
     try {
       data = await api.get("/api/domain/app-update");
     } catch (error) {
+      shown = "";
       clear(body).append(h("p", { class: "bad", role: "alert" }, error.message));
       return;
     }
-    draw();
+    const print = ctx.fingerprint(data);
+    if (print !== shown) draw();
+    shown = print;
     const busy = BUSY.has(data.updater?.status?.state);
     clearTimeout(timer);
     timer = setTimeout(load, busy ? 2000 : 15000);
@@ -63,7 +67,7 @@ async function screen(ctx) {
         ? h("div", { class: "upd-latest" }, h("span", { class: "chip on" }, t("Update available", "有新版本")), h("span", { class: "mono" }, ` sha-${s.latest}${s.latest_built ? ` (${t("built", "建立於")} ${timeText(s.latest_built)})` : ""}`))
         : s.latest ? h("div", { class: "upd-latest" }, icon("check_circle", "sm"), t("You are up to date.", "已經係最新版本。")) : null);
     if (!updater.configured || !updater.alive) {
-      clear(body).append(header, h("section", { class: "card" },
+      ctx.patch(body, header, h("section", { class: "card" },
         h("b", {}, updater.configured ? t("The updater is not answering", "更新器冇回應") : t("The updater is not set up", "未設定更新器")),
         h("p", {}, t("Updating from here needs the small updater service next to the app. Start it with:", "要喺度更新，程式旁邊要有個細小嘅更新器服務。用呢個指令啟動：")),
         h("pre", { class: "mono upd-cmd" }, "docker compose -f compose.yaml -f compose.lan.yaml -f compose.update.yaml up -d"),
@@ -88,7 +92,7 @@ async function screen(ctx) {
       h("p", { class: "t2" }, t("Only when the new version passes its health check; otherwise the current one keeps running.", "只會喺新版本通過健康檢查先會換；唔係嘅話就繼續用而家個版本。")));
     const history = h("section", { class: "card" }, h("div", { class: "k" }, t("Recent updates", "最近更新")),
       updater.history.length ? h("ul", { class: "upd-history" }, updater.history.slice(0, 15).map((e) => h("li", {}, h("time", { datetime: e.at }, timeText(e.at)), ` ${e.event} · ${e.detail}${e.by ? ` · ${t("by", "由")} ${e.by}` : ""}`))) : h("p", { class: "t2" }, t("Nothing yet.", "未有紀錄。")));
-    clear(body).append(header, owner ? actions : h("p", { class: "t2" }, t("Only the owner can update the app.", "只有擁有人先可以更新程式。")), steps, result, night, history);
+    ctx.patch(body, header, owner ? actions : h("p", { class: "t2" }, t("Only the owner can update the app.", "只有擁有人先可以更新程式。")), steps, result, night, history);
   }
 
   async function saveAuto(next) {

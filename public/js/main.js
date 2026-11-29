@@ -1,6 +1,6 @@
 // App shell: boot, sign-in flow, navigation rail, workspace tabs, search,
 // notifications, language and theme switches.
-import { $, api, auth, bus, clear, getLang, h, icon, openDialog, setLang, t, tt, toast } from "./core.js";
+import { $, api, auth, bus, clear, getLang, h, icon, openDialog, setLang, settle, t, tt, toast } from "./core.js";
 import { app, dock, renderDock } from "./dock.js";
 import { connectScreen, langSwitch, setupScreen, signInScreen } from "./screens/auth.js";
 import { domainInfo } from "./screens/common.js";
@@ -218,7 +218,7 @@ function buildShell() {
   drawTabs();
   drawBell();
   renderDock(dockEl);
-  const offs = [bus.on("dock", () => renderDock(dockEl)), bus.on("safety", () => renderDock(dockEl)), bus.on("notices", drawBell), bus.on("lang", () => queueMicrotask(() => { shell.dispose(); buildShell(); navigate(app.route, { replace: true }); })), bus.on("changed", () => api.get("/api/catalog").then((c) => { app.catalog = c; if (app.route !== "overview") navigate(app.route, { replace: true, keepScroll: true }); }).catch(() => {}))];
+  const offs = [bus.on("dock", () => renderDock(dockEl)), bus.on("safety", () => renderDock(dockEl)), bus.on("notices", drawBell), bus.on("lang", () => queueMicrotask(() => { shell.dispose(); buildShell(); navigate(app.route, { replace: true }); })), bus.on("changed", () => api.get("/api/catalog").then((c) => { app.catalog = c; if (app.route !== "overview") navigate(app.route, { replace: true, keepScroll: true, quiet: true }); }).catch(() => {}))];
   const stopOverlays = mountOverlays();
   const stopSafety = mountBar(safetyHost, { onOpenHistory: (id) => navigate(id) });
   const stopBadges = mountBadges(() => app.catalog.entries);
@@ -283,9 +283,12 @@ async function signOut() {
 
 // ---- navigation ---------------------------------------------------------------
 
-export async function navigate(id, { replace = false, keepScroll = false } = {}) {
-  const scroll = window.scrollY;
+// quiet: the screen already showing is read again after a change. The old picture stays until the
+// new one is ready, and the swap neither replays entry animations nor closes opened sections.
+export async function navigate(id, { replace = false, keepScroll = false, quiet = false } = {}) {
+  const start = window.scrollY;
   if (!SCREENS[id]) id = "overview";
+  const again = quiet && id === app.route && Boolean(content.querySelector(".page"));
   app.route = id;
   if (!tabs.includes(id)) tabs.push(id);
   saveTabs();
@@ -295,13 +298,21 @@ export async function navigate(id, { replace = false, keepScroll = false } = {})
   const mine = ++token;
   cleanup?.();
   cleanup = null;
-  clear(content).append(h("div", { class: "page" }, h("div", { class: "empty" }, h("div", { class: "spin" }), t("Loading…", "載入緊…"))));
+  if (!again) clear(content).append(h("div", { class: "page" }, h("div", { class: "empty" }, h("div", { class: "spin" }), t("Loading…", "載入緊…"))));
   const holder = h("div", {});
   try {
     const result = await SCREENS[id](holder);
     if (mine !== token) return void (typeof result === "function" && result());
     cleanup = typeof result === "function" ? result : null;
+    // Read just before the swap: the person may have scrolled or opened a section while it loaded.
+    const scroll = again ? window.scrollY : start;
+    const opened = again ? [...content.querySelectorAll("details")].map((d) => d.open) : [];
     clear(content).append(holder);
+    if (again) {
+      const sections = [...holder.querySelectorAll("details")];
+      if (sections.length === opened.length) sections.forEach((d, i) => (d.open = opened[i]));
+      settle(holder);
+    }
     window.scrollTo(0, keepScroll ? scroll : 0);
     if (app.focusSection) {
       const el = document.getElementById(`fs-${app.focusSection}`);

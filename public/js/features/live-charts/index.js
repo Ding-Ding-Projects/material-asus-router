@@ -18,7 +18,7 @@ async function screen(ctx) {
       const avg = v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
       return h("div", { class: "card tone" }, h("div", { class: "k" }, name), v.length ? [h("div", { class: "t1" }, `${t("Average", "平均")}: ${formatRate(avg)}`), h("div", { class: "t2" }, `${t("Peak", "最高")}: ${formatRate(Math.max(...v))} · ${v.length} ${t("samples", "個樣本")}`)] : h("div", { class: "t2" }, t("No samples yet.", "未有樣本。")));
     };
-    stats.replaceChildren(one(t("Download", "下載"), live.down), one(t("Upload", "上傳"), live.up));
+    ctx.patch(stats, one(t("Download", "下載"), live.down), one(t("Upload", "上傳"), live.up));
   };
   const timer = setInterval(drawStats, 2000);
   drawStats();

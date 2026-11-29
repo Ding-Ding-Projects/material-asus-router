@@ -114,11 +114,11 @@ async function screen(ctx) {
     const bad = conflictedRules(conflicts);
     const rows = laneRows(data.devices, rules);
     const fwEntry = entry("firewall-pro.services.rules");
-    fill(head, 
+    ctx.patch(head,
       toggle("fw.forwarding", t("Port forwarding", "端口轉發"), data.forwarding.enabled),
       data.firewall.present ? toggle("firewall-pro.services.enable", t("Service rules", "服務規則"), data.firewall.enabled) : null,
       h("button", { type: "button", class: "btn f sm", disabled: !canWrite || rules.length >= 64, onClick: () => newRule() }, icon("add", "sm"), t("New rule", "新增規則")));
-    fill(banner, ...conflicts.map((c) => h("div", { class: "note warn" }, icon("warning"), c.kind === "forward-forward"
+    ctx.patch(banner, ...conflicts.map((c) => h("div", { class: "note warn" }, icon("warning"), c.kind === "forward-forward"
       ? t(`Rules #${c.a + 1} and #${c.b + 1} both take port ${rules[c.a].extPort} from the internet. Only one can win.`, `規則 #${c.a + 1} 同 #${c.b + 1} 都要攞外面嘅 ${rules[c.a].extPort} 端口，只有一條會生效。`)
       : t(`Rule #${c.rule + 1} uses port ${rules[c.rule].extPort}, which the router itself offers to the internet (${tt(data.services.find((s) => s.id === c.service).name)}).`, `規則 #${c.rule + 1} 用 ${rules[c.rule].extPort} 端口，但路由器自己都開放呢個端口俾互聯網（${tt(data.services.find((s) => s.id === c.service).name)}）。`))),
       ...rules.flatMap((r, i) => problemsOf(r, data.devices).includes("unknown-device") ? [h("div", { class: "note" }, icon("help"), t(`Rule #${i + 1} points at ${r.ip}, which no known device uses right now.`, `規則 #${i + 1} 指向 ${r.ip}，而家冇已知裝置用呢個地址。`))] : []));
@@ -132,7 +132,7 @@ async function screen(ctx) {
     const devicesLane = h("section", { class: "rc-lane" }, h("h2", { class: "h2" }, icon("devices"), t("Devices", "裝置")), h("div", { class: "t2" }, t("Drop a rule card on a device to point it there", "將規則卡放喺裝置上就改咗目標")),
       rows.map((row) => h("div", { class: `rc-device${row.known ? "" : " unknown"}`, "data-ip": row.ip }, h("div", { class: "rc-devhead" }, icon(row.known ? "devices_other" : "help", "sm"), h("b", {}, row.name), h("span", { class: "t2 mono" }, row.ip)),
         rules.map((r, i) => (r.ip === row.ip ? deviceCard(r, i, bad, rows) : null)))));
-    fill(lanes, internet, router, devicesLane);
+    ctx.patch(lanes, internet, router, devicesLane);
   }
 
   function toggle(id, text, on) {
@@ -199,10 +199,15 @@ async function screen(ctx) {
   add(page, h("section", { class: "card rise" }, head, banner), lanes);
   draw();
 
-  const refresh = async () => {
+  let shown = ctx.fingerprint(data);
+  const refresh = async (again) => {
     if (ctx.dock.count() > 0 || document.hidden) return;
     try {
-      data = await api.get("/api/domain/rule-canvas");
+      const next = await api.get("/api/domain/rule-canvas");
+      const print = ctx.fingerprint(next);
+      if (again !== true && print === shown) return;
+      shown = print;
+      data = next;
       rules = data.forwarding.rules.map((r) => ({ ...r }));
       fw = data.firewall.rules.map((r) => ({ ...r }));
       draw();
@@ -211,7 +216,7 @@ async function screen(ctx) {
     }
   };
   const timer = setInterval(refresh, REFRESH_MS);
-  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh());
+  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh(true));
   return () => (clearInterval(timer), off());
 }
 

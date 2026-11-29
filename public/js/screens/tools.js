@@ -1,5 +1,5 @@
 // Logs, network tools and scheduled jobs: read-mostly screens.
-import { api, clear, copyText, h, icon, t, toast, tt } from "../core.js";
+import { api, copyText, h, icon, patch, t, toast, tt } from "../core.js";
 import { app } from "../dock.js";
 import { header, loadDomain, tableOf, unsupported } from "./common.js";
 
@@ -14,7 +14,7 @@ export async function logs(root) {
     const q = query.toLowerCase();
     const shown = lines.filter((l) => (level === "all" || l.level === level) && (!q || l.raw.toLowerCase().includes(q)));
     count.textContent = t(`${shown.length} of ${lines.length} lines`, `${lines.length} 行入面有 ${shown.length} 行`);
-    clear(list).append(...(shown.length ? shown.map((l) => h("div", { class: `logline ${l.level}` }, h("span", { class: "time" }, l.time), h("span", {}, l.message))) : [h("div", { class: "empty" }, icon("receipt_long", "lg"), t("No log lines match.", "冇符合嘅記錄。"))]));
+    patch(list, ...(shown.length ? shown.map((l) => h("div", { class: `logline ${l.level}` }, h("span", { class: "time" }, l.time), h("span", {}, l.message))) : [h("div", { class: "empty" }, icon("receipt_long", "lg"), t("No log lines match.", "冇符合嘅記錄。"))]));
   };
   const load = async () => {
     try {

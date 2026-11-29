@@ -3,17 +3,25 @@
 // the router can never turn into markup.
 
 import "./dom-guard.js";
+import { patch } from "./patch.js";
+
+export { arrange, fingerprint, patch, settle } from "./patch.js";
 
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(props ?? {})) {
     if (value === null || value === undefined || value === false) continue;
     if (key === "class") el.className = value;
-    else if (key.startsWith("on") && typeof value === "function") el.addEventListener(key.slice(2).toLowerCase(), value);
-    else if (["value", "checked", "disabled", "selected", "readOnly", "hidden"].includes(key)) el[key] = value;
+    else if (key.startsWith("on") && typeof value === "function") {
+      el.marBound = true;
+      el.addEventListener(key.slice(2).toLowerCase(), value);
+    } else if (["value", "checked", "disabled", "selected", "readOnly", "hidden"].includes(key)) el[key] = value;
     else el.setAttribute(key, value === true ? "" : String(value));
+    if (key === "open") el.marAsked = true;
   }
   append(el, kids);
+  // What a field was drawn with, so a redraw can tell the person's typing from a new reading.
+  if (props && "value" in props) el.marValue = el.value;
   return el;
 }
 
@@ -112,7 +120,8 @@ export function toast(message, kind = "") {
   setTimeout(() => el.remove(), kind === "bad" ? 7000 : 3800);
 }
 
-// Opens a modal sheet. build(close) returns the sheet's children.
+// Opens a modal sheet. build(close, render) returns the sheet's children. A sheet that redraws itself
+// on a timer calls render({ live: true }), which changes only what differs.
 export function openDialog(build, { label = "" } = {}) {
   const dialog = h("dialog", { "aria-label": label });
   const sheet = h("div", { class: "sheet" });
@@ -132,7 +141,8 @@ export function openDialog(build, { label = "" } = {}) {
     if (e.target === dialog) close(undefined);
   });
   document.body.append(dialog);
-  const render = () => {
+  const render = (options) => {
+    if (options?.live === true) return void patch(sheet, build(close, render));
     clear(sheet);
     append(sheet, [build(close, render)]);
   };

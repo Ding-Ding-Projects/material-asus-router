@@ -11,6 +11,16 @@ class Text extends Node {
   get textContent() {
     return this.data;
   }
+  remove() {
+    this.parent?.children.splice(this.parent.children.indexOf(this), 1);
+    this.parent = null;
+  }
+  replaceWith(next) {
+    const at = this.parent.children.indexOf(this);
+    next.parent = this.parent;
+    this.parent.children[at] = next;
+    this.parent = null;
+  }
 }
 class Element extends Node {
   constructor(tag) {
@@ -43,10 +53,32 @@ class Element extends Node {
     return this.children[0] ?? null;
   }
   setAttribute(k, v) {
-    this.attrs.set(k, String(v));
+    if (k === "class") this.className = String(v);
+    else this.attrs.set(k, String(v));
   }
   getAttribute(k) {
-    return this.attrs.get(k) ?? null;
+    return k === "class" ? this.className || null : (this.attrs.get(k) ?? null);
+  }
+  removeAttribute(k) {
+    if (k === "class") this.className = "";
+    else this.attrs.delete(k);
+  }
+  getAttributeNames() {
+    return [...(this.className ? ["class"] : []), ...this.attrs.keys()];
+  }
+  // The names the in-place redraw uses.
+  get tagName() {
+    return this.tag.toUpperCase();
+  }
+  get childNodes() {
+    return this.children;
+  }
+  insertBefore(node, before) {
+    node.parent?.children.splice(node.parent.children.indexOf(node), 1);
+    node.parent = this;
+    const at = before ? this.children.indexOf(before) : -1;
+    this.children.splice(at < 0 ? this.children.length : at, 0, node);
+    return node;
   }
   addEventListener(name, fn) {
     this.listeners.set(name, [...(this.listeners.get(name) ?? []), fn]);

@@ -2,7 +2,7 @@
 // redo, the four-key confirmation, the Level 3 warning, the reboot launch
 // sequence, the live progress timeline and quiet apply. The pieces that need no
 // browser live in model.js; the pictures live in sims/.
-import { api, bus, clear, getLang, h, icon, openDialog, t, tt, toast } from "../../core.js";
+import { api, bus, clear, getLang, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
 import { buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
 import { simulateChange } from "./sims/index.js";
 
@@ -297,10 +297,9 @@ export function progressTimeline(runId, { onEnd } = {}) {
   let stopped = false;
   let finished = false;
   const draw = (run) => {
-    clear(head);
     const status = run.status ?? "running";
-    head.append(h("span", { class: `tag ${status === "done" ? "good" : status === "failed" || status === "timeout" ? "bad" : "warn"}` }, icon(status === "done" ? "check_circle" : status === "running" ? "sync" : "error", "sm"), t(status === "running" ? "Working" : status === "done" ? "Finished" : status, status === "running" ? "進行緊" : status === "done" ? "完成" : status)), h("b", {}, run.title ? tt(run.title) : ""));
-    clear(list).append(...(run.steps ?? []).map((s) => h("li", { class: `tl-step ${s.state}` }, h("span", { class: "tl-dot", "aria-hidden": "true" }, icon(s.state === "done" ? "check" : s.state === "failed" ? "close" : s.state === "waiting" ? "hourglass_top" : s.state === "info" ? "info" : "sync", "sm")), h("div", { class: "grow" }, h("div", { class: "t1" }, tt(s.label)), s.detail ? h("div", { class: "t2" }, s.detail) : null), h("span", { class: "muted" }, new Date(s.at).toLocaleTimeString([], { hour12: false })))));
+    patch(head, h("span", { class: `tag ${status === "done" ? "good" : status === "failed" || status === "timeout" ? "bad" : "warn"}` }, icon(status === "done" ? "check_circle" : status === "running" ? "sync" : "error", "sm"), t(status === "running" ? "Working" : status === "done" ? "Finished" : status, status === "running" ? "進行緊" : status === "done" ? "完成" : status)), h("b", {}, run.title ? tt(run.title) : ""));
+    patch(list, ...(run.steps ?? []).map((s) => h("li", { class: `tl-step ${s.state}` }, h("span", { class: "tl-dot", "aria-hidden": "true" }, icon(s.state === "done" ? "check" : s.state === "failed" ? "close" : s.state === "waiting" ? "hourglass_top" : s.state === "info" ? "info" : "sync", "sm")), h("div", { class: "grow" }, h("div", { class: "t1" }, tt(s.label)), s.detail ? h("div", { class: "t2" }, s.detail) : null), h("span", { class: "muted" }, new Date(s.at).toLocaleTimeString([], { hour12: false })))));
     if (run.status && run.status !== "running" && !finished) {
       finished = true;
       onEnd?.(run);
@@ -499,6 +498,9 @@ export async function launchSequence() {
   return runLaunch(seq);
 }
 
+// What decides which buttons the countdown shows.
+const countdownShape = (view) => `${view.state}:${view.countdownLeftMs != null && Math.ceil(view.countdownLeftMs / 1000) === 0}`;
+
 function cdFill(view) {
   const fill = h("span", { class: "cd-fill" });
   const total = view.countdownMs || 10000;
@@ -534,12 +536,12 @@ function runLaunch(first) {
       if (down[which] === (state === "down")) return;
       down[which] = state === "down";
       try { view = { ...view, ...(await rawPost(`${base}/key`, { key: which, state })) }; } catch (error) { toast(errorText(error), "bad"); }
-      dlg.render();
+      dlg.render({ live: true });
       if (down[1] && down[2] && !readyTimer) {
         // The server wants both keys held together for a moment, so ask again until it agrees or a key is let go.
         readyTimer = setInterval(async () => {
           if (!(down[1] && down[2]) || view.state !== "code-ok") { clearInterval(readyTimer); readyTimer = null; return; }
-          try { view = { ...view, ...(await rawPost(`${base}/keys-ready`)) }; clearInterval(readyTimer); readyTimer = null; dlg.render(); } catch (error) { if (error.code !== "LAUNCH_KEYS") { clearInterval(readyTimer); readyTimer = null; toast(errText(error), "bad"); } }
+          try { view = { ...view, ...(await rawPost(`${base}/keys-ready`)) }; clearInterval(readyTimer); readyTimer = null; dlg.render({ live: true }); } catch (error) { if (error.code !== "LAUNCH_KEYS") { clearInterval(readyTimer); readyTimer = null; toast(errText(error), "bad"); } }
         }, 400);
       }
     };
@@ -566,8 +568,14 @@ function runLaunch(first) {
     dlg.sheet.classList.add("launch-sheet");
     timer = setInterval(async () => {
       if (view.state !== "countdown") return;
+      const before = countdownShape(view);
       try { view = { ...view, ...(await api.get(base)) }; } catch {}
-      dlg.render();
+      // While only the number moves, change just the number and the bar, so Abort stays put under
+      // the pointer and a press on it is never lost to a redraw.
+      const number = dlg.sheet.querySelector(".cd-num");
+      if (!number || countdownShape(view) !== before) return void dlg.render({ live: true });
+      number.textContent = view.countdownLeftMs == null ? "" : String(Math.ceil(view.countdownLeftMs / 1000));
+      patch(dlg.sheet.querySelector(".cd-bar"), cdFill(view));
     }, 500);
     dlg.closed.then(async (value) => {
       clearInterval(timer);
@@ -588,12 +596,18 @@ export function mountBar(host, { onOpenHistory } = {}) {
   const undoBtn = h("button", { class: "icb", "aria-label": t("Undo (Ctrl+Z)", "還原（Ctrl+Z）"), title: t(`Undo (${SHORTCUTS.undo})`, `還原（${SHORTCUTS.undo}）`), onClick: undo }, icon("undo"));
   const redoBtn = h("button", { class: "icb", "aria-label": t("Redo (Ctrl+Shift+Z)", "重做（Ctrl+Shift+Z）"), title: t(`Redo (${SHORTCUTS.redo} or ${SHORTCUTS.redoAlt})`, `重做（${SHORTCUTS.redo} 或 ${SHORTCUTS.redoAlt}）`), onClick: redo }, icon("redo"));
   const chip = h("button", { class: "chip allow-chip", onClick: () => onOpenHistory?.("household"), title: t("Open the household", "開啟屋企設定") });
+  let shown = "";
   const draw = () => {
-    clear(live).append(...[[true, t("Live", "即時"), "bolt"], [false, t("Review", "檢查"), "fact_check"]].map(([on, label, ic]) => h("button", { role: "radio", "aria-checked": String(safety.live === on), class: safety.live === on ? "on" : "", onClick: () => setLiveMode(on) }, icon(ic, "sm"), label)));
     undoBtn.disabled = !safety.undo.length || safety.busy;
     redoBtn.disabled = !safety.redo.length || safety.busy;
     const c = chipText(safety.allowance, safety.presence);
-    clear(chip).append(levelBadge(safety.allowance?.configured === false ? 0 : (safety.allowance?.allowed ?? 0), { label: false }), h("span", {}, t(c.en, c.yue)));
+    const level = safety.allowance?.configured === false ? 0 : (safety.allowance?.allowed ?? 0);
+    // The allowance is re-read every half minute: redraw only when something on the bar changed.
+    const now = JSON.stringify([safety.live, level, t(c.en, c.yue), c.tone, t("Live", "即時"), t("Review", "檢查")]);
+    if (now === shown) return;
+    shown = now;
+    patch(live, ...[[true, t("Live", "即時"), "bolt"], [false, t("Review", "檢查"), "fact_check"]].map(([on, label, ic]) => h("button", { role: "radio", "aria-checked": String(safety.live === on), class: safety.live === on ? "on" : "", onClick: () => setLiveMode(on) }, icon(ic, "sm"), label)));
+    patch(chip, levelBadge(level, { label: false }), h("span", {}, t(c.en, c.yue)));
     chip.dataset.state = c.tone;
   };
   draw();

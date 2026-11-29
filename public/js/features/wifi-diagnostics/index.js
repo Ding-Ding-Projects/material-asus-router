@@ -122,15 +122,15 @@ function clientsTab(ctx, data) {
         rows.set(c.mac, r);
       }
       fill(r, c);
-      body.append(r.tr);
     });
+    ctx.arrange(body, list.map((c) => rows.get(c.mac).tr));
     for (const [mac, r] of rows) {
       if (seen.has(mac)) continue;
       rows.delete(mac);
       r.tr.classList.add("wd-leave");
       setTimeout(() => r.tr.remove(), 480);
     }
-    ctx.clear(chips).append(...latest.networks.map((n) => h("span", { class: `pill ${n.supported ? "" : "t"}` }, icon(n.supported ? "wifi" : "warning", "sm"), `${n.ssid || n.ifname} · ${n.band} · `, n.supported ? t(`${n.clients} devices`, `${n.clients} 部裝置`) : t("radio not answering", "電台冇回應"))));
+    ctx.patch(chips, ...latest.networks.map((n) => h("span", { class: `pill ${n.supported ? "" : "t"}` }, icon(n.supported ? "wifi" : "warning", "sm"), `${n.ssid || n.ifname} · ${n.band} · `, n.supported ? t(`${n.clients} devices`, `${n.clients} 部裝置`) : t("radio not answering", "電台冇回應"))));
     empty.hidden = list.length > 0;
     status.textContent = latest.warming ? t("Speeds appear after the second reading.", "第二次讀取之後先有速度。").toString() : t(`Updated ${new Date(latest.at).toLocaleTimeString()}. Weak means under ${latest.weakBelow} dBm.`, `更新於 ${new Date(latest.at).toLocaleTimeString()}。低過 ${latest.weakBelow} dBm 就係弱。`).toString();
   }
@@ -169,6 +169,7 @@ function busiestTab(ctx, data) {
   const warming = h("div", { class: "note" }, icon("hourglass_top"), h("div", {}, t("Measuring… the first speeds appear after the second reading, a few seconds from now.", "量度緊…第二次讀取之後先有第一批速度，幾秒鐘後就有。")));
   const medal = ["emoji_events", "military_tech", "workspace_premium"];
   const rowEls = new Map();
+  const netEls = new Map();
 
   function rowFor(r, rank, max) {
     let e = rowEls.get(r.mac);
@@ -191,7 +192,7 @@ function busiestTab(ctx, data) {
     }
     stagger(e.li, rank);
     e.li.classList.toggle("first", rank === 0);
-    e.badge.replaceChildren(rank < 3 ? icon(medal[rank], "lg") : h("span", { class: "wd-num" }, String(rank + 1)));
+    ctx.patch(e.badge, rank < 3 ? icon(medal[rank], "lg") : h("span", { class: "wd-num" }, String(rank + 1)));
     e.title.textContent = r.name || r.mac;
     e.sub.textContent = `${r.network || r.ifname} · ${r.band}${r.guest ? ` · ${t("guest", "訪客")}` : ""}`;
     e.down.set((100 * (r.downBps ?? 0)) / max.down);
@@ -199,7 +200,7 @@ function busiestTab(ctx, data) {
     e.dText.textContent = `${speed(r.downBps)} · ${r.shareDown}%`;
     e.uText.textContent = `${speed(r.upBps)} · ${r.shareUp}%`;
     e.tot.textContent = t(`Since this screen started watching: ${size(r.downTotal)} down, ${size(r.upTotal)} up`, `由呢個畫面開始睇：下載 ${size(r.downTotal)}，上載 ${size(r.upTotal)}`).toString();
-    e.spark.replaceChildren(sparkline(r.trail));
+    ctx.patch(e.spark, sparkline(r.trail));
     return e.li;
   }
 
@@ -212,14 +213,27 @@ function busiestTab(ctx, data) {
     const max = { down: Math.max(1, ...view.rows.map((r) => r.downBps ?? 0)), up: Math.max(1, ...view.rows.map((r) => r.upBps ?? 0)) };
     const live = new Set(view.rows.map((r) => r.mac));
     for (const [mac, e] of rowEls) if (!live.has(mac)) { e.li.remove(); rowEls.delete(mac); }
-    view.rows.forEach((r, i) => list.append(rowFor(r, i, max)));
+    ctx.arrange(list, view.rows.map((r, i) => rowFor(r, i, max)));
     list.hidden = view.rows.length === 0;
-    ctx.clear(nets).append(...view.networks.map((n) => {
-      const total = Math.max(1, ...view.networks.map((x) => x.downBps + x.upBps));
-      const m = bar(h);
-      frame(() => m.set((100 * (n.downBps + n.upBps)) / total));
-      return h("div", { class: "wd-net" }, h("div", {}, h("strong", {}, n.ssid || t("(no name)", "（冇名）")), ` · ${n.band}${n.guest ? ` · ${t("guest", "訪客")}` : ""} · `, t(`${n.clients} devices`, `${n.clients} 部裝置`)), m.el, h("div", { class: "t2" }, `↓ ${speed(n.downBps)} · ↑ ${speed(n.upBps)}`));
-    }));
+    const total = Math.max(1, ...view.networks.map((x) => x.downBps + x.upBps));
+    const lines = view.networks.map((n) => {
+      const key = `${n.ssid}|${n.band}|${n.guest}`;
+      let line = netEls.get(key);
+      if (!line) {
+        line = { m: bar(h), title: h("div", {}), rates: h("div", { class: "t2" }) };
+        line.el = h("div", { class: "wd-net" }, line.title, line.m.el, line.rates);
+        netEls.set(key, line);
+      }
+      ctx.patch(line.title, h("strong", {}, n.ssid || t("(no name)", "（冇名）")), ` · ${n.band}${n.guest ? ` · ${t("guest", "訪客")}` : ""} · `, t(`${n.clients} devices`, `${n.clients} 部裝置`));
+      line.rates.textContent = `↓ ${speed(n.downBps)} · ↑ ${speed(n.upBps)}`;
+      line.m.set((100 * (n.downBps + n.upBps)) / total);
+      return line.el;
+    });
+    for (const [key, line] of netEls) if (!lines.includes(line.el)) {
+      line.el.remove();
+      netEls.delete(key);
+    }
+    ctx.arrange(nets, lines);
     note.textContent = view.rows.length ? t(`Only devices joined to Wi-Fi are counted, and the numbers start from when this screen began watching at ${new Date(view.since).toLocaleTimeString()}.`, `只計連住 Wi-Fi 嘅裝置，數字由呢個畫面開始睇嗰刻（${new Date(view.since).toLocaleTimeString()}）起計。`).toString() : t("Nothing is joined to Wi-Fi right now.", "而家冇裝置連住 Wi-Fi。").toString();
   }
 
@@ -317,24 +331,32 @@ function radiosTab(ctx, data) {
     set("air", r.air?.busy ?? null, { min: 0, max: 100, tone: "air" }, `${r.air?.busy}`, r.air ? t(`Neighbours ${r.air.otherNetworks}%, non Wi-Fi ${r.air.nonWifi}%`, `鄰居 ${r.air.otherNetworks}%，非 Wi-Fi ${r.air.nonWifi}%`).toString() : "");
     set("noise", r.noise, { min: -100, max: -60, tone: "noise" }, `${r.noise}`, t("Lower is better. Below -85 is quiet.", "越低越好。低過 -85 就算靜。").toString());
     set("heat", r.temperature, { min: 20, max: 100, tone: "heat" }, `${r.temperature}`, t("As the radio reports it.", "照電台自己報告。").toString());
-    c.dfs.replaceChildren();
-    if (r.dfsApplies) {
-      c.dfs.append(r.dfs
-        ? h("span", { class: `pill ${r.dfs.idle ? "" : "t"}` }, icon(r.dfs.idle ? "radar" : "warning", "sm"), t("Radar check: ", "雷達檢查："), r.dfs.state, r.dfs.radarChannel ? t(` · last radar on channel ${r.dfs.radarChannel}`, ` · 上次喺頻道 ${r.dfs.radarChannel} 見到雷達`) : "")
-        : h("span", { class: "pill t" }, icon("radar", "sm"), t("Radar status not available on this radio.", "呢個電台冇雷達狀態。")));
-    }
-    c.mix.replaceChildren();
-    c.legend.replaceChildren();
-    if (r.air) {
-      const parts = [["own", t("Your radio", "你嘅電台"), r.air.own], ["bss", t("Your devices", "你嘅裝置"), r.air.inBss], ["other", t("Neighbours", "鄰居"), r.air.otherNetworks], ["non", t("Not Wi-Fi", "非 Wi-Fi"), r.air.nonWifi]];
-      for (const [cls, text, v] of parts) {
-        const seg = h("i", { class: `wd-seg ${cls}`, title: `${text}: ${v ?? 0}%` });
+    ctx.patch(c.dfs, !r.dfsApplies ? null : r.dfs
+      ? h("span", { class: `pill ${r.dfs.idle ? "" : "t"}` }, icon(r.dfs.idle ? "radar" : "warning", "sm"), t("Radar check: ", "雷達檢查："), r.dfs.state, r.dfs.radarChannel ? t(` · last radar on channel ${r.dfs.radarChannel}`, ` · 上次喺頻道 ${r.dfs.radarChannel} 見到雷達`) : "")
+      : h("span", { class: "pill t" }, icon("radar", "sm"), t("Radar status not available on this radio.", "呢個電台冇雷達狀態。")));
+    const parts = r.air ? [["own", t("Your radio", "你嘅電台"), r.air.own], ["bss", t("Your devices", "你嘅裝置"), r.air.inBss], ["other", t("Neighbours", "鄰居"), r.air.otherNetworks], ["non", t("Not Wi-Fi", "非 Wi-Fi"), r.air.nonWifi]] : [];
+    // The slices stay, so each new reading glides from the last one instead of growing from nothing.
+    c.segments ??= new Map();
+    const slices = parts.map(([cls, text, v]) => {
+      let seg = c.segments.get(cls);
+      const fresh = !seg;
+      if (fresh) {
+        seg = h("i", { class: `wd-seg ${cls}` });
         seg.style.setProperty("--w", "0%");
-        c.mix.append(seg);
-        frame(() => seg.style.setProperty("--w", `${Math.min(100, v ?? 0)}%`));
-        c.legend.append(h("span", {}, h("i", { class: `wd-swatch ${cls}` }), `${text} ${v ?? 0}%`));
+        c.segments.set(cls, seg);
       }
+      seg.setAttribute("title", `${text}: ${v ?? 0}%`);
+      const width = () => seg.style.setProperty("--w", `${Math.min(100, v ?? 0)}%`);
+      if (fresh) frame(width);
+      else width();
+      return seg;
+    });
+    if (!parts.length) for (const [cls, seg] of c.segments) {
+      seg.remove();
+      c.segments.delete(cls);
     }
+    ctx.arrange(c.mix, slices);
+    ctx.patch(c.legend, ...parts.map(([cls, text, v]) => h("span", {}, h("i", { class: `wd-swatch ${cls}` }), `${text} ${v ?? 0}%`)));
     c.button.onclick = () => search(c, r);
     c.button.disabled = !ctx.state.canWrite || !r.on || !r.autoChannel;
     c.hint.textContent = !r.autoChannel ? t("This band has a fixed channel. Set the channel to Auto first.", "呢個頻段用固定頻道。請先將頻道設做自動。").toString() : "";

@@ -106,7 +106,7 @@ function dials(ctx, root) {
         if (card.history.length > HISTORY) card.history.shift();
       }
       const peak = Math.max(g.maxAt, ...card.history);
-      card.bars.replaceChildren(...card.history.map((v) => {
+      ctx.patch(card.bars, ...card.history.map((v) => {
         const bar = h("i", {});
         bar.style.setProperty("--h", `${Math.max(6, Math.round((v / peak) * 100))}%`);
         return bar;

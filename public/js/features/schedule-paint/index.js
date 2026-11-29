@@ -12,7 +12,6 @@ function add(el, ...kids) {
   for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return el;
 }
-const fill = (el, ...kids) => (el.replaceChildren(), add(el, ...kids));
 
 const label = { en: "Schedule painter", yue: "時間表畫板" };
 const lede = { en: "Paint the hours you want. Drag across the grid, or use the arrow keys and Space.", yue: "畫出你想要嘅時段。喺格仔上面拖過去，或者用方向鍵同空白鍵。" };
@@ -198,26 +197,31 @@ async function screen(ctx) {
   }
 
   function drawTabs() {
-    fill(tabs, ...[["parental", "Time limits for devices", "裝置時間限制"], ["wifi", "When Wi-Fi is on", "Wi-Fi 開啟時段"]].map(([id, en, yue]) => h("button", { type: "button", role: "radio", "aria-checked": String(tab === id), class: tab === id ? "on" : "", onClick() { tab = id; drawTabs(); drawBody(); } }, t(en, yue))));
+    ctx.patch(tabs, ...[["parental", "Time limits for devices", "裝置時間限制"], ["wifi", "When Wi-Fi is on", "Wi-Fi 開啟時段"]].map(([id, en, yue]) => h("button", { type: "button", role: "radio", "aria-checked": String(tab === id), class: tab === id ? "on" : "", onClick() { tab = id; drawTabs(); drawBody(); } }, t(en, yue))));
   }
   function drawBody() {
-    fill(body, tab === "parental" ? parentalView() : wifiView());
+    ctx.patch(body, tab === "parental" ? parentalView() : wifiView());
   }
   add(page, h("section", { class: "card rise" }, tabs, body));
   drawTabs();
   drawBody();
 
-  const refresh = async () => {
+  let shown = ctx.fingerprint(parental);
+  const refresh = async (again) => {
     if (ctx.dock.count() > 0 || document.hidden) return;
     try {
-      parental = await api.get("/api/domain/parental-pro");
+      const next = await api.get("/api/domain/parental-pro");
+      const print = ctx.fingerprint(next);
+      if (again !== true && print === shown) return;
+      shown = print;
+      parental = next;
       drawBody();
     } catch {
       /* The next refresh tries again. */
     }
   };
   const timer = setInterval(refresh, REFRESH_MS);
-  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh());
+  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh(true));
   return () => (clearInterval(timer), off());
 }
 

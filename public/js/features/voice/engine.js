@@ -346,9 +346,15 @@ export function createEngine(ctx, { store = createStore(), doc = globalThis.docu
       sounds.play("notice");
       ctx.toast(tr("scheduleSwitched"));
     }
-    events.emit("schedule");
+    // This runs every half minute: the schedule panel only needs to redraw when its answer differs.
+    const answer = JSON.stringify([rec().schedule, active, values, extStatus]);
+    if (answer !== scheduleShown) {
+      scheduleShown = answer;
+      events.emit("schedule");
+    }
     return { active, values, ...result };
   }
+  let scheduleShown = "";
   const previousValues = () => previous;
   const usableExt = () => {
     const out = {};

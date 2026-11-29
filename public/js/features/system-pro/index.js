@@ -20,7 +20,7 @@ function gaugeCard(ctx, ui, root) {
   async function paint() {
     try {
       const data = await api.get("/api/x/system-pro/sensors");
-      body.replaceChildren(...data.gauges.map((g) => {
+      ctx.patch(body, ...data.gauges.map((g) => {
         const s = gaugeState(g.celsius, g.warnAt, g.maxAt);
         const bar = h("i", {});
         bar.style.setProperty("--w", `${Math.round(s.share * 100)}%`);

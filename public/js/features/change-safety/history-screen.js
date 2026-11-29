@@ -4,7 +4,7 @@
 // setting or everything to a point, bookmarks, statistics, pending changes
 // and exports. Every entry carries a before-and-after picture of its real
 // old and new values.
-import { api, bus, clear, h, icon, openDialog, t, tt, toast } from "../../core.js";
+import { api, bus, clear, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
 import { AREAS, EXPORTS, areaName, checkPattern, describeChange, groupTimeline, historyQuery, shown } from "./model.js";
 import { guarded, levelBadge, rawPost, refreshUndo, safety, openProgress, redo, undo } from "./safety.js";
 import { simulateChange } from "./sims/index.js";
@@ -96,10 +96,10 @@ export async function historyScreen(root) {
   const drawFilters = () => clear(filtersHost).append(filterBar());
 
   const headBar = () => [
-    h("div", { class: "seg tabs-in", role: "tablist", "aria-label": t("History views", "記錄檢視") }, TABS.map(([id, ic, en, yue]) => h("button", { role: "tab", "aria-selected": String(state.tab === id), class: state.tab === id ? "on" : "", onClick: () => { state.tab = id; clear(bar1).append(...headBar()); drawBody(); } }, icon(ic, "sm"), t(en, yue)))),
+    h("div", { class: "seg tabs-in", role: "tablist", "aria-label": t("History views", "記錄檢視") }, TABS.map(([id, ic, en, yue]) => h("button", { role: "tab", "data-stable": id, "aria-selected": String(state.tab === id), class: state.tab === id ? "on" : "", onClick: () => { state.tab = id; clear(bar1).append(...headBar()); drawBody(); } }, icon(ic, "sm"), t(en, yue)))),
     h("div", { class: "hist-actions" },
-      h("button", { class: "btn t sm", disabled: !safety.undo.length, onClick: undo, title: "Ctrl+Z" }, icon("undo", "sm"), t("Undo", "還原")),
-      h("button", { class: "btn t sm", disabled: !safety.redo.length, onClick: redo, title: "Ctrl+Shift+Z" }, icon("redo", "sm"), t("Redo", "重做"))),
+      h("button", { class: "btn t sm", "data-stable": "undo", disabled: !safety.undo.length, onClick: undo, title: "Ctrl+Z" }, icon("undo", "sm"), t("Undo", "還原")),
+      h("button", { class: "btn t sm", "data-stable": "redo", disabled: !safety.redo.length, onClick: redo, title: "Ctrl+Shift+Z" }, icon("redo", "sm"), t("Redo", "重做"))),
   ];
 
   // ---- the timeline -----------------------------------------------------------------------------
@@ -328,6 +328,7 @@ export async function historyScreen(root) {
   clear(bar1).append(...headBar());
   drawFilters();
   await load();
-  const offs = [bus.on("safety", () => clear(bar1).append(...headBar())), bus.on("changed", () => load())];
+  // The allowance is re-read every half minute: the tabs and undo buttons redraw only when they differ.
+  const offs = [bus.on("safety", () => patch(bar1, ...headBar())), bus.on("changed", () => load())];
   return () => offs.forEach((f) => f());
 }

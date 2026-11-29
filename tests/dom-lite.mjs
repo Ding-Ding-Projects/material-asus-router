@@ -30,6 +30,20 @@ class Text extends Node {
   get textContent() {
     return this.data;
   }
+
+  remove() {
+    const p = this.parentNode;
+    if (p) p.childNodes.splice(p.childNodes.indexOf(this), 1);
+    this.parentNode = null;
+  }
+
+  replaceWith(node) {
+    const p = this.parentNode;
+    if (!p) return;
+    p.childNodes[p.childNodes.indexOf(this)] = node;
+    node.parentNode = p;
+    this.parentNode = null;
+  }
 }
 
 const parseSelector = (sel) => {
@@ -107,7 +121,20 @@ class Element extends Node {
   }
 
   removeAttribute(k) {
+    if (k === "class") this.classSet = new Set();
     this.attributes.delete(k);
+  }
+
+  getAttributeNames() {
+    return [...new Set([...(this.classSet.size ? ["class"] : []), ...this.attributes.keys()])];
+  }
+
+  insertBefore(node, before) {
+    node.parentNode?.childNodes.splice(node.parentNode.childNodes.indexOf(node), 1);
+    node.parentNode = this;
+    const at = before ? this.childNodes.indexOf(before) : -1;
+    this.childNodes.splice(at < 0 ? this.childNodes.length : at, 0, node);
+    return node;
   }
 
   hasAttribute(k) {

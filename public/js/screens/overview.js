@@ -1,6 +1,6 @@
 // Live overview: link status, uptime, load, memory, temperatures and
 // traffic charts, refreshed every two seconds while the screen is open.
-import { api, formatRate, formatUptime, h, icon, t, tt } from "../core.js";
+import { api, formatRate, formatUptime, h, icon, patch, t, tt } from "../core.js";
 import { header } from "./common.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -77,7 +77,7 @@ export async function overview(root) {
   const paint = (d) => {
     ui.stale.hidden = true;
     ui.wanTag.className = `tag ${d.wan.connected ? "good" : "bad"}`;
-    ui.wanTag.replaceChildren(icon(d.wan.connected ? "check_circle" : "error", "sm"), d.wan.connected ? t("Connected", "已連線") : t("Not connected", "未連線"));
+    patch(ui.wanTag, icon(d.wan.connected ? "check_circle" : "error", "sm"), d.wan.connected ? t("Connected", "已連線") : t("Not connected", "未連線"));
     ui.wanIp.textContent = d.wan.ip || "—";
     ui.wanMeta.textContent = `${t("Gateway", "閘道")} ${d.wan.gateway || "—"} · ${d.wan.proto || "—"} · DNS ${d.wan.dns.join(", ") || "—"}`;
     ui.model.textContent = `${d.info.model} · ${d.info.firmware}${d.info.merlin ? " · Merlin" : ""}`;
@@ -87,11 +87,11 @@ export async function overview(root) {
     ui.memBar.firstChild.style.setProperty("--w", `${d.memory.usedPct}%`);
     ui.memBar.className = `meter ${d.memory.usedPct > 90 ? "bad" : d.memory.usedPct > 75 ? "warn" : ""}`;
     ui.cpu.textContent = d.cpuTempC === null ? "—" : `${d.cpuTempC} °C`;
-    ui.radios.replaceChildren(...d.radios.map((r) => h("div", { class: "row" }, h("span", { class: `dot ${r.on ? "" : "off"}` }), h("div", { class: "grow t1" }, r.band), h("span", { class: "muted" }, r.tempC === null ? "—" : `${r.tempC} °C`))));
+    patch(ui.radios, ...d.radios.map((r) => h("div", { class: "row" }, h("span", { class: `dot ${r.on ? "" : "off"}` }), h("div", { class: "grow t1" }, r.band), h("span", { class: "muted" }, r.tempC === null ? "—" : `${r.tempC} °C`))));
     const [rxv, rxu] = formatRate(d.traffic.rxBitsPerSecond);
     const [txv, txu] = formatRate(d.traffic.txBitsPerSecond);
-    ui.rx.replaceChildren(rxv, h("small", {}, rxu));
-    ui.tx.replaceChildren(txv, h("small", {}, txu));
+    patch(ui.rx, rxv, h("small", {}, rxu));
+    patch(ui.tx, txv, h("small", {}, txu));
     rxSeries.push(d.traffic.rxBitsPerSecond);
     txSeries.push(d.traffic.txBitsPerSecond);
     if (rxSeries.length > 60) (rxSeries.shift(), txSeries.shift());

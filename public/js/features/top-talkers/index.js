@@ -59,11 +59,11 @@ async function screen(ctx) {
   }
 
   function draw() {
-    if (failure) return void fill(status, h("div", { class: "note bad" }, icon("error"), failure));
-    if (!view) return void fill(status, h("div", { class: "note" }, icon("hourglass_top"), t("Reading the router…", "讀緊路由器…")));
+    if (failure) return void ctx.patch(status, h("div", { class: "note bad" }, icon("error"), failure));
+    if (!view) return void ctx.patch(status, h("div", { class: "note" }, icon("hourglass_top"), t("Reading the router…", "讀緊路由器…")));
     const rows = rank(view.devices, metric, { hideIdle: settings.hideIdle, top: Math.max(settings.top, 10) });
     const total = view.total;
-    fill(status, 
+    ctx.patch(status,
       view.warm ? h("div", { class: "note" }, icon("hourglass_top"), t("Warming up. The first reading only starts the clock; speeds appear after the next one.", "預熱緊。第一次讀取只係開始計時，下一次先會見到速度。")) : null,
       view.accounting === false ? h("div", { class: "note warn" }, icon("info"), t("This router is not counting bytes for each connection, so speeds cannot be worked out. Turn on connection accounting on the router.", "呢部路由器冇計算每條連線嘅位元組，所以計唔到速度。請喺路由器開啟連線計數。")) : null,
       h("div", { class: "chips" },
@@ -71,28 +71,28 @@ async function screen(ctx) {
         h("span", { class: "tag" }, icon("upload", "sm"), `${t("Everyone up", "全部上載")} ${rateText(total.up, unit)}`),
         h("span", { class: "tag" }, icon("devices", "sm"), `${rows.length} ${t("busy", "部繁忙")}`)));
     const top = rows[0]?.value || 1;
-    fill(list, ...(rows.length ? rows.map((r) => {
+    ctx.patch(list, ...(rows.length ? rows.map((r) => {
+      const share = h("i", {});
+      share.style.setProperty("width", `${Math.max(2, Math.round((r.value / top) * 100))}%`);
       const li = h("li", { class: `tt-row${selected === r.ip ? " sel" : ""}${r.rank === 1 ? " first" : ""}` },
-        h("button", { type: "button", class: "tt-pick", "aria-pressed": String(selected === r.ip), onClick() { selected = selected === r.ip ? null : r.ip; draw(); } },
+        h("button", { type: "button", class: "tt-pick", "data-stable": r.ip, "aria-pressed": String(selected === r.ip), onClick() { selected = selected === r.ip ? null : r.ip; draw(); } },
           h("span", { class: "tt-rank" }, String(r.rank)),
           h("span", { class: "tt-who" }, h("b", {}, r.name), h("span", { class: "t2 mono" }, r.ip)),
-          h("span", { class: "tt-bar", "aria-hidden": "true" }, h("i", { "data-w": String(Math.max(2, Math.round((r.value / top) * 100))) })),
+          h("span", { class: "tt-bar", "aria-hidden": "true" }, share),
           spark(view.history, r.ip),
           h("span", { class: "tt-val" }, h("b", {}, rateText(r.value, unit)), h("span", { class: "t2" }, `${Math.round(r.share * 100)}% ${t("of the total", "佔總數")}`))));
       return li;
     }) : [h("li", { class: "empty" }, icon("hotel", "lg"), view.warm ? t("Nothing to rank yet.", "暫時未有嘢排名。") : t("No device is moving data right now.", "而家冇裝置喺度傳輸資料。"))]));
-    for (const el of list.querySelectorAll("i[data-w]")) el.style.setProperty("width", `${el.dataset.w}%`);
     drawDetail(rows);
   }
 
   function drawDetail(rows) {
     const r = rows.find((x) => x.ip === selected);
-    ctx.clear(detail);
     detail.hidden = !r;
-    if (!r) return;
+    if (!r) return void ctx.patch(detail);
     const totals = seen[r.ip] ?? { up: 0, down: 0 };
     const blockable = Boolean(r.mac);
-    add(detail, h("div", { class: "k" }, `#${r.rank}`), h("h2", { class: "h2" }, r.name), h("div", { class: "t2 mono" }, `${r.ip}${r.mac ? ` · ${r.mac}` : ""}`),
+    ctx.patch(detail, h("div", { class: "k" }, `#${r.rank}`), h("h2", { class: "h2" }, r.name), h("div", { class: "t2 mono" }, `${r.ip}${r.mac ? ` · ${r.mac}` : ""}`),
       h("div", { class: "chips" },
         h("span", { class: "tag good" }, icon("download", "sm"), `${t("Down now", "而家下載")} ${rateText(r.down, unit)}`), h("span", { class: "tag" }, icon("upload", "sm"), `${t("Up now", "而家上載")} ${rateText(r.up, unit)}`),
         h("span", { class: "tag" }, `${r.flows} ${t("connections", "條連線")}`)),

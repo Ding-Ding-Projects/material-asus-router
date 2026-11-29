@@ -43,7 +43,7 @@ export default {
         const pendingKeys = () => new Map(data.entries.filter((e) => ctx.dock.has(e.id)).map((e) => [e.key, ctx.dock.value(e.id)]));
         const drawMap = () => {
           const lines = guestMap(data.nets, data.vlans, data.subnets, counts, pendingKeys());
-          ctx.clear(mapBody);
+          const rows = [];
           for (const [i, line] of lines.entries()) {
             const advice = ADVICE[line.advice];
             const bridge = bridgeName(line.bridge);
@@ -52,13 +52,14 @@ export default {
               line.subnet ? `${line.subnet.gateway}/${prefixOf(line.subnet.mask) ?? "?"}` : null,
               line.subnet ? (line.subnet.dhcp ? t("hands out addresses", "自動派地址") : t("fixed addresses only", "淨係固定地址")) : null,
             ].filter(Boolean).join(" · ");
-            mapBody.append(h("div", { class: `gp-line ${line.on ? "" : "off"} ${entered ? "" : "gp-enter"}`, "data-net": line.id, "data-delay": String(i) },
+            rows.push(h("div", { class: `gp-line ${line.on ? "" : "off"} ${entered ? "" : "gp-enter"}`, "data-net": line.id, "data-delay": String(i) },
               h("div", { class: "gp-ssid" }, icon(line.on ? "wifi" : "wifi_off", "sm"), h("div", { class: "grow" }, h("div", { class: "t1" }, line.ssid || t("Not set up", "未設定")), h("div", { class: "t2 mono" }, line.id))),
               h("div", { class: `gp-link ${line.separate ? "sep" : "shared"}`, "aria-hidden": "true" }, h("span", { class: "gp-wire" }), icon("arrow_forward", "sm")),
               h("div", { class: "gp-dest" }, h("div", { class: "t1" }, tt(bridge)), h("div", { class: "t2" }, detail || t("No separate addresses", "冇獨立地址"))),
               h("div", { class: "gp-count", role: "status", "aria-label": t(`${line.clients} visitors connected`, `${line.clients} 位訪客已連線`) }, icon("devices", "sm"), h("span", { class: `gp-num ${last.get(line.id) !== undefined && last.get(line.id) !== line.clients ? "bump" : ""}`, "data-n": String(line.clients) }, String(line.clients))),
               h("div", { class: `gp-advice ${advice.tone}` }, icon(advice.icon, "sm"), t(advice.en, advice.yue))));
           }
+          ctx.patch(mapBody, ...rows);
           entered = true;
           for (const line of lines) last.set(line.id, line.clients);
         };

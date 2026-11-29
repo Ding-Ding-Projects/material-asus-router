@@ -80,9 +80,12 @@ async function screen(ctx) {
   }
 
   function paint(animate) {
-    ctx.clear(grid);
-    data.modes.forEach((mode, index) => grid.append(cardFor(mode, index)));
-    if (!animate) for (const card of grid.children) card.classList.remove("rise");
+    const cards = data.modes.map((mode, index) => cardFor(mode, index));
+    if (animate) ctx.clear(grid).append(...cards);
+    else {
+      for (const card of cards) card.classList.remove("rise");
+      ctx.patch(grid, ...cards);
+    }
     heroNumber.textContent = String(data.active);
     const partial = data.modes.filter((m) => stateOf(m).kind === "partial").length;
     heroText.textContent = data.active
@@ -91,10 +94,16 @@ async function screen(ctx) {
   }
 
   let first = true;
-  async function load({ quiet = false } = {}) {
+  let shown = "";
+  async function load({ quiet = false, tick = false } = {}) {
     if (!quiet) busy.hidden = false;
     try {
-      data = await api.get("/api/x/modes/list");
+      const next = await api.get("/api/x/modes/list");
+      const print = ctx.fingerprint(next);
+      // The timed re-read only draws when the router's answer differs.
+      if (tick && print === shown) return;
+      shown = print;
+      data = next;
       paint(first);
       first = false;
     } catch (error) {
@@ -111,7 +120,7 @@ async function screen(ctx) {
   }
   await load();
   const off = ctx.bus.on("changed", () => load({ quiet: true }));
-  const timer = setInterval(() => load({ quiet: true }), REFRESH_MS);
+  const timer = setInterval(() => load({ quiet: true, tick: true }), REFRESH_MS);
   return () => {
     clearInterval(timer);
     off?.();

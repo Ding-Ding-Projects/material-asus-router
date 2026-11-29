@@ -14,14 +14,14 @@ import * as controls from "../controls.js";
 import { registerControl } from "../control-registry.js";
 import { checkFeatureModule } from "./validate.js";
 
-const { api, bus, clear, confirmDialog, getLang, h, icon, openDialog, t, tt, toast } = core;
+const { api, arrange, bus, clear, confirmDialog, fingerprint, getLang, h, icon, openDialog, patch, settle, t, tt, toast } = core;
 
 export const featureState = { screens: new Map(), settings: [], commands: [], overlays: [], toolbar: [], errors: [], loaded: [] };
 
 function context(navigate) {
   // One page: a heading, a lede and children, the same look as the stock screens.
   const page = (title, lede, ...children) => h("div", { class: "page" }, h("div", { class: "rise" }, h("h1", { class: "disp" }, tt(title)), lede ? h("p", { class: "lede" }, tt(lede)) : null), children);
-  return Object.freeze({ api, t, tt, h, icon, clear, toast, openDialog, confirmDialog, bus, getLang, oneClick, state: app, dock, notice, controls: { ...controls }, navigate, page, notifications: { notice, toast } });
+  return Object.freeze({ api, t, tt, h, icon, clear, patch, arrange, settle, fingerprint, toast, openDialog, confirmDialog, bus, getLang, oneClick, state: app, dock, notice, controls: { ...controls }, navigate, page, notifications: { notice, toast } });
 }
 
 export async function loadFeatures({ navigate, reserved = new Set(), onProgress = null }) {

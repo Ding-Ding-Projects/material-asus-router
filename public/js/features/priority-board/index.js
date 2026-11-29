@@ -9,7 +9,6 @@ function add(el, ...kids) {
   for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return el;
 }
-const fill = (el, ...kids) => (el.replaceChildren(), add(el, ...kids));
 
 const label = { en: "Priority board", yue: "優先次序板" };
 const lede = { en: "Drag what matters most to the top. When the line is busy, the top is served first.", yue: "將最重要嘅拖到最頂。線路繁忙嘅時候，最頂嘅最先處理。" };
@@ -106,7 +105,7 @@ async function screen(ctx) {
     const replace = (l, change) => save(limits.map((x) => (x.index === l.index ? { ...x, ...change } : x)));
     const slider = (l, dir, text) => {
       const max = Math.max(line[dir] || 1000000, l[dir]);
-      const out = h("output", { class: "pb-out" }, speedText(l[dir], t("no limit", "冇限制")));
+      const out = h("output", { class: "pb-out", "data-fresh": true }, speedText(l[dir], t("no limit", "冇限制")));
       const input = h("input", { type: "range", min: "0", max: String(max), step: String(Math.max(100, Math.round(max / 200))), value: String(l[dir]), disabled: !canWrite || !l.on, "aria-label": `${nameOf(l.device)}: ${text}`,
         onInput: (ev) => (out.textContent = speedText(Number(ev.target.value), t("no limit", "冇限制"))),
         onChange: (ev) => replace(l, { [dir]: Number(ev.target.value) }) });
@@ -129,27 +128,32 @@ async function screen(ctx) {
   }
 
   function drawTabs() {
-    fill(tabs, ...[["groups", "Adaptive groups", "自適應群組"], ["rules", "Priority lanes", "優先通道"], ["limits", "Device limits", "裝置限制"]].map(([id, en, yue]) => h("button", { type: "button", role: "radio", "aria-checked": String(tab === id), class: tab === id ? "on" : "", onClick() { tab = id; drawTabs(); drawBody(); } }, t(en, yue))));
+    ctx.patch(tabs, ...[["groups", "Adaptive groups", "自適應群組"], ["rules", "Priority lanes", "優先通道"], ["limits", "Device limits", "裝置限制"]].map(([id, en, yue]) => h("button", { type: "button", role: "radio", "aria-checked": String(tab === id), class: tab === id ? "on" : "", onClick() { tab = id; drawTabs(); drawBody(); } }, t(en, yue))));
   }
   function drawBody() {
-    fill(body, tab === "groups" ? groupsView() : tab === "rules" ? rulesView() : limitsView());
+    ctx.patch(body, tab === "groups" ? groupsView() : tab === "rules" ? rulesView() : limitsView());
     for (const el of body.querySelectorAll("[data-share]")) el.style.setProperty("width", `${el.dataset.share}%`);
   }
   add(page, h("section", { class: "card rise" }, tabs, body));
   drawTabs();
   drawBody();
 
-  const refresh = async () => {
+  let shown = ctx.fingerprint(data);
+  const refresh = async (again) => {
     if (ctx.dock.count() > 0 || document.hidden) return;
     try {
-      data = await api.get("/api/domain/qos-pro");
+      const next = await api.get("/api/domain/qos-pro");
+      const print = ctx.fingerprint(next);
+      if (again !== true && print === shown) return;
+      shown = print;
+      data = next;
       drawBody();
     } catch {
       /* The next refresh tries again. */
     }
   };
   const timer = setInterval(refresh, REFRESH_MS);
-  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh());
+  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh(true));
   return () => (clearInterval(timer), off());
 }
 

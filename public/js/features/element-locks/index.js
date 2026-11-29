@@ -97,16 +97,21 @@ export default {
           const isLocked = Boolean(lock?.locked);
           let button = card.querySelector(":scope > .el-lockbtn");
           if (!button) {
-            button = h("button", { class: "icb el-lockbtn", type: "button" });
+            // data-keep: a screen that redraws itself leaves this button where it is.
+            button = h("button", { class: "icb el-lockbtn", type: "button", "data-keep": true });
             card.append(button);
           }
-          button.replaceChildren(icon(isLocked ? "lock" : lock ? "lock_open" : "lock_open_right", "sm"));
+          const glyph = isLocked ? "lock" : lock ? "lock_open" : "lock_open_right";
+          if (button.getAttribute("data-glyph") !== glyph) {
+            button.setAttribute("data-glyph", glyph);
+            button.replaceChildren(icon(glyph, "sm"));
+          }
           button.setAttribute("aria-label", lock ? t(isLocked ? "Unlock this card" : "Lock this card again", isLocked ? "解鎖呢張卡" : "再鎖呢張卡") : t("Lock this card", "鎖住呢張卡"));
           button.onclick = () => (lock ? (isLocked ? unlockPrompt(key, lock) : relock(key)) : wizard(key));
           let cover = card.querySelector(":scope > .el-cover");
           if (isLocked) {
             if (!cover) {
-              cover = h("button", { class: "el-cover", type: "button" }, icon("lock", "lg"), h("span", {}, t("Locked. Press to unlock.", "已鎖住。撳一下解鎖。")));
+              cover = h("button", { class: "el-cover", type: "button", "data-keep": true }, icon("lock", "lg"), h("span", {}, t("Locked. Press to unlock.", "已鎖住。撳一下解鎖。")));
               card.append(cover);
             }
             cover.onclick = () => unlockPrompt(key, lock);

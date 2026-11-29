@@ -74,7 +74,8 @@ async function screen(ctx) {
       return h("div", { class: "row" }, h("div", { class: "grow" }, h("div", { class: "t1" }, name)),
         h("div", { class: "slider" }, h("input", { type: "range", min: String(min), max: String(max), step: String(step), value: String(c[key]), "aria-label": name, onInput: (e) => { c[key] = Number(e.target.value); out.textContent = `${c[key]}${unit}`; } }), out));
     };
-    return h("section", { class: "card rise" }, h("h2", { class: "h2" }, t("Targets and alerts", "目標同警報")), rows,
+    // data-fresh: the buttons inside redraw the target rows, so the whole editor is replaced together.
+    return h("section", { class: "card rise", "data-fresh": true }, h("h2", { class: "h2" }, t("Targets and alerts", "目標同警報")), rows,
       h("div", { class: "chips" }, h("button", { class: "btn t sm", disabled: c.targets.length >= 8, onClick: () => { c.targets.push({ id: `t${Date.now() % 900 + 100}`, host: "", label: "" }); paintRows(); } }, icon("add", "sm"), t("Add a target", "加目標"))),
       h("div", { class: "row" }, h("div", { class: "grow" }, h("div", { class: "t1" }, t("Ping every", "每隔幾耐 ping"))), h("div", { class: "seg", role: "radiogroup", "aria-label": t("Ping every", "每隔幾耐 ping") }, INTERVALS.map(([s, text]) => h("button", { role: "radio", "aria-checked": String(c.intervalSec === s), class: c.intervalSec === s ? "on" : "", onClick: (e) => { c.intervalSec = s; e.target.parentElement.querySelectorAll("button").forEach((b) => { const on = b === e.target; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); }); } }, text)))),
       range(t("Alert when loss reaches", "損失達到就警報"), "lossAlertPct", 5, 100, 5, "%"),
@@ -83,11 +84,10 @@ async function screen(ctx) {
   }
 
   function draw() {
-    ctx.clear(body);
     const cfg = data.config;
     const times = (data.series[cfg.targets[0]?.id] ?? []).map((s) => s.at);
     const longest = Math.max(0, ...cfg.targets.map((t2) => (data.series[t2.id] ?? []).length));
-    body.append(
+    ctx.patch(body,
       h("div", { class: "chips" },
         h("button", { class: `btn ${cfg.enabled ? "o" : "f"}`, disabled: !ctx.state.canWrite, onClick: () => saveConfig({ ...cfg, enabled: !cfg.enabled }) }, icon(cfg.enabled ? "pause" : "play_arrow", "sm"), cfg.enabled ? t("Stop monitoring", "停止監察") : t("Start monitoring", "開始監察")),
         h("button", { class: "btn t", disabled: busy || !ctx.state.canWrite, onClick: probe }, icon("network_ping", "sm"), busy ? t("Pinging…", "Ping 緊…") : t("Ping now", "即刻 ping")),
@@ -120,7 +120,9 @@ async function screen(ctx) {
   timer = setInterval(async () => {
     if (busy || draft) return;
     try {
-      data = await api.get("/api/x/latency-monitor/status");
+      const next = await api.get("/api/x/latency-monitor/status");
+      if (ctx.fingerprint(next) === ctx.fingerprint(data)) return;
+      data = next;
       draw();
     } catch {
       // The next check tries again.

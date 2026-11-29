@@ -10,7 +10,6 @@ function add(el, ...kids) {
   for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return el;
 }
-const fill = (el, ...kids) => (el.replaceChildren(), add(el, ...kids));
 
 const label = { en: "VPN Director canvas", yue: "VPN Director 畫布" };
 const lede = { en: "Choose which way out each device uses: the internet directly, or one of your VPN tunnels.", yue: "揀每部裝置用邊條出路：直接上網，定係你其中一條 VPN 隧道。" };
@@ -83,10 +82,10 @@ async function screen(ctx) {
     const all = rules();
     const sw = switchEntry();
     const on = sw ? (ctx.dock.has(sw.id) ? ctx.dock.value(sw.id) : sw.value) === sw.values.on : data.enabled;
-    fill(head, sw ? h("button", { type: "button", class: `chip${on ? " on" : ""}`, role: "switch", "aria-checked": String(on), disabled: !canWrite || Boolean(sw.disabled), onClick() { ctx.dock.setEntry(sw, on ? sw.values.off : sw.values.on); draw(); } }, icon(on ? "toggle_on" : "toggle_off", "sm"), on ? t("VPN Director is on", "VPN Director 已開") : t("VPN Director is off: the rules below do nothing yet", "VPN Director 已關：下面嘅規則暫時冇作用")) : null,
+    ctx.patch(head, sw ? h("button", { type: "button", class: `chip${on ? " on" : ""}`, role: "switch", "aria-checked": String(on), disabled: !canWrite || Boolean(sw.disabled), onClick() { ctx.dock.setEntry(sw, on ? sw.values.off : sw.values.on); draw(); } }, icon(on ? "toggle_on" : "toggle_off", "sm"), on ? t("VPN Director is on", "VPN Director 已開") : t("VPN Director is off: the rules below do nothing yet", "VPN Director 已關：下面嘅規則暫時冇作用")) : null,
       h("button", { type: "button", class: "btn t sm", disabled: !canWrite, onClick: addDestination }, icon("add_road", "sm"), t("Rule for one destination", "只針對一個目的地嘅規則")));
     const unrouted = devices.filter((d) => laneOf(all, d.ip) === "");
-    fill(lanes, 
+    ctx.patch(lanes,
       h("section", { class: "vd-lane tray", "data-iface": "", "aria-label": t("Devices without a rule", "冇規則嘅裝置") }, h("div", { class: "vd-lanehead" }, icon("devices"), h("b", {}, t("No rule", "冇規則")), h("span", { class: "t2" }, t("They use the router's default route", "用路由器預設路線"))), unrouted.map((d) => deviceChip(d, "")), unrouted.length ? null : h("div", { class: "vd-none" }, t("Every device has a rule.", "每部裝置都有規則。"))),
       data.tunnels.map((x) => laneBox(x, all)));
   }
@@ -112,17 +111,22 @@ async function screen(ctx) {
   add(page, h("section", { class: "card rise" }, head), lanes);
   draw();
 
-  const refresh = async () => {
+  let shown = ctx.fingerprint(data);
+  const refresh = async (again) => {
     if (ctx.dock.count() > 0 || document.hidden) return;
     try {
-      data = await api.get("/api/domain/vpn-director-canvas");
+      const next = await api.get("/api/domain/vpn-director-canvas");
+      const print = ctx.fingerprint(next);
+      if (again !== true && print === shown) return;
+      shown = print;
+      data = next;
       draw();
     } catch {
       /* The next refresh tries again. */
     }
   };
   const timer = setInterval(refresh, REFRESH_MS);
-  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh());
+  const off = ctx.bus.on("dock", () => ctx.dock.count() === 0 && refresh(true));
   return () => (clearInterval(timer), off());
 }
 

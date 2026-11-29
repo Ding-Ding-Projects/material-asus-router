@@ -10,6 +10,8 @@ import { startApp } from "../helpers.mjs";
 
 const { body } = installDom();
 body.isRoot = true;
+// Loaded after the stand-in exists, so the redraw helper sees every listener the screens add.
+const { arrange, fingerprint, patch, settle } = await import("../../public/js/patch.js");
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function h(tag, props, ...kids) {
@@ -68,6 +70,10 @@ async function mount(t, id, { canWrite = true } = {}) {
     tt: (pair) => pair?.en ?? "",
     getLang: () => "en",
     clear: (el) => (el.replaceChildren(), el),
+    patch,
+    arrange,
+    settle,
+    fingerprint,
     page: (title, lede, ...kids) => h("div", { class: "page" }, h("h1", {}, title.en), h("p", {}, lede.en), ...kids),
     state: { canWrite, catalog, me: { role: canWrite ? "owner" : "viewer" } },
     dock,

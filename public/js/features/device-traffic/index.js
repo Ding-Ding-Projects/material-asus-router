@@ -44,16 +44,19 @@ async function screen(ctx) {
       if (body.firstChild !== leaders.el) ctx.clear(body).append(leaders.el);
       return void leaders.update(view);
     }
-    ctx.clear(body);
-    if (!view) return void body.append(h("div", { class: "card tone" }, h("div", { class: "empty" }, icon("hourglass_top", "lg"), t("Reading the router…", "讀緊路由器…"))));
-    if (view.accounting === false)
-      body.append(h("div", { class: "card warn" }, h("div", { class: "k" }, t("Byte counting is off", "未開位元組計數")),
+    // Coming back from the other tab: its page is not this one, so start from an empty box.
+    if (body.firstChild === leaders.el) ctx.clear(body);
+    if (!view) return void ctx.patch(body, h("div", { class: "card tone" }, h("div", { class: "empty" }, icon("hourglass_top", "lg"), t("Reading the router…", "讀緊路由器…"))));
+    const accountingOff = view.accounting === false
+      ? h("div", { class: "card warn" }, h("div", { class: "k" }, t("Byte counting is off", "未開位元組計數")),
         h("div", { class: "t1" }, t("The router lists connections but does not count their bytes, so speeds cannot be worked out.", "路由器有列出連線，但冇計位元組，所以計唔到速度。")),
-        h("div", { class: "t2" }, t("On Asuswrt-Merlin, turn on connection accounting (nf_conntrack_acct) in a firewall-start script, then reload this page.", "喺 Asuswrt-Merlin，可以喺 firewall-start script 開啟連線計數（nf_conntrack_acct），之後重新載入呢頁。"))));
+        h("div", { class: "t2" }, t("On Asuswrt-Merlin, turn on connection accounting (nf_conntrack_acct) in a firewall-start script, then reload this page.", "喺 Asuswrt-Merlin，可以喺 firewall-start script 開啟連線計數（nf_conntrack_acct），之後重新載入呢頁。")))
+      : null;
     const visible = view.devices.filter((r) => !config.hideIdle || r.down + r.up > 0 || view.warm);
     const rows = sortRows(visible, sort.key, sort.direction);
     const top = [...view.devices].sort((a, b) => b.down + b.up - (a.down + a.up)).slice(0, config.top);
-    body.append(
+    ctx.patch(body,
+      accountingOff,
       h("div", { class: "grid2" },
         h("section", { class: "card rise" }, h("div", { class: "k" }, t("Now", "而家")),
           h("div", { class: "dt-now" }, h("div", {}, h("div", { class: "big" }, speedText(view.total.down, config.unit)), h("div", { class: "t2" }, t("download", "下載"))), h("div", {}, h("div", { class: "big" }, speedText(view.total.up, config.unit)), h("div", { class: "t2" }, t("upload", "上傳")))),
@@ -64,7 +67,7 @@ async function screen(ctx) {
       rows.length
         ? h("div", { class: "tbl" }, h("table", {}, h("thead", {}, h("tr", {}, heads.map(([key, text]) =>
             h("th", { "aria-sort": sort.key === key ? (sort.direction === "asc" ? "ascending" : "descending") : "none" },
-              h("button", { class: "dt-sort", onClick: () => { sort = { key, direction: sort.key === key && sort.direction === "desc" ? "asc" : "desc" }; draw(); } }, text, sort.key === key ? icon(sort.direction === "asc" ? "arrow_upward" : "arrow_downward", "sm") : null))))),
+              h("button", { class: "dt-sort", "data-stable": key, onClick: () => { sort = { key, direction: sort.key === key && sort.direction === "desc" ? "asc" : "desc" }; draw(); } }, text, sort.key === key ? icon(sort.direction === "asc" ? "arrow_upward" : "arrow_downward", "sm") : null))))),
           h("tbody", {}, rows.map((r) => h("tr", {}, h("td", {}, h("div", { class: "t1" }, r.name), h("div", { class: "t2 mono" }, `${r.ip}${r.mac ? ` · ${r.mac}` : ""}`)), h("td", {}, speedText(r.down, config.unit)), h("td", {}, speedText(r.up, config.unit)), h("td", {}, String(r.flows)), h("td", {}, sizeText(r.totalDown)), h("td", {}, sizeText(r.totalUp)))))))
         : h("div", { class: "card tone" }, h("div", { class: "empty" }, icon("devices_off", "lg"), t("No device with traffic right now.", "而家冇裝置有流量。"))),
       h("div", { class: "muted" }, t("Totals are the bytes of connections the router is tracking now; connections that already ended are not counted.", "累計數字只係路由器而家追蹤緊嘅連線；已經結束嘅連線唔計。")));

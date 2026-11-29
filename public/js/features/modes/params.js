@@ -43,7 +43,7 @@ export function paramSection(ctx, mode, { devices, save, locked }) {
         return field(p, h("div", { class: "mode-checks", role: "group", "aria-label": tt(p.label) }, rows.length ? rows : h("div", { class: "t2" }, t("No devices found yet.", "暫時搵唔到裝置。"))));
       }
       case "choice": {
-        const seg = h("div", { class: "seg", role: "radiogroup", "aria-label": tt(p.label) },
+        const seg = h("div", { class: "seg", role: "radiogroup", "aria-label": tt(p.label), "data-fresh": true },
           p.options.map(([value, label]) => h("button", { type: "button", role: "radio", disabled: locked, class: values[p.id] === value ? "on" : "", "aria-checked": String(values[p.id] === value), onClick: (e) => {
             values[p.id] = value;
             for (const b of seg.children) { const on = b === e.currentTarget; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); }

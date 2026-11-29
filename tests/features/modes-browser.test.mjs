@@ -39,6 +39,7 @@ async function boot(t) {
   const navigated = [];
   const ctx = {
     api: core.api, t: core.t, tt: core.tt, h: core.h, icon: core.icon, clear: core.clear, toast: core.toast,
+    patch: core.patch, arrange: core.arrange, settle: core.settle, fingerprint: core.fingerprint,
     openDialog: core.openDialog, confirmDialog: core.confirmDialog, bus: core.bus, getLang: core.getLang,
     state: { canWrite: true }, navigate: (id) => navigated.push(id), notifications: { toast() {} }, dock: {},
     page: (title, lede) => core.h("div", { class: "page" }, core.h("h1", {}, core.tt(title))),

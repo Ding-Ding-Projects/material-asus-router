@@ -4,7 +4,7 @@
 // change needs them; in Review mode it is previewed and checked first. Either way the
 // four keys, the household allowance and the live progress timeline come from
 // features/change-safety/safety.js.
-import { api, bus, clear, h, icon, openDialog, t, toast, tt } from "./core.js";
+import { api, bus, clear, h, icon, openDialog, patch, t, toast, tt } from "./core.js";
 import { applyLive, guarded, levelBadge, markSeen, oneClick, progressTimeline, rawPost, refreshUndo, safety, scheduleDialog, simulationHost, undoToast, watchRun } from "./features/change-safety/safety.js";
 import { levelOf, outageText } from "./features/change-safety/model.js";
 
@@ -102,15 +102,15 @@ let autoTried = -1;
 const typing = () => Boolean(document.activeElement?.matches?.("textarea, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=search]):not([type=button]):not([type=color]):not([type=file])"));
 
 export function renderDock(host) {
-  host.replaceChildren();
   clearTimeout(autoTimer);
   host.hidden = dock.count() === 0 || !app.canWrite;
-  if (host.hidden) return;
+  if (host.hidden) return void host.replaceChildren();
   const lines = dock.lines();
   const { level, known } = dock.impact();
   const edits = dock.edits;
   const auto = safety.live && !safety.busy && autoTried !== edits;
-  host.append(
+  // Redrawn in place: this runs again whenever the household's allowance is re-read.
+  patch(host,
     icon("edit_note"),
     h("b", {}, levelBadge(level, { label: false }), " ", t(`${lines.length} change${lines.length === 1 ? "" : "s"} waiting`, `${lines.length} 項改動等緊`), h("span", { class: "muted" }, ` ${lines.slice(0, 2).join(" · ")}${lines.length > 2 ? " …" : ""}`),
       auto ? h("span", { class: "muted dock-auto" }, ` · ${typing() ? t("applies when you leave the field or press Enter", "離開欄位或者撳 Enter 就會套用") : t("applying", "套用緊")}`) : null),
@@ -239,7 +239,7 @@ export function runPreview(preview, { clearOnApplied = false, title, applyVia, r
       }
       while (record.status === "guarded" || record.status === "applying") {
         phase = "waiting";
-        render();
+        render({ live: true });
         await new Promise((r) => setTimeout(r, 1500));
         record = await api.get(`/api/changes/history/${record.id}`);
       }

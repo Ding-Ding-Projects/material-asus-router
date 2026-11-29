@@ -41,9 +41,8 @@ function diagram(ctx, root) {
 
   function drawDetail() {
     const port = last?.ports.find((p) => p.id === selected);
-    detail.replaceChildren();
-    if (!port) return void detail.append(h("div", { class: "t2" }, t("Choose a port to see its details.", "揀一個埠睇詳細資料。")));
-    detail.append(
+    if (!port) return void ctx.patch(detail, h("div", { class: "t2" }, t("Choose a port to see its details.", "揀一個埠睇詳細資料。")));
+    ctx.patch(detail,
       h("div", { class: "t1" }, name(port)),
       h("div", { class: "t2" }, word(port)),
       port.jumbo !== null ? h("div", { class: "t2" }, port.jumbo ? t("Jumbo frames are on for this port.", "呢個埠已開巨型幀。") : t("Jumbo frames are off for this port.", "呢個埠冇開巨型幀。")) : null,
@@ -55,7 +54,7 @@ function diagram(ctx, root) {
     last = view;
     chip.textContent = ctx.tt(view.chipset.label);
     stamp.textContent = t(`Updated ${new Date(view.readAt).toLocaleTimeString()}`, `更新於 ${new Date(view.readAt).toLocaleTimeString()}`);
-    roles.replaceChildren(...view.roles.map((r) => {
+    ctx.patch(roles, ...view.roles.map((r) => {
       const text = ROLE_TEXT[r.kind];
       return text ? h("span", { class: "tag" }, icon(text.icon, "sm"), ctx.getLang() === "yue" ? text.yue(r) : text.en(r)) : null;
     }));

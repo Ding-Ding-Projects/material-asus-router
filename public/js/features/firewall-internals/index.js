@@ -75,8 +75,6 @@ async function screen(ctx) {
     tables(data) {
       if (!data.available) return [unavailable(data)];
       const q = state.query.trim();
-      const search = h("input", { class: "field", type: "search", placeholder: t("Search these rules", "搜尋呢啲規則"), "aria-label": t("Search these rules", "搜尋呢啲規則"), onInput: (e) => { state.query = e.target.value; refresh(); } });
-      search.value = state.query;
       const cards = data.chains.map((chain) => {
         const rules = chain.rules.filter((r) => ruleSearch(q, `${chain.name} ${r.text}`));
         if (q && !rules.length) return null;
@@ -85,7 +83,6 @@ async function screen(ctx) {
           rules.length ? h("div", { class: "fi-rules" }, rules.map((r) => h("div", { class: "fi-rule mono" }, h("span", {}, r.text), r.target ? h("span", { class: `chip fi-target fi-${["DROP", "REJECT"].includes(r.target) ? "bad" : r.target === "ACCEPT" ? "good" : "plain"}` }, r.target) : null))) : h("div", { class: "muted" }, t("No rules in this chain.", "呢條鏈冇規則。")));
       }).filter(Boolean);
       return [
-        h("div", { class: "chips" }, h("div", { class: "seg" }, TABLES.map(([id, text]) => h("button", { class: id === state.table ? "on" : "", onClick: () => { state.table = id; refresh(true); } }, ctx.tt(text)))), search),
         data.truncated ? h("div", { class: "card warn" }, t(`Showing the first 1500 of ${data.total} rules.`, `顯示頭 1500 條，共 ${data.total} 條規則。`)) : null,
         ...(cards.length ? cards : [empty("search_off", t("No rule matches.", "冇規則符合。"))]),
       ];
@@ -135,6 +132,17 @@ async function screen(ctx) {
     },
   };
 
+  // The table picker and the search box stay put while the rules under them are re-read.
+  const search = h("input", { class: "field", type: "search", placeholder: t("Search these rules", "搜尋呢啲規則"), "aria-label": t("Search these rules", "搜尋呢啲規則"), onInput: (e) => { state.query = e.target.value; refresh(); } });
+  const picker = h("div", { class: "seg" });
+  const tools = h("div", { class: "chips" }, picker, search);
+  page.insertBefore(tools, body);
+
+  function drawTools() {
+    tools.hidden = state.pane !== "tables";
+    ctx.patch(picker, ...TABLES.map(([id, text]) => h("button", { class: id === state.table ? "on" : "", onClick: () => { state.table = id; drawTools(); refresh(true); } }, ctx.tt(text))));
+  }
+
   function drawTuning() {
     ctx.clear(body);
     body.append(h("div", { class: "muted" }, t("Changes here wait in the pending-changes dock. Review them, then apply; a safety net can put them back.", "呢度嘅改動會先放喺待處理改動，睇完先套用；安全網可以還原。")), ...ctx.controls.settingGroups(config.entries).map((g) => ctx.controls.groupCard(g.label, g.entries)));
@@ -142,13 +150,14 @@ async function screen(ctx) {
 
   function drawTabs() {
     ctx.clear(nav);
-    for (const [id, iconName, text] of PANES) nav.append(h("button", { role: "tab", class: id === state.pane ? "on" : "", "aria-selected": id === state.pane ? "true" : "false", onClick: () => { state.pane = id; state.query = ""; drawTabs(); refresh(true); } }, icon(iconName, "sm"), ctx.tt(text)));
+    for (const [id, iconName, text] of PANES) nav.append(h("button", { role: "tab", class: id === state.pane ? "on" : "", "aria-selected": id === state.pane ? "true" : "false", onClick: () => { state.pane = id; state.query = ""; search.value = ""; drawTabs(); drawTools(); refresh(true); } }, icon(iconName, "sm"), ctx.tt(text)));
     nav.append(stamp);
   }
 
   async function refresh(reset = false) {
+    // The tuning controls change only when the person picks the pane, never on the timer.
     if (state.pane === "tuning") {
-      drawTuning();
+      if (reset) drawTuning();
       return;
     }
     if (state.busy && !reset) return;
@@ -162,10 +171,10 @@ async function screen(ctx) {
     try {
       const data = await api.get(`/api/x/firewall-internals/${url}`);
       if (token !== state.token) return;
-      const keep = body.querySelector("input[type=search]") === document.activeElement;
-      ctx.clear(body);
-      body.append(...draw[state.pane](data).filter(Boolean));
-      if (keep) body.querySelector("input[type=search]")?.focus();
+      const parts = draw[state.pane](data).filter(Boolean);
+      // A newly picked pane arrives with its entrance; a re-read changes only what differs.
+      if (reset) ctx.clear(body).append(...parts);
+      else ctx.patch(body, ...parts);
       stamp.textContent = ` ${new Date(data.at).toLocaleTimeString([], { hour12: false })}`;
     } catch (error) {
       if (token === state.token) {
@@ -178,6 +187,7 @@ async function screen(ctx) {
   }
 
   drawTabs();
+  drawTools();
   await refresh(true);
   state.timer = setInterval(() => refresh(false), REFRESH_MS);
   return () => clearInterval(state.timer);
