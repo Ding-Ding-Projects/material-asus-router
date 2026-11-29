@@ -63,6 +63,7 @@ Example `GET /health` reply (an example, not from your system):
 | --- | --- | --- |
 | `GET /api/catalog` | R | Router info, the area list, and every known setting with its friendly label and current value |
 | `GET /api/domain/:id` | R | One area's data. Overview, Devices and Advanced always read live. `history` returns the change history |
+| `GET /api/diagnostics` | R | Recent router logs and an on-demand latency and loss sample from the router |
 | `GET /api/logs` | R | The router log, with query options |
 | `POST /api/reveal` | W | Return the value of one secret setting, such as a Wi-Fi password, by `id` or `key` |
 

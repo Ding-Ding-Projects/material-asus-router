@@ -12,6 +12,11 @@ State of the project for whoever picks it up next. See `ROADMAP.md` for the full
 - The full test run takes about three minutes. If the run seems to hang, check that nothing else
   heavy runs at the same time; the control check (`tests/real-controls.test.mjs`) is the long one.
 
+## Router diagnostics
+
+- `GET /api/diagnostics` uses the existing session and viewer permissions to return recent router logs and a bounded, read-only ping round. It does not update the latency monitor history.
+- See `docs/api/README.md` for use and interpretation. Live deployment readback is tracked separately.
+
 ## Decisions to keep
 
 - The router-hosted form is an Asuswrt-Merlin add-on, not a custom firmware (`firmware/README.md`).

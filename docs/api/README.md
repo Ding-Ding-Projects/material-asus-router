@@ -12,6 +12,21 @@ fails when the running app has a route the collection does not list, or when the
 4. Copy `csrf` from the answer into the `csrf` variable. Every request that changes something
    sends it in the `x-csrf` header.
 
+## Check logs and lag
+
+After signing in, send **GET /api/diagnostics**. The response includes the latest 50 router
+log lines and one three-packet ping from the router to each of `1.1.1.1` and `8.8.8.8`.
+It reports start and finish times, packet counts, loss and minimum, average and maximum
+latency in milliseconds. An unavailable reading is marked separately from a measured loss.
+A viewer account can use it. An unsigned request returns 401. Concurrent requests or requests
+within five seconds of completion return 429. A router must be connected first.
+
+This round does not change settings or update the latency monitor’s history.
+For a lag report from a Wi-Fi device, also measure the device-to-router hop on that device.
+Use the existing **GET /api/logs?lines=50** to read logs without running any probes.
+Keep the authenticated session and log results in a trusted environment. Router logs can
+contain private network details. Use HTTPS or a trusted local transport for scripted access.
+
 ## What to know
 
 - Changing a router setting is two steps: **POST /api/changes/preview** returns a preview with an

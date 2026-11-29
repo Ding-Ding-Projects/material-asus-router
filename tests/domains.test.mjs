@@ -108,6 +108,59 @@ test("AiMesh, USB, logs, jobs, Merlin extras, maintenance and firmware read corr
   }
 });
 
+test("router diagnostics give a viewer log and latency samples without changing the router", async () => {
+  const t = await startApp();
+  try {
+    assert.equal((await t.client().get("/api/diagnostics")).status, 401);
+    await t.owner.post("/api/users", { name: "Alex", username: "alex", password: "viewer password 1", role: "viewer" });
+    const viewer = t.client();
+    assert.equal((await viewer.signIn("alex", "viewer password 1")).status, 200);
+    const before = t.router.commands.length;
+    const response = await viewer.get("/api/diagnostics");
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    const { source, startedAt, finishedAt, logs, latency } = response.data;
+    assert.equal(source, "router");
+    assert.ok(Date.parse(finishedAt) >= Date.parse(startedAt));
+    assert.equal(logs.available, true);
+    assert.equal(logs.limit, 50);
+    assert.ok(logs.lines.length > 0 && logs.lines.length <= logs.limit);
+    assert.deepEqual(latency.map(({ target, available, sent, received, lossPercent }) => [target, available, sent, received, lossPercent]),
+      [["1.1.1.1", true, 3, 3, 0], ["8.8.8.8", true, 3, 3, 0]]);
+    assert.ok(latency.every(({ minMs, avgMs, maxMs }) => minMs <= avgMs && avgMs <= maxMs));
+    const commands = t.router.commands.slice(before);
+    assert.ok(commands.includes("tail -n 50 /tmp/syslog.log"));
+    assert.equal(commands.filter((command) => command.startsWith("ping ")).length, 2);
+    assert.ok(commands.every((command) => !/^(?:nvram (?:set|unset|commit)|service |reboot)/.test(command)));
+    assert.equal((await viewer.get("/api/diagnostics")).status, 429);
+    assert.equal((await t.owner.post("/api/diagnostics")).status, 405);
+  } finally {
+    await t.stop();
+  }
+});
+
+test("router diagnostics distinguish failed probes from packet loss and missing logs", async () => {
+  const t = await startApp();
+  const exec = t.app.session.exec.bind(t.app.session);
+  t.app.session.exec = async (command, options) => {
+    if (command === "ping -c 3 -W 2 1.1.1.1") return { stdout: "3 packets transmitted, 0 packets received", code: 1 };
+    if (command === "ping -c 3 -W 2 8.8.8.8") throw new Error("Probe timed out");
+    if (command === "tail -n 50 /tmp/syslog.log") return { stdout: "", code: 1 };
+    return exec(command, options);
+  };
+  try {
+    const response = await t.owner.get("/api/diagnostics");
+    assert.equal(response.status, 200);
+    assert.deepEqual(response.data.logs, { available: false, limit: 50, lines: [] });
+    assert.deepEqual(response.data.latency, [
+      { target: "1.1.1.1", available: true, sent: 3, received: 0, lossPercent: 100, minMs: null, avgMs: null, maxMs: null },
+      { target: "8.8.8.8", available: false },
+    ]);
+  } finally {
+    await t.stop();
+  }
+});
+
 test("Advanced lists every setting, labels known ones and masks secret-looking keys", async () => {
   const t = await startApp();
   try {

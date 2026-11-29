@@ -59,6 +59,7 @@ summary: App 提供嘅每條 HTTP 路由、邊個可以呼叫，以及請求點�
 | --- | --- | --- |
 | `GET /api/catalog` | R | 路由器資訊、範圍清單，同每項已知設定嘅友善名稱同現值 |
 | `GET /api/domain/:id` | R | 一個範圍嘅資料。總覽、裝置同進階一定讀即時資料。`history` 回傳改動紀錄 |
+| `GET /api/diagnostics` | R | 最近嘅路由器日誌，同由路由器即時量度嘅延遲同封包流失 |
 | `GET /api/logs` | R | 路由器日誌，可帶查詢選項 |
 | `POST /api/reveal` | W | 按 `id` 或 `key` 回傳一項機密設定（例如 Wi-Fi 密碼）嘅值 |
 

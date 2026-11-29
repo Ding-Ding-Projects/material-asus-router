@@ -1854,6 +1854,24 @@
           }
         },
         {
+          "name": "GET /api/diagnostics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/diagnostics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "diagnostics"
+              ]
+            },
+            "description": "Source: server/app.mjs"
+          }
+        },
+        {
           "name": "GET /api/logs",
           "request": {
             "method": "GET",

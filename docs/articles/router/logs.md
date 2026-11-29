@@ -47,6 +47,12 @@ These are **examples** of the kind of line you will see. Your router's exact wor
 2. Filter to that period and search for the device's hardware address.
 3. Look for authentication failures (wrong password), repeated disconnects (weak signal), or no address given (DHCP problem; see [Local network](local-network.md)).
 
+## Read the log from the API
+
+Sign in with an app account and call `GET /api/logs?lines=50` to read the latest router log
+lines. Use `GET /api/diagnostics` when you want the recent log alongside fresh packet-loss
+and latency readings from the router. See the [HTTP API reference](../reference/api.md).
+
 ## Keep logs after a restart
 
 The router's own log is kept in memory and disappears when it restarts. Where the firmware allows it, you can send the log to another computer or a file on a USB drive. This is a firmware setting that the app shows in [System](system.md) or, for Merlin, in [Merlin extras](merlin-extras.md). Do not leave a log on a drive that is shared without access control.
