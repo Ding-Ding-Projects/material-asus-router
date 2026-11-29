@@ -16,8 +16,10 @@ State on 2026-11-29:
 - Tests on the fixed code: 953 tests; every one passed in the full run or on its own, except the
   live-dock "typing waits" test, which fails on this Windows host while deleting its temporary
   folder, the same way on the unchanged code. One test needs a Unix shell and is skipped.
-- Pending: verify the published image for the merged commit, update the running Docker app through
-  its updater, and check it answers.
+- Deployed on 2026-11-29: image sha-7a8db1c7725c was published by the Image workflow and applied to
+  the running Docker app through its own updater at 07:28:40 UTC. The container is healthy with no
+  restarts, /health answers on ports 80 and 8790, the served redraw scripts match the source, and
+  /api/diagnostics refuses a signed-out request. The previous tag was sha-daa122e32eb0.
 - The diagnostics API's signed-in path on the running app has not been checked; it needs the owner's
   sign-in. Keep live router logs private.
 

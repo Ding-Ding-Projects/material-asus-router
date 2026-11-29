@@ -27,6 +27,8 @@ State of the project for whoever picks it up next. See `ROADMAP.md` for the full
   replayed entrance animation (before the change every screen redrew something, at least the top
   bar), and 15 click-through checks pass across refreshes. Not checked against the real router's own
   readings.
+- Running since 2026-11-29 07:28 UTC as image sha-7a8db1c7725c, applied through the updater and
+  healthy; the signed-in screens on the running app have not been looked at.
 - Open layout defects seen during that check, present before it: the Wi-Fi diagnostics device table
   breaks words apart in narrow columns, and the Device traffic total chart cuts off its top label.
 
