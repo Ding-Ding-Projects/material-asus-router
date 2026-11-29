@@ -1,3 +1,4 @@
+import { deviceTerms } from "../../device-search.js";
 // VPN Director (Merlin): choose, device by device, which connection carries
 // the traffic. Also IPsec (shown, gated) and a read-only look at VPN Fusion.
 
@@ -16,7 +17,7 @@ function rulesCard(ctx, ui, data, refresh) {
       intro: t("Pick a device, or type an address or network, then choose which connection its traffic should use.", "揀一部裝置，或者輸入地址或網絡，然後揀佢嘅流量用邊個連線。"),
       fields: [
         { name: "desc", label: { en: "Name", yue: "名稱" }, value: rule?.desc ?? "", maxlength: 32 },
-        { name: "pick", label: { en: "Device", yue: "裝置" }, type: "select", options: [["", { en: "Choose a device or type below", yue: "揀一部裝置，或者喺下面輸入" }], ...devices.filter((x) => x.ip).map((x) => [x.ip, { en: `${x.name} (${x.ip})`, yue: `${x.name}（${x.ip}）` }])], value: devices.some((x) => x.ip === rule?.local) ? rule.local : "" },
+        { name: "pick", devicePicker: true, label: { en: "Device", yue: "裝置" }, type: "select", options: [["", { en: "Choose a device or type below", yue: "揀一部裝置，或者喺下面輸入" }], ...devices.filter((x) => x.ip).map((x) => [x.ip, { en: `${x.name} (${x.ip})`, yue: `${x.name}（${x.ip}）` }, deviceTerms(x)])], value: devices.some((x) => x.ip === rule?.local) ? rule.local : "" },
         { name: "local", label: { en: "Or an address or network", yue: "或者輸入地址或網絡" }, value: devices.some((x) => x.ip === rule?.local) ? "" : rule?.local ?? "", placeholder: "198.51.100.0/24", maxlength: 18 },
         { name: "remote", label: { en: "Only for this destination (optional)", yue: "只限呢個目的地（可選）" }, value: rule?.remote ?? "", maxlength: 18, hint: { en: "Leave empty for every destination", yue: "留空就代表所有目的地" } },
         { name: "iface", label: { en: "Send through", yue: "經呢個連線" }, type: "select", options: d.interfaces.map((i) => [i, where(i)]), value: rule?.iface ?? "OVPN1" },

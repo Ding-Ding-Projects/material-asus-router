@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // Parental controls, per device: block a device always, or on a weekly
 // schedule edited on a 7 by 24 grid, plus the web and apps filter categories
 // on models that have the traffic-inspection engine. A change updates the
@@ -115,7 +116,7 @@ export default {
         function addForm() {
           const controlled = new Set(devices().map((d) => d.mac));
           const choices = data.known.filter((k) => !controlled.has(k.mac));
-          const pick = h("select", { class: "field", "aria-label": t("Device to add", "要加入嘅裝置"), disabled: !canWrite }, h("option", { value: "" }, t("Pick a device…", "揀裝置…")), choices.map((k) => h("option", { value: k.mac }, `${k.name} · ${k.ip || k.mac}`)));
+          const pick = h("select", { class: "field", "aria-label": t("Device to add", "要加入嘅裝置"), disabled: !canWrite }, h("option", { value: "" }, t("Pick a device…", "揀裝置…")), choices.map((k) => h("option", { "data-terms": deviceTerms(k), value: k.mac }, `${k.name} · ${k.ip || k.mac}`)));
           const mac = h("input", { class: "field mac", maxlength: "17", placeholder: "AA:BB:CC:DD:EE:FF", autocomplete: "off", "aria-label": t("Or a MAC address", "或者輸入 MAC 地址"), disabled: !canWrite, onInput(e) {
             const hex = e.target.value.replace(/[^0-9a-fA-F]/g, "").toUpperCase().slice(0, 12);
             e.target.value = hex.match(/.{1,2}/g)?.join(":") ?? "";
@@ -129,7 +130,7 @@ export default {
             const known = data.known.find((k) => k.mac === chosen);
             save([...devices(), { mac: chosen, mode: "1", name: known?.name?.slice(0, 32) ?? "", slots: NIGHTLY }]);
           } }, icon("add", "sm"), t("Add a rule", "加入規則"));
-          return h("div", { class: "pp-add" }, h("div", { class: "k" }, t("Add a device", "加入裝置")), h("div", { class: "ctl" }, pick, mac, add), note);
+          return h("div", { class: "pp-add" }, h("div", { class: "k" }, t("Add a device", "加入裝置")), h("div", { class: "ctl" }, searchableDevice(pick, h, t), mac, add), note);
         }
 
         function draw() {

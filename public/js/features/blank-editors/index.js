@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // Presets for blank-slate editors. When the port forwarding or reserved
 // address editor opens empty, a row of presets appears above it. Each states
 // what it creates, uses a really connected device for the address, and is a
@@ -53,8 +54,8 @@ async function decorate(ctx, dialog) {
   undo.addEventListener("click", () => { if (!last) return; writeValues(fields, names, last.before); says.textContent = t("Preset undone. The form is back as it was.", "已還原預設，表單回到原本。"); last = null; undo.disabled = true; });
   const bar = h("div", { class: "be-bar" }, h("div", { class: "k" }, t("Start from a preset", "由預設開始")));
   if (editor === "forward") {
-    const pick = devices.length ? h("select", { class: "field", "aria-label": t("Device the rule sends to", "規則轉發去嘅裝置"), onChange: (e) => { device = devices.find((d) => d.mac === e.target.value) ?? null; } }, devices.map((d) => h("option", { value: d.mac }, `${d.name} · ${d.ip}`))) : h("div", { class: "t2" }, t("No connected device found, so the address stays empty.", "搵唔到已連線裝置，所以地址留空。"));
-    bar.append(pick, h("div", { class: "chips" }, FORWARD_PRESETS.map((p) => h("button", { type: "button", class: "chip", title: tt(p.says), onClick: () => apply(p.id, forwardFill(p, device), tt(p.says)) }, tt(p.label)))));
+    const pick = devices.length ? h("select", { class: "field", "aria-label": t("Device the rule sends to", "規則轉發去嘅裝置"), onChange: (e) => { device = devices.find((d) => d.mac === e.target.value) ?? null; } }, devices.map((d) => h("option", { "data-terms": deviceTerms(d), value: d.mac }, `${d.name} · ${d.ip}`))) : h("div", { class: "t2" }, t("No connected device found, so the address stays empty.", "搵唔到已連線裝置，所以地址留空。"));
+    bar.append(devices.length ? searchableDevice(pick, h, t) : pick, h("div", { class: "chips" }, FORWARD_PRESETS.map((p) => h("button", { type: "button", class: "chip", title: tt(p.says), onClick: () => apply(p.id, forwardFill(p, device), tt(p.says)) }, tt(p.label)))));
   } else {
     bar.append(devices.length ? h("div", { class: "chips" }, devices.slice(0, 10).map((d) => h("button", { type: "button", class: "chip", title: tt(reserveSays(d)), onClick: () => apply(`device:${d.mac}`, reserveFill(d), tt(reserveSays(d))) }, icon("devices", "sm"), `${d.name} · ${d.ip}`))) : h("div", { class: "t2" }, t("No connected device to start from.", "冇已連線裝置可以揀。")));
   }

@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // The "rule-table" control: a list of rules the router keeps in one setting as
 // "<a>b>c<d>e>f". Every rule is a row of typed cells (text, choice, switch,
 // number, speed slider, port, address, device picker). Rows can be edited in
@@ -5,8 +6,7 @@
 // rows are added from a blank row. Every edit goes to the change dock through
 // commit(), so nothing reaches the router before the person previews it.
 //
-// This file imports nothing; everything it needs arrives in ctx. It is shared
-// with the qos-pro feature, which uses the same control type.
+// Firewall and QoS share this editor and the searchable device picker.
 
 export const parseRows = (value) => String(value ?? "").split("<").filter(Boolean).map((row) => row.split(">"));
 export const formatRows = (rows) => rows.map((row) => `<${row.join(">")}`).join("");
@@ -80,8 +80,8 @@ function cellEditor(column, ctx, locked, onInput) {
     case "device": {
       const input = h("input", { ...base, class: "field", autocomplete: "off", spellcheck: "false", maxlength: "17", placeholder: column.optional ? t("Any device", "任何裝置") : "198.51.100.20", onInput: () => onInput() });
       const pick = h("select", { class: "field", "aria-label": `${label} (${t("pick a device", "揀裝置")})`, disabled: locked, onChange(e) { if (e.target.value) { input.value = e.target.value; e.target.value = ""; onInput(); } } }, h("option", { value: "" }, t("Pick a device…", "揀裝置…")));
-      knownDevices(ctx).then((list) => pick.append(...list.filter((d) => d.ip).map((d) => h("option", { value: d.ip }, `${d.name || d.hostname || d.mac} · ${d.ip}`))));
-      return { el: h("div", { class: "rt-device" }, input, pick), get: () => { const v = input.value.trim(); return MAC.test(v) ? v.toUpperCase() : v; }, set: (v) => { input.value = v; } };
+      knownDevices(ctx).then((list) => pick.append(...list.filter((d) => d.ip).map((d) => h("option", { "data-terms": deviceTerms(d), value: d.ip }, `${d.name || d.hostname || d.mac} · ${d.ip}`))));
+      return { el: h("div", { class: "rt-device" }, input, searchableDevice(pick, h, t)), get: () => { const v = input.value.trim(); return MAC.test(v) ? v.toUpperCase() : v; }, set: (v) => { input.value = v; } };
     }
     case "number": {
       const input = h("input", { ...base, class: "field num", type: "number", inputmode: "numeric", min: String(column.min ?? 0), max: String(column.max ?? 10000000), onInput: () => onInput() });

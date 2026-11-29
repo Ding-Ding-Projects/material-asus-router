@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // The "wifi-maclist" control: a list of MAC addresses shown as chips with the
 // device's name beside each, an add box that formats as you type, a picker for
 // the devices the router already knows, and a button that adds every device
@@ -66,13 +67,13 @@ export function maclistControl(entry, current, commit, locked, ctx) {
     for (const d of list) {
       const mac = String(d.mac).toUpperCase();
       names.set(mac, d.customName || d.name || "");
-      picker.append(h("option", { value: mac }, `${d.name || mac} · ${mac}`));
+      picker.append(h("option", { "data-terms": deviceTerms(d), value: mac }, `${d.name || mac} · ${mac}`));
     }
     draw();
   });
   draw();
   return {
-    el: h("div", { class: "ml" }, holder, count, h("div", { class: "ml-add" }, input, addButton), picker, h("div", { class: "ml-tools" }, connected, clear)),
+    el: h("div", { class: "ml" }, holder, count, h("div", { class: "ml-add" }, input, addButton), searchableDevice(picker, h, t), h("div", { class: "ml-tools" }, connected, clear)),
     sync: draw,
   };
 }

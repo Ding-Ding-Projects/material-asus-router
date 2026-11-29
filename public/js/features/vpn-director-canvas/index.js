@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // VPN Director canvas: devices on one side, ways out on the other. Drag a
 // device onto "The internet directly" or onto a VPN tunnel to route it there,
 // or pick the way out from the menu on its card. Edits wait in the
@@ -92,12 +93,12 @@ async function screen(ctx) {
 
   function addDestination() {
     ctx.openDialog((close) => {
-      const who = h("select", { class: "field", "aria-label": t("Device", "裝置") }, devices.map((d) => h("option", { value: d.ip }, `${d.name} · ${d.ip}`)));
+      const who = h("select", { class: "field", "aria-label": t("Device", "裝置") }, devices.map((d) => h("option", { "data-terms": deviceTerms(d), value: d.ip }, `${d.name} · ${d.ip}`)));
       const where = h("input", { class: "field", maxlength: "18", placeholder: "203.0.113.0/24", "aria-label": t("Destination address or network", "目的地地址或者網絡") });
       const via = h("select", { class: "field", "aria-label": t("Send through", "經呢條出路") }, data.tunnels.filter((x) => canDropOn(x, rules())).map((x) => h("option", { value: x.id }, tt(x.name))));
       const error = h("div", { class: "note bad", hidden: true, role: "alert" });
       return [h("h2", { class: "h2" }, t("Rule for one destination", "只針對一個目的地嘅規則")),
-        h("label", { class: "me-field" }, h("span", {}, t("Device", "裝置")), who), h("label", { class: "me-field" }, h("span", {}, t("Only when going to", "只當去緊")), where), h("label", { class: "me-field" }, h("span", {}, t("Send through", "經呢條出路")), via), error,
+        h("label", { class: "me-field" }, h("span", {}, t("Device", "裝置")), searchableDevice(who, h, t)), h("label", { class: "me-field" }, h("span", {}, t("Only when going to", "只當去緊")), where), h("label", { class: "me-field" }, h("span", {}, t("Send through", "經呢條出路")), via), error,
         h("div", { class: "actions" }, h("button", { type: "button", class: "btn o", onClick: () => close(false) }, t("Cancel", "取消")), h("button", { type: "button", class: "btn f", onClick() {
           if (!who.value) return (error.hidden = false, void (error.textContent = t("There is no device to choose yet.", "暫時未有裝置可揀。")));
           if (!isTarget(where.value.trim())) return (error.hidden = false, void (error.textContent = t("Enter an IPv4 address such as 203.0.113.9, or a network such as 203.0.113.0/24.", "請輸入 IPv4 地址（例如 203.0.113.9）或者網絡（例如 203.0.113.0/24）。")));

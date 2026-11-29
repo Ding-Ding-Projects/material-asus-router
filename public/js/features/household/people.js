@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // The people in the household: name, devices, a weekly schedule painted on a
 // grid, what each of them puts up with, and the Home Assistant entities that
 // say whether they are home. Only the owner can change anything here.
@@ -62,7 +63,7 @@ export function memberCard(member, { owner, devices, entities, presets, reload }
 
   const deviceChips = h("div", { class: "chips" });
   const drawDevices = () => clear(deviceChips).append(...[...draft.devices.map((d) => h("span", { class: "chip" }, icon("devices", "sm"), d.label, owner ? h("button", { class: "chip-x", "aria-label": `${t("Remove", "移除")} ${d.label}`, onClick: () => { draft.devices = draft.devices.filter((x) => x.mac !== d.mac); drawDevices(); } }, icon("close", "sm")) : null)), draft.devices.length ? null : h("span", { class: "muted" }, t("No devices yet. Pick the phone or laptop that tells us they are home.", "仲未有裝置。揀一部手機或者電腦，我哋靠佢知道佢喺唔喺屋企。"))].flat().filter(Boolean));
-  const picker = h("select", { disabled: !owner, "aria-label": t("Add a device", "加裝置") }, h("option", { value: "" }, t("Add a device…", "加裝置…")), devices.filter((d) => !draft.devices.some((x) => x.mac === d.mac)).map((d) => h("option", { value: d.mac }, `${d.name || d.mac} · ${d.mac}${d.wireless ? "" : ` · ${t("wired", "有線")}`}`)));
+  const picker = h("select", { disabled: !owner, "aria-label": t("Add a device", "加裝置") }, h("option", { value: "" }, t("Add a device…", "加裝置…")), devices.filter((d) => !draft.devices.some((x) => x.mac === d.mac)).map((d) => h("option", { "data-terms": deviceTerms(d), value: d.mac }, `${d.name || d.mac} · ${d.mac}${d.wireless ? "" : ` · ${t("wired", "有線")}`}`)));
   picker.addEventListener("change", () => {
     const d = devices.find((x) => x.mac === picker.value);
     if (d) { draft.devices.push({ mac: d.mac, label: d.name || d.mac }); drawDevices(); picker.value = ""; picker.querySelector(`option[value="${d.mac}"]`)?.remove(); }
@@ -105,7 +106,7 @@ export function memberCard(member, { owner, devices, entities, presets, reload }
     h("div", { class: "grid2" }, h("label", { class: "field" }, h("span", {}, t("Name", "名稱")), nameInput), h("label", { class: "field" }, h("span", {}, t("Cantonese name", "廣東話名稱")), nameYue)),
     h("h3", { class: "k" }, t("Devices that say they are home", "代表佢喺屋企嘅裝置")),
     h("p", { class: "t2" }, t("We only look at which home Wi-Fi network a device is connected to right now. No pings, no address tracking, no location, nothing is kept.", "我哋只睇裝置而家連住邊個屋企 Wi-Fi。唔 ping、唔追蹤地址、唔記錄位置，亦唔會儲存任何嘢。")),
-    deviceChips, picker,
+    deviceChips, searchableDevice(picker, h, t),
     h("h3", { class: "k" }, t("Home Assistant entities (optional)", "Home Assistant 實體（可選）")), entityChips, entityPick,
     h("h3", { class: "k" }, t("Weekly schedule", "每週時間表")),
     h("p", { class: "t2" }, t("Paint when they are at work, asleep or at home. Drag across the grid, or use the arrow keys and press Space.", "畫出佢幾時返工、瞓覺或者喺屋企。喺格仔上拖動，或者用方向鍵再撳空白鍵。")),

@@ -1,3 +1,4 @@
+import { searchableDevice } from "../../device-search.js";
 // Small building blocks for this feature's screen. Everything arrives in ctx;
 // this file imports nothing, so it can be loaded from Node tests too.
 // (The same helper is kept next to every feature screen that lists and edits
@@ -105,7 +106,10 @@ export function createUi(ctx) {
     const message = h("div", { class: "note bad", hidden: true });
     const control = (f) => {
       const common = { "aria-label": tt(f.label), onInput: (e) => (values[f.name] = e.target.value), onChange: (e) => (values[f.name] = e.target.value) };
-      if (f.type === "select") return h("select", { class: "field", ...common }, f.options.map(([value, text]) => h("option", { value, selected: value === values[f.name] }, tt(text))));
+      if (f.type === "select") {
+        const select = h("select", { class: "field", ...common }, f.options.map(([value, text, terms]) => h("option", { value, "data-terms": terms, selected: value === values[f.name] }, tt(text))));
+        return f.devicePicker ? searchableDevice(select, h, t) : select;
+      }
       if (f.type === "textarea") return h("textarea", { class: "field mono", rows: String(f.rows ?? 5), maxlength: String(f.maxlength ?? 4096), spellcheck: "false", ...common }, values[f.name]);
       return h("input", { class: "field", type: f.type ?? "text", value: values[f.name], placeholder: f.placeholder ?? "", maxlength: String(f.maxlength ?? 128), autocomplete: "off", spellcheck: "false", ...common });
     };

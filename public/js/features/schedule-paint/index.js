@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // Schedule painter: paint a week of hours for a device's internet block or for
 // when a Wi-Fi band is on. Drag across the grid with a mouse, pen or finger; with
 // the keyboard use the arrow keys and Space (hold Shift to keep painting while
@@ -132,7 +133,7 @@ async function screen(ctx) {
     const device = list.find((d) => d.mac === selected) ?? list[0];
     selected = device?.mac ?? null;
     const free = parental.known.filter((k) => !list.some((d) => d.mac === k.mac));
-    const picker = h("select", { class: "field", "aria-label": t("Add a device", "加入裝置"), disabled: !canWrite || !free.length }, h("option", { value: "" }, free.length ? t("Add a device…", "加入裝置…") : t("Every known device has a rule", "所有已知裝置都有規則")), free.map((k) => h("option", { value: k.mac }, `${k.name} · ${k.ip || k.mac}`)));
+    const picker = h("select", { class: "field", "aria-label": t("Add a device", "加入裝置"), disabled: !canWrite || !free.length }, h("option", { value: "" }, free.length ? t("Add a device…", "加入裝置…") : t("Every known device has a rule", "所有已知裝置都有規則")), free.map((k) => h("option", { "data-terms": deviceTerms(k), value: k.mac }, `${k.name} · ${k.ip || k.mac}`)));
     picker.addEventListener("change", () => {
       const k = parental.known.find((x) => x.mac === picker.value);
       if (!k || list.length >= parental.limit) return;
@@ -143,7 +144,7 @@ async function screen(ctx) {
       h("div", { class: "sp-devices", role: "listbox", "aria-label": t("Devices with a rule", "有規則嘅裝置") }, list.length
         ? list.map((d) => h("button", { type: "button", role: "option", "aria-selected": String(d.mac === selected), class: `sp-device${d.mac === selected ? " on" : ""}`, onClick() { selected = d.mac; drawBody(); } }, icon(d.mode === "2" ? "block" : "schedule", "sm"), h("span", {}, nameOf(d))))
         : h("div", { class: "muted" }, t("No device has a rule yet.", "未有裝置有規則。"))),
-      picker);
+      searchableDevice(picker, h, t));
     if (!device) return h("div", { class: "sp-split" }, side, h("div", { class: "empty" }, icon("family_restroom", "lg"), t("Add a device to paint its blocked hours.", "加入一部裝置就可以畫佢嘅封鎖時段。")));
     const { grid, exact } = slotsToGrid(device.slots);
     const update = (change) => saveDevices(list.map((d) => (d.mac === device.mac ? { ...d, ...change } : d)));

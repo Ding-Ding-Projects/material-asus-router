@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // Rule canvas: port forwarding and firewall rules as three lanes. The internet
 // is on the left, the router in the middle and the devices on the right. Rule
 // cards drag from one device to another; port and protocol chips edit in place;
@@ -152,7 +153,7 @@ async function screen(ctx) {
     const rows = data.devices.length ? data.devices : [];
     ctx.openDialog((close) => {
       const name = h("input", { class: "field", maxlength: "32", "aria-label": t("Rule name", "規則名稱"), placeholder: t("Game server", "遊戲伺服器") });
-      const device = h("select", { class: "field", "aria-label": t("Send to device", "送去裝置") }, rows.map((d) => h("option", { value: d.ip }, `${d.name} · ${d.ip}`)));
+      const device = h("select", { class: "field", "aria-label": t("Send to device", "送去裝置") }, rows.map((d) => h("option", { "data-terms": deviceTerms(d), value: d.ip }, `${d.name} · ${d.ip}`)));
       const ext = h("input", { class: "field", maxlength: "11", inputmode: "numeric", placeholder: "25565", "aria-label": t("Outside port", "外面端口") });
       const int = h("input", { class: "field", maxlength: "11", inputmode: "numeric", placeholder: t("same as outside", "同外面一樣"), "aria-label": t("Device port", "裝置端口") });
       const src = h("input", { class: "field", maxlength: "15", placeholder: t("anyone", "任何人"), "aria-label": t("Only from this address", "只限呢個地址") });
@@ -163,7 +164,7 @@ async function screen(ctx) {
       const error = h("div", { class: "note bad", hidden: true, role: "alert" });
       const fail = (en, yue) => { error.hidden = false; error.textContent = t(en, yue); };
       return [h("h2", { class: "h2" }, t("New forwarding rule", "新增轉發規則")),
-        field(t("Name", "名稱"), name), field(t("Send to", "送去"), device), field(t("Outside port", "外面端口"), ext), field(t("Device port", "裝置端口"), int), field(t("Protocol", "協定"), seg), field(t("Only from this address (optional)", "只限呢個地址（可選）"), src), error,
+        field(t("Name", "名稱"), name), field(t("Send to", "送去"), searchableDevice(device, h, t)), field(t("Outside port", "外面端口"), ext), field(t("Device port", "裝置端口"), int), field(t("Protocol", "協定"), seg), field(t("Only from this address (optional)", "只限呢個地址（可選）"), src), error,
         h("div", { class: "actions" }, h("button", { type: "button", class: "btn o", onClick: () => close(false) }, t("Cancel", "取消")), h("button", { type: "button", class: "btn f", onClick() {
           const extRange = parsePort(ext.value);
           const intRange = int.value.trim() ? parsePort(int.value) : extRange;

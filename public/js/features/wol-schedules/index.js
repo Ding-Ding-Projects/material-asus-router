@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // Wake-on-LAN screen: wake a device now, schedule weekly wakes on a grid, and
 // see what was sent. The app sends the wake at the start of each painted
 // block while it is running.
@@ -96,13 +97,13 @@ async function screen(ctx) {
         save.disabled = Boolean(problem);
       };
       const picker = h("select", { class: "field", "aria-label": t("Device", "裝置"), onChange: (e) => { state.mac = e.target.value; const d = data.devices.find((x) => x.mac === e.target.value); if (d) state.name = d.name; refresh(); } },
-        data.devices.map((d) => h("option", { value: d.mac, selected: d.mac === state.mac }, `${d.name} (${d.mac})`)), !data.devices.some((d) => d.mac === state.mac) ? h("option", { value: state.mac, selected: true }, state.mac || t("Choose…", "揀…")) : null);
+        data.devices.map((d) => h("option", { "data-terms": deviceTerms(d), value: d.mac, selected: d.mac === state.mac }, `${d.name} (${d.mac})`)), !data.devices.some((d) => d.mac === state.mac) ? h("option", { value: state.mac, selected: true }, state.mac || t("Choose…", "揀…")) : null);
       const manual = h("input", { class: "field", placeholder: t("Or type a MAC address, AA:BB:CC:DD:EE:FF", "或者輸入 MAC 地址，AA:BB:CC:DD:EE:FF"), "aria-label": t("Or type a MAC address", "或者輸入 MAC 地址"), onInput: (e) => { state.mac = e.target.value.trim().toUpperCase(); refresh(); } });
       const wg = weekGrid(ctx, grid, refresh, false);
       refresh();
       return [
         h("h2", { class: "h2" }, existing ? t("Edit schedule", "編輯排程") : t("New schedule", "新增排程")),
-        picker, manual,
+        searchableDevice(picker, h, t), manual,
         h("div", { class: "chips" }, ...PRESETS.map((p) => h("button", { class: "chip", onClick: () => { const g = specToGrid(p.spec); g.forEach((day, d) => day.forEach((on, c) => (grid[d][c] = on))); wg.refresh(); refresh(); } }, tt(p.label))),
           h("button", { class: "chip", onClick: () => { grid.forEach((day) => day.fill(false)); wg.refresh(); refresh(); } }, t("Clear", "清除"))),
         wg.el, summary, warning,

@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "./device-search.js";
 // The richer control types: segmented, stepper, port picker, MAC and device
 // pickers, IPv4/CIDR picker with a subnet visual, address range bar, chips,
 // colour, weekly schedule grid and file drop. Each one is registered with
@@ -60,9 +61,9 @@ function macPicker(entry, current, commit, locked) {
     } });
   const state = () => { input.setAttribute("aria-invalid", String(input.value !== "" && !MAC.test(input.value))); };
   const pick = h("select", { class: "field", "aria-label": t("Choose a known device", "揀一部已知裝置"), disabled: locked, onChange(e) { input.value = e.target.value; state(); commit(e.target.value); e.target.value = ""; } }, h("option", { value: "" }, t("Pick a device…", "揀裝置…")));
-  knownDevices().then((list) => pick.append(...list.map((d) => h("option", { value: d.mac }, `${d.name} · ${d.mac}`))));
+  knownDevices().then((list) => pick.append(...list.map((d) => h("option", { "data-terms": deviceTerms(d), value: d.mac }, `${d.name} · ${d.mac}`))));
   state();
-  return { el: h("div", { class: "macpick" }, input, pick), sync: () => { input.value = current(); state(); } };
+  return { el: h("div", { class: "macpick" }, input, searchableDevice(pick, h, t)), sync: () => { input.value = current(); state(); } };
 }
 registerControl("mac", (entry, current, commit, locked) => macPicker(entry, current, commit, locked));
 registerControl("device", (entry, current, commit, locked) => macPicker(entry, current, commit, locked));

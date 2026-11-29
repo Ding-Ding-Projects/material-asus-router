@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // Routing and NAT: static routes, NAT passthrough, UPnP and NAT-PMP, port
 // triggering and the DMZ host. The settings come from the server as typed
 // controls, including two list editors (routes and trigger rules) and a device
@@ -36,10 +37,10 @@ export default {
         commit(e.target.value);
         e.target.value = "";
       } }, h("option", { value: "" }, t("Pick a device…", "揀裝置…")));
-      knownDevices(ctx.api).then((list) => pick.append(...list.map((d) => h("option", { value: d.ip }, `${d.name ?? d.mac} · ${d.ip}`))));
+      knownDevices(ctx.api).then((list) => pick.append(...list.map((d) => h("option", { "data-terms": deviceTerms(d), value: d.ip }, `${d.name ?? d.mac} · ${d.ip}`))));
       const clear = h("button", { class: "btn t sm", type: "button", disabled: locked, onClick() { input.value = ""; warn.hidden = true; commit(""); } }, icon("block", "sm"), t("Turn off", "關閉"));
       const warn = h("div", { class: "note", hidden: current() === "" }, icon("warning"), t("Every unrequested connection from the internet now reaches this device. Only use a device that protects itself.", "而家所有互聯網嚟、冇人要求嘅連線，都會去呢部裝置。請只用有自我防護嘅裝置。"));
-      return { el: h("div", { class: "edtable-wrap" }, input, pick, locked ? null : clear, warn), sync() { input.value = current(); warn.hidden = current() === ""; } };
+      return { el: h("div", { class: "edtable-wrap" }, input, searchableDevice(pick, h, t), locked ? null : clear, warn), sync() { input.value = current(); warn.hidden = current() === ""; } };
     },
   },
 

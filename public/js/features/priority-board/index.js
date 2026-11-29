@@ -1,3 +1,4 @@
+import { searchableDevice, deviceTerms } from "../../device-search.js";
 // Priority board: put the traffic that matters at the top. Drag the Adaptive QoS
 // groups into order, drag traditional rules between priority lanes, and set how
 // much of the line each device may use. Edits wait in the pending-changes dock.
@@ -113,7 +114,7 @@ async function screen(ctx) {
     };
     const nameOf = (ip) => names.get(ip) ?? ip;
     const free = known.filter((k) => !limits.some((l) => l.device === k.ip));
-    const addPick = h("select", { class: "field", "aria-label": t("Limit another device", "限制另一部裝置"), disabled: !canWrite || !free.length || limits.length >= e.maxItems }, h("option", { value: "" }, t("Limit a device…", "限制一部裝置…")), free.map((k) => h("option", { value: k.ip }, `${k.name} · ${k.ip}`)));
+    const addPick = h("select", { class: "field", "aria-label": t("Limit another device", "限制另一部裝置"), disabled: !canWrite || !free.length || limits.length >= e.maxItems }, h("option", { value: "" }, t("Limit a device…", "限制一部裝置…")), free.map((k) => h("option", { "data-terms": deviceTerms(k), value: k.ip }, `${k.name} · ${k.ip}`)));
     addPick.addEventListener("change", () => addPick.value && save([...limits, { index: limits.length, on: true, device: addPick.value, down: Math.round((line.down || 20000) / 2), up: Math.round((line.up || 10000) / 2) }]));
     const view = h("div", { class: "pb-main" },
       methodNote("limiter", "The bandwidth limiter is not the method in use right now, so these limits have no effect until it is.", "而家用緊嘅唔係頻寬限制，所以呢啲限制要等改用佢先生效。"),
@@ -122,7 +123,7 @@ async function screen(ctx) {
           h("button", { type: "button", class: `chip${l.on ? " on" : ""}`, role: "switch", "aria-checked": String(l.on), disabled: !canWrite, onClick: () => replace(l, { on: !l.on }) }, l.on ? t("On", "開") : t("Off", "關")),
           h("button", { type: "button", class: "btn o sm icon", disabled: !canWrite, "aria-label": `${t("Remove the limit for", "移除限制：")} ${nameOf(l.device)}`, onClick: () => save(limits.filter((x) => x.index !== l.index)) }, icon("delete", "sm"))),
         slider(l, "down", t("Download", "下載")), slider(l, "up", t("Upload", "上載")))) : h("div", { class: "empty" }, icon("speed", "lg"), t("No device is limited.", "冇裝置受限制。")),
-      addPick,
+      searchableDevice(addPick, h, t),
       line.down || line.up ? h("div", { class: "t2" }, t(`Your line: ${speedText(line.down, "?")} down, ${speedText(line.up, "?")} up.`, `你條線：下載 ${speedText(line.down, "?")}，上載 ${speedText(line.up, "?")}。`)) : h("div", { class: "note warn" }, icon("info"), t("The line speed is not set, so the sliders use a generous top end. Set it under Traffic priority.", "未設定線路速度，所以滑桿用咗一個闊啲嘅上限。請去「流量優先」設定。")));
     return view;
   }
