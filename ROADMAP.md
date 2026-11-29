@@ -20,6 +20,8 @@ real browser. Unticked items say what is still missing.
 - [x] Reboot only through the launch sequence
 - [x] Start-up failures show the error and a way out instead of a blank page; a loading card shows progress after sign-in
 
+- [ ] On-demand diagnostics API for router logs, packet loss and latency. Live deployment readback pending.
+
 ## Devices and sharing
 
 - [x] Device list with rename, block, wake and bulk actions

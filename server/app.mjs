@@ -12,6 +12,7 @@ import { impactOfEntry } from "./changes/impact.mjs";
 import { defineSafetyRoutes } from "./changes/routes.mjs";
 import { SafetyService } from "./changes/safety.mjs";
 import { DOMAINS, findByKey, validate } from "./router/catalog.mjs";
+import { createRouterDiagnostics } from "./router/diagnostics.mjs";
 import { describeEntry, readDevices, readDomain } from "./router/domains.mjs";
 import { suggestedRouter } from "./features/onboarding-wizard/index.mjs";
 import { selfService as bandwidthSelfService } from "./features/bandwidth-control/index.mjs";
@@ -527,6 +528,8 @@ function defineRoutes(app, route) {
     const live = ["advanced", "devices", "overview"].includes(params.id) || Boolean(featureDomainMeta().find((m) => m.id === params.id)?.live);
     return readDomain(params.id, live ? await session.context({ fresh: true }) : ctx, query);
   });
+
+  route("GET", "/api/diagnostics", createRouterDiagnostics(() => liveContext(app)));
 
   route("GET", "/api/logs", async ({ query }) => readDomain("logs", await liveContext(app), query));
 

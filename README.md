@@ -29,6 +29,9 @@ undo.
 | --- | --- | --- |
 | ![Overview on a phone](docs/captures/overview-phone.png) | ![Kick and ban on a phone](docs/captures/kick-and-ban-phone.png) | ![Unkick page on a phone](docs/captures/unkick-phone.png) |
 
+For troubleshooting, the [HTTP API](docs/api/README.md#check-logs-and-lag) provides a signed-in,
+read-only report of recent router logs, packet loss and latency.
+
 ## Run it
 
 - **Docker:** `host.bat` (Windows) or `docker compose up -d`; `compose.lan.yaml` gives the app its
