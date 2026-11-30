@@ -6,6 +6,7 @@
 //   b. type the setting's short name exactly
 //   c. hold the button for at least 1500 ms
 //   d. press the Ctrl+Shift+Enter chord
+// A permanent change also needs the tick that says it stays changed, and a longer hold.
 // The server issues a nonce for one target (one preview, one action) and one
 // person. The proof is checked against that nonce, once, and then the nonce is spent.
 //
@@ -14,6 +15,9 @@
 import { randomBytes, randomUUID } from "node:crypto";
 
 export const HOLD_MIN_MS = 1500;
+// A permanent change (level 4) takes a longer hold and one more acknowledgement.
+export const PERMANENT_HOLD_MS = 4000;
+const isPermanent = (impact) => Number(impact) >= 4;
 export const CHORD = "Ctrl+Shift+Enter";
 const NONCE_MS = 5 * 60 * 1000;
 const LAUNCH_MS = 10 * 60 * 1000;
@@ -23,7 +27,8 @@ const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const refuse = (en, yue, code, status = 403, detail = undefined) => Object.assign(new Error(en), { status, code, yue, detail });
 
 export class Confirmations {
-  constructor({ now = () => Date.now(), holdMs = HOLD_MIN_MS } = {}) {
+  constructor({ now = () => Date.now(), holdMs = HOLD_MIN_MS, permanentHoldMs = PERMANENT_HOLD_MS } = {}) {
+    this.permanentHoldMs = permanentHoldMs;
     this.now = now;
     this.holdMs = holdMs;
     this.nonces = new Map();
@@ -38,7 +43,7 @@ export class Confirmations {
   begin({ userId, target, impact, shortName, people }) {
     this.#sweep();
     const nonce = randomBytes(18).toString("base64url");
-    const rec = { nonce, userId, target, impact, shortName, people: people.map((p) => p.id), issuedAt: this.now(), expiresAt: this.now() + NONCE_MS };
+    const rec = { nonce, userId, target, impact, shortName, holdMs: isPermanent(impact) ? Math.max(this.holdMs, this.permanentHoldMs) : this.holdMs, people: people.map((p) => p.id), issuedAt: this.now(), expiresAt: this.now() + NONCE_MS };
     this.nonces.set(nonce, rec);
     return {
       nonce,
@@ -48,7 +53,8 @@ export class Confirmations {
       steps: {
         acknowledge: { people },
         typeName: { shortName },
-        hold: { minMs: this.holdMs },
+        hold: { minMs: rec.holdMs },
+        ...(isPermanent(impact) ? { permanent: { required: true } } : {}),
         chord: { keys: CHORD },
       },
     };
@@ -68,8 +74,9 @@ export class Confirmations {
     if (String(p.typed ?? "").trim() !== rec.shortName) throw refuse(`Type the setting's name exactly: ${rec.shortName}`, `要一字不差打出設定名稱：${rec.shortName}`, "CONFIRM_TYPED");
     const held = Number(p.holdMs);
     const elapsed = this.now() - rec.issuedAt;
-    if (!Number.isFinite(held) || held < this.holdMs) throw refuse(`Hold the button for at least ${this.holdMs} ms.`, `要撳住個掣至少 ${this.holdMs} 毫秒。`, "CONFIRM_HOLD");
+    if (!Number.isFinite(held) || held < rec.holdMs) throw refuse(`Hold the button for at least ${rec.holdMs} ms.`, `要撳住個掣至少 ${rec.holdMs} 毫秒。`, "CONFIRM_HOLD");
     if (held > elapsed + 100) throw refuse("That hold is longer than the time that has passed.", "撳住嘅時間比實際經過嘅時間長。", "CONFIRM_HOLD");
+    if (isPermanent(rec.impact) && p.permanent !== true) throw refuse("Say that you know this stays changed until somebody changes it back.", "要表明你知道呢項改動會一直存在，直到有人改返。", "CONFIRM_PERMANENT");
     if (p.chord !== true) throw refuse(`Press ${CHORD} to finish.`, `要撳 ${CHORD} 完成。`, "CONFIRM_CHORD");
     this.nonces.delete(rec.nonce);
     return { impact: rec.impact, shortName: rec.shortName };

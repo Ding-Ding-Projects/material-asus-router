@@ -77,7 +77,7 @@ test("household: nobody is protected until a person has a device or an entity, a
     assert.equal(view.ha.hasToken, false);
     let allowance = (await t.owner.get("/api/household/allowance")).data;
     assert.deepEqual([allowance.configured, allowance.allowed], [false, 3], "no one set up, so everything is allowed");
-    assert.equal((await live(t, [{ id: "wl0.ssid", value: "Harbour Home 2" }])).status, 200, "a level 2 change goes through with nobody set up");
+    assert.equal((await live(t, [{ id: "wl0.channel", value: "1" }])).status, 200, "a level 2 change goes through with nobody set up");
 
     const devices = (await t.owner.get("/api/household/devices")).data.devices;
     assert.ok(devices.some((d) => d.mac === PHONE && d.name === "Pats-iPhone" && d.wireless));
@@ -192,26 +192,26 @@ test("household: the allowance refuses a change that is too much right now, chec
 
     // Away and awake: the same level 2 change is fine. Rechecked at apply time, though.
     t.router.assoc = {};
-    const awayPreview = await t.owner.post("/api/changes/preview", { changes: [{ id: "wl0.ssid", value: "Harbour Home 3" }] });
+    const awayPreview = await t.owner.post("/api/changes/preview", { changes: [{ id: "wl0.channel", value: "11" }] });
     assert.equal(awayPreview.data.allowance.ok, true);
     t.router.assoc = { eth6: [], [BAND_5G]: [PHONE] };
     const late = await t.owner.post("/api/changes/apply", { previewId: awayPreview.data.id });
     assert.equal(late.status, 403, "he came home between the preview and the apply");
     assert.equal(late.data.code, "ALLOWANCE");
-    assert.notEqual(t.router.nvram.wl0_ssid, "Harbour Home 3");
+    assert.notEqual(t.router.nvram.wl0_chanspec, "11");
     t.router.assoc = {};
     assert.equal((await t.owner.post("/api/changes/apply", { previewId: awayPreview.data.id })).status, 200);
-    assert.equal(t.router.nvram.wl0_ssid, "Harbour Home 3");
+    assert.equal(t.router.nvram.wl0_chanspec, "11");
 
     // At home on a weekday morning: the work block is generous, but madness 1 still caps it.
     clock.t = at(10);
     t.router.assoc = { eth6: [], [BAND_5G]: [PHONE] };
     assert.equal((await t.owner.get("/api/household/allowance")).data.allowed, 1);
     assert.equal((await live(t, [{ id: "qos.down", value: "250000" }])).status, 200, "level 1 fits");
-    assert.equal((await live(t, [{ id: "wl0.ssid", value: "Harbour Home 4" }])).data.code, "ALLOWANCE", "level 2 does not");
+    assert.equal((await live(t, [{ id: "wl0.channel", value: "6" }])).data.code, "ALLOWANCE", "level 2 does not");
     await t.owner.request("PUT", "/api/household", { madness: 2 });
     assert.equal((await t.owner.get("/api/household/allowance")).data.allowed, 2);
-    assert.equal((await live(t, [{ id: "wl0.ssid", value: "Harbour Home 4" }])).status, 200);
+    assert.equal((await live(t, [{ id: "wl0.channel", value: "6" }])).status, 200);
     assert.equal((await live(t, [{ id: "lan.mask", value: "255.255.254.0" }])).data.code, "ALLOWANCE", "level 3 is still too much");
 
     // Actions are held to the same allowance.
@@ -408,7 +408,7 @@ test("household: the four keys are asked only above the level the household chos
     assert.equal((await t.owner.post("/api/safety/pending", { changes: [{ id: "qos.up", value: "26000" }], when: { quiet: true } })).status, 201, "and schedules without them");
 
     // Level 2 is above the chosen level, so it still takes the keys.
-    const drop = await live(t, [{ id: "wl0.ssid", value: "Harbour Home 5" }]);
+    const drop = await live(t, [{ id: "wl0.channel", value: "6" }]);
     assert.equal(drop.status, 428);
     assert.equal(drop.data.code, "CONFIRM_REQUIRED");
     assert.equal((await t.owner.post("/api/actions/restart-service", { service: "restart_wireless" })).status, 428);
@@ -416,7 +416,7 @@ test("household: the four keys are asked only above the level the household chos
 
     // Choosing Level 2 lifts the keys for Level 2 as well; Level 3 keeps them.
     assert.equal((await t.owner.request("PUT", "/api/household", { madness: 2 })).status, 200);
-    assert.equal((await live(t, [{ id: "wl0.ssid", value: "Harbour Home 5" }])).status, 200);
+    assert.equal((await live(t, [{ id: "wl0.channel", value: "6" }])).status, 200);
     assert.equal((await live(t, [{ id: "lan.mask", value: "255.255.254.0" }])).status, 428);
 
     // Choosing Level 0 brings the keys back for everything above Level 0.

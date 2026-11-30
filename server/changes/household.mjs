@@ -1,7 +1,7 @@
 // The household: who lives here, when they are at work, asleep or at home, and
 // how much disturbance each of them will put up with.
 //
-// "Most brother madness allowed" is a number from 0 to 3, the same scale as the
+// "Most brother madness allowed" is a number from 0 to 3 (level 4, permanent, is never allowed), the same scale as the
 // impact of a change (0 nothing, 1 a blip, 2 Wi-Fi drops, 3 internet or router
 // down). A change whose impact is above what the household allows right now
 // is refused, unless the owner overrides it with the four-key confirmation.

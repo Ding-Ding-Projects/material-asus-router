@@ -4,7 +4,11 @@
 //   1  a small blip (the guest network, the LEDs, a DNS or firewall reload)
 //   2  everyone's Wi-Fi drops for a few seconds (channel, password, Wi-Fi mode)
 //   3  the internet or the router is down, or devices must reconnect by hand
-//      (the router address, the WAN type, a reboot, a reset, new firmware)
+//      (the router address, the WAN type, a reboot, new firmware)
+//   4  permanent: the house stays changed until somebody changes it back, every
+//      device has to be joined again by hand, and waiting does not heal it (the
+//      Wi-Fi name, password or security, the operation mode, a mesh node removed,
+//      an erase or a reset). No household setting allows it.
 //
 // The level comes from three things, strongest first: a hand-checked override
 // for a setting or action, the level of the service the change restarts, and a
@@ -16,8 +20,11 @@ export const LEVELS = [
   { level: 1, name: L("Small blip", "輕微中斷"), about: L("A quick hiccup for some devices, such as the guest network or the lights on the router.", "部分裝置會閃一閃，例如訪客網絡或者路由器嘅燈。") },
   { level: 2, name: L("Wi-Fi drops", "Wi-Fi 會斷"), about: L("Everyone's Wi-Fi drops for a few seconds and devices reconnect by themselves.", "所有人嘅 Wi-Fi 會斷幾秒，裝置會自己連返。") },
   { level: 3, name: L("Internet or router down", "上網或路由器停頓"), about: L("The internet or the router is unavailable, or devices need to be reconnected by hand.", "上唔到網或者路由器停頓，裝置可能要人手重新連線。") },
+  { level: 4, name: L("Permanent, and he will make things up", "永久改動，佢會作嘢鬧你"), about: L("The house stays changed until somebody changes it back, and every device has to be joined again by hand. Expect invented words such as selfish.", "屋企會一直係改咗嘅樣，直到有人改返，所有裝置都要人手重新連線。預咗會聽到「自私」之類作出嚟嘅嘢。") },
 ];
-export const levelInfo = (level) => LEVELS[Math.min(Math.max(Number(level) || 0, 0), 3)];
+export const MOST_ALLOWED = 3;
+export const PERMANENT = 4;
+export const levelInfo = (level) => LEVELS[Math.min(Math.max(Number(level) || 0, 0), PERMANENT)];
 
 const SERVICE_LEVEL = {
   restart_wireless: 2,
@@ -51,6 +58,11 @@ const RISK_FLOOR = { low: 0, network: 1, destructive: 3 };
 // Hand-checked overrides, matched against the setting's raw key. First match wins.
 const KEY_OVERRIDES = [
   [/^wl\d+\.\d+_/, 1, L("Only the guest network restarts for a moment.", "淨係訪客網絡會停一陣。")],
+  [/^(wl\d*_(ssid|closed)|smart_connect_x)$/, 4, L("The Wi-Fi name changes for good, so every device at home forgets this Wi-Fi and has to be joined again by hand.", "Wi-Fi 名永久改變，屋企所有裝置都唔再認得呢個 Wi-Fi，要逐部人手重新連線。")],
+  [/^wl\d*_(wpa_psk|auth_mode_x|key\d?|wep_x)$/, 4, L("The Wi-Fi password or security changes for good, so every device has to be joined again by hand.", "Wi-Fi 密碼或者保安永久改變，所有裝置要逐部人手重新連線。")],
+  [/^(sw_mode|wlc_psta|wlc_express|wlc_dpsta)$/, 4, L("The router becomes a different kind of device and stays that way.", "路由器變成另一種裝置，而且會一直係咁。")],
+  [/^(cfg_relist|cfg_relist_x|cfg_device_list|cfg_group|amas_remove.*)$/, 4, L("A mesh node leaves for good. It has to be reset and added again by hand.", "Mesh 節點會永久離開，要重設再人手加返。")],
+  [/^(restore_defaults|x_Setting|nvram_reset.*)$/, 4, L("The router forgets its settings.", "路由器會忘記晒設定。")],
   [/^(led_|AllLED$)/, 1, L("Only the lights on the router change.", "淨係路由器嘅燈會變。")],
   [/^(lan_ipaddr|lan_netmask|lan_gateway)$/, 3, L("The router moves to a new address, so every device must find it again.", "路由器搬去新地址，所有裝置都要重新搵佢。")],
   [/^(dhcp_enable_x)$/, 3, L("Devices stop getting addresses automatically.", "裝置唔再自動攞到地址。")],
@@ -64,6 +76,8 @@ const KEY_OVERRIDES = [
 
 // Hand-checked overrides for whole feature entries and actions, by id.
 const ID_OVERRIDES = [
+  // Any action that takes a node out, erases or resets, whichever feature adds it.
+  [/(^|[.-])(remove-node|delete-node|unbind-node|forget-node|factory-reset|reset-router|erase-nvram|restore-defaults)$/, 4, L("It cannot be waited out: the node or the settings are gone until somebody sets them up again.", "唔係等陣就好返：節點或者設定會冇咗，直到有人重新設定。")],
   [/^firmware-pro\./, 3, L("New firmware restarts the router.", "新韌體會令路由器重啟。")],
   [/^dual-wan\./, 3, L("Both internet links are rebuilt.", "兩條上網線路都會重建。")],
 ];
@@ -82,7 +96,7 @@ export const serviceImpact = (name) => (name in SERVICE_LEVEL ? SERVICE_LEVEL[na
 
 // The impact of one setting. `entry` is its catalogue entry when it has one.
 export function impactOfItem({ key, entry = null, risk = "low", restart = "" }) {
-  if (entry && Number.isInteger(entry.impact) && entry.impact >= 0 && entry.impact <= 3) return { level: entry.impact, why: entry.impactWhy ?? L("Set by the setting itself.", "由設定本身指定。") };
+  if (entry && Number.isInteger(entry.impact) && entry.impact >= 0 && entry.impact <= PERMANENT) return { level: entry.impact, why: entry.impactWhy ?? L("Set by the setting itself.", "由設定本身指定。") };
   const id = String(entry?.id ?? "");
   for (const [re, level, why] of ID_OVERRIDES) if (id && re.test(id)) return { level, why };
   for (const [re, level, why] of KEY_OVERRIDES) if (re.test(String(key))) return { level, why };

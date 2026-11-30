@@ -3,7 +3,7 @@
 //
 //   live mode      each committed control change is applied at once (preview and
 //                  apply in one step); review mode keeps the preview dock
-//   impact         every change and action has a household impact from 0 to 3
+//   impact         every change and action has a household impact from 0 to 4
 //   four keys      a change above the level the household chose, or above what it allows
 //                  right now, needs the four-key confirmation (server side)
 //   allowance      a change above what the household allows right now is refused;
@@ -19,7 +19,7 @@ import path from "node:path";
 import { Confirmations, LaunchSequences } from "./confirm.mjs";
 import { ConfigHistory } from "./history-repo.mjs";
 import { Household } from "./household.mjs";
-import { impactOfAction, levelInfo } from "./impact.mjs";
+import { PERMANENT, impactOfAction, levelInfo } from "./impact.mjs";
 import { ProgressHub, step } from "./progress.mjs";
 import { buildSnapshot, fingerprinter } from "./snapshot.mjs";
 
@@ -109,7 +109,7 @@ export class SafetyService {
       try {
         const ctx = await this.session.context();
         allowance = await this.household.allowance(ctx);
-        out.allowance = { allowed: allowance.allowed, ok: level <= allowance.allowed, madness: allowance.madness, people: allowance.people, configured: allowance.configured };
+        out.allowance = { allowed: allowance.allowed, ok: level <= allowance.allowed || (level === PERMANENT && !allowance.configured), madness: allowance.madness, people: allowance.people, configured: allowance.configured };
       } catch {
         out.allowance = null;
       }
@@ -122,7 +122,8 @@ export class SafetyService {
     if (level < 1) return { note: null, allowance: null };
     const ctx = await this.session.context({ fresh: true });
     const allowance = await this.household.allowance(ctx);
-    if (level <= allowance.allowed) return { note: null, allowance };
+    // Nobody has set the household up: there is no limit to be over. A permanent change still takes its keys.
+    if (level <= allowance.allowed || (level === PERMANENT && !allowance.configured)) return { note: null, allowance };
     const why = allowance.people.filter((p) => p.allowed < level);
     const detail = { impact: level, allowed: allowance.allowed, limitedBy: allowance.limitedBy, people: why.map((p) => ({ id: p.id, name: p.name, nameYue: p.nameYue, presence: p.presence, allowed: p.allowed, reason: p.reason })) };
     if (!override) throw refuse(`This change would disturb the household more than allowed right now (level ${level}, allowed ${allowance.allowed}). ${why[0]?.reason.en ?? ""}`.trim(), `呢個改動會比家人而家容許嘅更擾人（影響級數 ${level}，容許 ${allowance.allowed}）。${why[0]?.reason.yue ?? ""}`.trim(), "ALLOWANCE", 403, detail);
@@ -135,7 +136,7 @@ export class SafetyService {
   // both needs no keys. When the router cannot be read, the careful answer is to ask.
   async keysNeeded(level, allowance = null) {
     if (level < 1 || !this.options.fourKey) return false;
-    if (level > this.household.state().madness) return true;
+    if (level >= PERMANENT || level > this.household.state().madness) return true;
     try {
       allowance ??= await this.household.allowance(await this.session.context());
       return level > allowance.allowed;

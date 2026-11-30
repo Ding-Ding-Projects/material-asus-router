@@ -9,12 +9,21 @@ export const LEVELS = [
   { level: 1, icon: "bolt", name: { en: "Small blip", yue: "輕微中斷" }, about: { en: "A quick hiccup for some devices.", yue: "部分裝置會閃一閃。" } },
   { level: 2, icon: "wifi_off", name: { en: "Wi-Fi drops", yue: "Wi-Fi 會斷" }, about: { en: "Everyone's Wi-Fi drops for a few seconds.", yue: "所有人嘅 Wi-Fi 會斷幾秒。" } },
   { level: 3, icon: "crisis_alert", name: { en: "Internet or router down", yue: "上網或路由器停頓" }, about: { en: "The internet or the router is unavailable.", yue: "上唔到網或者路由器停頓。" } },
+  { level: 4, icon: "sentiment_extremely_dissatisfied", name: { en: "Permanent, and he will make things up", yue: "永久改動，佢會作嘢鬧你" }, about: { en: "The house stays changed until somebody changes it back, and every device has to be joined again by hand.", yue: "屋企會一直係改咗嘅樣，直到有人改返，所有裝置都要人手重新連線。" } },
 ];
-export const levelOf = (value) => LEVELS[Math.min(Math.max(Number(value) || 0, 0), 3)];
+export const PERMANENT = 4;
+export const levelOf = (value) => LEVELS[Math.min(Math.max(Number(value) || 0, 0), PERMANENT)];
+
+// What he may make up. Nobody really said any of it.
+export const INVENTED = [
+  { en: "Selfish!", yue: "自私！" }, { en: "You only think of yourself.", yue: "你淨係諗自己。" }, { en: "You always do this.", yue: "次次都係你。" }, { en: "You never asked anyone.", yue: "冇問過人。" },
+  { en: "Control freak.", yue: "控制狂。" }, { en: "Everything worked before you touched it.", yue: "你未掂之前乜都好好地。" }, { en: "You did it on purpose.", yue: "你特登㗎。" }, { en: "I was winning.", yue: "我就贏㗎喇。" },
+];
 
 // Rough seconds the household is disturbed, by level. Shown as an estimate only.
-export const OUTAGE_SECONDS = [0, 5, 15, 90];
+export const OUTAGE_SECONDS = [0, 5, 15, 90, 90];
 export const outageText = (level, reboot = false) => {
+  if (!reboot && levelOf(level).level === PERMANENT) return { en: "It does not come back by itself. Every device is joined again by hand.", yue: "唔會自己好返，所有裝置要人手重新連線。" };
   const seconds = reboot ? 120 : OUTAGE_SECONDS[levelOf(level).level];
   if (!seconds) return { en: "No outage expected.", yue: "預計唔會中斷。" };
   const text = seconds >= 60 ? `${Math.round(seconds / 60)} min` : `${seconds} s`;
@@ -65,12 +74,13 @@ export function keyState(detail, input = {}) {
     typeName: String(input.typed ?? "").trim() === String(shortName).trim() && shortName !== "",
     hold: (input.holdMs ?? 0) >= minMs,
     chord: input.chord === true,
+    ...(steps.permanent?.required ? { permanent: input.permanent === true } : {}),
   };
   return { keys, ready: Object.values(keys).every(Boolean), minMs, shortName, people };
 }
 export function buildProof(detail, input = {}) {
   const people = detail?.steps?.acknowledge?.people ?? [];
-  return { nonce: detail.nonce, ackPeople: people.map((p) => p.id), typed: String(input.typed ?? "").trim(), holdMs: Math.round(input.holdMs ?? 0), chord: input.chord === true };
+  return { nonce: detail.nonce, ackPeople: people.map((p) => p.id), typed: String(input.typed ?? "").trim(), holdMs: Math.round(input.holdMs ?? 0), chord: input.chord === true, ...(detail?.steps?.permanent?.required ? { permanent: input.permanent === true } : {}) };
 }
 
 export const REFUSALS = {
@@ -78,6 +88,7 @@ export const REFUSALS = {
   CONFIRM_ACK: { en: "Acknowledge everyone who is affected.", yue: "請確認所有受影響嘅人。" },
   CONFIRM_TYPED: { en: "The name you typed does not match.", yue: "你打嘅名同要求唔一樣。" },
   CONFIRM_HOLD: { en: "Hold the button a little longer.", yue: "請再撳耐啲。" },
+  CONFIRM_PERMANENT: { en: "Tick that you know this stays changed.", yue: "請剔你知道呢項改動會一直存在。" },
   CONFIRM_CHORD: { en: "Press the key combination.", yue: "請撳指定嘅組合鍵。" },
   ALLOWANCE: { en: "The household does not allow this much disturbance right now.", yue: "屋企依家唔容許咁大嘅影響。" },
   OVERRIDE_OWNER: { en: "Only the owner can override the household allowance.", yue: "只有擁有人先可以覆寫屋企嘅容許級數。" },
@@ -171,7 +182,7 @@ export function statistics(items) {
     byDay: count((i) => dayKey(i.at)).sort((a, b) => (a.key < b.key ? -1 : 1)),
     byArea: count((i) => i.areas?.length ? i.areas : ["other"]),
     byPerson: count((i) => i.person || "unknown"),
-    byImpact: [0, 1, 2, 3].map((level) => ({ key: level, n: items.filter((i) => Number(i.impact) === level).length })),
+    byImpact: [0, 1, 2, 3, 4].map((level) => ({ key: level, n: items.filter((i) => Number(i.impact) === level).length })),
     byMode: count((i) => i.mode || "live"),
     bySource: count((i) => i.source || "ui"),
   };

@@ -23,19 +23,19 @@ test("change-safety: every entry and action has an impact level, and the hand-ch
   const t = await startApp();
   try {
     const catalog = (await t.owner.get("/api/catalog")).data;
-    for (const entry of catalog.entries) assert.ok([0, 1, 2, 3].includes(entry.impact.level), `${entry.id} has an impact`);
+    for (const entry of catalog.entries) assert.ok([0, 1, 2, 3, 4].includes(entry.impact.level), `${entry.id} has an impact`);
     const level = (key) => catalog.entries.find((e) => e.key === key).impact.level;
     assert.equal(level("ddns_hostname_x"), 0, "a dynamic DNS name changes nothing at home");
     assert.equal(level("time_zone"), 0);
     assert.equal(level("AllLED"), 1, "the LEDs are a small blip");
     assert.equal(level("wl0.1_bss_enabled"), 1, "the guest network is a small blip");
-    assert.equal(level("wl0_ssid"), 2, "the Wi-Fi name drops everyone's Wi-Fi");
-    assert.equal(level("wl0_wpa_psk"), 2);
+    assert.equal(level("wl0_ssid"), 4, "the Wi-Fi name stays changed and every device is joined again by hand");
+    assert.equal(level("wl0_wpa_psk"), 4);
     assert.equal(level("lan_ipaddr"), 3, "the router address makes devices reconnect by hand");
     assert.equal(level("wan_proto"), 3);
 
     const table = (await t.owner.get("/api/safety/impact")).data;
-    assert.deepEqual(table.levels.map((l) => l.level), [0, 1, 2, 3]);
+    assert.deepEqual(table.levels.map((l) => l.level), [0, 1, 2, 3, 4]);
     assert.equal(table.actions.reboot, 3);
     assert.equal(table.actions.ping, 0);
     assert.equal(table.actions["install-key"], 0);
@@ -52,10 +52,10 @@ test("change-safety: every entry and action has an impact level, and the hand-ch
 
     // A preview carries its impact, the short name to type and the reasons.
     const preview = (await t.owner.post("/api/changes/preview", { changes: [{ id: "wl0.ssid", value: "Harbour Home 2" }, { id: "ddns.host", value: "home.example.com" }] })).data;
-    assert.equal(preview.impact.level, 2);
+    assert.equal(preview.impact.level, 4);
     assert.equal(preview.impact.reasons[0].key, "wl0_ssid");
     assert.equal(preview.shortName, preview.items.find((i) => i.key === "wl0_ssid").label.en);
-    assert.deepEqual(preview.items.map((i) => i.impact), [2, 0]);
+    assert.deepEqual(preview.items.map((i) => i.impact), [4, 0]);
   } finally {
     await t.stop();
   }
@@ -118,7 +118,7 @@ test("change-safety: every applied change becomes a readable version in the loca
     assert.equal(first.person, "Pat");
     assert.deepEqual([first.mode, first.source, first.impact, first.guard, first.keys, first.areas], ["live", "change", 1, "none", ["qos_obw"], ["qos"]]);
     assert.equal(second.guard, "confirmed", "a guarded change records what the guard did");
-    assert.equal(second.impact, 2);
+    assert.equal(second.impact, 4, "a new Wi-Fi password stays changed");
     assert.deepEqual(third.keys.sort(), ["misc_ping_x", "wl0_ssid"]);
     assert.deepEqual(third.areas.sort(), ["firewall", "wifi"]);
     assert.match(first.subject, /: 20000 -> 25000$/);
@@ -151,7 +151,7 @@ test("change-safety: every applied change becomes a readable version in the loca
     assert.equal((await history(t, "?text=harbour")).total, 1);
     assert.equal((await history(t, "?regex=%5E2%20settings")).total, 1);
     assert.equal((await history(t, "?key=qos_obw")).total, 1);
-    assert.equal((await history(t, "?impact=2")).total, 2);
+    assert.equal((await history(t, "?impact=4")).total, 2);
     assert.equal((await history(t, `?since=${encodeURIComponent(new Date(clock.t - 90000).toISOString())}`)).total, 2);
     assert.equal((await history(t, `?until=${encodeURIComponent(new Date(clock.t - 90000).toISOString())}`)).total, 2);
     assert.equal((await history(t, "?limit=1&offset=1")).items[0].oid, second.oid);
@@ -180,7 +180,7 @@ test("change-safety: every applied change becomes a readable version in the loca
     assert.equal(stats.total, 4);
     assert.equal(stats.perPerson[0].person, "Pat");
     assert.ok(stats.mostChanged.some((m) => m.key === "wl0_ssid" && m.count === 1));
-    assert.equal(stats.perImpact[2].count, 2);
+    assert.equal(stats.perImpact[4].count, 2);
     assert.ok(stats.perDay.length >= 1);
     const json = await t.owner.get("/api/safety/history/export");
     assert.equal(json.status, 200);
@@ -352,11 +352,12 @@ test("change-safety: the four-key confirmation is checked by the server, step by
     // The review-mode route is guarded the same way, and begin tells the screen what to show.
     const preview = await t.owner.post("/api/changes/preview", { changes: [{ id: "wl0.ssid", value: "Harbour Home 2" }] });
     assert.equal(preview.data.confirmation.required, true);
-    assert.equal(preview.data.impact.level, 2);
+    assert.equal(preview.data.impact.level, 4);
     assert.equal((await t.owner.post("/api/changes/apply", { previewId: preview.data.id })).data.code, "CONFIRM_REQUIRED");
     const begun = (await t.owner.post("/api/safety/confirm/begin", { previewId: preview.data.id })).data;
     assert.equal(begun.required, true);
-    const applied = await t.owner.post("/api/changes/apply", { previewId: preview.data.id, confirmation: proofFrom(begun, clock) });
+    assert.equal((await t.owner.post("/api/changes/apply", { previewId: preview.data.id, confirmation: proofFrom(begun, clock) })).data.code, "CONFIRM_HOLD", "a permanent change needs the longer hold");
+    const applied = await t.owner.post("/api/changes/apply", { previewId: preview.data.id, confirmation: { ...proofFrom(begun, clock), holdMs: 4000, permanent: true } });
     assert.equal(applied.status, 200, applied.text);
     assert.equal(t.router.nvram.wl0_ssid, "Harbour Home 2");
     assert.equal((await t.owner.post("/api/safety/confirm/begin", { previewId: (await t.owner.post("/api/changes/preview", { changes: [{ id: "ddns.host", value: "x.example.com" }] })).data.id })).data.required, false);
@@ -364,7 +365,7 @@ test("change-safety: the four-key confirmation is checked by the server, step by
     // Undo is a change too.
     const undo = await t.owner.post("/api/safety/undo", {});
     assert.equal(undo.data.code, "CONFIRM_REQUIRED");
-    const undoDone = await t.owner.post("/api/safety/undo", { previewId: undo.data.detail.previewId, confirmation: proofFrom(undo.data.detail.confirmation, clock) });
+    const undoDone = await t.owner.post("/api/safety/undo", { previewId: undo.data.detail.previewId, confirmation: { ...proofFrom(undo.data.detail.confirmation, clock, { hold: 4000, wait: 6000 }), permanent: true } });
     assert.equal(undoDone.data.status, "applied");
 
     // Actions with an impact need the keys too; the others do not.

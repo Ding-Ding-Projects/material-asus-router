@@ -24,7 +24,7 @@ async function ask(ctx, detail) {
   detail.claimed = true;
   const opener = document.activeElement;
   const level = askLevel(detail, ctx.state?.catalog?.entries);
-  if (level >= 2 && !(await warnBrother(level))) {
+  if (level >= 2 && !(await warnBrother(level, { name: detail.title ?? "" }))) {
     opener?.focus?.();
     return detail.respond(null);
   }

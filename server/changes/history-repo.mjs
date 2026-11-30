@@ -352,14 +352,14 @@ export class ConfigHistory {
     const perDay = new Map();
     const perPerson = new Map();
     const perMode = new Map();
-    const perImpact = [0, 0, 0, 0];
+    const perImpact = [0, 0, 0, 0, 0]; // levels 0 to 4
     for (const c of commits) {
       for (const key of c.keys) perKey.set(key, (perKey.get(key) ?? 0) + 1);
       const day = c.at.slice(0, 10);
       perDay.set(day, (perDay.get(day) ?? 0) + 1);
       perPerson.set(c.person, (perPerson.get(c.person) ?? 0) + 1);
       perMode.set(c.mode, (perMode.get(c.mode) ?? 0) + 1);
-      perImpact[Math.min(Math.max(c.impact, 0), 3)] += 1;
+      perImpact[Math.min(Math.max(c.impact, 0), perImpact.length - 1)] += 1;
     }
     const sorted = (map) => [...map.entries()].sort((a, b) => b[1] - a[1]);
     return {

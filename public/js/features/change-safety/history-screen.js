@@ -87,7 +87,7 @@ export async function historyScreen(root) {
       h("div", { class: "grid4" },
         select("area", t("Area", "範圍"), areas.map((a) => [a, tt(areaName(a))])),
         select("mode", t("Mode", "模式"), [["live", t("Live", "即時")], ["review", t("Review", "檢查")], ["quiet", t("Quiet apply", "靜音套用")]]),
-        select("impact", t("Impact", "影響"), [[0, "0"], [1, "L1"], [2, "L2"], [3, "L3"]]),
+        select("impact", t("Impact", "影響"), [[0, "0"], [1, "L1"], [2, "L2"], [3, "L3"], [4, "L4"]]),
         h("label", { class: "field" }, h("span", {}, t("Person", "人")), h("input", { type: "text", value: filters.person, placeholder: t("Anyone", "任何人"), onChange: (e) => { filters.person = e.target.value.trim(); load(); } })),
         date("since", t("From", "由")), date("until", t("To", "至")),
         h("button", { class: "btn o sm", onClick: () => { for (const k of Object.keys(filters)) filters[k] = ""; search.value = ""; clear(bar1).append(...headBar()); drawFilters(); load(); } }, icon("filter_alt_off", "sm"), t("Clear filters", "清除篩選"))));

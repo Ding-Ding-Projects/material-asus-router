@@ -57,9 +57,9 @@ test("every refusal the server can send has an English and a Cantonese sentence"
     assert.ok(r?.en && r?.yue && r.en !== r.yue, `${code} has both languages`);
   }
   assert.equal(model.refusalText({ code: "SOMETHING_ELSE" }), null);
-  assert.equal(model.LEVELS.length, 4);
+  assert.equal(model.LEVELS.length, 5);
   for (const l of model.LEVELS) assert.ok(l.name.en && l.name.yue && l.about.en && l.about.yue && l.icon);
-  assert.equal(model.levelOf(9).level, 3);
+  assert.equal(model.levelOf(9).level, 4);
   assert.equal(model.levelOf(-1).level, 0);
 });
 
@@ -94,7 +94,7 @@ test("history: grouping, query building and the pattern check", () => {
   assert.equal(model.checkPattern("").ok, true);
   const stats = model.statistics(items);
   assert.equal(stats.total, 3);
-  assert.deepEqual(stats.byImpact.map((r) => r.n), [1, 0, 1, 1]);
+  assert.deepEqual(stats.byImpact.map((r) => r.n), [1, 0, 1, 1, 0]);
   assert.deepEqual(stats.byDay.map((r) => r.key), ["2026-11-24", "2026-11-25"].map((d) => stats.byDay.find((x) => x.key === d)?.key));
   assert.equal(stats.byArea.find((r) => r.key === "wifi").n, 2);
   assert.equal(model.areaName("wifi").yue, "Wi-Fi");

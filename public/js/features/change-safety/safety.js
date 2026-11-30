@@ -3,7 +3,7 @@
 // sequence, the live progress timeline and quiet apply. The pieces that need no
 // browser live in model.js; the pictures live in sims/.
 import { api, bus, clear, getLang, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
-import { buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
+import { INVENTED, PERMANENT, buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
 import { simulateChange } from "./sims/index.js";
 
 // The original post, kept before the app-wide guard below wraps api.post for everyone else.
@@ -154,12 +154,13 @@ const homeNow = () => {
 // The network line as the warning shows it: from the internet to the house, cut in the middle.
 const cutLine = () => h("div", { class: "mad-line", "aria-hidden": "true" }, icon("public"), h("i"), icon("router"), h("i", { class: "cut" }), icon("home"));
 
-// Level 1 never interrupts, Level 2 is a card that shakes, Level 3 fills the screen.
+// Level 1 never interrupts, Level 2 is a card that shakes, Level 3 fills the screen,
+// Level 4 is for what stays changed: the house goes dark and the invented words arrive.
 let warned = { at: 0, level: 0 };
-export async function warnBrother(level) {
+export async function warnBrother(level, { name = "" } = {}) {
   // The same decision is not asked twice: a yes holds for the confirmations that follow it.
   if (level <= warned.level && Date.now() - warned.at < 60000) return true;
-  const yes = level >= 3 ? await warnLevel3() : level === 2 ? await warnLevel2() : true;
+  const yes = level >= PERMANENT ? await warnLevel4({ name }) : level === 3 ? await warnLevel3() : level === 2 ? await warnLevel2() : true;
   if (yes && level >= 2) warned = { at: Date.now(), level };
   return yes;
 }
@@ -207,12 +208,66 @@ export async function warnLevel3() {
   return (await dlg.closed) === true;
 }
 
+// Level 4. Three things in order: the devices go dark and stay dark, the words he may make up
+// slam in (each clearly stamped as made up), and what really stays changed. Going back is one
+// press; going on is a four second hold.
+const L4_HOLD_MS = 4000;
+export async function warnLevel4({ name = "" } = {}) {
+  let timer = null;
+  const dlg = openDialog((closeIt) => {
+    const still = reducedMotion();
+    const fill = h("span", { class: "hold-fill" });
+    const text = h("span", { class: "hold-text" }, icon("touch_app", "sm"), t("Hold 4 seconds to go on", "撳住 4 秒先繼續"));
+    const go = h("button", { class: "btn d hold l4-go", type: "button" }, fill, text);
+    let from = 0;
+    const stop = () => { clearInterval(timer); timer = null; from = 0; fill.style.setProperty("--p", "0"); go.classList.remove("going"); };
+    const start = (e) => {
+      if (from || (e.type === "keydown" && (e.repeat || ![" ", "Enter"].includes(e.key)))) return;
+      e.preventDefault();
+      from = performance.now();
+      go.classList.add("going");
+      timer = setInterval(() => {
+        const done = Math.min(1, (performance.now() - from) / L4_HOLD_MS);
+        fill.style.setProperty("--p", String(done));
+        if (done >= 1) { stop(); closeIt(true); }
+      }, 50);
+    };
+    go.addEventListener("pointerdown", start);
+    go.addEventListener("keydown", start);
+    for (const ev of ["pointerup", "pointerleave", "pointercancel", "keyup", "blur"]) go.addEventListener(ev, stop);
+    const words = INVENTED.map((w, i) => { const b = h("span", { class: "l4-word" }, h("b", {}, tt(w)), h("em", {}, t("made up", "作出嚟"))); b.style.setProperty("--i", String(i)); return b; });
+    const devices = ["smartphone", "tv", "stadia_controller", "laptop_mac", "print", "speaker"].map((n, i) => { const d = h("span", {}, icon(n, "lg")); d.style.setProperty("--i", String(i)); return d; });
+    return [
+      h("div", { class: `warn4 ${still ? "still" : ""}`, role: "alertdialog", "aria-labelledby": "warn4-title", "aria-describedby": "warn4-about" },
+        h("div", { class: "l4-crack", "aria-hidden": "true" }, h("i"), h("i"), h("i")),
+        h("div", { class: "warn4-core" },
+          h("div", { class: "l4-house", "aria-hidden": "true" }, icon("router", "lg"), h("i"), devices),
+          h("div", { class: "l4-badge" }, icon("sentiment_extremely_dissatisfied"), t("Level 4, permanent", "第 4 級，永久")),
+          h("h1", { id: "warn4-title", class: "disp warn4-title" }, t("He will make things up about this", "呢鑊佢會作嘢鬧你")),
+          h("p", { id: "warn4-about", class: "warn3-sub" }, name ? t(`${name} stays changed until somebody changes it back.`, `「${name}」會一直係改咗嘅樣，直到有人改返。`) : t("This stays changed until somebody changes it back.", "呢項會一直係改咗嘅樣，直到有人改返。")),
+          h("div", { class: "l4-words", role: "note", "aria-label": t("Words he may make up", "佢可能作出嚟嘅嘢") }, words),
+          h("ul", { class: "l4-ledger" },
+            h("li", {}, icon("devices", "sm"), t("Every device has to be joined again by hand", "所有裝置要逐部人手重新連線")),
+            h("li", {}, icon("schedule", "sm"), t("Waiting does not fix it", "等幾耐都唔會自己好返")),
+            h("li", {}, icon("undo", "sm"), t("Undo puts the setting back, but the devices drop a second time", "還原可以改返設定，但裝置會再斷一次"))),
+          homeNow() ? h("p", { class: "warn3-sub" }, homeNow()) : null,
+          h("div", { class: "actions" }, h("button", { class: "btn f l4-back", onClick: () => closeIt(false) }, icon("arrow_back", "sm"), t("Back out, keep the peace", "返轉頭，求其平靜")), go))),
+    ];
+  }, { label: t("He will make things up about this", "呢鑊佢會作嘢鬧你") });
+  dlg.sheet.parentNode.classList.add("fs-warning");
+  dlg.sheet.classList.add("fs", "l4");
+  dlg.sheet.querySelector(".l4-back")?.focus({ preventScroll: true });
+  const yes = (await dlg.closed) === true;
+  clearInterval(timer);
+  return yes;
+}
+
 // ---- the four keys ----------------------------------------------------------------------------
 
 // Resolves with the proof to send, or null when the person cancels.
 export async function confirmDialog(detail, context = {}) {
   const level = detail.impact ?? context.level ?? 1;
-  if (level >= 2 && !context.skipWarning && !(await warnBrother(level))) return null;
+  if (level >= 2 && !context.skipWarning && !(await warnBrother(level, { name: detail.steps?.typeName?.shortName ?? "" }))) return null;
   const people = detail.steps?.acknowledge?.people ?? [];
   const input = { acked: [], typed: "", holdMs: 0, chord: false, tapNext: 1, noPeopleAck: people.length === 0 ? false : true };
   const minMs = detail.steps?.hold?.minMs ?? 1500;
@@ -235,11 +290,11 @@ export async function confirmDialog(detail, context = {}) {
       onKeydown: (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat && !e.ctrlKey) { e.preventDefault(); beginHold(); } },
       onKeyup: (e) => { if (e.key === " " || e.key === "Enter") endHold(); } }, holdFill, h("span", { class: "hold-text" }, icon("touch_app", "sm"), s.keys.hold ? t("Held long enough", "撳得夠耐") : t("Press and hold", "撳住唔好放")));
     const typed = h("input", { type: "text", value: input.typed, autocomplete: "off", spellcheck: "false", "aria-label": t(`Type ${s.shortName}`, `輸入 ${s.shortName}`), placeholder: s.shortName, onInput: (e) => { input.typed = e.target.value; refreshGo(); } });
-    const go = h("button", { class: `btn ${level >= 3 ? "d" : "f"}`, disabled: !s.ready, onClick: () => close(buildProof(detail, input)) }, icon("lock_open", "sm"), t("Turn all four keys", "四把匙一齊轉"));
+    const go = h("button", { class: `btn ${level >= 3 ? "d" : "f"}`, disabled: !s.ready, onClick: () => close(buildProof(detail, input)) }, icon("lock_open", "sm"), detail.steps?.permanent ? t("Turn all five keys", "五把匙一齊轉") : t("Turn all four keys", "四把匙一齊轉"));
     const refreshGo = () => { const st = status(); go.disabled = !st.ready; typedMark.replaceWith((typedMark = mark(st.keys.typeName))); };
     let typedMark = mark(s.keys.typeName);
     return [
-      h("div", { class: "sheet-head" }, levelBadge(level), h("h2", { class: "h2" }, t("Four keys to turn", "要轉四把匙"))),
+      h("div", { class: "sheet-head" }, levelBadge(level), h("h2", { class: "h2" }, detail.steps?.permanent ? t("Five keys to turn", "要轉五把匙") : t("Four keys to turn", "要轉四把匙"))),
       impactBanner(level, detail.target === "action:reboot"),
       detail.steps ? null : h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router did not ask for any keys.", "路由器冇要求任何匙。"))),
       h("div", { class: "keys" },
@@ -257,7 +312,9 @@ export async function confirmDialog(detail, context = {}) {
               else input.tapNext = n === 1 ? 2 : 1;
               if (input.tapNext > 3) input.chord = true;
               render();
-            } }, String(n)))))),
+            } }, String(n))))),
+        detail.steps?.permanent ? h("section", { class: "key key5" }, h("div", { class: "key-h" }, mark(s.keys.permanent), h("b", {}, t("Key 5 · It stays changed", "第 5 把 · 會一直存在"))),
+          h("label", { class: "row" }, h("input", { type: "checkbox", checked: input.permanent === true, onChange: (e) => { input.permanent = e.target.checked; render(); } }), h("span", {}, t("I know this stays changed until somebody changes it back, and I will hear about it.", "我知道呢項會一直存在，直到有人改返，而且我一定會俾人鬧。")))) : null),
       simulateChange ? simulationHost(context) : null,
       h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => close(null) }, icon("close", "sm"), t("Cancel", "取消")), go),
     ];
