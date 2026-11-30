@@ -1055,7 +1055,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 ### Shared shell components (page id `components`)
 
-**Navigation rail (shared component)** (`Rail.dc.html`, 272 px wide component, interactive)
+**Navigation rail (shared component)** (`Rail.dc.html`, 264 px wide component, interactive)
 
 - Shows: The frosted navigation rail every desktop board imports: brand mark in a cookie shape, the Review changes action with its pending count, and every area grouped as Network, Visual editors, Router and App.
 - Try: Tweaks > page (any id such as wifi, edmap, history) to move the active pill, pending (0 hides the badge and stops the rotating border), firmware stock (VPN Director shows Merlin only), lang, dark, accent, motion.
@@ -1065,7 +1065,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the app navigation list in the left column.
 - Still unbuilt in the real app: The Visual editors group and One-click modes entries do not exist in the app yet.
 
-**Top bar (shared component)** (`TopBar.dc.html`, 1168 px wide component, interactive)
+**Top bar (shared component)** (`TopBar.dc.html`, 1176 px wide component, interactive)
 
 - Shows: The top bar every desktop board imports: a large condensed page title, the search-everything button (a button that opens the palette, not a text box), firmware chip, language, notifications with an unread badge, the signed-in person, and the page tabs.
 - Try: click the tabs (the indicator springs across), Tweaks > title, tabs (comma separated), active, role, firmware, lang, dark.

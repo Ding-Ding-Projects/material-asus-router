@@ -19,6 +19,7 @@ import { B9 } from './boards9.mjs';
 import { B10 } from './boards10.mjs';
 import { CSS2 } from './theme2.mjs';
 import { CSS3 } from './theme3.mjs';
+import { LCSS } from './line.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PROJ = path.join(here, '..', 'project');
@@ -26,7 +27,7 @@ const PREV = process.env.PREVIEW_DIR || '';
 const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B10];
 const errors = [];
 
-fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + CSS2 + CSS3);
+fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3);
 fs.writeFileSync(path.join(PROJ, 'Rail.dc.html'), rail());
 fs.writeFileSync(path.join(PROJ, 'TopBar.dc.html'), topbar());
 const keep = new Set(['Rail.dc.html', 'TopBar.dc.html', ...SPECS.map(s => s.file)]);
@@ -94,7 +95,7 @@ for (const spec of [...SPECS, { file: 'Rail.dc.html' }, { file: 'TopBar.dc.html'
   if (spec.hasStage) for (const stg of ['loading', 'empty', 'ready', 'success', 'failure']) if (stg !== (spec.stage || 'ready')) runs.push(['_' + stg, { stage: stg }]);
   for (const [sfx, props] of runs) {
     const miss = new Set();
-    try { const html = render(spec.file, props, miss); const raw = html.match(/[A-Za-z.!?)]\|[㐀-鿿]/); if (raw) errors.push(`${spec.file}${sfx}: untranslated text near ${html.slice(Math.max(0, raw.index - 60), raw.index + 20)}`); if (miss.size) errors.push(`${spec.file}${sfx}: unresolved ${[...miss].slice(0, 8).join(' | ')}`); if (PREV) { fs.writeFileSync(path.join(PREV, base + sfx + '.html'), shell(html)); jobs.push({ name: base + sfx, w: spec.kind === 'phone' ? 390 : spec.file === 'Rail.dc.html' ? 272 : spec.file === 'TopBar.dc.html' ? 1168 : 1440, phone: spec.kind === 'phone' }); } } catch (e) { errors.push(`${spec.file}${sfx}: render failed ${e.message}`); }
+    try { const html = render(spec.file, props, miss); const raw = html.match(/[A-Za-z.!?)]\|[㐀-鿿]/); if (raw) errors.push(`${spec.file}${sfx}: untranslated text near ${html.slice(Math.max(0, raw.index - 60), raw.index + 20)}`); if (miss.size) errors.push(`${spec.file}${sfx}: unresolved ${[...miss].slice(0, 8).join(' | ')}`); if (PREV) { fs.writeFileSync(path.join(PREV, base + sfx + '.html'), shell(html)); jobs.push({ name: base + sfx, w: spec.kind === 'phone' ? 390 : spec.file === 'Rail.dc.html' ? 264 : spec.file === 'TopBar.dc.html' ? 1176 : 1440, phone: spec.kind === 'phone' }); } } catch (e) { errors.push(`${spec.file}${sfx}: render failed ${e.message}`); }
   }
   // operate every handler once, from a fresh state each time, and re-render
   try {
@@ -131,8 +132,8 @@ const PAGES = [
 ];
 const heights = fs.existsSync(path.join(here, 'heights.json')) ? JSON.parse(fs.readFileSync(path.join(here, 'heights.json'), 'utf8')) : {};
 const meta = {
-  Rail: { file: 'Rail.dc.html', name: 'Navigation rail (shared component)', comp: 272, h: 1680, shows: 'The frosted navigation rail every desktop board imports: brand mark in a cookie shape, the Review changes action with its pending count, and every area grouped as Network, Visual editors, Router and App.', tryIt: 'Tweaks > page (any id such as wifi, edmap, history) to move the active pill, pending (0 hides the badge and stops the rotating border), firmware stock (VPN Director shows Merlin only), lang, dark, accent, motion.', real: 'the app navigation list in the left column.', unbuilt: 'The Visual editors group and One-click modes entries do not exist in the app yet.', dram: 'A conic-gradient border rotates round Review changes while changes are pending.', norm: 'Items shift and tint on hover; the active marker grows in.' },
-  TopBar: { file: 'TopBar.dc.html', name: 'Top bar (shared component)', comp: 1168, h: 150, shows: 'The top bar every desktop board imports: a large condensed page title, the search-everything button (a button that opens the palette, not a text box), firmware chip, language, notifications with an unread badge, the signed-in person, and the page tabs.', tryIt: 'click the tabs (the indicator springs across), Tweaks > title, tabs (comma separated), active, role, firmware, lang, dark.', real: 'the app header.', unbuilt: 'The search palette and per-page tabs are design only.', dram: 'None; this component only carries normal motion.', norm: 'The tab indicator travels with a spring; icon buttons morph from circle to squircle on hover.' }
+  Rail: { file: 'Rail.dc.html', name: 'Navigation rail (shared component)', comp: 264, h: 1180, shows: 'The frosted navigation rail every desktop board imports: brand mark in a cookie shape, the Review changes action with its pending count, and every area grouped as Network, Visual editors, Router and App.', tryIt: 'Tweaks > page (any id such as wifi, edmap, history) to move the active pill, pending (0 hides the badge and stops the rotating border), firmware stock (VPN Director shows Merlin only), lang, dark, accent, motion.', real: 'the app navigation list in the left column.', unbuilt: 'The Visual editors group and One-click modes entries do not exist in the app yet.', dram: 'A conic-gradient border rotates round Review changes while changes are pending.', norm: 'Items shift and tint on hover; the active marker grows in.' },
+  TopBar: { file: 'TopBar.dc.html', name: 'Top bar (shared component)', comp: 1176, h: 220, shows: 'The top bar every desktop board imports: a large condensed page title, the search-everything button (a button that opens the palette, not a text box), firmware chip, language, notifications with an unread badge, the signed-in person, and the page tabs.', tryIt: 'click the tabs (the indicator springs across), Tweaks > title, tabs (comma separated), active, role, firmware, lang, dark.', real: 'the app header.', unbuilt: 'The search palette and per-page tabs are design only.', dram: 'None; this component only carries normal motion.', norm: 'The tab indicator travels with a spring; icon buttons morph from circle to squircle on hover.' }
 };
 for (const s of SPECS) meta[s.file.replace('.dc.html', '')] = s;
 const prev = fs.existsSync(path.join(PROJ, 'canvas.json')) ? JSON.parse(fs.readFileSync(path.join(PROJ, 'canvas.json'), 'utf8')) : {};
