@@ -38,20 +38,20 @@ export const BACK = 'Back out|退返出去';
 
 // the Level 1 sheet of the Lots mode. o.k: where the logic lives, or nothing for a still
 export const l1sheet = (C, o = {}) => { const L = C.L, on = (f) => o.k ? ` onClick="{{${o.k}.${f}}}"` : '';
-  return `<div class="l1s9 ${o.cls || ''}" role="alertdialog" aria-label="${L('A small blip is enough|窒一窒都夠')}"><div class="l1h9"><span class="l1n9">1</span><div class="grow"><b>${L('A small blip is enough|窒一窒都夠')}</b><span>${L('Wi-Fi power, 80% to 60%. Under 2 seconds.|Wi-Fi 功率，80% 轉 60%，唔使 2 秒。')}</span></div></div>
+  return `<div class="l1s9 ${o.cls || ''}" role="alertdialog" aria-label="${L('A small blip is enough|窒一窒都夠')}"><div class="l1h9"><span class="l1n9">1</span><div class="grow"><b>${L('A small blip is enough|窒一窒都夠')}</b><span>${L('Wi-Fi power, 80% to 60%. Under 2 seconds, and 0.1 seconds is enough.|Wi-Fi 功率，80% 轉 60%，唔使 2 秒，但係 0.1 秒就夠。')}</span></div></div>
 <div class="blip9" aria-hidden="true"><span>${ic('wifi', 18)}</span><i></i><span>${ic('game', 18)}</span></div>${bring(C, 1)}
 <div class="l1a9"><button class="btn fill foc7" autofocus${on('back')}>${ic('back', 19)}<span>${L(BACK)}</span></button><button class="btn ton"${on('wait')}>${ic('clock', 19)}<span>${L(WAIT)}</span></button><button class="btn out"${on('go')}><span>${L('Change it now|而家改')}</span></button></div></div>`; };
 
 // the strip under the top bar: [icon, word, sentence, count on record]
 export const STRIP = {
-  peace: ['heart', 'Peace|太平', '105 days since the last incident. One incident is enough.|對上一單係 105 日前。一單就夠。', 2],
-  war: ['flame', 'War|開戰', 'Since 2026-11-29 22:47. Nobody has made peace about it.|由 2026-11-29 22:47 開始，未有人講和。', 4],
-  settling: ['timer', 'Settling|冷靜期', 'Peace was made on 2026-11-23. Strict for 7 more days.|2026-11-23 講和咗，仲要嚴 7 日。', 3]
+  peace: ['heart', 'Peace|太平', '105 days since the last incident. 0.1 seconds is enough.|對上一單係 105 日前。0.1 秒就夠。', 2],
+  war: ['flame', 'War|開戰', 'Since 2026-11-29 22:47. Nobody made peace, and 0.1 seconds is enough.|由 2026-11-29 22:47 開始，未有人講和，0.1 秒就夠。', 4],
+  settling: ['timer', 'Settling|冷靜期', 'Peace was made on 2026-11-23. Strict for 7 more days: 0.1 seconds is enough.|2026-11-23 講和咗，仲要嚴 7 日：0.1 秒就夠。', 3]
 };
 export const STRIPD = Object.fromEntries(Object.entries(STRIP).map(([k, v]) => [k, { d: IC[v[0]], w: v[1].split('|'), s: v[2].split('|'), n: v[3] }]));
-export const DOCKW = { peace: 'One incident is enough. Alex is on the Wi-Fi now.|一單就夠。Alex 而家用緊 Wi-Fi。', war: 'War: anything above Level 0 asks for keys, or waits.|開戰：高過第 0 級就要鎖匙，或者等。', settling: 'Strict for 7 more days: above Level 1 asks for keys.|仲要嚴 7 日：高過第 1 級就要鎖匙。' };
+export const DOCKW = { peace: '0.1 seconds is enough. Alex is on the Wi-Fi now.|0.1 秒就夠。Alex 而家用緊 Wi-Fi。', war: 'War: anything above Level 0 asks for keys, or waits.|開戰：高過第 0 級就要鎖匙，或者等。', settling: 'Strict for 7 more days: above Level 1 asks for keys.|仲要嚴 7 日：高過第 1 級就要鎖匙。' };
 
 // the line under every row of Level 1 and above, and when it was changed before
-export const ROWW = { 1: 'A small blip here is enough to start something.|呢度窒一窒，已經夠佢嘈。', 2: 'One drop here is enough. He will bring it up.|呢度斷一次就夠，佢會記住。', 3: 'Everything stops here, and it stays on the record.|呢度會樣樣停，仲會一直記住。', 4: 'This stays changed, and so does the record.|呢度改咗就改咗，記錄都一樣。' };
+export const ROWW = { 1: 'Even 0.1 seconds here is enough to start something.|呢度窒 0.1 秒，已經夠佢嘈。', 2: 'One drop here is enough. He will bring it up.|呢度斷一次就夠，佢會記住。', 3: 'Everything stops here, and it stays on the record.|呢度會樣樣停，仲會一直記住。', 4: 'This stays changed, and so does the record.|呢度改咗就改咗，記錄都一樣。' };
 const BEFORE = { 'Channel': '2026-11-12', 'Width': '2026-10-08', 'Network name': '2026-08-17', 'Password': '2026-11-30', 'Security': '2026-11-30' };
 export const rowWarn = (C, label, r) => r >= 1 ? `<div class="rw9 r${r}">${ic('alert', 15, 2.1)}<span>${C.L(ROWW[r])}</span>${BEFORE[label.split('|')[0]] ? `<em>${C.L(`You changed this before: ${BEFORE[label.split('|')[0]]}|之前改過：${BEFORE[label.split('|')[0]]}`)}</em>` : ''}</div>` : '';

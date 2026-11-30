@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 117 boards (115 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 119 boards (117 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -20,12 +20,15 @@ One incident is enough to start something at home, and it stays on record. Two k
 - **Not right now** (new, page `record`): the refusal names the entry on the record.
 - **Phone: permanent brother record** and **Phone: the Level 1 sheet** (new, page `phone`).
 - **Level 2, 3 and 4 scenes** (Prepare for brother mad, Level 4, both phone boards): the block He will bring up with three, four and five dated items, the same setting first, and a third button, Wait until nobody is on the Wi-Fi. On a phone the middle scrolls and the three buttons stay; a phone shows the first three of the four items at Level 3. Back out is first and holds the focus. Level 4 has a new state, waiting.
+- **World War 3 warning** (new, page `danger`) and **Phone: World War 3 warning** (new, page `phone`): the scene after Levels 2, 3 and 4, and after Level 1 in a war. A turning radiation sign, hazard rings, a meter to scale (0.1 s beside the estimate of the change), and Launch anyway after three seconds, which goes on to the keys. One soft fade and no strobe; motion off, calm, standard and reduced motion show it still. The seconds (2, 20, 180 and 1,440) are estimates by level and say so.
+- **0.1 seconds** is in the strip, the Level 1 sheet, the Level 1 row line and the waiting bar.
+- **Order**: what really happened comes before the made-up words in every scene.
 - **Shared parts**: the strip is in the top bar component and under the app bar of every signed-in phone board except the set-up one; the waiting bar says what the record means; the line under a row of Level 1 and above is in the shared settings row, which Wi-Fi uses. Every board has a new Tweak, `record` (peace, settling, war). The navigation has one more row.
 - **The five levels, Made-up words, Feature inventory**: follow. All frame heights were measured again; the strip adds 38 px.
 
 Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, for everybody; anything above asks for keys; only the owner overrides; waiting until nobody is on the Wi-Fi is always allowed. Marking the only open incident as a mistake ends the war. The three states use three sets of demo data, with the same past.
 
-Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`.
+Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
 
 ## What changed in the pass before: split view
 
@@ -127,7 +130,7 @@ Every board, including the two shell components, declares the same Tweaks with t
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 85 of the 115 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Made-up words, Split view, the four record boards, Motion language, Live without redrawing and the nine newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
+`stage` is on 85 of the 117 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Made-up words, Split view, the four record boards, the World War 3 warning, Motion language, Live without redrawing and the ten newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 

@@ -112,7 +112,7 @@
     },
     {
       "id": "danger",
-      "name": "Two keys, four keys, the brother warnings and their five levels, the reboot launch and its live timeline"
+      "name": "Two keys, four keys, the brother warnings and their five levels, the World War 3 warning, the reboot launch and its live timeline"
     },
     {
       "id": "record",
@@ -903,8 +903,18 @@
       "is_interactive": true,
       "expand": "fill"
     },
-    "LevelScale.dc.html": {
+    "Nuclear.dc.html": {
       "x": 2080,
+      "y": 4590,
+      "w": 1440,
+      "h": 1080,
+      "title": "World War 3 warning",
+      "page": "danger",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "LevelScale.dc.html": {
+      "x": 4160,
       "y": 4590,
       "w": 1440,
       "h": 1580,
@@ -914,8 +924,8 @@
       "expand": "fill"
     },
     "MadeUpWords.dc.html": {
-      "x": 4160,
-      "y": 4590,
+      "x": 0,
+      "y": 6370,
       "w": 1440,
       "h": 1810,
       "title": "Made-up words",
@@ -924,8 +934,8 @@
       "expand": "fill"
     },
     "MissileLaunch.dc.html": {
-      "x": 0,
-      "y": 6600,
+      "x": 2080,
+      "y": 6370,
       "w": 1440,
       "h": 1510,
       "title": "Reboot missile launch sequence",
@@ -934,8 +944,8 @@
       "expand": "fill"
     },
     "RebootTimeline.dc.html": {
-      "x": 2080,
-      "y": 6600,
+      "x": 4160,
+      "y": 6370,
       "w": 1440,
       "h": 1730,
       "title": "Live reboot timeline",
@@ -1250,8 +1260,17 @@
       "page": "phone",
       "is_interactive": true
     },
-    "PhoneRecord.dc.html": {
+    "PhoneNuclear.dc.html": {
       "x": 0,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: World War 3 warning",
+      "page": "phone",
+      "is_interactive": true
+    },
+    "PhoneRecord.dc.html": {
+      "x": 1030,
       "y": 3900,
       "w": 390,
       "h": 844,
@@ -1260,7 +1279,7 @@
       "is_interactive": true
     },
     "PhoneRecordLevel1.dc.html": {
-      "x": 1030,
+      "x": 2060,
       "y": 3900,
       "w": 390,
       "h": 844,
@@ -1269,7 +1288,7 @@
       "is_interactive": true
     },
     "PhoneHistory.dc.html": {
-      "x": 2060,
+      "x": 3090,
       "y": 3900,
       "w": 390,
       "h": 844,
@@ -1278,8 +1297,8 @@
       "is_interactive": true
     },
     "PhoneWan.dc.html": {
-      "x": 3090,
-      "y": 3900,
+      "x": 0,
+      "y": 5200,
       "w": 390,
       "h": 844,
       "title": "Phone: outside address history",
@@ -1287,7 +1306,7 @@
       "is_interactive": true
     },
     "PhoneLogs.dc.html": {
-      "x": 0,
+      "x": 1030,
       "y": 5200,
       "w": 390,
       "h": 844,
@@ -1389,6 +1408,7 @@
     "FourKey.dc.html",
     "BrotherMad.dc.html",
     "Level4.dc.html",
+    "Nuclear.dc.html",
     "LevelScale.dc.html",
     "MadeUpWords.dc.html",
     "MissileLaunch.dc.html",
@@ -1425,6 +1445,7 @@
     "PhoneSuper.dc.html",
     "PhoneMad.dc.html",
     "PhoneLevel4.dc.html",
+    "PhoneNuclear.dc.html",
     "PhoneRecord.dc.html",
     "PhoneRecordLevel1.dc.html",
     "PhoneHistory.dc.html",
@@ -2251,8 +2272,16 @@
       "fill": "red",
       "text": "The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark; meanwhile three honest questions stand large in the middle, and stay above the rest as a strip. Act two: speech bubbles with things he may make up land on each other, and five of the eight are drawn and the other three counted, every one is stamped Made up; under them is what the change history says. While he is at work the meeting words take their place, and the words can be hidden without hiding the warning. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Above the bubbles stands He will bring up: five dated things out of the record and the change history, the same setting first, every one stamped Really happened; they are facts, the bubbles are not. Then Back out, large and first, Wait until nobody is on the Wi-Fi, and a four-second hold. Seven states: playing, settled, holding, continued, backed out, calm still, waiting. Try: At work and Hide the words at the foot; Back out (the house lights up again), Show it again, Wait until nobody is on the Wi-Fi, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark. Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network. Unbuilt in the app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts, the block of past changes, the wait button and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out."
     },
-    "s_levelscale": {
+    "s_nuclear": {
       "x": 3580,
+      "y": 4590,
+      "w": 440,
+      "page": "danger",
+      "fill": "red",
+      "text": "The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate, and that is so many times too long; 0.1 seconds is enough for World War 3. Back out is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers. Try: wait three seconds and Launch anyway; Back out; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both. Stands for: the World War 3 warning of the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. Escape backs out."
+    },
+    "s_levelscale": {
+      "x": 5660,
       "y": 4590,
       "w": 440,
       "page": "danger",
@@ -2260,24 +2289,24 @@
       "text": "Every level beside the others: its number, icon and colour, what it means for the people at home, what the app asks before it goes on, and the settings and actions at that level. A line under the columns shows how far the household scale goes: it ends at 3, and Level 4 is outside it. The search filters all five lists at once. Try: type in the search, the regex button, Clear; Tweaks > dark, lang yue and both, accent, motion off. Stands for: the levels the app works out for each setting. Unbuilt in the app: One page with all of them, and the search, are design only."
     },
     "s_madeupwords": {
-      "x": 5660,
-      "y": 4590,
+      "x": 1500,
+      "y": 6370,
       "w": 440,
       "page": "danger",
       "fill": "red",
       "text": "Every line the warnings may put in his mouth, read from the app so the wording is the same: the meeting lines, which lead at every level while he is at work, and the lines of Levels 2, 3 and 4, each with its Made up stamp. Nobody said any of them. The search works with plain text or a regular expression. One switch hides the words everywhere; the warning on the right shows that it stays, with its questions, without them. Try: the search and the regex button; All, At work and the levels; He is at work over the warning; the switch that hides the words; Tweaks > dark, lang yue and both, role viewer, motion off. Stands for: the words and the questions of the app warnings. Unbuilt in the app: This page, with its search, is design only; the switch is in the app."
     },
     "s_missilelaunch": {
-      "x": 1500,
-      "y": 6600,
+      "x": 3580,
+      "y": 6370,
       "w": 440,
       "page": "danger",
       "fill": "red",
       "text": "Restarting the router, staged as a launch so that it is impossible to do absent-mindedly: a night-sky launch pad with the rocket on it, a go or hold checklist, a ten-second count with Abort in reach the whole time, lift-off when the command is really sent, and then a hand-over to the live reboot timeline. Below: the sequence, what is actually sent, abort rules and how to switch the show off. Try: Abort (the pad says nothing was sent), Reset, Start the count (flames and smoke start, the count runs), Launch now (lift-off: the rocket climbs, the tower falls away, the scene shakes), Watch the reboot live; Tweaks > motion calm (a still pad with a plain 10), role operator (owner only), stage success and failure, lang. Stands for: the reboot command behind the two-key confirmation. Unbuilt in the app: The launch pad, the checklist, the count with abort and the hand-over to the timeline are design only."
     },
     "s_reboottimeline": {
-      "x": 3580,
-      "y": 6600,
+      "x": 5660,
+      "y": 6370,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2290,7 +2319,7 @@
       "w": 1900,
       "maxW": 6100,
       "page": "danger",
-      "text": "Two keys, four keys, the brother warnings and their five levels, the reboot launch and its live timeline"
+      "text": "Two keys, four keys, the brother warnings and their five levels, the World War 3 warning, the reboot launch and its live timeline"
     },
     "s_brotherrecord": {
       "x": 1500,
@@ -2647,8 +2676,16 @@
       "fill": "pink",
       "text": "Level 4 at phone width: the house in one row, the three questions, the dated past changes stamped Really happened, the stamped bubbles, then the ledger, in a part that scrolls. Below it, never covered: the four-second hold, Wait until nobody is on the Wi-Fi, and Back out, the large one under the thumb, which holds the focus. Try: scroll the middle; At work and Hide words (canvas only); Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer. Stands for: the Level 4 warning at phone width. Unbuilt in the app: Design only here. The phone also vibrates once for the stamp, unless vibration is off."
     },
-    "s_phonerecord": {
+    "s_phonenuclear": {
       "x": 450,
+      "y": 3900,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The World War 3 warning at phone width: the sign, the line, the meter, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown. Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer. Stands for: the World War 3 warning at phone width. Unbuilt in the app: Design only. The phone vibrates once when it opens, unless vibration is off."
+    },
+    "s_phonerecord": {
+      "x": 1480,
       "y": 3900,
       "w": 440,
       "page": "phone",
@@ -2656,7 +2693,7 @@
       "text": "The record at phone width. The strip is the first thing under the app bar, then the hero with its one number, then three tabs so that nothing of the desktop screen is missing: Record (search with its regex button, the timeline and its actions, which scroll), Rules (what is allowed now, the chain check, the exports) and Settings. Add an incident opens a sheet from the bottom. All seven states. Try: the three tabs; Add an incident; Make peace; the actions of an entry; search; Tweaks > record, dark, lang both, motion off. Stands for: the record screen at phone width. Unbuilt in the app: Design only. The state switch is canvas only and is in Settings."
     },
     "s_phonerecordlevel1": {
-      "x": 1480,
+      "x": 2510,
       "y": 3900,
       "w": 440,
       "page": "phone",
@@ -2664,7 +2701,7 @@
       "text": "The Level 1 sheet at phone width, over Wi-Fi: the row it came from with its warning line, the two things he will bring up, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus. Try: the three buttons, Show it again, Tweaks > record, dark, lang both, motion off. Stands for: the Level 1 sheet at phone width. Unbuilt in the app: Design only."
     },
     "s_phonehistory": {
-      "x": 2510,
+      "x": 3540,
       "y": 3900,
       "w": 440,
       "page": "phone",
@@ -2672,15 +2709,15 @@
       "text": "The full history at phone width: the day strip across the whole width, then one compact row per change. Compare and One setting use the same strip and lane. Try: Timeline, One setting and Compare; any tall mark; Tweaks > dark, lang both. Stands for: change history at phone width. Unbuilt in the app: Design only. Devices, logs and the recorder have their own phone rows in the menu."
     },
     "s_phonewan": {
-      "x": 3540,
-      "y": 3900,
+      "x": 450,
+      "y": 5200,
       "w": 440,
       "page": "phone",
       "fill": "pink",
       "text": "The outside address at phone width: the address now, the provider notice, the 30 day bars and one row per address. Try: Copy, any row, Tweaks > dark, lang both. Stands for: the internet screen at phone width. Unbuilt in the app: Design only."
     },
     "s_phonelogs": {
-      "x": 450,
+      "x": 1480,
       "y": 5200,
       "w": 440,
       "page": "phone",

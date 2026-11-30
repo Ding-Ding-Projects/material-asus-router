@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 117 boards (115 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 119 boards (117 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -20,12 +20,15 @@ One incident is enough to start something at home, and it stays on record. Two k
 - **Not right now** (new, page `record`): the refusal names the entry on the record.
 - **Phone: permanent brother record** and **Phone: the Level 1 sheet** (new, page `phone`).
 - **Level 2, 3 and 4 scenes** (Prepare for brother mad, Level 4, both phone boards): the block He will bring up with three, four and five dated items, the same setting first, and a third button, Wait until nobody is on the Wi-Fi. On a phone the middle scrolls and the three buttons stay; a phone shows the first three of the four items at Level 3. Back out is first and holds the focus. Level 4 has a new state, waiting.
+- **World War 3 warning** (new, page `danger`) and **Phone: World War 3 warning** (new, page `phone`): the scene after Levels 2, 3 and 4, and after Level 1 in a war. A turning radiation sign, hazard rings, a meter to scale (0.1 s beside the estimate of the change), and Launch anyway after three seconds, which goes on to the keys. One soft fade and no strobe; motion off, calm, standard and reduced motion show it still. The seconds (2, 20, 180 and 1,440) are estimates by level and say so.
+- **0.1 seconds** is in the strip, the Level 1 sheet, the Level 1 row line and the waiting bar.
+- **Order**: what really happened comes before the made-up words in every scene.
 - **Shared parts**: the strip is in the top bar component and under the app bar of every signed-in phone board except the set-up one; the waiting bar says what the record means; the line under a row of Level 1 and above is in the shared settings row, which Wi-Fi uses. Every board has a new Tweak, `record` (peace, settling, war). The navigation has one more row.
 - **The five levels, Made-up words, Feature inventory**: follow. All frame heights were measured again; the strip adds 38 px.
 
 Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, for everybody; anything above asks for keys; only the owner overrides; waiting until nobody is on the Wi-Fi is always allowed. Marking the only open incident as a mistake ends the war. The three states use three sets of demo data, with the same past.
 
-Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`.
+Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
 
 ## What changed in the pass before: split view
 
@@ -127,7 +130,7 @@ Every board, including the two shell components, declares the same Tweaks with t
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 85 of the 115 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Made-up words, Split view, the four record boards, Motion language, Live without redrawing and the nine newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
+`stage` is on 85 of the 117 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Made-up words, Split view, the four record boards, the World War 3 warning, Motion language, Live without redrawing and the ten newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 
@@ -946,7 +949,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the app change history with undo for single entries.
 - Still unbuilt in the real app: Compare between two points, per-setting history, restore to a point, statistics and the simulation panel are design only.
 
-### Two keys, four keys, the brother warnings and their five levels, the reboot launch and its live timeline (page id `danger`)
+### Two keys, four keys, the brother warnings and their five levels, the World War 3 warning, the reboot launch and its live timeline (page id `danger`)
 
 **Two-key confirmation** (`SuperConfirm.dc.html`, 1440 wide, fills, interactive)
 
@@ -987,6 +990,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: The rooms light again one by one after Back out.
 - Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network.
 - Still unbuilt in the real app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts, the block of past changes, the wait button and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out.
+
+**World War 3 warning** (`Nuclear.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate, and that is so many times too long; 0.1 seconds is enough for World War 3. Back out is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers.
+- Try: wait three seconds and Launch anyway; Back out; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: One soft fade of 1.2 s when it opens, never a strobe: nothing flashes more than once. The sign turns once in 14 s; three hazard rings spread from it, 1.1 s apart, 5 s each; the long bar of the meter fills in 1.6 s; the countdown ring empties in 3 s.
+- Normal motion: The answer rises.
+- Stands for: the World War 3 warning of the app.
+- Still unbuilt in the real app: Drawn while the app work was going on; not evidence about it. Escape backs out.
 
 **The five levels** (`LevelScale.dc.html`, 1440 wide, fills, interactive)
 
@@ -1371,6 +1384,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: The rooms light again after Back out.
 - Stands for: the Level 4 warning at phone width.
 - Still unbuilt in the real app: Design only here. The phone also vibrates once for the stamp, unless vibration is off.
+
+**Phone: World War 3 warning** (`PhoneNuclear.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The World War 3 warning at phone width: the sign, the line, the meter, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown.
+- Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: One soft fade, the sign turns, the rings spread.
+- Normal motion: None.
+- Stands for: the World War 3 warning at phone width.
+- Still unbuilt in the real app: Design only. The phone vibrates once when it opens, unless vibration is off.
 
 **Phone: permanent brother record** (`PhoneRecord.dc.html`, 390 by 844, fixed root, interactive)
 
