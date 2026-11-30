@@ -1817,6 +1817,118 @@
       "name": "App",
       "item": [
         {
+          "name": "GET /api/policy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/policy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "policy"
+              ]
+            },
+            "description": "Source: server/app.mjs"
+          }
+        },
+        {
+          "name": "POST /api/policy/mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/policy/mode",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "policy",
+                "mode"
+              ]
+            },
+            "description": "Source: server/app.mjs"
+          }
+        },
+        {
+          "name": "GET /api/policy/challenge",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/policy/challenge",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "policy",
+                "challenge"
+              ]
+            },
+            "description": "Source: server/app.mjs"
+          }
+        },
+        {
+          "name": "POST /api/policy/unlock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/policy/unlock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "policy",
+                "unlock"
+              ]
+            },
+            "description": "Source: server/app.mjs"
+          }
+        },
+        {
+          "name": "POST /api/policy/lock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/policy/lock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "policy",
+                "lock"
+              ]
+            },
+            "description": "Source: server/app.mjs"
+          }
+        },
+        {
           "name": "GET /api/catalog",
           "request": {
             "method": "GET",
@@ -2547,6 +2659,72 @@
       ]
     },
     {
+      "name": "Features / brother-watch",
+      "item": [
+        {
+          "name": "GET /api/x/brother-watch/audit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/brother-watch/audit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "brother-watch",
+                "audit"
+              ]
+            },
+            "description": "Source: server/features/brother-watch/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/brother-watch/audit/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/brother-watch/audit/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "brother-watch",
+                "audit",
+                "{{id}}"
+              ]
+            },
+            "description": "Source: server/features/brother-watch/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/brother-watch/export",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/brother-watch/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "brother-watch",
+                "export"
+              ]
+            },
+            "description": "Source: server/features/brother-watch/index.mjs"
+          }
+        }
+      ]
+    },
+    {
       "name": "Features / bulk-actions",
       "item": [
         {
@@ -2796,6 +2974,57 @@
               ]
             },
             "description": "Source: server/features/channel-analyser/index.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Features / data-folders",
+      "item": [
+        {
+          "name": "GET /api/x/data-folders/status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/data-folders/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "data-folders",
+                "status"
+              ]
+            },
+            "description": "Source: server/features/data-folders/index.mjs"
+          }
+        },
+        {
+          "name": "POST /api/x/data-folders/commit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/data-folders/commit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "data-folders",
+                "commit"
+              ]
+            },
+            "description": "Source: server/features/data-folders/index.mjs"
           }
         }
       ]
@@ -4052,6 +4281,269 @@
               ]
             },
             "description": "Source: server/features/front-provenance/index.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Features / full-history",
+      "item": [
+        {
+          "name": "GET /api/x/full-history/status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "status"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/full-history/commits",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/commits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "commits"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/full-history/events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "events"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/full-history/logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/logs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "logs"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/full-history/addresses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/addresses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "addresses"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/full-history/readings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/readings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "readings"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/full-history/keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/keys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "keys"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/full-history/setting",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/setting",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "setting"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/full-history/compare",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/compare",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "compare"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "POST /api/x/full-history/now",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/now",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "now"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "POST /api/x/full-history/pack",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/pack",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "pack"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
+          }
+        },
+        {
+          "name": "POST /api/x/full-history/client-error",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/full-history/client-error",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "full-history",
+                "client-error"
+              ]
+            },
+            "description": "Source: server/features/full-history/index.mjs"
           }
         }
       ]

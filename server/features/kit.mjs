@@ -14,6 +14,9 @@ export const DAY = 86400;
 export { appPrefs, checkPref, samplePref } from "./app-prefs.mjs";
 
 // The recorded settings revisions, shared by Version history and the audit page.
+// A bounded search pattern.
+export { compileRegex } from "../changes/history-repo.mjs";
+
 // The data folder as a local repository.
 export { repoOf } from "../data-repo.mjs";
 

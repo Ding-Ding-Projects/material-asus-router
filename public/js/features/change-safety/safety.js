@@ -144,7 +144,45 @@ function impactBanner(level, reboot) {
   return box;
 }
 
-// ---- the Level 3 warning --------------------------------------------------------------------
+// ---- the brother mad warnings ---------------------------------------------------------------
+
+// Who is home, as far as the household knows, for the warning to name.
+const homeNow = () => {
+  const c = chipText(safety.allowance, safety.presence);
+  return safety.allowance?.configured === false ? "" : t(c.en, c.yue);
+};
+// The network line as the warning shows it: from the internet to the house, cut in the middle.
+const cutLine = () => h("div", { class: "mad-line", "aria-hidden": "true" }, icon("public"), h("i"), icon("router"), h("i", { class: "cut" }), icon("home"));
+
+// Level 1 never interrupts, Level 2 is a card that shakes, Level 3 fills the screen.
+let warned = { at: 0, level: 0 };
+export async function warnBrother(level) {
+  // The same decision is not asked twice: a yes holds for the confirmations that follow it.
+  if (level <= warned.level && Date.now() - warned.at < 60000) return true;
+  const yes = level >= 3 ? await warnLevel3() : level === 2 ? await warnLevel2() : true;
+  if (yes && level >= 2) warned = { at: Date.now(), level };
+  return yes;
+}
+
+export async function warnLevel2() {
+  const dlg = openDialog((closeIt) => {
+    const still = reducedMotion();
+    const go = h("button", { class: "btn d", disabled: !still, onClick: () => closeIt(true) }, icon("arrow_forward", "sm"), t("They will notice, continue", "佢哋會留意到，繼續"));
+    if (!still) setTimeout(() => { go.disabled = false; }, 800);
+    const home = homeNow();
+    return [
+      h("div", { class: `warn2 ${still ? "still" : ""}`, role: "alertdialog", "aria-labelledby": "warn2-title" },
+        h("div", { class: "warn2-face", "aria-hidden": "true" }, h("i"), h("i"), icon("sentiment_extremely_dissatisfied")),
+        h("h2", { id: "warn2-title", class: "warn2-title" }, t("Your brother will notice this", "你兄弟會留意到")),
+        h("p", {}, t("Wi-Fi may drop for a moment. Calls, games and streams can stop until devices come back.", "Wi-Fi 可能會斷一陣。通話、遊戲同影片可能要等裝置連返先得。")),
+        home ? h("p", { class: "warn2-home" }, icon("family_restroom", "sm"), home) : null,
+        cutLine(),
+        h("div", { class: "actions" }, h("button", { class: "btn f", onClick: () => closeIt(false) }, icon("close", "sm"), t("Not now", "而家唔好")), go)),
+    ];
+  }, { label: t("Your brother will notice this", "你兄弟會留意到") });
+  dlg.sheet.classList.add("warn2-sheet");
+  return (await dlg.closed) === true;
+}
 
 export async function warnLevel3() {
   const dlg = openDialog((closeIt) => {
@@ -154,10 +192,13 @@ export async function warnLevel3() {
     return [
       h("div", { class: `warn3 ${still ? "still" : ""}`, role: "alertdialog", "aria-labelledby": "warn3-title" },
         h("div", { class: "warn3-stripes", "aria-hidden": "true" }),
+        h("div", { class: "warn3-rings", "aria-hidden": "true" }, h("i"), h("i"), h("i")),
         h("div", { class: "warn3-core" },
           h("div", { class: "warn3-icon", "aria-hidden": "true" }, icon("emergency_home", "lg"), icon("crisis_alert", "lg"), icon("emergency_home", "lg")),
           h("h1", { id: "warn3-title", class: "disp warn3-title" }, t("Prepare for brother mad", "預備你兄弟發火")),
           h("p", { class: "warn3-sub" }, t("This change can take the internet or the router down. Devices may need to be reconnected by hand.", "呢個改動可能令上網或路由器停頓，裝置可能要人手重新連線。")),
+          homeNow() ? h("p", { class: "warn3-sub" }, homeNow()) : null,
+          cutLine(),
           h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => closeIt(false) }, icon("close", "sm"), t("Cancel, take me back", "取消，返轉頭")), go))),
     ];
   }, { label: t("Prepare for brother mad", "預備你兄弟發火") });
@@ -171,7 +212,7 @@ export async function warnLevel3() {
 // Resolves with the proof to send, or null when the person cancels.
 export async function confirmDialog(detail, context = {}) {
   const level = detail.impact ?? context.level ?? 1;
-  if (level >= 3 && !context.skipWarning && !(await warnLevel3())) return null;
+  if (level >= 2 && !context.skipWarning && !(await warnBrother(level))) return null;
   const people = detail.steps?.acknowledge?.people ?? [];
   const input = { acked: [], typed: "", holdMs: 0, chord: false, tapNext: 1, noPeopleAck: people.length === 0 ? false : true };
   const minMs = detail.steps?.hold?.minMs ?? 1500;

@@ -140,6 +140,7 @@ async function enterApp() {
 // ---- shell ------------------------------------------------------------------
 
 let content;
+let arriving = null;
 let cleanup = null;
 let token = 0;
 let tabs = [];
@@ -218,7 +219,10 @@ function buildShell() {
   drawTabs();
   drawBell();
   renderDock(dockEl);
-  const offs = [bus.on("dock", () => renderDock(dockEl)), bus.on("safety", () => renderDock(dockEl)), bus.on("notices", drawBell), bus.on("lang", () => queueMicrotask(() => { shell.dispose(); buildShell(); navigate(app.route, { replace: true }); })), bus.on("changed", () => api.get("/api/catalog").then((c) => { app.catalog = c; if (app.route !== "overview") navigate(app.route, { replace: true, keepScroll: true, quiet: true }); }).catch(() => {}))];
+  const sweep = h("div", { class: "sweep", "aria-hidden": "true" });
+  document.body.append(sweep);
+  const playSweep = () => { sweep.classList.remove("go"); void sweep.offsetWidth; sweep.classList.add("go"); };
+  const offs = [bus.on("changed", playSweep), () => sweep.remove(), bus.on("dock", () => renderDock(dockEl)), bus.on("safety", () => renderDock(dockEl)), bus.on("notices", drawBell), bus.on("lang", () => queueMicrotask(() => { shell.dispose(); buildShell(); navigate(app.route, { replace: true }); })), bus.on("changed", () => api.get("/api/catalog").then((c) => { app.catalog = c; if (app.route !== "overview") navigate(app.route, { replace: true, keepScroll: true, quiet: true }); }).catch(() => {}))];
   const stopTables = labelTables(content);
   const stopOverlays = mountOverlays();
   const stopSafety = mountBar(safetyHost, { onOpenHistory: (id) => navigate(id) });
@@ -309,6 +313,12 @@ export async function navigate(id, { replace = false, keepScroll = false, quiet 
     const scroll = again ? window.scrollY : start;
     const opened = again ? [...content.querySelectorAll("details")].map((d) => d.open) : [];
     clear(content).append(holder);
+    // Entrances play once, when a page arrives; nothing that refreshes later replays them.
+    if (!again) {
+      clearTimeout(arriving);
+      content.classList.add("arriving");
+      arriving = setTimeout(() => content?.classList.remove("arriving"), 1600);
+    }
     if (again) {
       const sections = [...holder.querySelectorAll("details")];
       if (sections.length === opened.length) sections.forEach((d, i) => (d.open = opened[i]));

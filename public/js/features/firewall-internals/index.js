@@ -178,8 +178,8 @@ async function screen(ctx) {
       stamp.textContent = ` ${new Date(data.at).toLocaleTimeString([], { hour12: false })}`;
     } catch (error) {
       if (token === state.token) {
-        ctx.clear(body);
-        body.append(h("div", { class: "card bad" }, error.message));
+        // The same refusal again changes nothing on the page.
+        if (body.querySelector(":scope > .card.bad")?.dataset.text !== error.message) ctx.clear(body).append(h("div", { class: "card bad", "data-text": error.message }, error.message));
       }
     } finally {
       if (token === state.token) state.busy = false;

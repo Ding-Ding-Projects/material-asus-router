@@ -1,0 +1,56 @@
+.fh-tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+.fh-tabs button{gap:7px;white-space:nowrap;flex:none}
+.fh-body{display:grid;gap:16px}
+.fh-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fh-tools .rx-wrap{flex:1 1 220px}
+.fh-day{width:auto;flex:0 0 auto;min-width:150px}
+.fh-point{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fh-point .field{width:auto;min-width:120px}
+.fh-list{display:grid}
+.fh-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.fh-row .t1{display:flex;gap:8px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+.fh-row time{flex:none;font-variant-numeric:tabular-nums}
+.fh-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--surf-high);color:var(--sub)}
+.fh-ic.good{background:var(--good-c);color:var(--good)}
+.fh-ic.warn{background:var(--warn-c);color:oklch(calc(.45 + var(--dark) * .38) .12 65)}
+.fh-ic.bad{background:var(--bad-c);color:var(--bad)}
+.fh-diff{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font:13px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.fh-diff .was{color:var(--sub);text-decoration:line-through}
+.fh-diff .now{font-weight:650}
+.fh-msg{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.fh-now{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 0}
+.fh-now .big{overflow-wrap:anywhere;font-size:26px}
+.fh-lane{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--primary)}
+.fh-lane li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0;position:relative}
+.fh-lane li::before{content:"";position:absolute;left:-26px;width:13px;height:13px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--surf)}
+.fh-day-strip{position:relative;height:120px;margin:4px 0 22px;border-bottom:2px solid var(--line)}
+.fh-mark{position:absolute;bottom:0;left:var(--x);width:5px;height:var(--h);min-height:12px;padding:0;border:0;border-radius:3px 3px 0 0;background:color-mix(in oklab,var(--primary) 38%,var(--surf-high));transform-origin:bottom;animation:fhgrow .5s cubic-bezier(.2,.9,.3,1) both}
+.fh-mark::after{content:"";position:absolute;inset:-60px -4px 0}
+.fh-mark.hot{background:var(--primary)}
+.fh-mark.ev{box-shadow:0 -5px 0 -1px var(--tertiary)}
+.fh-mark.off{background:var(--bad)}
+.fh-mark:hover,.fh-mark:focus-visible{background:var(--text);outline-offset:1px}
+@keyframes fhgrow{from{transform:scaleY(0)}}
+.fh-hours{position:absolute;left:0;right:0;bottom:-22px;display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.fh-wanbar{position:relative;height:34px;margin-top:6px;border-radius:10px;background:var(--surf-high);overflow:hidden}
+.fh-wanbar i{min-width:6px;position:absolute;top:0;bottom:0;left:min(var(--l),calc(100% - 6px));width:var(--w);animation:fhwide .7s cubic-bezier(.2,.9,.3,1) both;transform-origin:left}
+.fh-wanbar .a{background:var(--primary)}
+.fh-wanbar .b{background:color-mix(in oklab,var(--primary) 60%,var(--text))}
+.fh-wanbar .off{background:var(--bad)}
+@keyframes fhwide{from{transform:scaleX(0)}}
+.fh-wan-now{display:grid;gap:12px}
+.fh-rec{flex-direction:row;flex-wrap:wrap;gap:28px;align-items:center}
+.fh-ringbox{display:grid;justify-items:center;gap:8px}
+.fh-ring{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--primary) calc(var(--p,0) * 360deg),var(--surf-high) 0)}
+.fh-ring span{width:122px;height:122px;border-radius:50%;display:grid;place-items:center;background:var(--surf);font-size:30px;font-weight:600;font-stretch:78%;font-variant-numeric:tabular-nums}
+@media (max-width:720px){
+  .fh-row{flex-wrap:wrap}
+  .fh-row .grow{flex:1 1 220px}
+  .fh-row time{flex:1 1 auto;font-size:12.5px}
+  .fh-mark{width:3px}
+  .fh-rec{flex-direction:column;align-items:stretch}
+  .fh-ring{width:120px;height:120px}
+  .fh-ring span{width:98px;height:98px;font-size:25px}
+  .fh-rec .fact-v{white-space:normal;text-align:right;overflow-wrap:anywhere;font-size:15px}
+  .fh-day{flex:1 1 140px}
+}

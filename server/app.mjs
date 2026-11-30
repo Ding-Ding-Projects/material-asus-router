@@ -2,6 +2,7 @@
 // createApp() builds everything around one data folder so tests can run a
 // complete app against a pretend router.
 import { repoOf } from "./data-repo.mjs";
+import { EVERY_MS, Recorder } from "./recorder.mjs";
 import { createServer } from "node:http";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
@@ -95,6 +96,15 @@ export async function createApp(options = {}) {
   }
   if (options.preconfigure) await saveRouter(app, options.preconfigure);
 
+  // Records every setting, the line and the logs into a local repository every five minutes.
+  if (options.record) {
+    app.recorder = new Recorder({
+      session, vault, dir: path.join(dataDir, "history", "recorder"), everyMs: options.record.everyMs ?? EVERY_MS,
+      overview: (ctx) => readDomain("overview", ctx), readDevices,
+      changedByApp: () => store.read().history.slice(0, 40).flatMap((h) => (h.items ?? []).map((i) => ({ key: i.key, at: h.finishedAt ?? h.at ?? h.startedAt ?? "", user: h.user ?? "" }))),
+    });
+    app.recorder.start();
+  }
   const dataRepo = repoOf(app);
   app.limitConditions = createLimitConditions(app);
   const routes = [];
@@ -106,12 +116,18 @@ export async function createApp(options = {}) {
   defineRoutes(app, route);
 
   async function handle(req, res) {
+    if (app.recorder) {
+      const began = performance.now();
+      const where = String(req.url).split("?")[0].slice(0, 200);
+      if (where.startsWith("/api/")) res.on("finish", () => app.recorder.http({ method: req.method, path: where, status: res.statusCode, ms: performance.now() - began }));
+    }
     try {
       const url = new URL(req.url, "http://localhost");
       headers(res);
       if (url.pathname === "/health" || url.pathname.startsWith("/api/")) return await api(app, routes, req, res, url);
       return await serveStatic(req, res, url.pathname);
     } catch (error) {
+      if (!error.status) app.recorder?.log("error", "server", `${error.message}`, { stack: String(error.stack ?? "").split("\n").slice(1, 5).map((l) => l.trim()).join(" | ").slice(0, 500) });
       sendError(res, error, options.log);
     }
   }
@@ -131,6 +147,7 @@ export async function createApp(options = {}) {
       ),
     async close() {
       app.limitConditions.close();
+      await app.recorder?.close();
       await dataRepo.close();
       app.safety.close();
       engine.close();

@@ -54,6 +54,7 @@ export const INVENTORY = [
   f("honest-monetization", "built", "Free and fair", "免費同公道", "honest-monetization"),
   f("first-account-owner", "built", "The first account is the owner", "第一個帳戶係擁有者", "system"),
   f("local-history", "built", "Version history", "版本記錄", "local-history"),
+  f("full-history", "built", "Full history, five-minute recorder and logs", "完整歷史、五分鐘記錄器同記錄檔", "full-history"),
   f("exports", "built", "Exports", "匯出", "exports"),
   f("bulk-actions", "built", "Bulk actions", "批量操作", "bulk-actions"),
   f("changelog", "built", "Changelog", "更新記錄", "changelog"),

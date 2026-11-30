@@ -74,19 +74,19 @@ export function createLimitConditions(app) {
 }
 
 export function mountConditions(api) {
-  const endpoint = "/limit-conditions";
+
   function scope(app, who) {
     if (who.role !== "owner") throw bad("Only the owner can manage automatic limits.", 403);
     const key = identity(app.store.read().router);
     if (!key) throw bad("Connect a trusted router first.", 409);
     return key;
   }
-  api.get(endpoint, async ({ app, who }) => {
+  api.get("/limit-conditions", async ({ app, who }) => {
     const key = scope(app, who);
     const rows = parseRows((await app.session.nvram({ fresh: true })).get(KEY));
     return { devices: rows.map(r => r[1]?.toUpperCase()).filter(Boolean), rules: rulesFor(app.store.read(), key), zone: Intl.DateTimeFormat().resolvedOptions().timeZone, status: app.limitConditions.status(key) };
   });
-  api.post(endpoint, async ({ app, who, body }) => {
+  api.post("/limit-conditions", async ({ app, who, body }) => {
     const key = scope(app, who);
     const device = String(body.device ?? "").toUpperCase();
     if (!isMac(device) && !isIpv4(device)) throw bad("Choose a device.");

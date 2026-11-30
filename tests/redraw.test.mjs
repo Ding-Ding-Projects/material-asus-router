@@ -131,7 +131,8 @@ test("redraw: clock fields do not count as a change", () => {
 
 // The screens that redraw on a timer and have to do it in place. A new one is added here when it is written.
 const TIMED = {
-  "screens/overview.js": /patch\(ui\.radios/,
+  "features/full-history/index.js": /if \(print === shownPrint\) return;/,
+  "screens/overview.js": /patch\(ui\.wifi\.meta/,
   "screens/tools.js": /patch\(list/,
   "features/app-update/index.js": /ctx\.patch\(body/,
   "features/device-traffic/index.js": /ctx\.patch\(body/,

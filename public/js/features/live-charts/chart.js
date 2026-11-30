@@ -83,7 +83,11 @@ export function createLiveChart(ctx, opts) {
     const baseY = height - PAD.b;
     line.setAttribute("d", runs.map((r) => smoothPath(r.map((p) => [p.x, p.y]))).join(" "));
     area.setAttribute("d", runs.filter((r) => r.length > 1).map((r) => `${smoothPath(r.map((p) => [p.x, p.y]))}L${r[r.length - 1].x.toFixed(1)},${baseY}L${r[0].x.toFixed(1)},${baseY}Z`).join(" "));
-    grid.replaceChildren(...[0, 1, 2, 3].map((i) => svg("line", { x1: PAD.l, x2: W - PAD.r, y1: PAD.t + ((baseY - PAD.t) * i) / 3, y2: PAD.t + ((baseY - PAD.t) * i) / 3 })));
+    for (let i = 0; i < 4; i++) {
+      const y = PAD.t + ((baseY - PAD.t) * i) / 3;
+      const row = grid.childNodes[i] ?? grid.appendChild(svg("line"));
+      for (const [k, v] of [["x1", PAD.l], ["x2", W - PAD.r], ["y1", y], ["y2", y]]) if (row.getAttribute(k) !== String(v)) row.setAttribute(k, v);
+    }
     const last = laid[laid.length - 1];
     const live = state === "live" && last;
     dot.setAttribute("cx", last?.x ?? -10); dot.setAttribute("cy", last?.y ?? -10);

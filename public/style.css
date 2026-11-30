@@ -566,3 +566,73 @@ dialog.tko.bad{background:oklch(.24 .07 25)}
 @media (max-width:720px){.schedule{grid-template-columns:32px repeat(var(--cols,24),minmax(0,1fr));gap:1px}.schedule .slot{min-width:0}.schedulepick,.setting .ctl>*{max-width:100%}.tbl.stack td,.tbl.stack td *{overflow-wrap:anywhere;min-width:0}}
 .tbl input[type=checkbox]{min-width:20px!important;flex:none}
 .setting .ctl .muted{white-space:nowrap;flex:none}
+
+/* ---- motion: entrances play once when a page arrives, feedback on every control ---- */
+#content.arriving .page>:not(.rise){animation:mo-rise var(--mo-page-entry-d,420ms) var(--mo-page-entry-ease,cubic-bezier(.2,.9,.3,1)) both}
+#content.arriving .card>:nth-child(-n+8){animation:cardin .42s cubic-bezier(.2,.9,.3,1) both}
+#content.arriving .card>:nth-child(2){animation-delay:40ms}
+#content.arriving .card>:nth-child(3){animation-delay:80ms}
+#content.arriving .card>:nth-child(4){animation-delay:120ms}
+#content.arriving .card>:nth-child(5){animation-delay:160ms}
+#content.arriving .card>:nth-child(6){animation-delay:200ms}
+#content.arriving .card>:nth-child(7){animation-delay:240ms}
+#content.arriving .card>:nth-child(8){animation-delay:280ms}
+@keyframes cardin{from{opacity:0;transform:translateY(10px)}}
+#content.arriving tbody tr:nth-child(-n+12),#content.arriving .fh-row:nth-child(-n+12),#content.arriving .ov-dev{animation:rowin .4s cubic-bezier(.2,.9,.3,1) both}
+#content.arriving :is(tr,.fh-row,.ov-dev):nth-child(2){animation-delay:45ms}
+#content.arriving :is(tr,.fh-row,.ov-dev):nth-child(3){animation-delay:90ms}
+#content.arriving :is(tr,.fh-row,.ov-dev):nth-child(4){animation-delay:135ms}
+#content.arriving :is(tr,.fh-row,.ov-dev):nth-child(5){animation-delay:180ms}
+#content.arriving :is(tr,.fh-row,.ov-dev):nth-child(n+6){animation-delay:225ms}
+@keyframes rowin{from{opacity:0;transform:translateX(-14px)}}
+#content.arriving .meter i{animation:meterin .8s .15s cubic-bezier(.2,.9,.3,1) both;transform-origin:left}
+@keyframes meterin{from{transform:scaleX(0)}}
+#content.arriving .chart{animation:chartin 1s .1s cubic-bezier(.3,.7,.2,1) both}
+@keyframes chartin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#content.arriving .sigmini>span,#content.arriving .sigmini>i{animation:sigpop .45s cubic-bezier(.2,1.5,.4,1) both}
+#content.arriving .sigmini>:nth-child(2){animation-delay:60ms}
+#content.arriving .sigmini>:nth-child(3){animation-delay:110ms}
+#content.arriving .sigmini>:nth-child(4){animation-delay:160ms}
+#content.arriving .sigmini>:nth-child(5){animation-delay:210ms}
+#content.arriving .sigmini>:nth-child(6){animation-delay:260ms}
+#content.arriving .sigmini>:nth-child(7){animation-delay:310ms}
+#content.arriving .sigmini>:nth-child(8){animation-delay:360ms}
+#content.arriving .sigmini>:nth-child(9){animation-delay:410ms}
+@keyframes sigpop{from{opacity:0;transform:scale(.2)}}
+#content.arriving .sig-node{animation:sigarrive .6s cubic-bezier(.2,1.3,.4,1) both}
+#content.arriving .sig>.sig-node:nth-child(3){animation-delay:.2s}
+#content.arriving .sig-pair .sig-node{animation-delay:.4s}
+#content.arriving .sig-node.dev{animation-delay:.6s}
+#content.arriving .sig-link{animation:siglink .7s .15s cubic-bezier(.3,.7,.2,1) both;transform-origin:left}
+@keyframes sigarrive{from{opacity:0;transform:translateY(18px) scale(.8)}}
+@keyframes siglink{from{opacity:0;transform:scaleX(.1)}}
+#content.arriving .policybar>.ms:first-child{animation:locked .6s .35s}
+@keyframes locked{30%{transform:rotate(-14deg)}60%{transform:rotate(10deg)}}
+.policybar.open{animation:unlocked .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes unlocked{from{transform:scale(.97);box-shadow:0 0 0 6px var(--warn)}}
+.empty>.ms.lg{animation:emptyin .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes emptyin{from{opacity:0;transform:translateY(-14px) scale(.6)}}
+.navgroup{animation:navopen .26s cubic-bezier(.2,.9,.3,1)}
+@keyframes navopen{from{opacity:0;transform:translateY(-8px)}}
+.botbar button.on .ms{animation:botpop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes botpop{from{transform:scale(.7)}}
+.moreitem{animation:rowin .3s both}
+.moreitem:nth-child(2){animation-delay:25ms}.moreitem:nth-child(3){animation-delay:50ms}.moreitem:nth-child(4){animation-delay:75ms}.moreitem:nth-child(5){animation-delay:100ms}.moreitem:nth-child(n+6){animation-delay:125ms}
+.btn,.icb,.chip,.seg button,.navi,.navsec,.mar-tab,.sw,.field,.info,.botbar button,.ov-go button,.tag{transition:transform .16s cubic-bezier(.2,1.4,.4,1),background-color .18s,color .18s,border-color .18s,box-shadow .18s,opacity .18s}
+.btn:not(:disabled):active,.icb:active,.chip:active,.seg button:active,.info:active,.botbar button:active .ms{transform:scale(.94)}
+.icb:hover .ms,.info:hover .ms{animation:nudge .35s}
+@keyframes nudge{40%{transform:scale(1.16) rotate(-6deg)}}
+.sw:not(:disabled):active i{transform:scaleX(1.2)}
+.card:hover{box-shadow:var(--e1),0 6px 20px rgba(8,16,24,.06)}
+details[open]>:not(summary){animation:cardin .3s both}
+.help:not([hidden]),.se-panel:not([hidden]){animation:cardin .28s both}
+.toast.bad{animation:mo-toast var(--mo-toast-d,300ms) both,toastno .5s .3s}
+@keyframes toastno{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.dock{animation:dockin .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes dockin{from{opacity:0;transform:translateY(70px)}}
+.setting.edited{animation:editin .4s}
+@keyframes editin{from{background:var(--surf)}}
+.sweep{position:fixed;left:0;right:0;top:0;height:4px;z-index:120;pointer-events:none;background:linear-gradient(90deg,transparent,var(--good) 30%,var(--good) 70%,transparent);transform:translateX(-101%);opacity:0}
+.sweep.go{animation:sweep 1s cubic-bezier(.4,.1,.2,1)}
+@keyframes sweep{0%{opacity:1;transform:translateX(-100%)}100%{opacity:1;transform:translateX(100%)}}
+.load-card,.center .card{animation:mo-pop .5s cubic-bezier(.2,.9,.25,1.1) both}
