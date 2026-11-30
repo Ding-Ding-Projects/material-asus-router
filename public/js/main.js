@@ -16,7 +16,12 @@ import { featureState, loadFeatures, mountOverlays } from "./features/registry.j
 import { openPalette } from "./palette.js";
 import { sections } from "./nav-model.js";
 import { barPopover, botBar, labelTables, sideNav } from "./shell.js";
+import { SCREEN_ID as SPLIT_VIEW, isPane } from "./features/dockview-workspace/workspace-model.js";
 import { installApiGuard, loadSafety, mountBadges, mountBar } from "./features/change-safety/safety.js";
+
+// A pane of the split view is this same app without its bars.
+const PANE = isPane(location.search, window.parent !== window);
+if (PANE) document.documentElement.classList.add("pane");
 
 const root = $("#app");
 const generic = (id) => (el) => settingsScreen(el, id);
@@ -154,6 +159,7 @@ function loadTabs() {
   if (!tabs.length) tabs = ["overview", "devices"];
 }
 const saveTabs = () => {
+  if (PANE) return;
   try {
     localStorage.setItem("mar.tabs", JSON.stringify(tabs));
   } catch {}
@@ -224,7 +230,7 @@ function buildShell() {
   const playSweep = () => { sweep.classList.remove("go"); void sweep.offsetWidth; sweep.classList.add("go"); };
   const offs = [bus.on("changed", playSweep), () => sweep.remove(), bus.on("dock", () => renderDock(dockEl)), bus.on("safety", () => renderDock(dockEl)), bus.on("notices", drawBell), bus.on("lang", () => queueMicrotask(() => { shell.dispose(); buildShell(); navigate(app.route, { replace: true }); })), bus.on("changed", () => api.get("/api/catalog").then((c) => { app.catalog = c; if (app.route !== "overview") navigate(app.route, { replace: true, keepScroll: true, quiet: true }); }).catch(() => {}))];
   const stopTables = labelTables(content);
-  const stopOverlays = mountOverlays();
+  const stopOverlays = PANE ? () => {} : mountOverlays();
   const stopSafety = mountBar(safetyHost, { onOpenHistory: (id) => navigate(id) });
   const stopBadges = mountBadges(() => app.catalog.entries);
   shell.dispose = () => { phone.removeEventListener?.("change", placeSafety); stopTables(); more.dispose(); account.dispose(); offs.forEach((f) => f()); stopOverlays(); stopSafety(); stopBadges(); };
@@ -292,7 +298,10 @@ async function signOut() {
 // new one is ready, and the swap neither replays entry animations nor closes opened sections.
 export async function navigate(id, { replace = false, keepScroll = false, quiet = false } = {}) {
   const start = window.scrollY;
-  if (!SCREENS[id]) id = "overview";
+  if (!SCREENS[id] || (PANE && id === SPLIT_VIEW)) id = "overview";
+  // A screen that keeps itself current (the split view) is left as it is when something changed.
+  if (quiet && id === app.route && featureState.screens.get(id)?.keepsItself) return;
+  if (PANE) window.parent.postMessage({ type: "mar-pane", route: id }, location.origin);
   const again = quiet && id === app.route && Boolean(content.querySelector(".page"));
   app.route = id;
   if (!tabs.includes(id)) tabs.push(id);
@@ -351,6 +360,9 @@ function history_(hash, replace) {
 window.addEventListener("popstate", () => app.me && content && navigate(location.hash.replace(/^#\//, "") || "overview", { replace: true }));
 bus.on("signedout", () => { if (app.me) { app.me = null; toast(t("You were signed out. Sign in again.", "你已被登出，請重新登入。"), "bad"); boot(); } });
 bus.on("lang", () => { if (!app.me || !content) boot(); });
+
+// Language and theme chosen in the page around a pane reach the pane too.
+if (PANE) window.addEventListener("storage", (e) => { if (e.key === "mar.lang" && e.newValue) setLang(e.newValue); else if (e.key === "mar.theme") applyTheme(); });
 
 boot();
 

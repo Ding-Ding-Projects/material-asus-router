@@ -71,10 +71,10 @@ export function installProbes(env = {}) {
 // What the dockview note says. Recorded here so the screen and the test share it.
 export const DOCKVIEW_NOTE = {
   required: true,
-  integrated: false,
+  integrated: true,
   title: { en: "Dockable workspace layout (dockview)", yue: "可停靠工作區版面（dockview）" },
   body: {
-    en: "The tool screens are meant to sit in a dockable workspace built with dockview from the project's private fork, which is required for this app. It has not been integrated yet, so the screens are ordinary pages for now. Nothing here pretends otherwise.",
-    yue: "工具畫面原意放喺用項目私有分支嘅 dockview 做嘅可停靠工作區，呢個程式需要佢。未整合，所以畫面暫時係普通頁面。呢度冇假裝。",
+    en: "The split view is built with dockview from the project's fork. Any tool screen can be opened in it, beside others. The tool screens themselves are still ordinary pages.",
+    yue: "分割畫面用咗項目分支嘅 dockview。任何工具畫面都可以喺入面同其他一齊開。工具畫面本身仍然係普通頁面。",
   },
 };

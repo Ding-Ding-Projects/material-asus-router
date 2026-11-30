@@ -1,0 +1,27 @@
+/* Split view: the dock fills the window under the bar, and its chrome reads this app's colours. */
+.sv-page{display:flex;flex-direction:column;gap:12px;padding-bottom:12px;max-width:none}
+.sv-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start}
+.sv-bar .h1{margin:0;padding-top:4px}
+.sv-search{position:relative;z-index:5;flex:1 1 260px;min-width:0;height:60px}
+/* The list of open tabs drops down while the search is in use, so the panes keep the room. */
+.sv-search .dv-material-tab-search{position:absolute;inset:0 0 auto;background:var(--surf-low);border-radius:18px}
+.sv-search .dv-material-tab-search:not(:focus-within):not(:hover)>:is(ul,ol,.dv-material-search-status,[role=listbox],.dv-material-search-results){display:none}
+.sv-search .dv-material-tab-search:is(:focus-within,:hover){box-shadow:var(--e3)}
+.sv-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sv-dock{position:relative;height:max(420px,calc(100dvh - 150px));min-width:0}
+.sv-page{
+  --md-sys-color-surface:var(--bg);--md-sys-color-surface-container:var(--surf-low);--md-sys-color-surface-container-high:var(--surf-high);
+  --md-sys-color-on-surface:var(--text);--md-sys-color-on-surface-variant:var(--sub);--md-sys-color-primary:var(--primary);
+  --md-sys-color-secondary-container:var(--primary-c);--md-sys-color-on-secondary-container:var(--on-primary-c);--md-sys-color-outline-variant:var(--line)}
+.sv-pane,.sv-frame{width:100%;height:100%;display:block;border:0;background:var(--bg)}
+.sv-empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px}
+.sv-empty[hidden]{display:none}
+dialog .sheet .search:has(+.sv-list){flex:none}
+.sv-list{max-height:min(52vh,460px);overflow-y:auto}
+.sv-dock .dv-tab{animation:svtab .3s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes svtab{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.sv-dock .dv-tab{animation:none}}
+/* Inside a pane only the screen itself shows. */
+html.pane .rail,html.pane .main>.tabs,html.pane .main>.bar,html.pane .botbar,html.pane .sweep,html.pane .mar-tabs{display:none!important}
+html.pane body{padding-bottom:0}
+html.pane #content{min-width:0}

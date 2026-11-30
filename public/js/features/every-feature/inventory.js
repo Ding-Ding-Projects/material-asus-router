@@ -33,7 +33,7 @@ export const INVENTORY = [
   f("onboarding-wizard", "built", "Setup guide", "設定指南", "setup"),
   f("extension-support", "partial", "Extensions", "擴充功能", "extensions", "Extensions run in this app only; there is no shared catalogue."),
   f("tabs", "built", "Workspace tabs", "工作區分頁", "feature-settings"),
-  f("dockview-workspace", "missing", "Split panes", "分割窗格", "feature-settings", "Needs a private library this public project may not contain. The owner has to decide how it may be shipped."),
+  f("dockview-workspace", "partial", "Split panes", "分割窗格", "split-view", "Built with the pinned docking library for the split view. The side bar tabs are still the app's own strip."),
   f("regex-search", "partial", "Pattern builder on every search", "每個搜尋都有正則建構器", "overview", "The builder does not cover every function of a full pattern workbench."),
   f("command-palette", "built", "Command palette", "指令面板", "shortcuts"),
   f("context-menus", "built", "Context menu on everything", "所有元素都有選單", "shortcuts"),

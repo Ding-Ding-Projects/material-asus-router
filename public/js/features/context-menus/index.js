@@ -228,7 +228,7 @@ ${i.label.yue}`));
 
 function onContext(e) {
   if (!C.state.me) return;
-  if (e.target.closest?.(".cm, .rx-panel")) return;
+  if (e.target.closest?.(".cm, .rx-panel, .sv-dock .dv-tab, .dv-context-menu")) return;
   e.preventDefault();
   lastTarget = e.target;
   const r = e.clientX === 0 && e.clientY === 0 ? e.target.getBoundingClientRect() : null;

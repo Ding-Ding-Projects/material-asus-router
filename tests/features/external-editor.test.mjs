@@ -49,9 +49,9 @@ test("the install places a desktop app checks cover per-user, machine, Insiders,
 test("the download offer points at the official download page and the dockview note stays honest", () => {
   assert.equal(downloadPage(), "https://code.visualstudio.com/download");
   assert.equal(DOCKVIEW_NOTE.required, true);
-  assert.equal(DOCKVIEW_NOTE.integrated, false, "dockview is required and not yet integrated");
-  assert.match(DOCKVIEW_NOTE.body.en, /private fork/);
-  assert.match(DOCKVIEW_NOTE.body.en, /not been integrated/);
+  assert.equal(DOCKVIEW_NOTE.integrated, true);
+  assert.match(DOCKVIEW_NOTE.body.en, /split view/);
+  assert.match(DOCKVIEW_NOTE.body.en, /still ordinary pages/);
   assert.ok(DOCKVIEW_NOTE.body.yue.length > 10);
 });
 

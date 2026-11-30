@@ -89,7 +89,7 @@ function render(ctx) {
     installProbes().map((p) => h("div", { class: "row off" }, icon("search", "sm"), h("span", { class: "grow" }, p.path), h("span", { class: "tag" }, p.kind))),
     h("div", { class: "note warn" }, icon("construction", "sm"), t("In progress: the detection itself needs the desktop shell. In the web app these places are only listed. Also not built yet: a one-action Open in VS Code on every export and source record screen, and opening single files at a line.", "進行中：偵測本身需要桌面外殼，網頁版只係列出呢啲位置。未做：每個匯出同來源記錄畫面嘅一鍵「用 VS Code 開啟」，同開啟單一檔案並跳到某一行。")));
 
-  const dock = h("section", { class: "card rise" }, h("h2", { class: "h2" }, icon("dock_to_right"), " ", tt(DOCKVIEW_NOTE.title)), h("span", { class: "tag warn" }, t("Required, not integrated yet", "必要，但未整合")), h("div", { class: "t2" }, tt(DOCKVIEW_NOTE.body)));
+  const dock = h("section", { class: "card rise" }, h("h2", { class: "h2" }, icon("dock_to_right"), " ", tt(DOCKVIEW_NOTE.title)), h("span", { class: "tag" }, t("Split view is available", "分割畫面用得")), h("div", { class: "t2" }, tt(DOCKVIEW_NOTE.body)));
 
   ctx.root.append(ctx.page(label, { en: "Hand your exported files to Visual Studio Code, or any editor, in one go.", yue: "一次過將匯出嘅檔案交俾 Visual Studio Code 或者其他編輯器。" }));
   ctx.root.firstChild.append(card, h("div", { class: "grid2" }, desktop, dock));

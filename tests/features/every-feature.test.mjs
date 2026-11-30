@@ -25,7 +25,8 @@ test("every-feature: every required feature is listed once, with a state and bot
 });
 
 test("every-feature: the known gaps are not dressed up as built", () => {
-  for (const id of ["dockview-workspace", "forge-publishing"]) assert.equal(INVENTORY.find((x) => x.id === id).state, "missing", id);
+  assert.equal(INVENTORY.find((x) => x.id === "dockview-workspace").state, "partial");
+  for (const id of ["forge-publishing"]) assert.equal(INVENTORY.find((x) => x.id === id).state, "missing", id);
 });
 
 test("every-feature: every screen it opens exists", async () => {

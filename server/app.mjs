@@ -123,7 +123,7 @@ export async function createApp(options = {}) {
     }
     try {
       const url = new URL(req.url, "http://localhost");
-      headers(res);
+      headers(res, url);
       if (url.pathname === "/health" || url.pathname.startsWith("/api/")) return await api(app, routes, req, res, url);
       return await serveStatic(req, res, url.pathname);
     } catch (error) {
@@ -163,11 +163,13 @@ export async function createApp(options = {}) {
 
 // ---- helpers ------------------------------------------------------------
 
-function headers(res) {
-  res.setHeader("Content-Security-Policy", CSP);
+// Nothing may frame this app, except the app itself for a pane of the split view.
+function headers(res, url) {
+  const pane = url.pathname === "/" && url.searchParams.get("pane") === "1";
+  res.setHeader("Content-Security-Policy", pane ? CSP.replace("frame-ancestors 'none'", "frame-ancestors 'self'") : CSP);
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "no-referrer");
-  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-Frame-Options", pane ? "SAMEORIGIN" : "DENY");
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
 }
