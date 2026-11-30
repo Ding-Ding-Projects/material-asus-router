@@ -1,4 +1,23 @@
-# Rehearsal: the permanent brother record and the World War 3 warning
+# Rehearsal: you are in control, and super high expectations
+
+Design review of the canvas only. It is not evidence about the running app.
+
+How: the generator checks, then a stand-in for the canvas runtime in headless Microsoft Edge with the script that looks for cut text and text outside its panel. Stageshow was not read again for this pass. No fresh-eye reviewer and no film gate.
+
+Looked at: the record (war in English, both languages, dark Cantonese as operator; the form in both languages; motion off with the check done and the Cleanliness filter), Not right now (war, settling as operator in both languages), the Level 1 sheet, Warnings everywhere and The five levels in both languages, the warning board in English and both, the World War 3 warning in English and as viewer in both, Household and the four keys in both, the reboot launch in English, Full history hidden and shown, the policy bar at 1024 px in both and as viewer; on a phone the record in its tabs and form, the Level 1 sheet (also 360 px in both as operator), the World War 3 warning (also 360 px), Levels 3 and 4, and Full history hidden and shown. Rendered and checked by the script, not looked at one by one: the dark Cantonese operator form of the others. Not looked at: other accents, the canvas runtime itself.
+
+| Found | Fixed |
+| --- | --- |
+| The Level 1 and 2 pictures cut their tops with the new lines | Taller pictures |
+| The foot of Level 3 lay on the hazard band | Taller picture |
+| Phone, both languages: the World War 3 warning ran past its foot | Smaller sign, and the middle scrolls |
+| The rings were cut above the bowl | Room in the drawing |
+| The target panel of the reboot launch touched the checklist | Moved down |
+| With both languages the waiting button of key 4 left its card | It wraps |
+
+Still open: with both languages at 360 px the middle of the World War 3 warning has to be scrolled to the last line; on a phone the list of the full history starts lower because the chip and the four names stand above it; with both languages the two long tabs of the full history and the day bars of Household are cut, as before this pass; the row lines and the six places of Warnings everywhere carry one sentence together, not one each. Frames of boards that did not change here were not filmed again, so their strip still says 2 on record.
+
+# Earlier rehearsal: the permanent brother record and the World War 3 warning
 
 Design review of the canvas only. It is not evidence about the running app.
 

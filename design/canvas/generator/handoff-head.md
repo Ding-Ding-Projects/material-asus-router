@@ -8,7 +8,22 @@ This folder holds the design canvas for Material Asus Router, a self-hosted web 
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: the permanent brother record
+## What changed in this pass: you are in control
+
+Design is not implementation. Nothing here is evidence about the app.
+
+- **The tone of every limit.** The owner is in control; a limit is only there so that his brother does not get mad. The full sentence (owner, or everybody else) and a short form for tight places are in `kit.mjs` and follow the `role` Tweak. They stand on the record, Warnings everywhere, the Level 1 sheet, Not right now, the World War 3 warning, Household, the four keys, the reboot launch and the phone boards of these. The policy bar reads Locked so he doesn't get mad and keeps its Unlock button.
+- **The way forward first.** Not right now starts with wait, make peace or use your four keys. Override became Go past it; Only the owner became The owner can. The keys, the levels and who may go past them are unchanged.
+- **Super high expectations** (record, desktop and phone): a bowl of rice in which one grain turns around, and a router whose light is out for 0.1 s, with the same alarm rings. One event in six seconds, no strobe; motion off, calm, standard and reduced motion show a still with the grain turned and the rings drawn. A small turning grain with the sentence is in the scenes of Levels 1 to 4 and in the World War 3 warning.
+- **Area of an incident**: Router or Cleanliness, in the form, as a mark on each row and as three chips. There is one demo incident about cleanliness (2026-07-09), so the counts are 3, 5 and 4 on record.
+- **Cleanliness check** (record): six things before he sees it, empty again every day at 00:00, with a shine when all six are ticked.
+- **Full history**, desktop and phone: Hide busy settings, on by default (sys_uptime_now, app_login_timestamp, cfg_device_list, asus_device_list), with 4 hidden, still recorded and a way to show them. The counts above the strip leave them out either way.
+
+Kept as they were: the three-word screen, what the app never writes over SSH, the guard that refuses to cut this computer off, and the plain Owner only tags. These are not about the brother.
+
+Generator files added: `boards20.mjs`, `theme11.mjs`.
+
+## What changed in the pass before: the permanent brother record
 
 Design is not implementation. The app work was going on in another lane at the same time; nothing here is evidence about it.
 
@@ -30,7 +45,7 @@ Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, fo
 
 Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
 
-## What changed in the pass before: split view
+## Two passes before: split view
 
 Design is not implementation. The app screen was being built on dockview in another lane at the same time; nothing here is evidence about it.
 
@@ -45,7 +60,7 @@ No older board said that split panes were missing; the card that says so is in t
 
 Generator files added: `boards17.mjs`, `theme8.mjs`.
 
-## Two passes before: made-up words at Levels 2, 3 and 4
+## Three passes before: made-up words at Levels 2, 3 and 4
 
 Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
 
@@ -61,7 +76,7 @@ A change can drop a meeting while he is at work through this network, so the inv
 
 Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
 
-## Three passes before: Level 4
+## Four passes before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
@@ -78,7 +93,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## Four passes before: drama, history and live pages
+## Five passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -93,7 +108,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Five passes before: the Signal line
+## Six passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -153,7 +168,7 @@ Motion lives in `theme.css` as keyframes and transitions. State computed in `ren
 
 ## Interactive boards
 
-Every board is interactive: all 2 994 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
+Every board is interactive: all 3 311 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
 
 - **One-click modes**: opening a mode, the preview sheet with old and new values, apply, undo.
 - **Mode builder**: pick a palette card, drop it on the canvas, flip its value, remove it.
@@ -181,7 +196,8 @@ Every board is interactive: all 2 994 handlers are wired to board state, and the
 - **Level 4**: at work, hide the words, play again, back out, the four-second hold, six states.
 - **The five levels**: search, with or without a regular expression.
 - **Prepare for brother mad**: play each strength again, hold to continue, back out, fill the board.
-- **Full history**: seven tabs, marks that can be picked, two-point comparison, put a value back.
+- **Permanent brother record**: the area of an incident, area chips, the six ticks of the cleanliness check.
+- **Full history**: seven tabs, Hide busy settings, marks that can be picked, two-point comparison, put a value back.
 - **Outside address history**, **Logs**, **Recorder**: linked bars and rows, filters, masked copy, pause behind the keys.
 - **Motion language** and **Live without redrawing**: play every motion; step or run the readings.
 - **Reboot launch sequence**: start, launch, abort, reset.
