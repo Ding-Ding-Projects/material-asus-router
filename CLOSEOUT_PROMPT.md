@@ -7,7 +7,7 @@ Continue Material Asus Router (public repository Ding-Ding-Projects/material-asu
 
 State on 2026-11-30:
 - On main: the Signal line interface, the recorder and Full history (0703f01, b5edeca), tighter masking
-  (a1b1b19) and the design boards (merge 7b8e69b; 105 boards on 38 pages in design/canvas).
+  (a1b1b19) and the design boards (108 boards on 38 pages in design/canvas).
 - The recorder commits every router setting, readings, events, logs and internet addresses to
   history/recorder in the data folder every five minutes. It only reads the router, secrets are kept as
   fingerprints, nothing is sent anywhere. RECORD=0 turns it off.
@@ -20,7 +20,16 @@ State on 2026-11-30:
 - Tests without the two long sweeps: 982 passed, 5 failed; redraw and Postman were fixed and rerun
   green, live-dock and ssh-actions pass alone, merlin-pro fails on Windows and did before.
 
+- Level 4 (d1838d2): Wi-Fi names, passwords and security, hiding a name, Smart Connect, the operating mode,
+  the mesh node list and a factory reset. Server checks a fifth key and a four-second hold; no household
+  limit allows it; the owner can override. Scene driven in the demo at 1440, 390 and 360 pixels.
+- Tests without the two long sweeps: 988 passed, 5 failed. entware, flash-backup and modes-browser pass
+  alone; merlin-pro and live-dock also fail on the earlier main on Windows.
+
 Open:
+0. Level 4 on the real router. The app has no remove-node button. The "five levels" board lists hiding the
+   name at Level 2 while the app has it at Level 4; the boards show what stays changed in more detail than
+   the app. On a phone in both languages two bubbles of the board partly cover each other.
 1. Watch the live pages signed in on the real router; check Full history there.
 2. Split panes (private docking library), publish to a code host, choose or move the data folder in the app.
 3. The app's warnings are simpler than the boards: no list of what each person is doing, no hold to
