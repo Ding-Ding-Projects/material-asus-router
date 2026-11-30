@@ -33,18 +33,18 @@ export const BRING = {
 };
 export const bring = (C, n, cls = '') => `<div class="bup9 u${n} ${cls}"><b>${ic('history', 18, 2.1)}${C.L('He will bring up|佢會翻舊帳')}</b><div class="bul9">${BRING[n].map((e, j) => `<div class="bui9${e[2] ? ' same' : ''}" style="--j:${j}"><time>${e[0]}</time><span>${C.L(e[1])}</span>${e[2] ? `<small>${C.L('same setting|同一項')}</small>` : ''}${really(C)}</div>`).join('')}</div></div>`;
 
-export const WAIT = 'Wait until nobody is on the Wi-Fi|等冇人用 Wi-Fi 先';
+export const WAIT = 'Wait until nobody is on the Wi-Fi|等到冇人用 Wi-Fi 先';
 export const BACK = 'Back out|退返出去';
 
 // the Level 1 sheet of the Lots mode. o.k: where the logic lives, or nothing for a still
 export const l1sheet = (C, o = {}) => { const L = C.L, on = (f) => o.k ? ` onClick="{{${o.k}.${f}}}"` : '';
-  return `<div class="l1s9 ${o.cls || ''}" role="alertdialog" aria-label="${L('A small blip is enough|窒一窒都夠')}"><div class="l1h9"><span class="l1n9">1</span><div class="grow"><b>${L('A small blip is enough|窒一窒都夠')}</b><span>${L('Wi-Fi power, 80% to 60%. Under 2 seconds, and 0.1 seconds is enough.|Wi-Fi 功率，80% 轉 60%，唔使 2 秒，但係 0.1 秒就夠。')}</span></div></div>
+  return `<div class="l1s9 ${o.cls || ''}" role="alertdialog" aria-label="${L('A small blip is enough|閃一閃都夠')}"><div class="l1h9"><span class="l1n9">1</span><div class="grow"><b>${L('A small blip is enough|閃一閃都夠')}</b><span>${L('Wi-Fi power, 80% to 60%. Under 2 seconds, and 0.1 seconds is enough.|Wi-Fi 功率，80% 轉 60%，唔使 2 秒，但係 0.1 秒就夠。')}</span></div></div>
 <div class="blip9" aria-hidden="true"><span>${ic('wifi', 18)}</span><i></i><span>${ic('game', 18)}</span></div>${bring(C, 1)}
 <div class="l1a9"><button class="btn fill foc7" autofocus${on('back')}>${ic('back', 19)}<span>${L(BACK)}</span></button><button class="btn ton"${on('wait')}>${ic('clock', 19)}<span>${L(WAIT)}</span></button><button class="btn out"${on('go')}><span>${L('Change it now|而家改')}</span></button></div></div>`; };
 
 // the strip under the top bar: [icon, word, sentence, count on record]
 export const STRIP = {
-  peace: ['heart', 'Peace|太平', '105 days since the last incident. 0.1 seconds is enough.|對上一單係 105 日前。0.1 秒就夠。', 2],
+  peace: ['heart', 'Peace|太平', 'Peace for 105 days. 0.1 seconds offline is enough.|太平咗 105 日。斷 0.1 秒就夠。', 2],
   war: ['flame', 'War|開戰', 'Since 2026-11-29 22:47. Nobody made peace, and 0.1 seconds is enough.|由 2026-11-29 22:47 開始，未有人講和，0.1 秒就夠。', 4],
   settling: ['timer', 'Settling|冷靜期', 'Peace was made on 2026-11-23. Strict for 7 more days: 0.1 seconds is enough.|2026-11-23 講和咗，仲要嚴 7 日：0.1 秒就夠。', 3]
 };

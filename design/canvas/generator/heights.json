@@ -73,7 +73,7 @@
  "TableStates.dc.html": 1000,
  "MoreMenu.dc.html": 1010,
  "StatusTakeover.dc.html": 1010,
- "FeatureInventory.dc.html": 1930,
+ "FeatureInventory.dc.html": 1980,
  "DataFolders.dc.html": 1100,
  "ReleaseNotes.dc.html": 1200,
  "TopBar.dc.html": 560,
@@ -86,11 +86,12 @@
  "MotionLanguage.dc.html": 1390,
  "LiveNoRedraw.dc.html": 1220,
  "Level4.dc.html": 1340,
- "LevelScale.dc.html": 1580,
+ "LevelScale.dc.html": 1620,
  "MadeUpWords.dc.html": 1810,
  "SplitView.dc.html": 1240,
  "BrotherRecord.dc.html": 1880,
  "RecordWarnings.dc.html": 2080,
  "RecordLevel1.dc.html": 1190,
- "RecordRefusal.dc.html": 1290
+ "RecordRefusal.dc.html": 1290,
+ "Nuclear.dc.html": 1120
 }

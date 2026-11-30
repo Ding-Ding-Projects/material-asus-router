@@ -51,5 +51,6 @@ Everything else on the canvas is design only, as stated per board above. The lar
 - With both languages on, long labels in the top bar are shortened with an ellipsis.
 - The line under a row of Level 1 and above is on Wi-Fi and on the record boards only; the phone Wi-Fi list and the other settings boards have the strip but not the line. Review, the four keys, Apply later, the reboot launch, Undo and Redo carry their warning on Warnings everywhere, not yet on their own boards.
 - The set-up boards are outside the record; the desktop one has the strip because it uses the shared top bar.
+- With both languages on, the strip makes the phone overview 25 px taller than its frame; it scrolls.
 - On a phone the middle of the Level 3 and Level 4 warnings scrolls, and the first view ends inside a list.
 - The record uses three sets of demo data; Make peace and Put it on the record move between them.

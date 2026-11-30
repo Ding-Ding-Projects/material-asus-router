@@ -3,7 +3,7 @@
 // Nothing here flashes: one fade when it opens, then slow movement only.
 export const CSS10 = `
 .nk9{--ny:oklch(.87 .175 97);--nb:oklch(.165 .018 95);--nc:oklch(.23 .025 95);--nt:oklch(.97 .015 95);--nsb:oklch(.82 .03 95);position:absolute;inset:0;z-index:9;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);grid-template-rows:minmax(0,1fr) auto auto auto;gap:22px 56px;padding:64px 64px 20px;background:var(--nb);color:var(--nt);isolation:isolate}
-.shell:has(>.nk9){min-height:1080px}
+.shell:has(>.nk9){min-height:1120px}
 .nkz{position:absolute;left:0;right:0;top:0;height:26px;background:repeating-linear-gradient(-45deg,var(--ny) 0 26px,#14130c 26px 52px)}
 .nkf{position:absolute;inset:0;z-index:5;pointer-events:none;background:var(--ny);opacity:0;animation:nkf 1.2s ease-out 1}
 @keyframes nkf{0%{opacity:.55}100%{opacity:0}}
@@ -49,5 +49,5 @@ export const CSS10 = `
 .nk9.pho .nkc{flex:none;gap:8px;justify-content:flex-start;background:none}.nk9.pho .nkk{font-size:13.5px;gap:5px 9px}.nk9.pho h2{font-size:35px}.nk9.pho .nkl{font-size:16.5px}.nk9.pho .nkm{padding:13px 15px 14px;gap:10px;border-radius:17px;margin-top:2px}.nk9.pho .nkr{font-size:14px;gap:4px 10px}.nk9.pho .nkr b{font-size:15.5px}.nk9.pho .nkr i{height:13px}.nk9.pho .nkn{font-size:16px}.nk9.pho .nkn .disp{font-size:48px}
 .nk9.pho .nka{display:flex;flex-direction:column;gap:8px;margin-top:auto}.nk9.pho .nka button{min-height:50px;border-radius:16px;font-size:15px!important}.nk9.pho .nkb{order:3;min-height:68px!important;font-size:19px!important;border-radius:20px!important}.nk9.pho .nkw8{order:2}.nk9.pho .nkx{order:1;font-size:14.5px!important}.nk9.pho .nkq{width:34px;height:34px}.nk9.pho .nkd{left:-29px}.nk9.pho .nkd i{font-size:15px}
 .nk9.pho .nke{font-size:12px;line-height:1.3;text-align:center}.nk9.pho.nkcalm .nks{flex:0 1 176px}.nk9.pho.nkcalm .nkc{flex:1;justify-content:center}
-.lang-both .nk9.pho h2{font-size:25px}.lang-both .nk9.pho .nkl{font-size:14px}.lang-both .nk9.pho .nkr{font-size:13px}.lang-both .nk9.pho .nkr b{font-size:13.5px}.lang-both .nk9.pho .nkn{font-size:14px}.lang-both .nk9.pho .nkn .disp{font-size:36px}.lang-both .nk9.pho{gap:7px}.lang-both .nk9.pho .nkm{gap:6px;padding:9px 13px}.lang-both .nk9.pho .nka button{font-size:13.5px!important}.lang-both .nk9.pho .nke{font-size:12px}
+.lang-both .nk9.pho h2{font-size:25px}.lang-both .nk9.pho .nkl{font-size:14px}.lang-both .nk9.pho .nkr{font-size:13px}.lang-both .nk9.pho .nkr b{font-size:13.5px}.lang-both .nk9.pho .nkn{font-size:14px}.lang-both .nk9.pho .nkn .disp{font-size:36px}.lang-both .nk9.pho{gap:6px}.lang-both .nk9.pho .nks{min-height:76px}.lang-both .nk9.pho .nkr.big{grid-template-columns:minmax(0,1fr);gap:2px}.lang-both .nk9.pho .nkk em{font-size:12px}.lang-both .nk9.pho .nkm{gap:6px;padding:9px 13px}.lang-both .nk9.pho .nka button{font-size:13.5px!important}.lang-both .nk9.pho .nke{font-size:12px}
 `;

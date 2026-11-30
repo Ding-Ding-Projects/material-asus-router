@@ -147,6 +147,7 @@ export const CSS9 = `
 .lang-both .ph .rs9{font-size:12.5px;line-height:1.2}
 
 /* ---------- wording, width, motion ---------- */
+.lang-both .ph .pc{overflow-y:auto}
 .mx.rail .navi[href^=BrotherRecord] .nl{white-space:normal;line-height:1.2}
 .lang-both .rec9 h2{font-size:21px}.lang-both .rn9>span:last-child{font-size:15px}.lang-both .stagebar .seg button{padding:0 8px;font-size:12.5px}.lang-both .stagebar .seg{display:flex;flex-wrap:wrap;height:auto}.lang-both .rec9~.stagebar .seg .ind,.lang-both .stagebar .seg:has(button:nth-of-type(7)) .ind{display:none}.lang-both .stagebar .seg:has(button:nth-of-type(7)) button[aria-pressed=true]{background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
 .lang-both .bm2c .acts .btn,.lang-both .l1a9 .btn{white-space:normal;line-height:1.2}.lang-both .faux.l2,.lang-both .bmst.four .faux.l2{height:820px}.lang-both .faux.l3{height:1010px}.lang-both .faux.l4x{height:1130px}.lang-both .mini4{height:1130px}.lang-both .bmst.four .faux.l4x{height:558px}.lang-both .faux.l1,.lang-both .bmst.four .faux.l1{height:520px}.lang-both .bm3:not(.pho) .fl7 .wh7{top:38px}.lang-both .wrw9{grid-template-columns:minmax(0,1fr) auto auto}.lang-both .wrw9 .risk{white-space:normal}.lang-both .fap9.tall9{height:720px}.lang-both .bmst.four .faux.l3{height:500px}.lang-both .bmst.four .mini3{height:1060px}

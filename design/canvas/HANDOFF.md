@@ -20,7 +20,7 @@ One incident is enough to start something at home, and it stays on record. Two k
 - **Not right now** (new, page `record`): the refusal names the entry on the record.
 - **Phone: permanent brother record** and **Phone: the Level 1 sheet** (new, page `phone`).
 - **Level 2, 3 and 4 scenes** (Prepare for brother mad, Level 4, both phone boards): the block He will bring up with three, four and five dated items, the same setting first, and a third button, Wait until nobody is on the Wi-Fi. On a phone the middle scrolls and the three buttons stay; a phone shows the first three of the four items at Level 3. Back out is first and holds the focus. Level 4 has a new state, waiting.
-- **World War 3 warning** (new, page `danger`) and **Phone: World War 3 warning** (new, page `phone`): the scene after Levels 2, 3 and 4, and after Level 1 in a war. A turning radiation sign, hazard rings, a meter to scale (0.1 s beside the estimate of the change), and Launch anyway after three seconds, which goes on to the keys. One soft fade and no strobe; motion off, calm, standard and reduced motion show it still. The seconds (2, 20, 180 and 1,440) are estimates by level and say so.
+- **World War 3 warning** (new, page `danger`) and **Phone: World War 3 warning** (new, page `phone`): the scene after Levels 2, 3 and 4, and after Level 1 in a war. A turning radiation sign, hazard rings, a meter to scale (0.1 s beside the estimate of the change), and Launch anyway after three seconds, which goes on to the keys. One soft fade and no strobe; motion off, calm, standard and reduced motion show it still. The title, the line, the buttons and the seconds (5, 15 and 90, for good at Level 4) are those of the app; the seconds are estimates and say so.
 - **0.1 seconds** is in the strip, the Level 1 sheet, the Level 1 row line and the waiting bar.
 - **Order**: what really happened comes before the made-up words in every scene.
 - **Shared parts**: the strip is in the top bar component and under the app bar of every signed-in phone board except the set-up one; the waiting bar says what the record means; the line under a row of Level 1 and above is in the shared settings row, which Wi-Fi uses. Every board has a new Tweak, `record` (peace, settling, war). The navigation has one more row.
@@ -147,7 +147,7 @@ What each Tweak does on every board:
 
 Motion lives in `theme.css` as keyframes and transitions. State computed in `renderVals` sets classes and inline custom properties (`--idx`, `--p`, `left`, `top`, path data), so interacting on the canvas replays the motion.
 
-**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the two keys and the bolt; the four brother warnings; the reboot launch; the dim sum moment; start-up.
+**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the two keys and the bolt; the four brother warnings and the World War 3 warning; the reboot launch; the dim sum moment; start-up.
 
 **Normal motion, everywhere:** short staggered entrances, switch and segment springs, groups that unfold, details that rise under their row, charts that wipe in, menus that grow from their button, press feedback, focus rings. The resting frame is the designed frame.
 
@@ -993,8 +993,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **World War 3 warning** (`Nuclear.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate, and that is so many times too long; 0.1 seconds is enough for World War 3. Back out is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers.
-- Try: wait three seconds and Launch anyway; Back out; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both.
+- Shows: The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers.
+- Try: wait three seconds and Launch anyway; Stand down; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: One soft fade of 1.2 s when it opens, never a strobe: nothing flashes more than once. The sign turns once in 14 s; three hazard rings spread from it, 1.1 s apart, 5 s each; the long bar of the meter fills in 1.6 s; the countdown ring empties in 3 s.
 - Normal motion: The answer rises.
@@ -1387,7 +1387,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: World War 3 warning** (`PhoneNuclear.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: The World War 3 warning at phone width: the sign, the line, the meter, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown.
+- Shows: The World War 3 warning at phone width: the sign, the line, the meter, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown.
 - Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: One soft fade, the sign turns, the rings spread.
@@ -1520,5 +1520,6 @@ Everything else on the canvas is design only, as stated per board above. The lar
 - With both languages on, long labels in the top bar are shortened with an ellipsis.
 - The line under a row of Level 1 and above is on Wi-Fi and on the record boards only; the phone Wi-Fi list and the other settings boards have the strip but not the line. Review, the four keys, Apply later, the reboot launch, Undo and Redo carry their warning on Warnings everywhere, not yet on their own boards.
 - The set-up boards are outside the record; the desktop one has the strip because it uses the shared top bar.
+- With both languages on, the strip makes the phone overview 25 px taller than its frame; it scrolls.
 - On a phone the middle of the Level 3 and Level 4 warnings scrolls, and the first view ends inside a list.
 - The record uses three sets of demo data; Make peace and Put it on the record move between them.

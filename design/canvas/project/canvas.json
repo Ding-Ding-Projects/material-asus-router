@@ -717,7 +717,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1930,
+      "h": 1980,
       "title": "Feature inventory",
       "page": "inventory",
       "is_interactive": true,
@@ -907,7 +907,7 @@
       "x": 2080,
       "y": 4590,
       "w": 1440,
-      "h": 1080,
+      "h": 1120,
       "title": "World War 3 warning",
       "page": "danger",
       "is_interactive": true,
@@ -917,7 +917,7 @@
       "x": 4160,
       "y": 4590,
       "w": 1440,
-      "h": 1580,
+      "h": 1620,
       "title": "The five levels",
       "page": "danger",
       "is_interactive": true,
@@ -925,7 +925,7 @@
     },
     "MadeUpWords.dc.html": {
       "x": 0,
-      "y": 6370,
+      "y": 6410,
       "w": 1440,
       "h": 1810,
       "title": "Made-up words",
@@ -935,7 +935,7 @@
     },
     "MissileLaunch.dc.html": {
       "x": 2080,
-      "y": 6370,
+      "y": 6410,
       "w": 1440,
       "h": 1510,
       "title": "Reboot missile launch sequence",
@@ -945,7 +945,7 @@
     },
     "RebootTimeline.dc.html": {
       "x": 4160,
-      "y": 6370,
+      "y": 6410,
       "w": 1440,
       "h": 1730,
       "title": "Live reboot timeline",
@@ -2278,7 +2278,7 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate, and that is so many times too long; 0.1 seconds is enough for World War 3. Back out is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers. Try: wait three seconds and Launch anyway; Back out; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both. Stands for: the World War 3 warning of the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. Escape backs out."
+      "text": "The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers. Try: wait three seconds and Launch anyway; Stand down; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both. Stands for: the World War 3 warning of the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. Escape backs out."
     },
     "s_levelscale": {
       "x": 5660,
@@ -2290,7 +2290,7 @@
     },
     "s_madeupwords": {
       "x": 1500,
-      "y": 6370,
+      "y": 6410,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2298,7 +2298,7 @@
     },
     "s_missilelaunch": {
       "x": 3580,
-      "y": 6370,
+      "y": 6410,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2306,7 +2306,7 @@
     },
     "s_reboottimeline": {
       "x": 5660,
-      "y": 6370,
+      "y": 6410,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2682,7 +2682,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "The World War 3 warning at phone width: the sign, the line, the meter, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown. Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer. Stands for: the World War 3 warning at phone width. Unbuilt in the app: Design only. The phone vibrates once when it opens, unless vibration is off."
+      "text": "The World War 3 warning at phone width: the sign, the line, the meter, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown. Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer. Stands for: the World War 3 warning at phone width. Unbuilt in the app: Design only. The phone vibrates once when it opens, unless vibration is off."
     },
     "s_phonerecord": {
       "x": 1480,
