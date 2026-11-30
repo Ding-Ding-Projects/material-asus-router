@@ -6,7 +6,7 @@ import { isSecretKey } from "./router/secrets.mjs";
 
 // Beyond the app's own rule: user lists that carry passwords, private keys,
 // certificates, sign-in names and one-time pins.
-const ALSO_SECRET = /priv|acc_list|crt|cert|pem|oauth|webdav|_pin$|wps_|login|email|radius|credential|cookie|username|userlist|user_list|clientlist|client_list|sharelink|ddns_hostname|account|serial|uuid|license/i;
+const ALSO_SECRET = /priv|_pass$|dpp_|qrcode|deviceid|cfg_group|dcode$|smbd_user|acc_list|crt|cert|pem|oauth|webdav|_pin$|wps_|login|email|radius|credential|cookie|username|userlist|user_list|clientlist|client_list|sharelink|ddns_hostname|account|serial|uuid|license/i;
 const NOT_SECRET = new Set(["custom_clientlist"]);
 const LOOKS_SECRET = /-----BEGIN|^[A-Za-z0-9+/]{40,}={0,2}$/;
 

@@ -19,7 +19,7 @@ test("full-history: the module is well formed", () => assert.equal(checkFeatureM
 
 test("full-history: a value that may be secret is only ever a fingerprint, and a change still shows", () => {
   const mark = recorderMark("salt");
-  for (const key of ["wl0_wpa_psk", "http_passwd", "acc_list", "wgs1_priv", "vpn_crt_server1_key", "pptpd_clientlist", "ddns_passwd_x", "wps_device_pin", "oauth_google_token", "wan0_pppoe_username"]) {
+  for (const key of ["wl0_wpa_psk", "http_passwd", "acc_list", "wgs1_priv", "vpn_crt_server1_key", "pptpd_clientlist", "ddns_passwd_x", "wps_device_pin", "chilli_pass", "wl0_dpp_qrcode", "aae_deviceid", "cfg_group", "DCode","oauth_google_token", "wan0_pppoe_username"]) {
     assert.ok(hides(key), key);
     const shown = mark(key, "Sup3r-secret-value");
     assert.ok(isHidden(shown) && !shown.includes("Sup3r"), key);
