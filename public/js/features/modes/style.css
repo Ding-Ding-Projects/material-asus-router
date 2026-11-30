@@ -2,7 +2,7 @@
    app's global rule removes every animation and transition). Each card gets its
    own hue from the --hue custom property set by the script. */
 .mode-hero{overflow:hidden;gap:14px}
-.mode-hero-glow{position:absolute;inset:-40% -10% auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--on-primary) 28%,transparent),transparent 65%);animation:modeGlow 7s ease-in-out infinite alternate;pointer-events:none}
+.mode-hero-glow{display:none}
 @keyframes modeGlow{to{transform:translate(-40px,30px) scale(1.15)}}
 .mode-hero-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative}
 .mode-num{font-size:76px;line-height:1;font-weight:800;letter-spacing:-3px;font-stretch:120%;min-width:1ch}
@@ -78,3 +78,6 @@
   .mode-card{padding:18px}
   .mode-diff-row .grow{flex-basis:100%}
 }
+.mode-head>.grow{flex:1 1 170px}
+.mode-head>.tag{flex:none;max-width:100%}
+.mode-num{font-size:60px;font-weight:600;font-stretch:78%;letter-spacing:-1px}

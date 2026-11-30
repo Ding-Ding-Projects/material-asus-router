@@ -14,44 +14,28 @@ import { history } from "./screens/history.js";
 import { aimesh, backup, firmware, maintenance, merlin, system, usb } from "./screens/system.js";
 import { featureState, loadFeatures, mountOverlays } from "./features/registry.js";
 import { openPalette } from "./palette.js";
+import { sections } from "./nav-model.js";
+import { barPopover, botBar, labelTables, sideNav } from "./shell.js";
 import { installApiGuard, loadSafety, mountBadges, mountBar } from "./features/change-safety/safety.js";
 
 const root = $("#app");
 const generic = (id) => (el) => settingsScreen(el, id);
 const SCREENS = { overview, devices, wifi: generic("wifi"), internet: generic("internet"), lan, forwarding, firewall: generic("firewall"), parental, qos: generic("qos"), vpn: generic("vpn"), aimesh, usb, logs, tools, jobs, backup, firmware, system, maintenance, merlin, advanced, history };
 const CORE_SCREENS = new Set(Object.keys(SCREENS));
-const SECTIONS = [
-  [["Monitor", "監察"], ["overview", "devices", "logs", "history"]],
-  [["Tools", "工具"], ["tools", "firmware"]],
-  [["Router (read-only)", "路由器（唯讀）"], ["wifi", "internet", "lan", "aimesh", "system"]],
-  [["Router settings (locked)", "路由器設定（已鎖定）"], ["forwarding", "firewall", "parental", "qos", "vpn", "usb", "jobs", "backup", "maintenance", "merlin", "advanced"]],
-];
-
-// The rail: the stock sections, plus any screen a feature or the server adds
-// (placed under its own group, a new group when it names one).
-const pairOf = (group) => (!group ? ["Features", "功能"] : typeof group === "string" ? [group, group] : [group.en, group.yue]);
-function railSections() {
-  const sections = SECTIONS.map(([label, ids]) => [label, [...ids]]);
-  const known = new Set(SECTIONS.flatMap(([, ids]) => ids));
-  const place = (id, group) => {
-    const [en, yue] = pairOf(group);
-    let section = sections.find(([label]) => label[0] === en);
-    if (!section) sections.push((section = [[en, yue], []]));
-    section[1].push(id);
-  };
-  for (const d of app.catalog.domains) if (!known.has(d.id)) place(d.id, d.group);
-  for (const [id, screen] of featureState.screens) if (!known.has(id) && !app.catalog.domains.some((d) => d.id === id)) place(id, screen.group);
-  return sections;
+// Every destination once, in the task groups the side bar, the phone menu and the palette share.
+function destinations() {
+  const core = app.catalog.domains.map((d) => ({ ...d, group: d.group ?? featureState.screens.get(d.id)?.group }));
+  const extra = [...featureState.screens].filter(([id]) => !core.some((d) => d.id === id)).map(([id, s]) => ({ ...s, id }));
+  const stock = [...CORE_SCREENS].filter((id) => ![...core, ...extra].some((d) => d.id === id)).map((id) => domainInfo(id));
+  return [...core, ...stock, ...extra];
 }
+const railSections = () => sections(destinations());
 
 // Every screen, feature command and feature settings section, for Ctrl+K.
 function paletteItems() {
   const items = [];
-  for (const [[en, yue], ids] of railSections())
-    for (const id of ids) {
-      const d = domainInfo(id);
-      items.push({ id, icon: d.icon, label: d.label, kind: { en, yue }, run: () => navigate(id) });
-    }
+  for (const { group, items: list } of railSections())
+    for (const { id } of list) items.push({ id, icon: domainInfo(id).icon, label: domainInfo(id).label, kind: group.label, run: () => navigate(id) });
   items.push({ id: "theme", icon: "contrast", label: { en: "Switch theme", yue: "轉主題" }, kind: { en: "Command", yue: "指令" }, keywords: "dark light", run: () => applyTheme(THEMES[(THEMES.indexOf(theme()) + 1) % 3]) });
   for (const c of featureState.commands) items.push({ id: c.id, icon: c.icon, label: c.label, kind: { en: "Command", yue: "指令" }, keywords: c.keywords, run: () => c.run(featureState.ctx) });
   for (const section of featureState.settings) items.push({ id: `settings-${section.id}`, icon: section.icon ?? "tune", label: section.label, kind: { en: "Setting", yue: "設定" }, run: () => { app.focusSection = section.id; navigate("feature-settings"); } });
@@ -180,39 +164,54 @@ function buildShell() {
   shell.dispose();
   shell.dispose = () => {};
   loadTabs();
-  const rail = h("nav", { class: "rail", "aria-label": t("Sections", "版面") },
-    h("div", { class: "brandrow" }, h("div", { class: "logo" }, icon("router", "lg")), h("div", { class: "brand" }, "Material Asus Router", h("small", {}, `${app.catalog.info.model} · ${app.catalog.info.merlin ? "Merlin" : t("Stock firmware", "原廠韌體")}`))),
-    railSections().map(([[en, yue], ids]) => [
-      h("div", { class: "navsec k" }, t(en, yue)),
-      ids.map((id) => {
-        const d = domainInfo(id);
-        return h("a", { class: `navi ${d.supported === false ? "off" : ""}`, href: `#/${id}`, "data-id": id, onClick: (e) => { e.preventDefault(); navigate(id); } }, icon(d.icon), h("span", {}, tt(d.label)));
-      }),
-    ]));
+  const side = sideNav({ sections: railSections, domainInfo, navigate, route: () => app.route, info: app.catalog.info });
+  const rail = side.el;
   const tabBar = h("div", { class: "tabs", role: "tablist", "aria-label": t("Open screens", "已開啟嘅畫面") });
   const results = h("div", { class: "results", hidden: true, role: "listbox" });
-  const search = h("input", { type: "search", placeholder: t("Search settings and screens", "搜尋設定同畫面"), "aria-label": t("Search settings and screens", "搜尋設定同畫面"), autocomplete: "off", onInput: () => showResults(search, results), onKeydown: (e) => { if (e.key === "Escape") { search.value = ""; results.hidden = true; } if (e.key === "Enter") results.querySelector("button")?.click(); } });
+  const search = h("input", { type: "search", placeholder: t("Search", "搜尋"), "aria-label": t("Search settings and screens", "搜尋設定同畫面"), autocomplete: "off", onInput: () => showResults(search, results), onKeydown: (e) => { if (e.key === "Escape") { search.value = ""; results.hidden = true; } if (e.key === "Enter") results.querySelector("button")?.click(); } });
   const safetyHost = h("div", { class: "safety-bar" });
   const bell = h("button", { class: "icb", "aria-label": t("Notifications", "通知"), onClick: showNotices }, icon("notifications"), h("span", { class: "dotb", hidden: true }));
-  const bar = h("div", { class: "bar" },
-    h("label", { class: "search" }, icon("search"), search),
-    safetyHost,
-    bell,
-    h("button", { class: "icb", "aria-label": t("Command palette (Ctrl+K)", "指令面板（Ctrl+K）"), title: t("Command palette (Ctrl+K)", "指令面板（Ctrl+K）"), onClick: () => openPalette(paletteItems()) }, icon("bolt")),
-    featureState.toolbar.map((b) => h("button", { class: "icb", "aria-label": tt(b.label), title: tt(b.label), onClick: () => b.onClick(featureState.ctx) }, icon(b.icon))),
-    h("div", { class: "seg", role: "radiogroup", "aria-label": t("Language", "語言") }, [["en", "EN"], ["yue", "粵"], ["both", "EN+粵"]].map(([id, label]) => h("button", { role: "radio", "aria-checked": String(getLang() === id), class: getLang() === id ? "on" : "", onClick: () => setLang(id) }, label))),
-    h("button", { class: "icb", "aria-label": t("Theme", "主題"), title: t("Theme", "主題"), onClick: () => applyTheme(THEMES[(THEMES.indexOf(theme()) + 1) % 3]) }, icon("contrast")),
-    h("button", { class: "icb", "aria-label": t("Sign out", "登出"), title: `${app.me.name} · ${app.me.role}`, onClick: signOut }, h("span", { class: "avatar" }, app.me.name.slice(0, 1).toUpperCase())),
-    results);
+  const avatar = () => h("span", { class: "avatar" }, app.me.name.slice(0, 1).toUpperCase());
+  const moreLabel = t("More controls", "更多控制");
+  const more = barPopover({
+    label: moreLabel,
+    trigger: (toggle) => h("button", { class: "icb more-btn", "aria-haspopup": "true", "aria-expanded": "false", "aria-label": moreLabel, title: moreLabel, onClick: toggle }, icon("tune")),
+    body: (close) => [
+      h("div", { class: "more-safety" }),
+      h("div", { class: "more-grid" },
+        h("button", { class: "icb moreitem", "aria-label": t("Command palette (Ctrl+K)", "指令面板（Ctrl+K）"), onClick: () => { close(); openPalette(paletteItems()); } }, icon("bolt"), h("span", {}, t("Command palette", "指令面板"))),
+        featureState.toolbar.map((b) => h("button", { class: "icb moreitem", "aria-label": tt(b.label), title: tt(b.label), onClick: () => { close(); b.onClick(featureState.ctx); } }, icon(b.icon), h("span", {}, tt(b.label)))),
+        h("button", { class: "icb moreitem", "aria-label": t("Theme", "主題"), title: t("Theme", "主題"), onClick: () => applyTheme(THEMES[(THEMES.indexOf(theme()) + 1) % 3]) }, icon("contrast"), h("span", {}, t("Switch theme", "轉主題")))),
+      h("div", { class: "more-row" }, h("span", { class: "t2" }, t("Language", "語言")),
+        h("div", { class: "seg", role: "radiogroup", "aria-label": t("Language", "語言") }, [["en", "EN"], ["yue", "粵"], ["both", "EN+粵"]].map(([id, label]) => h("button", { role: "radio", "aria-checked": String(getLang() === id), class: getLang() === id ? "on" : "", onClick: () => setLang(id) }, label)))),
+    ],
+  });
+  const account = barPopover({
+    label: t("Account", "帳戶"),
+    trigger: (toggle) => h("button", { class: "icb acct-btn", "aria-haspopup": "true", "aria-expanded": "false", "aria-label": `${t("Account", "帳戶")}: ${app.me.name}`, title: `${app.me.name} · ${app.me.role}`, onClick: toggle }, avatar()),
+    body: (close) => [
+      h("div", { class: "acct" }, avatar(), h("div", { class: "grow" }, h("div", { class: "t1" }, app.me.name), h("div", { class: "t2" }, `${app.me.role} · ${app.catalog.info.model}`))),
+      h("button", { class: "btn t", onClick: () => { close(); navigate("feature-settings"); } }, icon("tune", "sm"), t("Settings", "設定")),
+      h("button", { class: "btn o", onClick: signOut }, icon("logout", "sm"), t("Sign out", "登出")),
+    ],
+  });
+  const bar = h("div", { class: "bar" }, h("label", { class: "search" }, icon("search"), search), safetyHost, bell, more.el, account.el, results);
+  // On a phone the Live switch, undo, redo and the household chip live in More, so the bar stays one row.
+  const phone = window.matchMedia("(max-width: 900px)");
+  const placeSafety = () => { if (phone.matches) more.panel.querySelector(".more-safety").append(safetyHost); else bar.insertBefore(safetyHost, bell); };
+  phone.addEventListener?.("change", placeSafety);
+  placeSafety();
   content = h("main", { id: "content" });
+  const bottom = botBar({ domainInfo, navigate, route: () => app.route, rail });
   const dockEl = h("div", { class: "dock", hidden: true, role: "region", "aria-label": t("Changes waiting", "等緊嘅改動") });
-  root.replaceChildren(h("div", { class: "shell" }, rail, h("div", { class: "main" }, tabBar, bar, content)), dockEl);
+  root.replaceChildren(h("div", { class: "shell" }, rail, h("div", { class: "main" }, tabBar, bar, content)), bottom.el, dockEl);
   const drawTabs = () => {
+    bottom.draw();
+    side.draw();
     clear(tabBar).append(...tabs.map((id) => h("div", { class: `tabcell ${id === app.route ? "on" : ""}`, role: "presentation" },
       h("button", { class: "tab", role: "tab", "aria-selected": String(id === app.route), onClick: () => navigate(id) }, icon(domainInfo(id).icon, "sm"), tt(domainInfo(id).label)),
       tabs.length > 1 ? h("button", { class: "x", "aria-label": `${t("Close", "關閉")} ${tt(domainInfo(id).label)}`, onClick: () => closeTab(id) }, icon("close", "sm")) : null)),
       h("button", { class: "tab new", "aria-label": t("Open another screen", "開另一個畫面"), onClick: openMenu }, icon("add")));
-    rail.querySelectorAll(".navi").forEach((a) => { a.classList.toggle("on", a.dataset.id === app.route); a.setAttribute("aria-current", a.dataset.id === app.route ? "page" : "false"); });
   };
   const drawBell = () => { const dot = bell.querySelector(".dotb"); dot.hidden = app.unseen === 0; dot.textContent = String(app.unseen); };
   shell.drawTabs = drawTabs;
@@ -220,10 +219,11 @@ function buildShell() {
   drawBell();
   renderDock(dockEl);
   const offs = [bus.on("dock", () => renderDock(dockEl)), bus.on("safety", () => renderDock(dockEl)), bus.on("notices", drawBell), bus.on("lang", () => queueMicrotask(() => { shell.dispose(); buildShell(); navigate(app.route, { replace: true }); })), bus.on("changed", () => api.get("/api/catalog").then((c) => { app.catalog = c; if (app.route !== "overview") navigate(app.route, { replace: true, keepScroll: true, quiet: true }); }).catch(() => {}))];
+  const stopTables = labelTables(content);
   const stopOverlays = mountOverlays();
   const stopSafety = mountBar(safetyHost, { onOpenHistory: (id) => navigate(id) });
   const stopBadges = mountBadges(() => app.catalog.entries);
-  shell.dispose = () => { offs.forEach((f) => f()); stopOverlays(); stopSafety(); stopBadges(); };
+  shell.dispose = () => { phone.removeEventListener?.("change", placeSafety); stopTables(); more.dispose(); account.dispose(); offs.forEach((f) => f()); stopOverlays(); stopSafety(); stopBadges(); };
   document.addEventListener("click", (e) => { if (!results.contains(e.target) && e.target !== search) results.hidden = true; }, { capture: true });
 }
 
@@ -239,7 +239,7 @@ function closeTab(id) {
 function openMenu() {
   openDialog((close) => [
     h("h2", { class: "h2" }, t("Open a screen", "開啟畫面")),
-    h("div", { class: "grid" }, app.catalog.domains.map((d) => h("button", { class: "btn t", onClick: () => { close(); navigate(d.id); } }, icon(d.icon, "sm"), tt(d.label)))),
+    h("div", { class: "grid" }, destinations().map(({ id }) => h("button", { class: "btn t", onClick: () => { close(); navigate(id); } }, icon(domainInfo(id).icon, "sm"), tt(domainInfo(id).label)))),
     h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => close() }, t("Close", "關閉"))),
   ]);
 }

@@ -3,21 +3,22 @@
    contrast, focus, targets, motion) and motion-engine.js (--mo-* variables). */
 
 /* ---- shape: every corner radius scales with --shape (1 = the stock look) ---- */
-.card{border-radius:calc(32px * var(--shape,1))}
-.sheet{border-radius:calc(36px * var(--shape,1))}
-.btn,.navi,.results,.tbl{border-radius:calc(24px * var(--shape,1))}
-.search{border-radius:calc(28px * var(--shape,1))}
-.seg{border-radius:calc(24px * var(--shape,1))}
-.seg button{border-radius:calc(18px * var(--shape,1))}
-.field,.ipv4{border-radius:calc(14px * var(--shape,1))}
+.card{border-radius:calc(18px * var(--shape,1))}
+.sheet{border-radius:calc(22px * var(--shape,1))}
+.results,.tbl{border-radius:calc(18px * var(--shape,1))}
+.btn,.navi{border-radius:calc(12px * var(--shape,1))}
+.search{border-radius:calc(12px * var(--shape,1))}
+.seg{border-radius:calc(12px * var(--shape,1))}
+.seg button{border-radius:calc(10px * var(--shape,1))}
+.field,.ipv4{border-radius:calc(12px * var(--shape,1))}
 .swatch{border-radius:calc(12px * var(--shape,1))}
-.note{border-radius:calc(16px * var(--shape,1))}
+.note{border-radius:calc(12px * var(--shape,1))}
 .chip{border-radius:calc(10px * var(--shape,1))}
-.pill{border-radius:calc(18px * var(--shape,1))}
-.tag{border-radius:calc(13px * var(--shape,1))}
-.toast{border-radius:calc(20px * var(--shape,1))}
-@media (max-width:720px){.card{border-radius:calc(26px * var(--shape,1))}.sheet{border-radius:calc(28px * var(--shape,1))}}
-.logo{border-radius:calc(14px * var(--shape,1))}
+.pill{border-radius:calc(10px * var(--shape,1))}
+.tag{border-radius:calc(8px * var(--shape,1))}
+.toast{border-radius:calc(14px * var(--shape,1))}
+@media (max-width:720px){.card{border-radius:calc(16px * var(--shape,1))}.sheet{border-radius:calc(20px * var(--shape,1))}}
+.logo{border-radius:calc(12px * var(--shape,1))}
 
 /* ---- text size: the whole page scales ---- */
 body{zoom:var(--ts,1)}
@@ -27,7 +28,7 @@ body{zoom:var(--ts,1)}
 :root[data-density=compact] .setting{padding:8px 0}
 :root[data-density=compact] .row{padding:6px 0}
 :root[data-density=compact] .card{padding:16px;gap:6px}
-:root[data-density=compact] .navi{min-height:40px}
+:root[data-density=compact] .navi,:root[data-density=compact] .navsec{min-height:36px}
 :root[data-density=compact] .page{gap:12px}
 :root[data-density=spacious] .setting{padding:20px 0}
 :root[data-density=spacious] .row{padding:16px 0}
@@ -52,7 +53,6 @@ body{zoom:var(--ts,1)}
   .setting .ctl{flex-wrap:wrap;width:100%}
   .setting .ctl .field,.setting .ctl .slider{width:100%}
   .seg{max-width:100%}
-  .disp{font-size:28px;letter-spacing:-.8px}
   .actions .btn{flex:1 1 100%}
 }
 

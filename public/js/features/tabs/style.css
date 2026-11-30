@@ -5,7 +5,7 @@
 .mar-tabs[data-dock=left] .mar-bar,.mar-tabs[data-dock=right] .mar-bar{justify-content:flex-start}
 .mar-btn{width:36px;height:36px;border-radius:18px;border:0;background:transparent;color:var(--sub);display:grid;place-items:center;padding:0}
 .mar-btn:hover{background:var(--surf-high);color:var(--text)}
-.mar-router{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:0;border-radius:14px;background:var(--surf-high);font-weight:750;font-size:13.5px;flex:none;text-align:left}
+.mar-router{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:0;border-radius:12px;background:var(--surf-high);font-weight:650;font-size:13.5px;flex:none;text-align:left}
 .mar-router.on{background:var(--primary-c);color:var(--on-primary-c)}
 .mar-list{display:flex;flex-direction:column;gap:2px;min-width:0}
 .mar-tabs[data-dock=top] .mar-list,.mar-tabs[data-dock=bottom] .mar-list{flex-direction:row;align-items:center;flex-wrap:nowrap}
@@ -30,10 +30,25 @@
 .mar-hits{display:flex;flex-wrap:wrap;gap:6px}
 .mar-preview{display:flex;flex-direction:column;gap:8px;min-height:48px}
 .mar-swatch.on{outline:2px solid var(--text)}
+
+/* inside the side bar: the tabs are the side bar's own rows */
+.mar-tabs[data-dock=rail]{background:none;padding:0;gap:4px;flex:none;width:auto;height:auto;position:static;flex-direction:column}
+.mar-tabs[data-dock=rail] .mar-bar{position:sticky;top:0;z-index:2;background:var(--ink);align-items:center;padding:0 0 2px 10px}
+.mar-bar-t{display:none}
+.mar-tabs[data-dock=rail] .mar-bar-t{display:block;flex:1;font-size:13px;color:var(--sub)}
+.mar-tabs[data-dock=rail] .mar-tab{border-left:0;border-radius:12px}
+.mar-tabs[data-dock=rail] .mar-tab.on{background:var(--secondary-c);box-shadow:inset 3px 0 0 var(--primary)}
+.mar-tabs[data-dock=rail] .mar-tab:hover{background:var(--surf-high)}
+.mar-tabs[data-dock=rail] .mar-tab.on .mar-tab-main{font-weight:650}
+.mar-tabs[data-dock=rail] .mar-tab-main{gap:12px;font-weight:500;font-size:14px}
+.mar-tabs[data-dock=rail] .mar-x{opacity:0}
+.mar-tabs[data-dock=rail] .mar-tab:is(:hover,:focus-within,.on) .mar-x{opacity:1}
+.mar-closed{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--sub);font-size:14px;text-align:left;width:100%}
+.mar-closed:hover{background:var(--surf-high);color:var(--text)}
+.mar-tabs[data-dock=top]{border-bottom:1px solid var(--line)}
 @media (max-width:900px){
-  .mar-tabs[data-dock]{flex:none;width:auto;max-width:100%;min-width:0;align-self:stretch;contain:inline-size;overscroll-behavior-x:contain;height:auto;position:static;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;padding:6px 12px}
-  .mar-tabs[data-dock] .mar-list{flex-direction:row;align-items:center;flex-wrap:nowrap}
-  .mar-tabs[data-dock] .mar-gwrap{flex-direction:row;align-items:center;margin:0 6px}
-  .mar-tabs[data-dock] .mar-gtabs{flex-direction:row;padding:0}
-  .mar-tabs[data-dock] .mar-label{flex:none;max-width:140px}
+  .mar-tabs[data-dock=rail] .mar-tab-main{min-height:46px;font-size:15px}
+  .mar-tabs[data-dock=rail] .mar-x{opacity:.8;width:40px;height:40px;margin:0}
+  .mar-btn{width:44px;height:44px}
+  .mar-closed{min-height:46px}
 }

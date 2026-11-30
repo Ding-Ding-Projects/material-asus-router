@@ -1,0 +1,4 @@
+.df-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.df-row .t1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.df-row .meter{height:6px;margin-top:6px}
+.df-row>:last-child{flex:none;text-align:right}

@@ -13,6 +13,7 @@ import { app, dock, notice } from "../dock.js";
 import * as controls from "../controls.js";
 import { registerControl } from "../control-registry.js";
 import { checkFeatureModule } from "./validate.js";
+import { pageHead } from "../signal.js";
 
 const { api, arrange, bus, clear, confirmDialog, fingerprint, getLang, h, icon, openDialog, patch, settle, t, tt, toast } = core;
 
@@ -20,7 +21,7 @@ export const featureState = { screens: new Map(), settings: [], commands: [], ov
 
 function context(navigate) {
   // One page: a heading, a lede and children, the same look as the stock screens.
-  const page = (title, lede, ...children) => h("div", { class: "page" }, h("div", { class: "rise" }, h("h1", { class: "disp" }, tt(title)), lede ? h("p", { class: "lede" }, tt(lede)) : null), children);
+  const page = (title, lede, ...children) => h("div", { class: "page" }, pageHead(tt(title), lede ? tt(lede) : "", { group: featureState.screens.get(app.route)?.group }), children);
   return Object.freeze({ api, t, tt, h, icon, clear, patch, arrange, settle, fingerprint, toast, openDialog, confirmDialog, bus, getLang, oneClick, state: app, dock, notice, controls: { ...controls }, navigate, page, notifications: { notice, toast } });
 }
 

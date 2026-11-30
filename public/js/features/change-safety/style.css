@@ -17,7 +17,7 @@
 .sheet-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .safety-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .live-switch button{display:inline-flex;align-items:center;gap:6px}
-.allow-chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:2px 14px 2px 6px;border-radius:20px;border:1px solid var(--line);background:var(--surf-low);font-size:13px;font-weight:600;max-width:100%;text-align:left}
+.allow-chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:2px 12px 2px 6px;border-radius:12px;border:1px solid var(--line);background:var(--surf);white-space:nowrap;font-size:13px;font-weight:600;max-width:100%;text-align:left}
 .allow-chip[data-state=home]{border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
 .allow-chip[data-state=away]{border-color:color-mix(in srgb,var(--good) 55%,transparent)}
 kbd{font-family:ui-monospace,Consolas,monospace;font-size:11px;padding:1px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surf-high);margin-left:6px}
@@ -44,9 +44,9 @@ kbd{font-family:ui-monospace,Consolas,monospace;font-size:11px;padding:1px 6px;b
 .btn.hold .hold-fill{position:absolute;inset:0 auto 0 0;width:calc(var(--p,0) * 100%);background:color-mix(in srgb,var(--primary) 35%,transparent);transition:none}
 .btn.hold .hold-text{position:relative;display:inline-flex;align-items:center;gap:6px}
 .btn.hold.ok,.btn.ok{outline:2px solid var(--good)}
-.field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}
-.field input,.field select{min-height:40px;padding:0 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surf);color:var(--text);font:inherit;min-width:0}
-.field input[aria-invalid=true]{border-color:var(--bad)}
+label.field{display:flex;flex-direction:column;gap:6px;height:auto;padding:0;border:0;background:none;font-size:13px;font-weight:600;min-width:0}
+label.field input,label.field select{min-height:40px;padding:0 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surf);color:var(--text);font:inherit;min-width:0}
+label.field input[aria-invalid=true]{border-color:var(--bad)}
 .grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 
 /* ---- Level 3: Prepare for brother mad ----------------------------------------- */

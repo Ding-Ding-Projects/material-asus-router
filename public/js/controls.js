@@ -30,7 +30,8 @@ function control(entry, current, commit, locked) {
       return { el: sw, sync: () => sw.setAttribute("aria-checked", String(on())) };
     }
     case "select": {
-      if (entry.options.length <= 4) {
+      // Short choices sit side by side; longer ones would break into a block, so they use a menu.
+      if (entry.options.length <= 4 && entry.options.reduce((n, [, label]) => n + label.en.length, 0) <= 30) {
         const wrap = h("div", { class: "seg", role: "radiogroup", "aria-label": tt(entry.label) });
         const buttons = entry.options.map(([value, label, about]) =>
           h("button", { role: "radio", disabled, title: about ? tt(about) : undefined, onClick() { commit(value); sync(); } }, tt(label)),
@@ -40,10 +41,13 @@ function control(entry, current, commit, locked) {
         sync();
         return { el: wrap, sync };
       }
-      const select = h("select", { class: "field", "aria-label": tt(entry.label), disabled, onChange: (e) => commit(e.target.value) },
-        entry.options.map(([value, label, about]) => h("option", { value, selected: value === current() }, about ? `${tt(label)} · ${tt(about)}` : tt(label))));
+      const about = h("div", { class: "t2 optabout" });
+      const explain = () => { const o = entry.options.find(([v]) => v === current()); about.textContent = o?.[2] ? tt(o[2]) : ""; };
+      const select = h("select", { class: "field", "aria-label": tt(entry.label), disabled, onChange: (e) => { commit(e.target.value); explain(); } },
+        entry.options.map(([value, label, note]) => h("option", { value, title: note ? tt(note) : undefined, selected: value === current() }, tt(label))));
       if (!entry.options.some(([v]) => v === current())) select.prepend(h("option", { value: current(), selected: true }, current() || "—"));
-      return { el: select, sync: () => (select.value = current()) };
+      explain();
+      return { el: h("div", { class: "selectbox" }, select, about), sync: () => { select.value = current(); explain(); } };
     }
     case "slider": {
       const out = h("output", {}, `${current()}${entry.unit ?? ""}`);
@@ -98,6 +102,10 @@ function control(entry, current, commit, locked) {
   }
 }
 
+// Controls small enough to sit beside their label; every other one gets the full width under it.
+const COMPACT = new Set(["switch", "select", "segmented", "slider", "number", "stepper", "ipv4", "port", "password", "text", "color"]);
+const rowClass = (entry) => (COMPACT.has(entry.control ?? "text") ? "setting" : "setting wide");
+
 // One labelled row: label, help button, control and edit marker.
 export function settingRow(entry) {
   const blocked = Boolean(entry.blocked);
@@ -105,7 +113,7 @@ export function settingRow(entry) {
   const writeText = `${t("Writes", "會寫入")}: ${writes.join(", ")}`;
   const locked = !app.canWrite || Boolean(entry.disabled);
   const current = () => (dock.has(entry.id) ? dock.value(entry.id) : entry.secret ? "" : entry.value);
-  const row = h("div", { class: "setting", id: `s-${entry.id}` });
+  const row = h("div", { class: rowClass(entry), id: `s-${entry.id}` });
   const help = h("div", { class: "help", hidden: true }, tt(entry.help), h("div", { class: "mono t2" }, writeText), blocked ? h("div", { class: "t2" }, tt(entry.blocked.reason)) : null);
   let ctl;
   const mark = () => row.classList.toggle("edited", dock.has(entry.id));
@@ -120,12 +128,18 @@ export function settingRow(entry) {
     h("div", { class: "top" },
       h("div", { class: "grow" },
         h("div", { class: "t1" }, tt(entry.label), " ", entry.risk === "network" ? h("span", { class: "tag warn", title: t("A change here is applied with the safety net.", "改呢度會用安全機制套用。") }, icon("shield", "sm"), t("Safety net", "安全機制")) : null),
-        entry.disabled || blocked
-          ? h("div", { class: "t2 lockline", title: writeText }, icon("lock", "sm"), " ", blocked ? t("Super confirmation required", "需要超級確認") : tt(entry.disabled), " ", blocked ? tt(entry.blocked.reason) : null, " ", h("span", { class: "mono" }, writes.join(", ")))
+        blocked ? h("span", { class: "tag lockline", title: `${tt(entry.blocked.reason)} ${writeText}` }, icon("lock", "sm"), t("Super confirmation required", "需要超級確認")) : null,
+        entry.disabled
+          ? h("div", { class: "t2 lockline", title: writeText }, icon("lock", "sm"), " ", tt(entry.disabled))
           : null),
       h("div", { class: "ctl", title: writeText }, ctl.el, revert, info)),
     help,
   );
+  // "Explain" opens the setting's whole story, so the help text opens and closes with it.
+  row.addEventListener("click", (e) => {
+    const more = e.target.closest?.(".se-more");
+    if (more) queueMicrotask(() => { help.hidden = more.getAttribute("aria-expanded") !== "true"; });
+  });
   if (entry.disabled || blocked) row.classList.add("off");
   if (blocked) row.classList.add("blocked");
   mark();
@@ -163,7 +177,7 @@ export function appSettingRow(featureId, entry, onSaved = () => {}) {
   let saved = value;
   let timer = null;
   let attempt = 0;
-  const row = h("div", { class: "setting app-setting", id: `s-${entry.id}` });
+  const row = h("div", { class: `${rowClass(entry)} app-setting`, id: `s-${entry.id}` });
   const status = h("div", { class: "t2", role: "status", "aria-live": "polite" });
   const help = h("div", { class: "help", hidden: true }, tt(entry.help), h("div", { class: "t2" }, t("Saved by this app. It is never written to the router.", "由呢個程式儲存，唔會寫入路由器。")));
   let ctl;

@@ -2,6 +2,8 @@
 // changes and full commit SHA as a link that is checked against GitHub when
 // the computer is online. A typed date range and a regex search compose, and
 // the filtered view can be copied or saved as Markdown with its range and SHAs.
+import { markdownView } from "../../markdown-view.js";
+
 const label = { en: "Changelog", yue: "更新記錄" };
 const group = { en: "Help", yue: "幫助" };
 
@@ -73,7 +75,7 @@ async function render(ctx) {
     summary.textContent = view.error || (err ? "" : t(`${rows.length} releases, ${count} changes shown.`, `顯示 ${rows.length} 個版本、${count} 項更新。`));
     list.replaceChildren(...(rows.length ? rows.map((r) => h("section", { class: "card" },
       h("div", { class: "cl-head" }, h("h2", { class: "h2" }, r.version), h("span", { class: "muted" }, r.date)),
-      r.categories.map((c) => h("div", {}, h("div", { class: "k" }, c.name), h("ul", { class: "cl-changes" }, c.changes.map((x) => h("li", {}, x.text, x.shas.map((sha) => { const badge = h("span", { class: "tag" }, "..."); verify(sha, badge); return h("span", { class: "cl-ref" }, " ", h("a", { href: `https://github.com/${data.repo}/commit/${sha}`, target: "_blank", rel: "noopener noreferrer", title: sha }, shortSha(sha)), " ", badge); })))))))) : err ? [] : [h("div", { class: "empty" }, icon("search_off", "lg"), t("No change matches.", "冇符合嘅更新。"))]));
+      r.categories.map((c) => h("div", {}, h("div", { class: "k" }, c.name), h("ul", { class: "cl-changes" }, c.changes.map((x) => h("li", {}, markdownView(x.text, { label: t("Change", "改動") }), x.shas.map((sha) => { const badge = h("span", { class: "tag" }, "..."); verify(sha, badge); return h("span", { class: "cl-ref" }, " ", h("a", { href: `https://github.com/${data.repo}/commit/${sha}`, target: "_blank", rel: "noopener noreferrer", title: sha }, shortSha(sha)), " ", badge); })))))))) : err ? [] : [h("div", { class: "empty" }, icon("search_off", "lg"), t("No change matches.", "冇符合嘅更新。"))]));
   }
 
   function asMarkdown() {

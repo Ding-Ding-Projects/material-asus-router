@@ -9,6 +9,8 @@ const STEPS = [
   ["waiting", { en: "Waiting for it to answer (up to 90 seconds)", yue: "等緊佢回應（最多 90 秒）" }],
   ["done", { en: "Done", yue: "完成" }],
 ];
+import { takeover, takeoverSetting } from "../../takeover.js";
+
 export const BUSY = new Set(["checking", "updating"]);
 
 // Which step is finished, current or failed, from the updater's status.
@@ -41,6 +43,7 @@ async function screen(ctx) {
     }
     const print = ctx.fingerprint(data);
     if (print !== shown) draw();
+    announce();
     shown = print;
     const busy = BUSY.has(data.updater?.status?.state);
     clearTimeout(timer);
@@ -55,6 +58,24 @@ async function screen(ctx) {
     } catch (error) {
       ctx.toast(error.message, "bad");
     }
+  }
+
+  // The result takes over the screen once for each update this browser watched.
+  let watching = false;
+  function announce() {
+    const s = data.updater?.status ?? {};
+    if (s.state === "updating") watching = true;
+    if (!watching || !["updated", "rolledback", "failed"].includes(s.state)) return;
+    watching = false;
+    const good = s.state === "updated";
+    const facts = [[t("Now running", "而家用緊"), `${data.running.version}${data.running.revision ? ` · sha-${data.running.revision}` : ""}`], [t("Wanted", "目標版本"), s.latest ? `sha-${s.latest}` : null], [t("Step reached", "去到邊一步"), tt(STEPS.find(([id]) => id === s.step)?.[1] ?? { en: s.step ?? "", yue: s.step ?? "" })], [t("Finished", "完成時間"), timeText(s.at ?? new Date().toISOString())]].filter(([, v]) => v);
+    takeover({
+      kind: good ? "good" : "bad",
+      title: good ? t("The app is updated", "程式更新好喇") : s.state === "rolledback" ? t("The update failed and was put back", "更新失敗，已經退返舊版本") : t("The update did not run", "更新冇做到"),
+      text: s.message || (good ? t("Your accounts, router settings and change history were kept.", "你嘅帳戶、路由器設定同改動記錄都保留咗。") : t("The updater gave no message.", "更新器冇俾訊息。")),
+      facts,
+      actions: good ? [] : [{ label: t("Check again", "再檢查"), run: () => send("check", t("Looking for a newer version.", "搵緊新版本。")) }],
+    });
   }
 
   function draw() {
@@ -112,5 +133,6 @@ async function screen(ctx) {
 export default {
   id: "app-update",
   screens: [{ id: "app-update", group: { en: "System", yue: "系統" }, icon: "system_update", label, render: screen }],
+  settings: [{ id: "app-update-takeover", icon: "celebration", label: { en: "Update result screen", yue: "更新結果畫面" }, render: (ctx) => takeoverSetting(ctx) }],
   commands: [{ id: "app-update.open", icon: "system_update", label: { en: "Update the app", yue: "更新程式" }, keywords: "update upgrade version rollback 更新 版本", run: (ctx) => ctx.navigate("app-update") }],
 };

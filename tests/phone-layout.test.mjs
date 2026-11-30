@@ -8,12 +8,16 @@ import { deviceListSummary } from "../public/js/features/change-safety/sims/scen
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), "utf8");
 
-test("on a phone the bottom bar is one short row that the version chip cannot stretch", async () => {
+test("on a phone the bottom bar is one short row of five places and the side bar is a full menu sheet", async () => {
   const css = await read("public/style.css");
   const narrow = css.slice(css.indexOf("@media (max-width:900px)"));
-  assert.match(narrow, /\.rail\{[^}]*align-items:center;max-height:calc\(84px/, "items are centred, not stretched to the tallest, and the bar has a height limit");
+  assert.match(narrow, /\.botbar\{display:flex;[^}]*max-height:calc\(84px/, "the bar has a height limit");
+  assert.match(narrow, /\.rail\{position:fixed;inset:0;[^}]*visibility:hidden/, "the side bar is a sheet that is closed until Menu opens it");
+  assert.match(narrow, /\.rail\.open\{visibility:visible/);
+  const shell = await read("public/js/shell.js");
+  assert.match(shell, /const places = \["overview", "devices", "wifi", "history"\];/, "four places and Menu make five");
   const chip = await read("public/js/features/front-provenance/style.css");
-  assert.match(chip, /@media \(max-width:900px\)\{\s*[^}]*\.rail \.fp-chip\{[^}]*white-space:nowrap/, "the version chip stays on one line in the bottom bar");
+  assert.match(chip, /@media \(max-width:900px\)\{\s*[^}]*\.rail \.fp-chip\{[^}]*white-space:nowrap/, "the version chip stays on one line");
 });
 
 test("the fourth confirmation key can be turned on a touch screen", async () => {

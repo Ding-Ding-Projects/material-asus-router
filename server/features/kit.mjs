@@ -14,4 +14,7 @@ export const DAY = 86400;
 export { appPrefs, checkPref, samplePref } from "./app-prefs.mjs";
 
 // The recorded settings revisions, shared by Version history and the audit page.
+// The data folder as a local repository.
+export { repoOf } from "../data-repo.mjs";
+
 export { diffSnapshots, flattenSettings, maskSetting, readHistoryFile, historyDirOf, historyFileOf } from "./history-kit.mjs";

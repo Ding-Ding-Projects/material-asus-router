@@ -3,7 +3,7 @@ name: Image
 on:
   push:
     branches: [main]
-    paths: ['server/**', 'public/**', 'package.json', 'package-lock.json', 'Dockerfile', '.dockerignore', '.github/workflows/image.yml']
+    paths: ['server/**', 'public/**', 'docs/articles/**', 'docs/wiki/**', 'package.json', 'package-lock.json', 'Dockerfile', '.dockerignore', '.github/workflows/image.yml']
   workflow_dispatch:
 
 permissions:

@@ -22,7 +22,6 @@ test("static files carry a fingerprint and unchanged files answer 304", async ()
 test("the tab strip never makes the page wider than a narrow screen", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../public/js/features/tabs/style.css", import.meta.url), "utf8");
-  const narrow = css.slice(css.indexOf("@media (max-width:900px)"));
-  assert.match(narrow, /\.mar-tabs\[data-dock\]\{[^}]*contain:inline-size/, "on narrow screens the strip is contained to the screen width");
-  assert.match(narrow, /\.mar-tabs\[data-dock\]\{[^}]*align-self:stretch/, "and stretches instead of sizing to its tabs");
+  assert.match(css, /\.mar-tabs\[data-dock=top\],\.mar-tabs\[data-dock=bottom\]\{[^}]*contain:inline-size/, "a strip along an edge is contained to the page width");
+  assert.match(css, /\.mar-tabs\[data-dock=rail\]\{[^}]*width:auto/, "on a phone, and docked left, the tabs are rows of the side bar");
 });

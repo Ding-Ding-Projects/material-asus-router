@@ -1,0 +1,6 @@
+.ef-sum{display:flex;flex-wrap:wrap;gap:12px 40px}
+.ef-bar{display:flex;gap:3px;height:12px}
+.ef-bar i{border-radius:4px;background:var(--surf-high);min-width:6px}
+.ef-bar .built{background:var(--good)}
+.ef-bar .partial{background:var(--warn)}
+.ef-bar .missing{background:var(--bad)}

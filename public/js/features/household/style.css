@@ -27,3 +27,5 @@
 .rank-val{text-align:right;min-width:92px;font-variant-numeric:tabular-nums}
 .rank-person{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 @media (max-width:480px){.rank-val{min-width:72px}.sg{min-width:520px}}
+
+.card select:not(.field){min-height:46px;width:100%;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);color:var(--text);font:inherit}

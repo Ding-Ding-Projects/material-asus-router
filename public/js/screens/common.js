@@ -3,6 +3,7 @@
 import { api, h, icon, t, tt } from "../core.js";
 import { app } from "../dock.js";
 import { groupCard, settingGroups } from "../controls.js";
+import { pageHead } from "../signal.js";
 
 export const LEDE = {
   overview: ["A live look at your router, your internet link and your traffic.", "即時睇路由器、上網連線同流量。"],
@@ -36,22 +37,7 @@ export function domainInfo(id) {
 export function header(id, extra) {
   const domain = domainInfo(id);
   const [en, yue] = LEDE[id] ?? ["", ""];
-  const opening = app.policy?.unlock;
-  const unlockApi = globalThis.marNav?.policyUnlock;
-  return h("div", { class: "rise" },
-    h("h1", { class: "disp" }, tt(domain.label)),
-    h("p", { class: "lede" }, t(en, yue)),
-    opening?.active
-      ? h("div", { class: "pill p" }, icon("lock_open", "sm"),
-          t(`Unlocked. Every restriction is off for ${Math.max(1, Math.ceil(opening.secondsLeft / 60))} more minute${Math.ceil(opening.secondsLeft / 60) === 1 ? "" : "s"}.`, `已解鎖。所有限制都關咗，仲有 ${Math.max(1, Math.ceil(opening.secondsLeft / 60))} 分鐘。`),
-          unlockApi ? h("button", { class: "btn o sm", onClick: () => unlockApi.lock() }, t("Lock now", "而家上鎖")) : null)
-      : app.policy?.readOnly
-        ? h("div", { class: "pill t" }, icon("lock", "sm"), t("Read-only. Router settings are locked by policy.", "唯讀。路由器設定已被政策鎖定。"),
-            unlockApi ? h("button", { class: "btn o sm", onClick: () => unlockApi.open() }, t("Unlock for 10 minutes", "解鎖 10 分鐘")) : null)
-        : null,
-    app.canWrite ? null : h("div", { class: "pill t" }, icon("visibility", "sm"), t("View only. Your account cannot change settings.", "只可以睇。你嘅帳戶唔可以改設定。")),
-    extra,
-  );
+  return pageHead(tt(domain.label), t(en, yue), { id, group: domain.group, extra, policy: true });
 }
 
 export const loadDomain = (id, query = "") => api.get(`/api/domain/${id}${query}`);
@@ -72,6 +58,11 @@ export async function settingsScreen(root, id, { extra, before } = {}) {
     const more = await extra(data);
     if (more) page.append(...[more].flat());
   }
+  // Nothing to show is said, never left blank.
+  if (!cards.length && !extra && !before)
+    page.append(domainInfo(id).supported === false
+      ? unsupported(id, domainInfo(id).reason ?? { en: "This router does not report the settings this screen needs.", yue: "呢部路由器冇提供呢個畫面需要嘅設定。" })
+      : h("div", { class: "card tone" }, h("div", { class: "empty" }, icon("inbox", "lg"), h("div", { class: "t1" }, t("Nothing here on this router", "呢部路由器呢度冇嘢")), h("div", { class: "muted" }, t("This router reports none of the settings this screen holds. They appear here by themselves if its firmware or hardware adds them.", "呢部路由器冇呢個畫面嘅設定。如果韌體或者硬件加咗，會自動喺度出現。")))));
   return data;
 }
 
@@ -79,5 +70,9 @@ function append(parent, nodes) {
   for (const n of [nodes].flat()) if (n) parent.append(n);
 }
 
-export const tableOf = (heads, rows) =>
-  h("div", { class: "tbl" }, h("table", {}, h("thead", {}, h("tr", {}, heads.map((x) => h("th", {}, x)))), h("tbody", {}, rows)));
+// Each cell carries its column's name, so a phone can show the row as a list.
+export function tableOf(heads, rows) {
+  const names = heads.map((x) => (typeof x === "string" ? x : ""));
+  for (const row of [rows].flat(Infinity)) [...(row?.children ?? [])].forEach((td, i) => { if (names[i] && !td.hasAttribute("colspan")) td.setAttribute("data-label", names[i]); });
+  return h("div", { class: "tbl stack" }, h("table", {}, h("thead", {}, h("tr", {}, heads.map((x) => h("th", {}, x)))), h("tbody", {}, rows)));
+}

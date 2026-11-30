@@ -4,7 +4,9 @@
 node_modules
 data
 design
-docs
+docs/*
+!docs/articles
+!docs/wiki
 evidence
 desktop
 dist

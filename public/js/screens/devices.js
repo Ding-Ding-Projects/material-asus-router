@@ -12,6 +12,7 @@ const FILTERS = [
   ["blocked", ["Blocked", "已封鎖"], (d) => d.blocked],
 ];
 
+const devTable = (heads, rows) => { const el = tableOf(heads, rows); el.classList.add("devs"); return el; };
 const pendingFor = (mac) => dock.ops.filter((o) => o.op.mac?.toUpperCase() === mac);
 
 function renameDialog(device) {
@@ -89,12 +90,12 @@ export async function devices(root) {
       const pend = pendingFor(d.mac);
       return h("tr", { class: selected.has(d.mac) ? "sel" : "" },
         h("td", {}, h("input", { type: "checkbox", "aria-label": `${t("Select", "選取")} ${d.name}`, checked: selected.has(d.mac), disabled: !app.canWrite, onChange: (e) => { e.target.checked ? selected.add(d.mac) : selected.delete(d.mac); paint(); } })),
-        h("td", {}, h("div", { class: "t1" }, d.name), h("div", { class: "t2 mono" }, d.hostname && d.hostname !== d.name ? d.hostname : ""), pend.length ? h("span", { class: "tag warn" }, icon("edit_note", "sm"), t("Edit waiting", "有改動等緊")) : null),
-        h("td", {}, h("span", { class: `dot ${d.online ? "" : "off"}`, title: d.online ? "online" : "offline" }), " ", d.blocked ? h("span", { class: "tag bad" }, t("Blocked", "已封鎖")) : d.scheduled ? h("span", { class: "tag warn" }, t("Scheduled", "有時間表")) : d.online ? t("Online", "在線") : t("Offline", "離線")),
+        h("td", { class: "devcell" }, h("div", { class: "t1" }, d.name), h("div", { class: "t2 mono" }, d.hostname && d.hostname !== d.name ? d.hostname : ""), pend.length ? h("span", { class: "tag warn" }, icon("edit_note", "sm"), t("Edit waiting", "有改動等緊")) : null),
+        h("td", {}, h("span", { class: "state" }, h("span", { class: `dot ${d.online ? "" : "off"}`, title: d.online ? "online" : "offline" }), " ", d.blocked ? h("span", { class: "tag bad" }, t("Blocked", "已封鎖")) : d.scheduled ? h("span", { class: "tag warn" }, t("Scheduled", "有時間表")) : d.online ? t("Online", "在線") : t("Offline", "離線"))),
         h("td", { class: "mono" }, d.ip || "—", d.reservedIp ? h("span", { class: "tag", title: t(`Locked to ${d.reservedIp}`, `鎖定喺 ${d.reservedIp}`) }, icon("lock", "sm"), t("IP locked", "IP 已鎖定")) : null),
-        h("td", { class: "mono" }, d.mac),
+        h("td", { class: "mono mono-nb" }, d.mac),
         h("td", {}, d.iface === "wireless" ? `${d.band} · ${d.rssi ?? "?"} dBm` : t("Wired", "有線")),
-        h("td", {}, app.canWrite ? h("div", { class: "chips" },
+        h("td", {}, app.canWrite ? h("div", { class: "rowacts" },
           h("button", { class: "btn t icon", title: t("Rename", "改名"), "aria-label": `${t("Rename", "改名")} ${d.name}`, onClick: async () => { if (await renameDialog(d).closed) paint(); } }, icon("edit", "sm")),
           d.reservedIp
             ? h("button", { class: "btn t sm", "aria-label": `${t("Unlock IP of", "解除鎖定 IP：")} ${d.name}`, onClick: () => { unlockIp(d); paint(); } }, icon("lock_open_right", "sm"), t("Unlock IP", "解除鎖定 IP"))
@@ -104,7 +105,7 @@ export async function devices(root) {
           h("button", { class: "btn t icon", title: d.blocked ? t("Unblock", "解除封鎖") : t("Block", "封鎖"), "aria-label": `${d.blocked ? t("Unblock", "解除封鎖") : t("Block", "封鎖")} ${d.name}`, onClick: () => { toggleBlock(d, !d.blocked); paint(); } }, icon(d.blocked ? "lock_open" : "block", "sm")),
           h("button", { class: "btn t icon", title: t("Wake", "喚醒"), "aria-label": `${t("Wake", "喚醒")} ${d.name}`, onClick: async () => { try { await api.post("/api/actions/wake", { mac: d.mac }); toast(t("Wake signal sent.", "已發出喚醒訊號。")); } catch (e) { toast(e.message, "bad"); } } }, icon("power_settings_new", "sm"))) : null));
     });
-    clear(body).append(list.length ? tableOf([all, t("Device", "裝置"), t("Status", "狀態"), t("Address", "地址"), "MAC", t("Connection", "連線"), ""], rows) : h("div", { class: "card tone" }, h("div", { class: "empty" }, icon("devices_off", "lg"), data.devices.length
+    clear(body).append(list.length ? devTable([all, t("Device", "裝置"), t("Status", "狀態"), t("Address", "地址"), "MAC", t("Connection", "連線"), ""], rows) : h("div", { class: "card tone" }, h("div", { class: "empty" }, icon("devices_off", "lg"), data.devices.length
       ? t("No devices match.", "冇符合嘅裝置。")
       : [h("b", {}, t("No devices to lock yet", "未有裝置可以鎖定")), h("div", { class: "t2" }, t("Devices appear a few seconds after they join. Lock IP keeps a device on the same address every time.", "裝置連線之後幾秒就會出現。鎖定 IP 會令部裝置每次都用同一個地址。"))])));
   }

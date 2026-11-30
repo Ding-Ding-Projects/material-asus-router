@@ -2,6 +2,8 @@
 // time, the elapsed time, a labelled estimate and what the build holds, while a
 // newer build is made and not yet published. Once published it is the ordinary
 // update offer. This screen never installs anything and never invents progress.
+import { markdownView } from "../../markdown-view.js";
+
 const label = { en: "Updates", yue: "更新" };
 const group = { en: "Help", yue: "幫助" };
 
@@ -28,7 +30,7 @@ async function render(ctx) {
     const s = data;
     const checked = h("p", { class: "muted" }, `${t("Checked", "檢查於")} ${clockDate(s.checkedAt)} ${clock(s.checkedAt)} · ${t("Running version", "運行版本")} ${s.version ?? t("unknown", "未知")}`);
     if (s.state === "offline" || s.state === "unknown") return put(h("section", { class: "card warn" }, icon("cloud_off", "lg"), h("h2", { class: "h2" }, s.state === "offline" ? t("Cannot reach GitHub", "連唔到 GitHub") : t("GitHub could not tell", "GitHub 答唔到")), h("p", {}, s.note), checked, retry()));
-    if (s.state === "available") return put(h("section", { class: "card hero" }, icon("system_update", "lg"), h("h2", { class: "h2" }, t(`Version ${s.release.tag} is out`, `版本 ${s.release.tag} 已發佈`)), h("p", {}, t("Published, so this is a normal update. It is not installed for you.", "已經發佈，所以係一般更新。唔會幫你自動安裝。")), h("a", { class: "btn t", href: s.release.url, target: "_blank", rel: "noopener noreferrer" }, icon("open_in_new", "sm"), t("Open the release page", "開啟發佈頁面"))), s.release.notes ? h("section", { class: "card" }, h("div", { class: "k" }, t("What it holds", "內容")), h("pre", { class: "uc-notes" }, s.release.notes)) : null, checked);
+    if (s.state === "available") return put(h("section", { class: "card hero" }, icon("system_update", "lg"), h("h2", { class: "h2" }, t(`Version ${s.release.tag} is out`, `版本 ${s.release.tag} 已發佈`)), h("p", {}, t("Published, so this is a normal update. It is not installed for you.", "已經發佈，所以係一般更新。唔會幫你自動安裝。")), h("a", { class: "btn t", href: s.release.url, target: "_blank", rel: "noopener noreferrer" }, icon("open_in_new", "sm"), t("Open the release page", "開啟發佈頁面"))), h("section", { class: "card" }, h("div", { class: "k" }, t("What it holds", "內容")), markdownView(s.release.notes, { label: t("Release notes", "發佈說明") })), checked);
     if (s.state === "building") {
       const b = s.build;
       const elapsed = h("span", { class: "uc-elapsed" }, span(b.elapsedSeconds));

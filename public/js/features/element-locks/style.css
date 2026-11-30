@@ -1,4 +1,8 @@
-.el-lockbtn{position:absolute;top:10px;right:10px;width:36px;height:36px;opacity:.55;z-index:2}
+.el-lockbtn{position:absolute;top:8px;right:8px;width:36px;height:36px;opacity:0;z-index:2;transition:opacity .15s}
+.card:hover>.el-lockbtn,.card:focus-within>.el-lockbtn,.el-locked>.el-lockbtn{opacity:.75}
+@media (hover:none){.el-lockbtn{opacity:.5}}
+/* the lock keeps its own corner, so a heading never runs under it */
+.card:has(>.el-lockbtn)>:nth-child(1 of :not(.el-lockbtn)){padding-right:36px}
 .el-lockbtn:hover,.el-lockbtn:focus-visible{opacity:1}
 .el-locked{min-height:120px}
 .el-cover{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;border-radius:inherit;background:color-mix(in srgb,var(--surf-high) 88%,transparent);color:var(--text);font-weight:700;backdrop-filter:blur(4px)}

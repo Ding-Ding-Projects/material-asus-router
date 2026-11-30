@@ -14,6 +14,10 @@ LABEL org.opencontainers.image.title="Material Asus Router" \
       org.opencontainers.image.version=$APP_VERSION
 COPY server ./server
 COPY public ./public
+# The in-app documentation reader and changelog read these.
+COPY docs/articles ./docs/articles
+COPY docs/wiki ./docs/wiki
+COPY CHANGELOG.md ./CHANGELOG.md
 RUN mkdir /data && chown node:node /data
 USER node
 ENV DATA_DIR=/data BIND_ADDRESS=0.0.0.0 PORT=8790 NODE_ENV=production \

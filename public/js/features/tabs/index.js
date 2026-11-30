@@ -1,11 +1,14 @@
 // Browser-style workspace tabs. Replaces the stock tab bar with a strip that
-// docks to any edge (left by default), has one tab per destination (every one
+// docks to any edge (left by default, where it is the side bar itself), has one tab per destination (every one
 // open on a fresh install, only never-offered ones added on an update, closed
 // ones staying closed), overflow scrolling, drag and keyboard reordering,
 // pinning, coloured groups, a New tab catalogue, four independent tab
 // searches and bulk close with a preview. All of it is remembered in this
 // browser. There is one router workspace at the top of the strip.
 import { DOCKS, GROUP_COLORS, GROUP_ICONS, addGroup, closeMatching, closeTab, decorateGroup, deleteGroup, layout, moveIntoGroup, moveTab, openEvery, openTab, reconcile, sanitize, searchCatalog, searchClosed, searchGroups, searchOpen, setDock, setPinned, shiftTab } from "./tabs-model.js";
+
+import { sections } from "../../nav-model.js";
+import { groupHead, navOpen } from "../../shell.js";
 
 const NAV = (globalThis.marNav ??= {});
 const KEY = "mar.tabs.v2";
@@ -31,6 +34,7 @@ const labelOf = (id) => { const d = dests.find((x) => x.id === id); return d ? `
 ${d.label.yue}` : id; };
 const shown = (id) => { const d = dests.find((x) => x.id === id); return d ? C.tt(d.label) : id; };
 const iconOf = (id) => dests.find((x) => x.id === id)?.icon ?? "tab";
+const rankOf = (id) => dests.findIndex((d) => d.id === id);
 const save = () => { kv.set(KEY, state); };
 const commit = (next) => { state = next; save(); draw(); };
 
@@ -45,7 +49,7 @@ function destinations(ctx) {
   return out;
 }
 
-const go = (id) => { state = openTab(state, id); save(); C.navigate(id); };
+const go = (id) => { state = openTab(state, id); save(); railOf()?.classList.remove("open"); C.navigate(id); };
 const currentId = () => C.state.route;
 
 function closeById(id) {
@@ -90,7 +94,7 @@ function tabEl(t) {
 }
 
 function tabKey(e, t) {
-  const vertical = state.dock === "left" || state.dock === "right";
+  const vertical = orientation() === "vertical";
   const prev = vertical ? "ArrowUp" : "ArrowLeft";
   const next = vertical ? "ArrowDown" : "ArrowRight";
   const ids = state.tabs.map((x) => x.id);
@@ -113,36 +117,95 @@ function groupEl(g, tabs) {
   return wrap;
 }
 
+// In the side bar the tabs sit under the task groups; docked to another edge they are one plain row or column.
+const inRail = () => Boolean(narrow?.matches) || state.dock === "left";
+const railOf = () => document.querySelector(".shell > .rail");
+const railFind = () => railOf()?.querySelector(".railfind input");
+
+function closedRow(d) {
+  return C.h("button", { type: "button", class: "mar-closed", title: C.tt(d.label), onClick: () => go(d.id) }, C.icon(d.icon, "sm"), C.h("span", { class: "mar-label" }, C.tt(d.label)), C.h("span", { class: "navct" }, C.t("Closed", "已關")));
+}
+
+function groupedList(lay) {
+  const { h, icon, t } = C;
+  const find = railFind();
+  const q = Boolean(find?.value.trim());
+  const { test } = q ? testFor(find) : { test: () => true };
+  const hit = (id) => test(labelOf(id));
+  const here = currentId();
+  const opened = navOpen.get();
+  const byId = new Map(state.tabs.map((x) => [x.id, x]));
+  const out = [];
+  const pinned = lay.loose.filter((x) => x.pinned && hit(x.id));
+  if (pinned.length) out.push(h("div", { class: "navsec static" }, icon("push_pin", "sm"), h("span", { class: "grow" }, t("Pinned", "已固定"))), h("div", { class: "navgroup", role: "group", "aria-label": t("Pinned", "已固定") }, pinned.map(tabEl)));
+  for (const { group, tabs } of lay.groups) { const some = tabs.filter((x) => hit(x.id)); if (some.length || !q) out.push(groupEl(group, some)); }
+  const loose = new Set(lay.loose.filter((x) => !x.pinned).map((x) => x.id));
+  for (const { group, items } of sections(dests)) {
+    const order = state.tabs.map((x) => x.id);
+    const mine = items.filter((d) => loose.has(d.id) && hit(d.id)).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    const closed = q ? items.filter((d) => !byId.has(d.id) && hit(d.id)) : [];
+    if (!mine.length && !closed.length) continue;
+    const current = items.some((d) => d.id === here);
+    const open = q || (opened[group.id] ?? current);
+    out.push(groupHead({ group, count: mine.length + closed.length, open, here: current, onToggle() {
+      const rail = railOf();
+      if (rail?.classList.contains("narrow")) { rail.querySelector(".railfold")?.click(); navOpen.toggle(group.id, true); } else navOpen.toggle(group.id, !open);
+      draw();
+    } }));
+    if (open) out.push(h("div", { class: "navgroup", role: "group", "aria-label": C.tt(group.label) }, mine.map((d) => tabEl(byId.get(d.id))), closed.map(closedRow)));
+  }
+  if (!out.length) out.push(h("div", { class: "empty" }, t("No screen matches.", "冇畫面配對。")));
+  return out;
+}
+
 export function draw() {
   if (!strip) return;
   const { h, icon, t } = C;
   const lay = layout(state);
   const focusId = strip.contains(document.activeElement) ? document.activeElement.closest?.(".mar-tab")?.dataset.id : null;
-  const info = C.state.catalog?.info;
-  const router = h("button", { type: "button", class: `mar-router${currentId() === "overview" ? " on" : ""}`, title: t("This router. Select to focus its overview.", "呢部路由器，撳一下去佢嘅概覽。"), onClick: () => go("overview") }, icon("router", "sm"), h("span", { class: "mar-label" }, info?.model ?? t("Router", "路由器")));
+  const focusHead = strip.contains(document.activeElement) ? document.activeElement.closest?.(".navsec")?.title : null;
+  const scroller = strip.parentElement?.classList.contains("railbody") ? strip.parentElement : strip;
+  const keep = scroller.scrollTop;
   const bar = h("div", { class: "mar-bar" },
-    h("button", { type: "button", class: "mar-btn", "aria-label": t("New tab: every screen", "新分頁：所有畫面"), title: `${t("New tab", "新分頁")} (${NAV.shortcuts?.displayFor("tabs.new") ?? ""})`, onClick: openCatalog }, icon("add", "sm")),
-    h("button", { type: "button", class: "mar-btn", "aria-label": t("Find tabs", "搵分頁"), title: t("Find tabs", "搵分頁"), onClick: openFind }, icon("search", "sm")),
+    h("span", { class: "mar-bar-t" }, t("Screens", "畫面")),
+    h("button", { type: "button", class: "mar-btn", "aria-label": t("New tab", "新分頁"), title: t("New tab", "新分頁"), onClick: openCatalog }, icon("add", "sm")),
+    h("button", { type: "button", class: "mar-btn", "aria-label": t("Find tabs", "搵分頁"), title: t("Find tabs", "搵分頁"), onClick: openFind }, icon("tab_search", "sm")),
     h("button", { type: "button", class: "mar-btn", "aria-label": t("Tab options", "分頁選項"), "aria-haspopup": "dialog", title: t("Tab options", "分頁選項"), onClick: openOptions }, icon("more_horiz", "sm")));
+  const rail = inRail();
   list = h("div", { class: "mar-list", role: "tablist", "aria-orientation": orientation(), "aria-label": t("Open screens", "已開啟嘅畫面") },
-    lay.loose.filter((x) => x.pinned).map(tabEl), lay.loose.filter((x) => !x.pinned).map(tabEl), lay.groups.map(({ group, tabs }) => groupEl(group, tabs)));
-  strip.replaceChildren(router, bar, list);
-  strip.dataset.dock = state.dock;
+    rail ? groupedList(lay) : [lay.loose.filter((x) => x.pinned).map(tabEl), lay.loose.filter((x) => !x.pinned).map(tabEl), lay.groups.map(({ group, tabs }) => groupEl(group, tabs))]);
+  const info = C.state.catalog?.info;
+  const router = rail ? null : h("button", { type: "button", class: `mar-router${currentId() === "overview" ? " on" : ""}`, title: t("This router. Select to focus its overview.", "呢部路由器，撳一下去佢嘅概覽。"), onClick: () => go("overview") }, icon("router", "sm"), h("span", { class: "mar-label" }, info?.model ?? t("Router", "路由器")));
+  strip.replaceChildren(...[router, bar, list].filter(Boolean));
+  strip.dataset.dock = rail ? "rail" : state.dock;
   strip.classList.toggle("mar-v", orientation() === "vertical");
-  list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  scroller.scrollTop = keep;
+  const active = list.querySelector('[aria-selected="true"]');
+  if (active && active !== lastShown) active.scrollIntoView({ block: "nearest", inline: "nearest" });
+  lastShown = active;
   if (focusId) strip.querySelector(`.mar-tab[data-id="${focusId}"] .mar-tab-main`)?.focus({ preventScroll: true });
+  else if (focusHead) [...strip.querySelectorAll(".navsec")].find((x) => x.title === focusHead)?.focus({ preventScroll: true });
 }
-const orientation = () => (narrow?.matches ? "horizontal" : state.dock === "left" || state.dock === "right" ? "vertical" : "horizontal");
+let lastShown = null;
+const orientation = () => (inRail() || state.dock === "right" ? "vertical" : "horizontal");
 
+// There is one column at the left, always: docked left (or on a phone) the tabs are drawn inside
+// the side bar; docked to another edge the side bar shows plain links and the strip goes there.
 function place() {
   const shell = document.querySelector(".shell");
   const main = document.querySelector(".shell > .main");
-  if (!shell || !main || !strip) return;
+  const rail = railOf();
+  if (!shell || !main || !strip || !rail) return;
   strip.remove();
-  if (state.dock === "left") shell.insertBefore(strip, main);
-  else if (state.dock === "right") shell.append(strip);
-  else if (state.dock === "top") main.insertBefore(strip, main.firstChild);
-  else main.append(strip);
+  const body = rail.querySelector(".railbody");
+  rail.classList.toggle("has-tabs", inRail());
+  if (inRail()) body.replaceChildren(strip);
+  else {
+    railFind()?.dispatchEvent(new Event("input"));
+    if (state.dock === "right") shell.append(strip);
+    else if (state.dock === "top") main.insertBefore(strip, main.firstChild);
+    else main.append(strip);
+  }
 }
 
 // ---- dialogs ----------------------------------------------------------------------------------------------
@@ -299,8 +362,10 @@ export default {
       id: "tabs.strip",
       mount(ctx) {
         C = ctx;
-        dests = destinations(ctx);
+        dests = sections(destinations(ctx)).flatMap((x) => x.items);
         state = reconcile(sanitize(kv.get(KEY, null)), dests);
+        // Once: put tabs saved by the older, flat strip in the side bar's order. Pins, groups and closed tabs stay.
+        if (kv.get("mar.tabs.order", 0) !== 1) { state = { ...state, tabs: [...state.tabs].sort((a, b) => Number(b.pinned) - Number(a.pinned) || rankOf(a.id) - rankOf(b.id)) }; kv.set("mar.tabs.order", 1); }
         save();
         narrow = window.matchMedia?.("(max-width: 900px)") ?? null;
         strip = ctx.h("nav", { class: "mar-tabs", "aria-label": ctx.t("Workspace tabs", "工作區分頁") });
@@ -311,7 +376,10 @@ export default {
         const restore = [wrap("pushState"), wrap("replaceState")];
         const onPop = () => queueMicrotask(onRoute);
         window.addEventListener("popstate", onPop);
-        const onNarrow = () => draw();
+        const onNarrow = () => { place(); draw(); };
+        const onFind = () => { if (inRail()) draw(); };
+        const findBox = railFind();
+        findBox?.addEventListener("input", onFind);
         narrow?.addEventListener?.("change", onNarrow);
         const stopCollect = ctx.bus.on("palette:collect", ({ add }) => {
           const { t } = ctx;
@@ -341,7 +409,7 @@ export default {
           add({ id: "tab-bulk", icon: "tab_close", label: { en: "Close tabs containing or not containing text…", yue: "按文字關閉分頁…" }, run: closeByText });
           add({ id: "tab-reopen", icon: "history", label: { en: "Reopen the last closed tab", yue: "重開上一個關咗嘅分頁" }, shortcutId: "tabs.reopen", run: () => NAV.tabs.reopen() });
         });
-        return () => { restore.forEach((r) => r()); window.removeEventListener("popstate", onPop); narrow?.removeEventListener?.("change", onNarrow); stopCollect(); stopContext(); strip?.remove(); strip = null; document.querySelector(".shell .tabs")?.removeAttribute("hidden"); C = null; };
+        return () => { findBox?.removeEventListener("input", onFind); railOf()?.classList.remove("has-tabs"); restore.forEach((r) => r()); window.removeEventListener("popstate", onPop); narrow?.removeEventListener?.("change", onNarrow); stopCollect(); stopContext(); strip?.remove(); strip = null; document.querySelector(".shell .tabs")?.removeAttribute("hidden"); C = null; };
       },
     },
   ],
@@ -356,7 +424,7 @@ export default {
         const paint = () => {
           const closed = state.closed;
           fill(body,
-            h("div", { class: "setting" }, h("div", { class: "top" }, h("div", { class: "grow" }, h("div", { class: "t1" }, t("Where the tab strip sits", "分頁列位置")), h("div", { class: "t2" }, t("Left is the default. On a narrow screen the strip always runs along the top.", "預設係左邊。窄螢幕時分頁列永遠喺頂部。"))), h("div", { class: "seg", role: "radiogroup", "aria-label": t("Dock edge", "停靠邊緣") }, DOCKS.map((d) => h("button", { type: "button", role: "radio", "aria-checked": String(state.dock === d), class: state.dock === d ? "on" : "", onClick: () => { setDockEdge(d); paint(); } }, { left: t("Left", "左"), top: t("Top", "頂"), right: t("Right", "右"), bottom: t("Bottom", "底") }[d]))))),
+            h("div", { class: "setting" }, h("div", { class: "top" }, h("div", { class: "grow" }, h("div", { class: "t1" }, t("Where the tab strip sits", "分頁列位置")), h("div", { class: "t2" }, t("Left is the default: the tabs are the side bar itself, so there is only one column. On a phone they are in the menu.", "預設係左邊：分頁就係側欄本身，只有一欄。喺電話就喺選單入面。"))), h("div", { class: "seg", role: "radiogroup", "aria-label": t("Dock edge", "停靠邊緣") }, DOCKS.map((d) => h("button", { type: "button", role: "radio", "aria-checked": String(state.dock === d), class: state.dock === d ? "on" : "", onClick: () => { setDockEdge(d); paint(); } }, { left: t("Left", "左"), top: t("Top", "頂"), right: t("Right", "右"), bottom: t("Bottom", "底") }[d]))))),
             h("div", { class: "row" }, h("div", { class: "grow" }, h("div", { class: "t1" }, t("Open every tab", "開啟所有分頁")), h("div", { class: "t2" }, t(`${closed.length} closed tab${closed.length === 1 ? "" : "s"} would open again.`, `${closed.length} 個關咗嘅分頁會重開。`))), h("button", { class: "btn t sm", disabled: !closed.length, onClick: () => { commit(openEvery(state, dests)); paint(); } }, icon("tab_group", "sm"), t("Open every tab", "開啟所有分頁"))),
             closed.length ? h("div", { class: "chips" }, closed.map((id) => h("button", { class: "chip", onClick: () => { go(id); paint(); } }, shown(id)))) : null,
             state.groups.map((g) => h("div", { class: "row" }, icon(g.icon, "sm"), h("div", { class: "grow t1" }, g.name), h("button", { class: "btn t sm", onClick: () => newGroupDialog([], g) }, icon("edit", "sm"), t("Edit", "編輯")))));

@@ -1,6 +1,7 @@
 // The HTTP server: routes, sign-in, roles, CSRF protection and static files.
 // createApp() builds everything around one data folder so tests can run a
 // complete app against a pretend router.
+import { repoOf } from "./data-repo.mjs";
 import { createServer } from "node:http";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
@@ -94,6 +95,7 @@ export async function createApp(options = {}) {
   }
   if (options.preconfigure) await saveRouter(app, options.preconfigure);
 
+  const dataRepo = repoOf(app);
   app.limitConditions = createLimitConditions(app);
   const routes = [];
   const route = (method, pattern, handler, flags = {}) => {
@@ -129,6 +131,7 @@ export async function createApp(options = {}) {
       ),
     async close() {
       app.limitConditions.close();
+      await dataRepo.close();
       app.safety.close();
       engine.close();
       session.close();

@@ -11,10 +11,10 @@ const pick = (v, list, fallback) => (list.includes(v) ? v : fallback);
 export const THEMES = ["auto", "light", "dark"];
 export const DENSITIES = ["compact", "comfortable", "spacious"];
 export const FONTS = ["default", "system", "serif", "mono"];
-export const DEFAULT_ACCENT = "#4f5bd5";
+export const DEFAULT_ACCENT = "#0b7285";
 // A fixed palette of seed colours. "rainbow" is deliberately NOT in this list:
 // it is a sentinel (an animated hue), never a stored palette colour.
-export const PALETTE = ["#4f5bd5", "#0b6bcb", "#00796b", "#2e7d32", "#9a6700", "#c2410c", "#b3261e", "#a8196a", "#6750a4", "#475569"];
+export const PALETTE = ["#0b7285", "#4f5bd5", "#0b6bcb", "#00796b", "#2e7d32", "#9a6700", "#c2410c", "#b3261e", "#a8196a", "#6750a4", "#475569"];
 export const RAINBOW = "rainbow";
 export const RAINBOW_SETTLED_HUE = 265;
 
