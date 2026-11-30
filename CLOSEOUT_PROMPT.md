@@ -11,9 +11,7 @@ State on 2026-11-30:
 - The recorder commits every router setting, readings, events, logs and internet addresses to
   history/recorder in the data folder every five minutes. It only reads the router, secrets are kept as
   fingerprints, nothing is sent anywhere. RECORD=0 turns it off.
-- Live: image sha-a1b1b1988ded, healthy. The first live commits were at 07:44:32 and 07:49:32 UTC with
-  5,461 settings. The two earliest live commits were made before the last masking rule, so they hold a
-  few private-looking values (portal password setting, device ids, DPP codes) in that local folder.
+- Live: image sha-4d1b44dde6eb, healthy.
 - The two-key confirmation and the Level 2 and Level 3 warnings are new scenes; the confirmation was
   driven to a real token at 1280, 1440 and 390 pixels in the demo. Live pages: 26 screens watched for
   40 seconds in the demo, no element removed.
@@ -30,6 +28,9 @@ State on 2026-11-30:
   alone; merlin-pro and live-dock failed before).
 - Permanent brother record, warnings everywhere and the nuclear warning (455a5dc). Boards: 119. Tests without the two long sweeps: 1009 of 1017
   passed in one run; the seven red were fixed and rerun green except merlin-pro, which fails on Windows and did before.
+- In-control wording, busy settings hidden (930573b) and super high expectations (4d1b44d). 1015 of 1018 tests passed; merlin-pro was red before.
+- The two earliest recorder commits were deleted from the live data on the owner's word; a few of their old values remain in the third
+  commit's message and 17 event rows.
 
 Open:
 0. Level 4 on the real router. The app has no remove-node button. The boards show what stays changed in more detail than

@@ -6,6 +6,9 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- Super high expectations: an animated grain of rice and router light, cleanliness incidents, and a daily cleanliness check. (4d1b44dde6eb23732976c528e1b9e61b626de380)
+- Every limit says it is there to keep the peace and that the owner is in control. (930573b67687ceffdfb97a11884f02b33296e884)
+- Full history leaves four busy settings out of the timeline; they are still recorded. (930573b67687ceffdfb97a11884f02b33296e884)
 - Permanent brother record: incidents that cannot be deleted, peace, notes and mistakes; one open incident lowers what the household allows to Level 0, and for a while after peace to Level 1. (455a5dc327dec583740185630c9895c05ec867a4)
 - Warnings everywhere: a line on every screen and under every rated setting, a look ahead before anything is applied, what really happened before, and "wait until nobody is on the Wi-Fi". (455a5dc327dec583740185630c9895c05ec867a4)
 - A nuclear warning at Level 2 and up: he puts up with 0.1 seconds. (455a5dc327dec583740185630c9895c05ec867a4)
