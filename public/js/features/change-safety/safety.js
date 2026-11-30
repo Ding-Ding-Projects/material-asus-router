@@ -5,6 +5,7 @@
 import { api, bus, clear, getLang, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
 import { OUTAGE_SECONDS, PERMANENT, buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
 import { PATIENCE_SECONDS, enoughLine, enoughNote, isNuclear, loadRecord, lots, pastBlock, record, tooLong, whyLine } from "./record.js";
+import { riceLine } from "./rice.js";
 import { nextTurn, pickWords, someoneAtWork, thinkFirst, wordsOn } from "./words.js";
 import { simulateChange } from "./sims/index.js";
 
@@ -244,6 +245,7 @@ export async function warnNuclear(level, { name = "", later = null, seconds = nu
             h("div", { class: "over" }, h("dt", {}, t("Too long by", "長咗")), h("dd", {}, forever ? "∞" : t(`${tooLong(cut)} times`, `${tooLong(cut)} 倍`)))),
           h("div", { class: "nuke-bar", "aria-hidden": "true" }, h("i"), h("b")),
           recordLine(level),
+          riceLine(),
           whyLine(safety.owner === true),
           homeNow() ? h("p", { class: "nuke-name" }, homeNow()) : null,
           h("div", { class: "actions" }, h("button", { class: "btn f nuke-back", onClick: () => closeIt(false) }, icon("arrow_back", "sm"), t("Stand down", "收手")), laterButton(later, closeIt), go))),
@@ -263,6 +265,7 @@ export async function warnLevel1({ name = "", past = [], later = null } = {}) {
       h("div", { class: "warn1-head" }, h("span", { class: "warn1-icon", "aria-hidden": "true" }, icon("bolt")), h("h2", { id: "warn1-title", class: "h2" }, t("A small blip is enough", "閃一閃都夠"))),
       name ? h("p", { class: "t2" }, name) : null,
       recordLine(1),
+      riceLine(),
       h("p", {}, t("A call, a game or a film can stop for a moment, and that moment is the one he remembers.", "通話、遊戲或者影片可能會停一停，而佢記住嘅就係嗰一下。")),
       pastBlock(past.slice(0, 3)),
       whyLine(safety.owner === true),
@@ -286,6 +289,7 @@ export async function warnLevel2({ past = [], later = null } = {}) {
         h("h2", { id: "warn2-title", class: "warn2-title" }, t("Your brother will notice this", "你兄弟會留意到")),
         h("p", {}, t("Wi-Fi may drop for a moment. Calls, games and streams can stop until devices come back.", "Wi-Fi 可能會斷一陣。通話、遊戲同影片可能要等裝置連返先得。")),
         recordLine(2),
+        riceLine(),
         pastBlock(past.slice(0, 3)),
         madeUp(2),
         think(2),
@@ -313,6 +317,7 @@ export async function warnLevel3({ past = [], later = null } = {}) {
           h("h1", { id: "warn3-title", class: "disp warn3-title" }, t("Prepare for brother mad", "預備你兄弟發火")),
           h("p", { class: "warn3-sub" }, t("This change can take the internet or the router down. Devices may need to be reconnected by hand.", "呢個改動可能令上網或路由器停頓，裝置可能要人手重新連線。")),
           recordLine(3),
+          riceLine(),
           pastBlock(past.slice(0, 4)),
           madeUp(3),
           think(3),
@@ -364,6 +369,7 @@ export async function warnLevel4({ name = "", past = [], later = null } = {}) {
           h("h1", { id: "warn4-title", class: "disp warn4-title" }, t("He will make things up about this", "呢鑊佢會作嘢鬧你")),
           h("p", { id: "warn4-about", class: "warn3-sub" }, name ? t(`${name} stays changed until somebody changes it back.`, `「${name}」會一直係改咗嘅樣，直到有人改返。`) : t("This stays changed until somebody changes it back.", "呢項會一直係改咗嘅樣，直到有人改返。")),
           recordLine(4),
+          riceLine(),
           pastBlock(past),
           madeUp(4),
           h("div", { class: "l4-facts" }, think(4), h("ul", { class: "l4-ledger" },

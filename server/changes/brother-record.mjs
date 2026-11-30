@@ -54,7 +54,7 @@ export function readChain(text) {
 export function incidentsOf(events) {
   const byId = new Map();
   for (const e of events) {
-    if (e.kind === "incident") byId.set(e.id, { id: e.id, at: e.at, addedAt: e.addedAt, by: e.by, level: e.level, what: e.what, said: e.said, keys: e.keys ?? [], notes: [], peaceAt: null, mistakeAt: null });
+    if (e.kind === "incident") byId.set(e.id, { id: e.id, at: e.at, addedAt: e.addedAt, by: e.by, level: e.level, area: e.area ?? "router", what: e.what, said: e.said, keys: e.keys ?? [], notes: [], peaceAt: null, mistakeAt: null });
     const of = byId.get(e.of);
     if (!of) continue;
     if (e.kind === "note") of.notes.push({ at: e.addedAt, by: e.by, text: e.text });
@@ -81,7 +81,7 @@ export function standing(incidents, settings, nowMs) {
 export function broughtUp({ incidents, changes, keys = [], limit = 5 }) {
   const same = (list) => list.some((k) => keys.includes(k));
   const all = [
-    ...incidents.filter((i) => !i.mistakeAt).map((i) => ({ kind: "incident", at: i.at, level: i.level, text: i.what, said: i.said, open: !i.peaceAt, same: same(i.keys) })),
+    ...incidents.filter((i) => !i.mistakeAt).map((i) => ({ kind: "incident", at: i.at, level: i.level, area: i.area, text: i.what, said: i.said, open: !i.peaceAt, same: same(i.keys) })),
     ...changes.map((c) => ({ kind: "change", at: c.at, level: c.impact, text: c.subject, said: "", open: false, same: same(c.keys) })),
   ];
   return all.sort((a, b) => Number(b.same) - Number(a.same) || Number(b.kind === "incident") - Number(a.kind === "incident") || b.level - a.level || b.at.localeCompare(a.at)).slice(0, limit);
@@ -149,7 +149,9 @@ export class BrotherRecord {
     const level = Number(body.level ?? 2);
     if (!Number.isInteger(level) || level < 0 || level > 4) throw bad("How bad it was is a whole number from 0 to 4.");
     const keys = (Array.isArray(body.keys) ? body.keys : []).map(String).filter((k) => /^[A-Za-z0-9_.-]{1,64}$/.test(k)).slice(0, 20);
-    const event = { kind: "incident", id: randomUUID(), at: new Date(at).toISOString(), by: who.name, level, what: words(body.what, "What happened", 300), said: words(body.said, "What was said", 300, { empty: true }), keys };
+    const area = body.area ?? "router";
+    if (!["router", "cleanliness"].includes(area)) throw bad("An incident is about the router or about cleanliness.");
+    const event = { kind: "incident", id: randomUUID(), at: new Date(at).toISOString(), by: who.name, level, area, what: words(body.what, "What happened", 300), said: words(body.said, "What was said", 300, { empty: true }), keys };
     await this.#append(() => event);
     return this.view();
   }
@@ -211,7 +213,7 @@ export class BrotherRecord {
     if (format === "csv") {
       // A leading quote mark keeps a spreadsheet from running a cell as a formula.
       const esc = (v) => { const s = String(v ?? ""); return `"${(/^[=+\-@\t]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`; };
-      const rows = [["kind", "when", "level", "what", "said", "peace", "mistake"], ...view.incidents.map((i) => ["incident", i.at, i.level, i.what, i.said, i.peaceAt, i.mistakeAt]), ...view.changes.map((c) => ["change", c.at, c.impact, c.subject, "", "", ""])];
+      const rows = [["kind", "when", "level", "area", "what", "said", "peace", "mistake"], ...view.incidents.map((i) => ["incident", i.at, i.level, i.area, i.what, i.said, i.peaceAt, i.mistakeAt]), ...view.changes.map((c) => ["change", c.at, c.impact, "router", c.subject, "", "", ""])];
       return { type: "text/csv; charset=utf-8", body: `${rows.map((r) => r.map(esc).join(",")).join("\n")}\n`, name: "brother-record.csv" };
     }
     return { type: "application/json; charset=utf-8", body: JSON.stringify({ format: "material-asus-router-brother-record", version: 1, exportedAt: new Date(this.now()).toISOString(), ...view }, null, 2), name: "brother-record.json" };

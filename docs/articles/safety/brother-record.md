@@ -19,6 +19,10 @@ Open **Permanent brother record** in the Home group, or press the line under the
 
 Anything above that asks for the keys, and only the owner can go past it. A change that waits until nobody is on the Wi-Fi is still allowed. **Be strict after an incident** switches these rules off; the warnings stay. If the record cannot be read, the app treats it as a war.
 
+## Super high expectations
+
+He has super high expectations: even a grain of rice turned around is enough to start a war. That goes for cleanliness as much as for the router, so an incident is about one or the other, the timeline can show cleanliness alone, and the sentence with its turning grain is on every warning. The **Cleanliness check** has six things to tick; it is kept in this browser and cleared every day.
+
 ## Why there are limits
 
 The limits are here so your brother does not get mad, not because you cannot control the router. Every one of them names the way past it: the owner can go past the household's limit with the keys, and can unlock the read-only router.

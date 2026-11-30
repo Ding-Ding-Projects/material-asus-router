@@ -8,6 +8,7 @@ import { broughtUp, incidentsOf, readChain, standing } from "../../server/change
 import feature from "../../public/js/features/brother-record/index.js";
 import { localInput, timelineOf } from "../../public/js/features/brother-record/model.js";
 import { PATIENCE_SECONDS, WHY_LIMITS, dayOf, enoughLine, isNuclear, standingText, tooLong } from "../../public/js/features/change-safety/record.js";
+import { AREAS, CHECKS, EXPECTATIONS, readChecks } from "../../public/js/features/change-safety/rice.js";
 import { startApp } from "../helpers.mjs";
 import { assertModuleListed } from "../nav-kit.mjs";
 
@@ -59,7 +60,7 @@ test("brother-record: it only grows, and nothing can take a line out", async () 
     assert.ok(wrong.data.incidents[0].mistakeAt);
     assert.equal(wrong.data.standing.total, 0);
     assert.equal((await t.owner.post(`${R}/incidents/nope/note`, { text: "x" })).status, 404);
-    for (const body of [{ what: "" }, { what: "x<b>" }, { level: 5 }, { level: 1.5 }, { at: "2999-01-01T00:00:00Z" }, { at: "soon" }, { what: "x".repeat(301) }]) assert.equal((await add(t, body)).status, 400, JSON.stringify(body));
+    for (const body of [{ what: "" }, { what: "x<b>" }, { level: 5 }, { level: 1.5 }, { area: "garden" }, { at: "2999-01-01T00:00:00Z" }, { at: "soon" }, { what: "x".repeat(301) }]) assert.equal((await add(t, body)).status, 400, JSON.stringify(body));
     const chain = readChain(await readFile(fileOf(t), "utf8"));
     assert.deepEqual(chain.events.map((e) => e.kind), ["incident", "note", "peace", "mistake"]);
     assert.equal(chain.intact, true);
@@ -198,11 +199,12 @@ test("brother-record: settings are checked, and the exports hold everything", as
   try {
     for (const body of [{ warnings: "none" }, { strictDays: -1 }, { strictDays: 1.5 }, { strictDays: 999 }]) assert.equal((await t.owner.post(`${R}/settings`, body)).status, 400, JSON.stringify(body));
     assert.equal((await t.owner.post(`${R}/settings`, { warnings: "some", strictDays: 3 })).data.strictDays, 3);
+    assert.equal((await add(t, { what: "A grain of rice", area: "cleanliness" })).data.incidents[0].area, "cleanliness");
     await add(t, { what: "=HYPERLINK(1)" });
     const csv = await t.owner.get(`${R}/export?format=csv`);
     assert.match(csv.headers.get("content-disposition"), /brother-record\.csv/);
     assert.match(csv.text, /"'=HYPERLINK/, "a spreadsheet does not run it");
-    assert.equal((await t.owner.get(`${R}/export`)).data.incidents.length, 1);
+    assert.equal((await t.owner.get(`${R}/export`)).data.incidents.length, 2);
   } finally {
     await t.stop();
   }
@@ -238,6 +240,14 @@ test("brother-record: the timeline, the search and the module", async () => {
   assert.deepEqual(timelineOf(view, { kind: "incident" }).map((r) => r.id), ["a"]);
   assert.deepEqual(timelineOf(view, { q: "MEETING" }).map((r) => r.id), ["a"]);
   assert.deepEqual(timelineOf(view, { q: "x", match: (text) => /net.ork/i.test(text) }).map((r) => r.id), ["b"]);
+  assert.deepEqual(timelineOf({ ...view, incidents: [{ ...view.incidents[0], area: "cleanliness" }] }, { kind: "cleanliness" }).map((r) => r.id), ["a"]);
+  assert.match(EXPECTATIONS.en, /Even a grain of rice turned around is enough to start a war!/);
+  assert.ok(EXPECTATIONS.yue.includes("米"));
+  assert.deepEqual(AREAS.map((a) => a.id), ["router", "cleanliness"]);
+  assert.equal(CHECKS.length, 6);
+  assert.deepEqual(readChecks('{"day":"d","done":["rice","nope"]}', "d"), ["rice"]);
+  assert.deepEqual(readChecks('{"day":"d","done":["rice"]}', "e"), [], "a new day starts again");
+  assert.deepEqual(readChecks("broken", "d"), []);
   assert.match(localInput(new Date()), /^\d{4}-\d\d-\d\dT\d\d:\d\d$/);
   await assertModuleListed("brother-record", feature, { style: true });
 });

@@ -3,6 +3,7 @@
 // peace, notes and mistakes are added. The warnings read the same record.
 import { levelBadge, refreshAllowance, reportIncident } from "../change-safety/safety.js";
 import { STATE_ICON, dayOf, enoughLine, loadRecord, record, recordStrip, standingText, whyLine } from "../change-safety/record.js";
+import { AREAS, areaOf, cleanCheck, expectationsScene } from "../change-safety/rice.js";
 import { KINDS, localInput, timelineOf } from "./model.js";
 
 const ID = "brother-record";
@@ -79,7 +80,7 @@ async function render(ctx) {
   function rowEl(r) {
     const incident = r.kind === "incident";
     return h("article", { class: `br-row ${r.kind} ${r.mistakeAt ? "mistake" : ""} ${incident && !r.peaceAt && !r.mistakeAt ? "open" : ""}` },
-      h("div", { class: "br-when" }, h("time", {}, dayOf(r.at)), levelBadge(r.level, { label: false })),
+      h("div", { class: "br-when" }, h("time", {}, dayOf(r.at)), levelBadge(r.level, { label: false }), h("span", { class: "br-area" }, icon(areaOf(r.area).icon, "sm"), tt(areaOf(r.area).label))),
       h("div", { class: "grow" },
         h("p", { class: "t1" }, r.text),
         r.said ? h("p", { class: "br-said" }, `"${r.said}"`) : null,
@@ -94,12 +95,13 @@ async function render(ctx) {
   }
 
   function addDialog(draft = {}) {
-    const input = { at: localInput(new Date()), level: draft.level ?? 2, what: draft.what ?? "", said: "", keys: draft.keys ?? [] };
+    const input = { at: localInput(new Date()), level: draft.level ?? 2, area: draft.area ?? "router", what: draft.what ?? "", said: "", keys: draft.keys ?? [] };
     const dlg = openDialog((close, draw) => [
       h("h2", { class: "h2" }, t("Put something on the record", "記低一單")),
       h("div", { class: "note warn" }, icon("gavel"), h("div", {}, t("This can not be deleted. You can make peace, add a note or mark it as a mistake later.", "呢個刪唔到。之後可以和解、加註或者標記搞錯。"))),
       h("label", { class: "field" }, h("span", {}, t("When it happened", "幾時發生")), h("input", { type: "datetime-local", value: input.at, max: localInput(new Date()), onInput: (e) => (input.at = e.target.value) })),
       h("div", { class: "field" }, h("span", {}, t("How bad it was", "有幾大鑊")), h("div", { class: "seg br-levels", role: "radiogroup", "aria-label": t("How bad it was", "有幾大鑊") }, [0, 1, 2, 3, 4].map((n) => h("button", { type: "button", role: "radio", "aria-checked": String(input.level === n), class: input.level === n ? "on" : "", onClick: () => { input.level = n; draw(); } }, levelBadge(n, { label: false }))))),
+      h("div", { class: "field" }, h("span", {}, t("About", "關於")), h("div", { class: "seg", role: "radiogroup", "aria-label": t("About", "關於") }, AREAS.map((a) => h("button", { type: "button", role: "radio", "aria-checked": String(input.area === a.id), class: input.area === a.id ? "on" : "", onClick: () => { input.area = a.id; draw(); } }, icon(a.icon, "sm"), tt(a.label))))),
       h("label", { class: "field" }, h("span", {}, t("What happened", "發生咗乜")), h("textarea", { rows: "3", maxlength: "300", value: input.what, onInput: (e) => (input.what = e.target.value) })),
       h("label", { class: "field" }, h("span", {}, t("What he said (optional)", "佢講過乜（可以唔填）")), h("input", { type: "text", maxlength: "300", value: input.said, onInput: (e) => (input.said = e.target.value) })),
       input.keys.length ? h("p", { class: "t2" }, icon("link", "sm"), " ", t("About: ", "關於："), h("span", { class: "mono" }, input.keys.join(", "))) : null,
@@ -143,8 +145,8 @@ async function render(ctx) {
     drawList();
     patch(settingsHost, settingsCard());
   }
-  ctx.root.append(ctx.page(label, lede, hero,
-    h("section", { class: "card" }, h("div", { class: "br-tools" }, h("label", { class: "search" }, icon("search"), search), kinds), found, list), settingsHost));
+  ctx.root.append(ctx.page(label, lede, hero, expectationsScene(),
+    h("section", { class: "card" }, h("div", { class: "br-tools" }, h("label", { class: "search" }, icon("search"), search), kinds), found, list), cleanCheck(), settingsHost));
   draw();
 
   const takeDraft = () => {

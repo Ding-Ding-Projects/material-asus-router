@@ -50,6 +50,10 @@ two-key super confirmation can release one change once. See
 | --- | --- |
 | ![Nuclear warning](docs/captures/brother-warning-nuclear.png) | ![Nuclear warning on a phone](docs/captures/brother-warning-nuclear-phone.png) |
 
+| Super high expectations | You are in control |
+| --- | --- |
+| ![Super high expectations: a grain of rice and a router light](docs/captures/super-high-expectations.png) | ![The dialog that says you are in control](docs/captures/brother-in-control.png) |
+
 | Split view | Split view, dark |
 | --- | --- |
 | ![Split view](docs/captures/split-view.png) | ![Split view in dark](docs/captures/split-view-dark.png) |
