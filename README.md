@@ -31,10 +31,16 @@ two-key super confirmation can release one change once. See
 - A read-only "Who changed what" page, whose screen is titled "My brother is mad": every recorded
   router change with the account that applied it and the exact value before and after, search with
   a regex builder, filters, a details dialog and a JSON export.
+- A recorder commits every router setting, the line, devices, internet addresses and detailed logs to a
+  local repository every five minutes, with secrets only as fingerprints; Full history reads it back.
 - Read-only by policy, with one deliberate exception: the owner can open every restriction for ten
   minutes by winning a short whack-a-mole round and then passing the two-key confirmation. The banner
   shows the countdown and a Lock now button, the window ends by itself, and a restart comes back
   locked.
+
+| Full history | Two-key confirmation |
+| --- | --- |
+| ![Full history](docs/captures/full-history.png) | ![Two-key confirmation](docs/captures/super-confirmation.png) |
 
 | Wi-Fi | Devices |
 | --- | --- |

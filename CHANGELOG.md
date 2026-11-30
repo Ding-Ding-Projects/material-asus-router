@@ -6,6 +6,10 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- A recorder: every router setting, the line, devices, internet addresses, the app's log and router log lines, committed to a local repository every five minutes. Secret values are kept only as fingerprints and nothing is sent anywhere. (0703f012a79e48d9dfb58d40f0d3dca8246d2be9)
+- Full history: a manager over the recorder with a timeline, one setting over time, comparing two points, internet addresses, devices, logs and the recorder itself. (0703f012a79e48d9dfb58d40f0d3dca8246d2be9)
+- The two-key confirmation is a scene that turns, charges and connects; a warning card for changes that drop Wi-Fi and a stronger full-screen warning for changes that take the router down. (0703f012a79e48d9dfb58d40f0d3dca8246d2be9)
+- Motion when a page arrives and feedback on every control, stilled by reduced motion. Live pages change in place. (0703f012a79e48d9dfb58d40f0d3dca8246d2be9)
 - A rebuilt interface, the Signal line: one side bar with nine task groups in place of two columns, a one-row top bar with a More panel, five places and a menu sheet on a phone, a live line from the internet to the devices on Overview, ruled setting lists, tables that become lists on a phone, and a new light and dark theme from one accent. (e63240a232fe094df2303414231990b2dba8d88e)
 - Data folders: where the app keeps its data, what is in it, and a local history of the folder that never leaves it. (e63240a232fe094df2303414231990b2dba8d88e)
 - Every feature: a hand-written inventory of what is built, partly built and missing. (e63240a232fe094df2303414231990b2dba8d88e)

@@ -10,6 +10,11 @@ real browser. Unticked items say what is still missing.
 - [x] Overview as a live line; tables become lists on a phone; blank screens say why they are empty
 - [x] 129 screens opened at 1440 and 390 pixels in English with a layout probe and looked at; dark, both languages, 1024 and 360 pixels sampled
 - [x] Data folders, Every feature, the update result screen, Markdown notes, documentation inside the published image
+- [x] Recorder: every setting and detailed logs in a local repository, one commit every five minutes, with the internet address history
+- [x] Full history manager
+- [x] Two-key confirmation scene, Level 2 and Level 3 warnings, arrival motion, reduced motion respected
+- [x] Live pages change in place: 26 live screens watched for 40 seconds in the demo, no element removed
+- [ ] The same watch on the real router, signed in
 - [ ] Split panes with the required docking library: it lives in a private repository whose contents may not be published, so the owner has to decide how it may be shipped here
 - [ ] Publish to a code host from the app
 - [ ] Choose and move the data folder from inside the app
