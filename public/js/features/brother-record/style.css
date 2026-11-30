@@ -113,3 +113,6 @@
 .nuke.still *{animation:none!important}
 @media (max-width:600px){.nuke-core{padding:18px 12px;gap:12px}.nuke-sign{width:104px;height:104px}.nuke-sign i{inset:8px}.nuke-sign b{inset:39px;box-shadow:0 0 0 6px oklch(.87 .18 95)}.nuke-meter{gap:6px}.nuke-meter div{padding:8px}.nuke .actions .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.nuke *{animation:none!important}.nuke-waves{display:none}}
+.why-limits{display:flex;gap:8px;align-items:center;margin:0;font-size:14px;font-weight:600;color:oklch(from var(--good) calc(.4 + var(--dark) * .42) c h)}
+.nuke .why-limits{color:oklch(.86 .13 150);justify-content:center}
+.br-hero .why-limits{margin-top:8px}

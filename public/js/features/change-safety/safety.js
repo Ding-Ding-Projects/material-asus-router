@@ -4,7 +4,7 @@
 // browser live in model.js; the pictures live in sims/.
 import { api, bus, clear, getLang, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
 import { OUTAGE_SECONDS, PERMANENT, buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
-import { PATIENCE_SECONDS, enoughLine, enoughNote, isNuclear, loadRecord, lots, pastBlock, record, tooLong } from "./record.js";
+import { PATIENCE_SECONDS, enoughLine, enoughNote, isNuclear, loadRecord, lots, pastBlock, record, tooLong, whyLine } from "./record.js";
 import { nextTurn, pickWords, someoneAtWork, thinkFirst, wordsOn } from "./words.js";
 import { simulateChange } from "./sims/index.js";
 
@@ -244,6 +244,7 @@ export async function warnNuclear(level, { name = "", later = null, seconds = nu
             h("div", { class: "over" }, h("dt", {}, t("Too long by", "長咗")), h("dd", {}, forever ? "∞" : t(`${tooLong(cut)} times`, `${tooLong(cut)} 倍`)))),
           h("div", { class: "nuke-bar", "aria-hidden": "true" }, h("i"), h("b")),
           recordLine(level),
+          whyLine(safety.owner === true),
           homeNow() ? h("p", { class: "nuke-name" }, homeNow()) : null,
           h("div", { class: "actions" }, h("button", { class: "btn f nuke-back", onClick: () => closeIt(false) }, icon("arrow_back", "sm"), t("Stand down", "收手")), laterButton(later, closeIt), go))),
     ];
@@ -264,6 +265,7 @@ export async function warnLevel1({ name = "", past = [], later = null } = {}) {
       recordLine(1),
       h("p", {}, t("A call, a game or a film can stop for a moment, and that moment is the one he remembers.", "通話、遊戲或者影片可能會停一停，而佢記住嘅就係嗰一下。")),
       pastBlock(past.slice(0, 3)),
+      whyLine(safety.owner === true),
       homeNow() ? h("p", { class: "warn2-home" }, icon("family_restroom", "sm"), homeNow()) : null,
       h("div", { class: "actions" }, h("button", { class: "btn f", onClick: () => closeIt(false) }, icon("close", "sm"), t("Not now", "而家唔好")), laterButton(later, closeIt), h("button", { class: "btn o", onClick: () => closeIt(true) }, icon("arrow_forward", "sm"), t("Do it anyway", "照做")))),
   ], { label: t("A small blip is enough", "閃一閃都夠") });
@@ -415,6 +417,7 @@ export async function confirmDialog(detail, context = {}) {
       h("div", { class: "sheet-head" }, levelBadge(level), h("h2", { class: "h2" }, detail.steps?.permanent ? t("Five keys to turn", "要轉五把匙") : t("Four keys to turn", "要轉四把匙"))),
       impactBanner(level, detail.target === "action:reboot"),
       enoughNote(level),
+      whyLine(safety.owner === true),
       detail.steps ? null : h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router did not ask for any keys.", "路由器冇要求任何匙。"))),
       h("div", { class: "keys" },
         h("section", { class: "key" }, h("div", { class: "key-h" }, mark(s.keys.acknowledge), h("b", {}, t("Key 1 · Acknowledge", "第 1 把 · 確認"))), ackBox),
@@ -495,14 +498,15 @@ export function simulationHost(context) {
 async function allowanceDialog(detail) {
   const owner = safety.owner === true;
   const dlg = openDialog((close) => [
-    h("div", { class: "sheet-head" }, levelBadge(detail.impact ?? 1), h("h2", { class: "h2" }, t("Not right now", "依家唔得"))),
-    h("div", { class: "note warn" }, icon("family_restroom"), h("div", {}, t(`The household allows up to Level ${detail.allowed ?? 0} right now, and this change is Level ${detail.impact ?? "?"}.`, `屋企依家最多容許級數 ${detail.allowed ?? 0}，而呢個改動係級數 ${detail.impact ?? "?"}。`))),
+    h("div", { class: "sheet-head" }, levelBadge(detail.impact ?? 1), h("h2", { class: "h2" }, t("Your call, but not a calm moment", "你話事，不過而家唔係好時候"))),
+    whyLine(owner),
+    h("div", { class: "note warn" }, icon("family_restroom"), h("div", {}, t(`To keep the peace, the house stays at Level ${detail.allowed ?? 0} right now, and this change is Level ${detail.impact ?? "?"}.`, `為咗太平，屋企依家守住級數 ${detail.allowed ?? 0}，而呢個改動係級數 ${detail.impact ?? "?"}。`))),
     detail.record ? h("div", { class: "note bad" }, icon("swords"), h("div", {}, h("b", {}, tt(detail.record.state === "war" ? { en: "There is a war on the record.", yue: "記錄上面開緊戰。" } : detail.record.state === "settling" ? { en: "Peace is new.", yue: "啱啱先和解。" } : { en: "The record can not be read.", yue: "讀唔到記錄。" })), " ", t("Make peace first, or let the change wait until nobody is on the Wi-Fi.", "先和解，或者等到冇人用 Wi-Fi 先做。"))) : null,
     enoughNote(detail.impact ?? 1),
     h("div", {}, (detail.people ?? []).map((p) => h("div", { class: "row" }, icon(p.presence === "home" ? "home" : p.presence === "away" ? "directions_walk" : "help", "sm"), h("div", { class: "grow" }, h("b", {}, tt({ en: p.name, yue: p.nameYue ?? p.name })), h("div", { class: "t2" }, p.reason ? tt(p.reason) : "")), levelBadge(p.allowed, { label: false })))),
     h("div", { class: "actions" }, h("button", { class: "btn f", onClick: () => close(false) }, t("Wait, do it later", "等陣，遲啲先做")),
-      owner ? h("button", { class: "btn d", onClick: () => close(true) }, icon("gavel", "sm"), t("Override as the owner", "以擁有人身份覆寫")) : h("span", { class: "muted" }, t("Only the owner can override this.", "只有擁有人可以覆寫。"))),
-  ], { label: t("The household says not now", "屋企話依家唔得") });
+      owner ? h("button", { class: "btn d", onClick: () => close(true) }, icon("gavel", "sm"), t("I am in control, go past it", "我話事，照做")) : h("span", { class: "muted" }, t("Ask the owner: the owner can go past it.", "問擁有人：擁有人可以越過。"))),
+  ], { label: t("Your call, but not a calm moment", "你話事，不過而家唔係好時候") });
   return (await dlg.closed) === true;
 }
 
@@ -792,6 +796,7 @@ function runLaunch(first) {
         h("div", { class: "launch" },
           h("div", { class: "launch-head" }, h("span", { class: "launch-led on" }), h("h2", { class: "h2 disp" }, t("Router reboot: launch control", "路由器重啟：發射控制")), h("span", { class: `launch-state` }, st)),
           enoughNote(3),
+          whyLine(safety.owner === true),
           h("div", { class: "launch-board", "aria-live": "polite" },
             h("div", { class: `panel-cover ${st === "covered" ? "closed" : "open"}` }, h("div", { class: "cover-plate" }, st === "covered" ? t("SAFETY COVER", "安全蓋") : t("COVER OPEN", "蓋已打開")),
               st === "covered" ? h("button", { class: "btn d", onClick: () => step("open-cover") }, icon("lock_open", "sm"), t("Lift the cover", "打開安全蓋")) : null),

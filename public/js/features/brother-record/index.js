@@ -2,7 +2,7 @@
 // the past changes that may be brought up beside it. Nothing can be deleted;
 // peace, notes and mistakes are added. The warnings read the same record.
 import { levelBadge, refreshAllowance, reportIncident } from "../change-safety/safety.js";
-import { STATE_ICON, dayOf, enoughLine, loadRecord, record, recordStrip, standingText } from "../change-safety/record.js";
+import { STATE_ICON, dayOf, enoughLine, loadRecord, record, recordStrip, standingText, whyLine } from "../change-safety/record.js";
 import { KINDS, localInput, timelineOf } from "./model.js";
 
 const ID = "brother-record";
@@ -52,7 +52,7 @@ async function render(ctx) {
     patch(hero,
       h("section", { class: "card br-hero", "data-state": s.state },
         h("span", { class: "br-seal", "aria-hidden": "true" }, icon(STATE_ICON[s.state], "lg")),
-        h("div", { class: "grow" }, h("h2", { class: "disp" }, tt(standingText(s))), h("p", {}, rule)),
+        h("div", { class: "grow" }, h("h2", { class: "disp" }, tt(standingText(s))), h("p", {}, rule), whyLine(true)),
         h("div", { class: "br-num" }, h("b", {}, String(s.total)), h("span", {}, t("on record", "單喺記錄")))),
       view.intact ? null : h("div", { class: "note bad" }, icon("gpp_bad"), h("div", {}, t("The record was altered outside this app: a line does not match the one before it. What is shown may not be everything.", "有人喺程式以外改過記錄：有一行同前一行對唔上，所以見到嘅可能唔齊。"))),
       h("div", { class: "actions br-actions" },

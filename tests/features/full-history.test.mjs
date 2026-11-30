@@ -2,6 +2,7 @@
 // are, a pass always makes a commit, addresses and faults are kept, only the
 // owner reads it, and the browser model is right.
 import assert from "node:assert/strict";
+import { BUSY_SETTINGS } from "../../server/features/full-history/index.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import os from "node:os";
@@ -120,6 +121,16 @@ test("full-history: the app records requests and browser faults, and only the ow
     const now = await t.owner.post("/api/x/full-history/now", {});
     assert.equal(now.status, 200);
     assert.match(now.data.oid, /^[0-9a-f]{40}$/);
+    const file = (await import("node:path")).join(t.app.recorder.dir, "events", `${new Date().toISOString().slice(0, 10)}.jsonl`);
+    const fs = await import("node:fs/promises");
+    for (const key of [...BUSY_SETTINGS, "wl0_ssid"]) await fs.appendFile(file, `${JSON.stringify({ at: new Date().toISOString(), type: "setting", key, old: "1", new: "2" })}
+`);
+    const all = (await t.owner.get("/api/x/full-history/events?type=setting")).data;
+    const calm = (await t.owner.get("/api/x/full-history/events?type=setting&busy=hide")).data;
+    assert.equal(all.hidden, 0);
+    assert.equal(calm.hidden, 4, "the four that change by themselves");
+    assert.equal(all.items.length - calm.items.length, 4, "still recorded, only left out");
+    assert.ok(calm.items.some((e) => e.key === "wl0_ssid"));
     await t.owner.get("/api/x/full-history/setting?key=bad%20key");
     await t.owner.post("/api/x/full-history/client-error", { message: "Boom password=abc", where: "js/x.js:1" });
     const logs = (await t.owner.get("/api/x/full-history/logs")).data.items;

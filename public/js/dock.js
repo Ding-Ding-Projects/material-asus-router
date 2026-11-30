@@ -7,7 +7,7 @@
 import { api, bus, clear, h, icon, openDialog, patch, superConfirm, t, toast, tt } from "./core.js";
 import { applyLive, guarded, levelBadge, markSeen, oneClick, progressTimeline, rawPost, refreshUndo, gate, safety, scheduleDialog, simulationHost, undoToast, watchRun } from "./features/change-safety/safety.js";
 import { levelOf, outageText } from "./features/change-safety/model.js";
-import { enoughNote } from "./features/change-safety/record.js";
+import { enoughNote, whyLine } from "./features/change-safety/record.js";
 
 export const app = { me: null, router: null, catalog: null, route: "overview", canWrite: false, notices: [], unseen: 0 };
 
@@ -219,7 +219,8 @@ function impactSummary(preview) {
     h("div", { class: "t2" }, icon("timer", "sm"), tt(outageText(info.level))),
     preview.allowance && imp.level >= 1 ? h("div", { class: `note ${preview.allowance.ok ? "" : "warn"}` }, icon(preview.allowance.ok ? "family_restroom" : "block"), h("div", {}, preview.allowance.ok
       ? t("The household allows this right now.", "屋企依家容許呢個改動。")
-      : t(`The household does not allow this right now (up to Level ${preview.allowance.allowed ?? 0}). The owner can override.`, `屋企依家唔容許（最多容許級數 ${preview.allowance.allowed ?? 0}），擁有人可以覆寫。`))) : null);
+      : t(`To keep the peace the house stays at Level ${preview.allowance.allowed ?? 0} right now. The owner can go past it.`, `為咗太平，屋企依家守住級數 ${preview.allowance.allowed ?? 0}。擁有人可以越過。`))) : null,
+    preview.allowance && !preview.allowance.ok ? whyLine(safety.owner === true) : null);
 }
 
 // review: true always shows what will change first. Without it, Live mode applies at once when

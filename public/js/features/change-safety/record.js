@@ -59,6 +59,13 @@ export function tooLong(seconds) {
 // for anything at all while there is a war.
 export const isNuclear = (level, state, manyWarnings = true) => (level >= 2 && manyWarnings) || level >= 3 || (level >= 1 && (state === "war" || state === "unreadable"));
 
+// Why there are limits at all: nobody's control is taken away, they keep the peace.
+export const WHY_LIMITS = {
+  owner: w("You are in control. This limit is only here so your brother doesn't get mad.", "話事嘅係你。呢個限制淨係為咗你兄弟唔好嬲。"),
+  other: w("This limit is here so nobody at home gets mad. The owner can go past it.", "呢個限制係為咗屋企人唔好嬲。擁有人可以越過。"),
+};
+export const whyLimits = (owner) => (owner ? WHY_LIMITS.owner : WHY_LIMITS.other);
+
 // ---- pieces ----------------------------------------------------------------------------------
 
 // What he will bring up. These really happened, so they carry that stamp and their date.
@@ -82,6 +89,8 @@ export function enoughNote(level, { keys = [] } = {}) {
   return h("div", { class: `rec-note lv${Math.min(level, 4)} ${record.standing.state}` }, icon(record.standing.state === "peace" ? "gavel" : STATE_ICON[record.standing.state], "sm"),
     h("span", {}, tt(line), before ? h("b", {}, " ", t(`You changed this before: ${dayOf(before)}.`, `你以前改過呢項：${dayOf(before)}。`)) : null));
 }
+
+export const whyLine = (owner) => h("p", { class: "why-limits" }, icon("volunteer_activism", "sm"), h("span", {}, tt(whyLimits(owner))));
 
 // The line under the top bar on every screen.
 export function recordStrip(open) {

@@ -19,6 +19,10 @@ Open **Permanent brother record** in the Home group, or press the line under the
 
 Anything above that asks for the keys, and only the owner can go past it. A change that waits until nobody is on the Wi-Fi is still allowed. **Be strict after an incident** switches these rules off; the warnings stay. If the record cannot be read, the app treats it as a war.
 
+## Why there are limits
+
+The limits are here so your brother does not get mad, not because you cannot control the router. Every one of them names the way past it: the owner can go past the household's limit with the keys, and can unlock the read-only router.
+
 ## Putting something on the record
 
 Say when it happened, how bad it was, what happened and what was said. It cannot be deleted. Afterwards you can **make peace**, **add a note**, or mark it as **a mistake**: a mistake stays, struck through, and no warning mentions it again. After a change of Level 2 or higher the Undo message also offers **It started something**, which opens the form with the setting filled in.

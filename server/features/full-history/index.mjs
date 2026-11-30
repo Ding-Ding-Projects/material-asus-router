@@ -23,6 +23,9 @@ function matcher(query) {
   };
 }
 
+// Settings that change by themselves on almost every pass. They are still recorded; the timeline can leave them out.
+export const BUSY_SETTINGS = ["sys_uptime_now", "app_login_timestamp", "cfg_device_list", "asus_device_list"];
+
 export default {
   id: ID,
   domainMeta: [],
@@ -30,7 +33,17 @@ export default {
     const own = (fn) => async ({ app, who, query }) => { owner(who); return fn(recorderOf(app), query, app); };
     api.get("/status", own(async (r) => ({ ...r.status(), size: await r.size(), days: { events: await r.days("events"), logs: await r.days("logs") } })));
     api.get("/commits", own(async (r, q) => { const items = await r.commits({ since: iso(q.since, "From"), until: iso(q.until, "To") }); return { items: items.slice(-limitOf(q.limit, 600, 5000)), total: items.length }; }));
-    api.get("/events", own(async (r, q) => r.events({ since: iso(q.since, "From"), until: iso(q.until, "To"), type: q.type || null, limit: limitOf(q.limit, 200, 2000), test: matcher(q) })));
+    api.get("/events", own(async (r, q) => {
+      const find = matcher(q);
+      let hidden = 0;
+      const test = q.busy !== "hide" ? find : (e) => {
+        if (find && !find(e)) return false;
+        if (e.type !== "setting" || !BUSY_SETTINGS.includes(e.key)) return true;
+        hidden += 1;
+        return false;
+      };
+      return { ...(await r.events({ since: iso(q.since, "From"), until: iso(q.until, "To"), type: q.type || null, limit: limitOf(q.limit, 200, 2000), test })), hidden };
+    }));
     api.get("/logs", own(async (r, q) => r.logs({ day: q.day || null, level: q.level || null, source: q.source || null, limit: limitOf(q.limit, 300, 2000), test: matcher(q) })));
     api.get("/addresses", own(async (r) => ({ items: await r.addresses() })));
     api.get("/readings", own(async (r, q) => r.readings({ day: q.day, limit: limitOf(q.limit, 300, 600) })));

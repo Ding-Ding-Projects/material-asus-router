@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { broughtUp, incidentsOf, readChain, standing } from "../../server/changes/brother-record.mjs";
 import feature from "../../public/js/features/brother-record/index.js";
 import { localInput, timelineOf } from "../../public/js/features/brother-record/model.js";
-import { PATIENCE_SECONDS, dayOf, enoughLine, isNuclear, standingText, tooLong } from "../../public/js/features/change-safety/record.js";
+import { PATIENCE_SECONDS, WHY_LIMITS, dayOf, enoughLine, isNuclear, standingText, tooLong } from "../../public/js/features/change-safety/record.js";
 import { startApp } from "../helpers.mjs";
 import { assertModuleListed } from "../nav-kit.mjs";
 
@@ -119,6 +119,7 @@ test("brother-record: one incident lowers the house to Level 0, only the owner g
     assert.equal(refused.data.code, "ALLOWANCE");
     assert.equal(refused.data.detail.record.state, "war");
     assert.match(refused.data.error, /permanent record/);
+    assert.match(refused.data.error, /owner is in control/);
     const wifi = await t.owner.post("/api/changes/apply", { previewId: (await preview(t, [{ id: "wl0.ssid", value: "Harbour Home 2" }])).id });
     assert.equal(wifi.data.code, "ALLOWANCE", "a permanent change too, even with nobody set up");
     await t.owner.post("/api/users", { name: "Alex", username: "alex", password: "another long password", role: "operator" });
@@ -213,6 +214,8 @@ test("brother-record: every warning line has both languages, and gets louder", (
     const l = enoughLine(n, state);
     assert.ok(l.en && l.yue && l.en !== l.yue, `${state} ${n}`);
   }
+  assert.match(WHY_LIMITS.owner.en, /You are in control.*so your brother doesn't get mad/);
+  assert.ok(WHY_LIMITS.owner.yue && WHY_LIMITS.other.yue);
   assert.equal(PATIENCE_SECONDS, 0.1);
   assert.equal(tooLong(5), 50);
   assert.equal(tooLong(90), 900);

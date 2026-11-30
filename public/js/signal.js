@@ -35,7 +35,7 @@ export function policyBar() {
   }
   if (app.policy?.readOnly)
     return h("div", { class: "policybar" }, icon("lock", "sm"),
-      h("span", { class: "grow" }, t("Read-only. Router settings are locked by policy.", "唯讀。路由器設定已被政策鎖定。")),
+      h("span", { class: "grow" }, t("Read-only, so your brother doesn't get mad, not because you can't control it. The owner can unlock it.", "唯讀係為咗你兄弟唔好嬲，唔係話你控制唔到。擁有人可以解鎖。")),
       unlockApi ? h("button", { class: "btn t sm", onClick: () => unlockApi.open() }, t("Unlock for 10 minutes", "解鎖 10 分鐘")) : null);
   return null;
 }

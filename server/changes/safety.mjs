@@ -144,8 +144,8 @@ export class SafetyService {
     const why = allowance.people.filter((p) => p.allowed < level);
     const detail = { impact: level, allowed: allowance.allowed, limitedBy: allowance.limitedBy, record: allowance.record ?? null, people: why.map((p) => ({ id: p.id, name: p.name, nameYue: p.nameYue, presence: p.presence, allowed: p.allowed, reason: p.reason })) };
     const because = allowance.record ? RECORD_WHY[allowance.record.state] : why[0]?.reason;
-    if (!override) throw refuse(`This change would disturb the household more than allowed right now (level ${level}, allowed ${allowance.allowed}). ${because?.en ?? ""}`.trim(), `呢個改動會比家人而家容許嘅更擾人（影響級數 ${level}，容許 ${allowance.allowed}）。${because?.yue ?? ""}`.trim(), "ALLOWANCE", 403, detail);
-    if (who.role !== "owner") throw refuse("Only the owner can override the household allowance.", "只有擁有人先可以越過家人容許嘅程度。", "OVERRIDE_OWNER", 403, detail);
+    if (!override) throw refuse(`This change would disturb the household more than allowed right now (level ${level}, allowed ${allowance.allowed}). ${because?.en ?? ""} The owner is in control and can go past it; the limit only keeps the peace.`.replace(/\s+/g, " ").trim(), `呢個改動會比家人而家容許嘅更擾人（影響級數 ${level}，容許 ${allowance.allowed}）。${because?.yue ?? ""}話事嘅係擁有人，可以越過；呢個限制淨係為咗太平。`.trim(), "ALLOWANCE", 403, detail);
+    if (who.role !== "owner") throw refuse("The owner can go past the household allowance. It is here so nobody at home gets mad.", "擁有人可以越過家人容許嘅程度。佢係為咗屋企人唔好嬲。", "OVERRIDE_OWNER", 403, detail);
     return { note: `allowance: level ${level} above ${allowance.allowed}${source === "quiet" ? " (set when scheduled)" : ""}`, allowance };
   }
 

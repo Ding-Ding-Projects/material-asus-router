@@ -59,19 +59,21 @@ async function render(ctx) {
       const note = h("p", { class: "muted", role: "status" });
       const search = searchBox("full-history", t("Search what changed", "搜尋改咗啲乜"), () => load());
       const only = h("button", { class: "chip", "aria-pressed": "false", onClick: () => { view.onlyChanges = !view.onlyChanges; only.classList.toggle("on", view.onlyChanges); only.setAttribute("aria-pressed", String(view.onlyChanges)); load(); } }, t("Only settings", "只睇設定"));
+      const busyOn = () => { try { return localStorage.getItem("mar.history.busy") !== "show"; } catch { return true; } };
+      const busy = h("button", { class: `chip ${busyOn() ? "on" : ""}`, "aria-pressed": String(busyOn()), title: "sys_uptime_now, app_login_timestamp, cfg_device_list, asus_device_list", onClick: () => { const on = !busyOn(); try { localStorage.setItem("mar.history.busy", on ? "hide" : "show"); } catch {} busy.classList.toggle("on", on); busy.setAttribute("aria-pressed", String(on)); load(); } }, t("Hide busy settings", "收埋成日變嘅設定"));
       let shownPrint = null;
       async function load() {
         const since = new Date(`${view.day}T00:00:00`).toISOString();
         const until = new Date(`${view.day}T23:59:59.999`).toISOString();
-        const [commits, events] = await Promise.all([get("/commits", { since, until }), get("/events", { since, until, type: view.onlyChanges ? "setting" : "", limit: 300, ...queryOf(search) })]);
-        const print = ctx.fingerprint([view.day, commits.items, events.items]);
+        const [commits, events] = await Promise.all([get("/commits", { since, until }), get("/events", { since, until, type: view.onlyChanges ? "setting" : "", limit: 300, busy: busyOn() ? "hide" : "", ...queryOf(search) })]);
+        const print = ctx.fingerprint([view.day, commits.items, events.items, events.hidden ?? 0]);
         if (print === shownPrint) return;
         shownPrint = print;
         syncStrip(strip, () => dayStrip(h, commits.items, { since, label: t(`${commits.total} commits this day`, `今日 ${commits.total} 次提交`), onPick: (c) => { if (!view.a || view.b) { view.a = c; view.b = null; toast(t("First point picked. Pick another to compare.", "揀咗第一點，再揀一點去比較。")); } else { view.b = c; open("compare"); } } }));
-        note.textContent = t(`${commits.total} commits, ${events.items.length}${events.more ? "+" : ""} events`, `${commits.total} 次提交，${events.items.length}${events.more ? "+" : ""} 件事`);
+        note.textContent = t(`${commits.total} commits, ${events.items.length}${events.more ? "+" : ""} events${events.hidden ? `, ${events.hidden} busy ones hidden (still recorded)` : ""}`, `${commits.total} 次提交，${events.items.length}${events.more ? "+" : ""} 件事${events.hidden ? `，收埋咗 ${events.hidden} 件成日變嘅（照樣有記錄）` : ""}`);
         patch(list, ...(events.items.length ? events.items.map(eventRow) : [empty(t("Nothing changed in this period. Commits are still made every five minutes.", "呢段時間冇改變。每五分鐘仍然會提交一次。"))]));
       }
-      body.append(h("section", { class: "card rise" }, h("div", { class: "fh-tools" }, dayPicker(load), search, only), strip, note, list));
+      body.append(h("section", { class: "card rise" }, h("div", { class: "fh-tools" }, dayPicker(load), search, only, busy), strip, note, list));
       await load();
       refresh = () => view.day === new Date().toISOString().slice(0, 10) && load();
     },
