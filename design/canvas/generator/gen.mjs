@@ -19,6 +19,7 @@ import { B9 } from './boards9.mjs';
 import { B11 } from './boards11.mjs';
 import { B12 } from './boards12.mjs';
 import { B13 } from './boards13.mjs';
+import { B14 } from './boards14.mjs';
 import { CSS4 } from './theme4.mjs';
 import { CSS5 } from './theme5.mjs';
 import { CSS2 } from './theme2.mjs';
@@ -28,7 +29,7 @@ import { LCSS } from './line.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PROJ = path.join(here, '..', 'project');
 const PREV = process.env.PREVIEW_DIR || '';
-const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13];
+const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14];
 const errors = [];
 
 fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5);
@@ -131,9 +132,10 @@ const PAGES = [
   ['toolbox', 'Toolbox and server manager', 'green', ['Toolbox', 'ServerManager']], ['deploy', 'Deploy assistant and instances', 'gray', ['Deploy']], ['docs', 'Documentation website and offline docs', 'gray', ['Docs', 'Help']],
   ['ssh', 'SSH action catalogue, owner terminal, Entware, flash backup', 'red', ['SshActions', 'Terminal', 'Entware', 'FlashBackup']], ['fwup', 'Firmware upload, the dim sum moment and the three-word screen', 'orange', ['FirmwareUpload', 'DimSumOnly']],
   ['live', 'Live mode and the History manager', 'pink', ['LiveMode', 'HistoryManager']], ['danger', 'Two keys, four keys, the brother warnings, the reboot launch and its live timeline', 'red', ['SuperConfirm', 'FourKey', 'BrotherMad', 'MissileLaunch', 'RebootTimeline']],
+  ['history5', 'Full history and logs', 'pink', ['FullHistory', 'WanHistory', 'Logs', 'Recorder']], ['motion5', 'Motion', 'purple', ['MotionLanguage', 'LiveNoRedraw']],
   ['household', 'Household and who is using the most', 'teal', ['Household', 'Leaderboard']], ['wdiag', 'Wi-Fi diagnostics', 'teal', ['WifiDiag']], ['hardware', 'Ports and hardware', 'orange', ['PortsHardware']],
   ['services', 'Network services, web access and cloud', 'green', ['Services', 'Cloud']], ['fwint', 'Firewall internals', 'red', ['FirewallInternals']], ['guest', 'Guest Pro and captive portal', 'purple', ['GuestPro']], ['dsl', 'DSL', 'gray', ['Dsl']], ['addon', 'The router add-on page', 'orange', ['RouterAddon']],
-  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
+  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad', 'PhoneHistory', 'PhoneWan', 'PhoneLogs']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
 ];
 const heights = fs.existsSync(path.join(here, 'heights.json')) ? JSON.parse(fs.readFileSync(path.join(here, 'heights.json'), 'utf8')) : {};
 const meta = {

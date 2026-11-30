@@ -896,6 +896,70 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: nothing yet: today the app simply loses its connection during a restart.
 - Still unbuilt in the real app: Listening for the router during a restart, the timeline, the ping strip and the rejoin list are design only.
 
+### Full history and logs (page id `history5`)
+
+**Full history** (`FullHistory.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder.
+- Try: the seven tabs; any tall mark on the strip; Only with changes; Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
+- Dramatic motion: None.
+- Normal motion: The marks grow from the baseline in time order; the range between A and B fills; lane segments draw in order; rows arrive 35 ms apart.
+- Stands for: change history and the History manager, which only know what this app wrote.
+- Still unbuilt in the real app: The five-minute repository, the strip and every tab here are design only.
+
+**Outside address history** (`WanHistory.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Every public address the line has had in 30 days, kept in the same repository. The current address large with its gateway and name servers, the notice that says whether the provider shares the address, one duration bar per address with the outages underneath, and the list with first seen, last seen and how long. All addresses are from the documentation ranges.
+- Try: any bar or row (the two follow each other), Copy, Export, the Provider NAT switch (a canvas preview of the notice), Tweaks > dark, lang, stage.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
+- Dramatic motion: None.
+- Normal motion: Bars grow from the left in order; outage ticks drop in; the notice cross-fades.
+- Stands for: the single current address on the internet screen.
+- Still unbuilt in the real app: The address history and the NAT check are design only.
+
+**Logs** (`Logs.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Everything that is not a setting, in one place and detailed enough to find a fault: router log lines, app server entries, SSH commands with their time, and browser errors. Level and source filters, search with the pattern builder, repeats grouped with a count, the slow commands, the failed requests and the browser errors each in their own panel, and Copy for a bug report, which masks before it copies.
+- Try: the levels, the sources, the regex button (a ready pattern narrows to eth7 and wl), any row (its lines open), Copy for a bug report, Tweaks > stage, dark, lang, motion off.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
+- Dramatic motion: None.
+- Normal motion: The hourly bars grow in order; a row opens under itself; the report slides up.
+- Stands for: Logs and tools, which shows only the router log.
+- Still unbuilt in the real app: Grouping, the timings, the browser errors and the masked copy are design only.
+
+**Recorder** (`Recorder.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The recorder itself: a ring that fills until the next commit, the last commit, how many today, the size and Pack now, what is kept and what is masked, the errors, the last commits and Pause, which only the owner can do and which asks for the two keys.
+- Try: Pack now, Pause the recorder (asks first, then the ring empties), Start again, Tweaks > role operator (Pause is off), stage, dark, lang, motion off.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
+- Dramatic motion: None.
+- Normal motion: The ring fills over the five minutes; the seconds count down; the commit squares fill in order.
+- Stands for: nothing yet.
+- Still unbuilt in the real app: The recorder is design only.
+
+### Motion (page id `motion5`)
+
+**Motion language** (`MotionLanguage.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Every motion the app uses, one per tile, each with its duration and easing named: page arrive, group open, list stagger, press, switch, segment glide, the roll on a live value, chart draw, toast, dialog, the success sweep along the line, the failure that stops it, unlock and reboot. The resting picture of each tile is its final frame.
+- Try: Play on any tile, Play them all, Tweaks > motion calm and off (every tile stands at its final frame), dark, accent, lang.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: Success, failure, unlock and reboot are the dramatic ones and stop under standard.
+- Normal motion: All the others.
+- Stands for: the animation editor in Appearance, which lists these kinds.
+- Still unbuilt in the real app: The names and timings are the contract for the app; the app does not use all of them yet.
+
+**Live without redrawing** (`LiveNoRedraw.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The rule for live pages: only the cell that changed moves. Left, the right way: one table and one chart where a new reading rolls just its own number with a soft tick and the chart slides by one sample; rows keep their place, focus and selection. Right, the wrong way for contrast, labelled: the whole table fades out and back on every reading. The counter says what each has touched since the page opened.
+- Try: Next reading, Play eight readings, click into the note field and play (it keeps its focus on the left), Tweaks > motion off (numbers change without moving), dark, lang.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: A changed number rolls up 450 ms with a tint that fades in 900 ms; the chart slides 1 200 ms linear.
+- Stands for: the live tables on Overview and Devices, which are rebuilt on every reading.
+- Still unbuilt in the real app: Design only.
+
 ### Household and who is using the most (page id `household`)
 
 **Household** (`Household.dc.html`, 1440 wide, fills, interactive)
@@ -1113,6 +1177,36 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: None.
 - Stands for: the warning at phone width.
 - Still unbuilt in the real app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off.
+
+**Phone: full history** (`PhoneHistory.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The full history at phone width: the day strip across the whole width, then one compact row per change. Compare and One setting use the same strip and lane.
+- Try: Timeline, One setting and Compare; any tall mark; Tweaks > dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: The marks grow in time order.
+- Stands for: change history at phone width.
+- Still unbuilt in the real app: Design only. Devices, logs and the recorder have their own phone rows in the menu.
+
+**Phone: outside address history** (`PhoneWan.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The outside address at phone width: the address now, the provider notice, the 30 day bars and one row per address.
+- Try: Copy, any row, Tweaks > dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: The bars grow from the left.
+- Stands for: the internet screen at phone width.
+- Still unbuilt in the real app: Design only.
+
+**Phone: logs** (`PhoneLogs.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The logs at phone width: the levels as one row of counts that are also the filter, the sources as chips, then grouped rows that open in place.
+- Try: the levels, the sources, any row, Copy for a bug report, Tweaks > dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: A row opens under itself.
+- Stands for: logs at phone width.
+- Still unbuilt in the real app: Design only.
 
 ### Shared shell components (page id `components`)
 

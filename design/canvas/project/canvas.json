@@ -115,6 +115,14 @@
       "name": "Two keys, four keys, the brother warnings, the reboot launch and its live timeline"
     },
     {
+      "id": "history5",
+      "name": "Full history and logs"
+    },
+    {
+      "id": "motion5",
+      "name": "Motion"
+    },
+    {
       "id": "household",
       "name": "Household and who is using the most"
     },
@@ -160,7 +168,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 970,
+      "h": 1010,
       "title": "Set up",
       "page": "setup",
       "is_interactive": true,
@@ -208,7 +216,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1030,
+      "h": 1050,
       "title": "One-click modes",
       "page": "modes",
       "is_interactive": true,
@@ -565,7 +573,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 2180,
+      "h": 2220,
       "title": "Tabs and new tab",
       "page": "app",
       "is_interactive": true,
@@ -583,7 +591,7 @@
     },
     "Language.dc.html": {
       "x": 0,
-      "y": 2380,
+      "y": 2420,
       "w": 1440,
       "h": 1560,
       "title": "Language and wording",
@@ -593,7 +601,7 @@
     },
     "Focus.dc.html": {
       "x": 2080,
-      "y": 2380,
+      "y": 2420,
       "w": 1440,
       "h": 1250,
       "title": "App modes",
@@ -603,7 +611,7 @@
     },
     "Locks.dc.html": {
       "x": 4160,
-      "y": 2380,
+      "y": 2420,
       "w": 1440,
       "h": 1340,
       "title": "Locks and permissions",
@@ -613,7 +621,7 @@
     },
     "Regex.dc.html": {
       "x": 0,
-      "y": 4140,
+      "y": 4180,
       "w": 1440,
       "h": 1210,
       "title": "Regex builder",
@@ -623,7 +631,7 @@
     },
     "Updates.dc.html": {
       "x": 2080,
-      "y": 4140,
+      "y": 4180,
       "w": 1440,
       "h": 1310,
       "title": "App updates",
@@ -675,7 +683,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 970,
+      "h": 1010,
       "title": "More menu",
       "page": "navigation",
       "is_interactive": true,
@@ -891,11 +899,71 @@
       "is_interactive": true,
       "expand": "fill"
     },
+    "FullHistory.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1480,
+      "title": "Full history",
+      "page": "history5",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "WanHistory.dc.html": {
+      "x": 2080,
+      "y": 0,
+      "w": 1440,
+      "h": 1320,
+      "title": "Outside address history",
+      "page": "history5",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Logs.dc.html": {
+      "x": 4160,
+      "y": 0,
+      "w": 1440,
+      "h": 1290,
+      "title": "Logs",
+      "page": "history5",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Recorder.dc.html": {
+      "x": 0,
+      "y": 1680,
+      "w": 1440,
+      "h": 1300,
+      "title": "Recorder",
+      "page": "history5",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "MotionLanguage.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1350,
+      "title": "Motion language",
+      "page": "motion5",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "LiveNoRedraw.dc.html": {
+      "x": 2080,
+      "y": 0,
+      "w": 1440,
+      "h": 1180,
+      "title": "Live without redrawing",
+      "page": "motion5",
+      "is_interactive": true,
+      "expand": "fill"
+    },
     "Household.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1040,
+      "h": 1050,
       "title": "Household",
       "page": "household",
       "is_interactive": true,
@@ -1080,6 +1148,33 @@
       "page": "phone",
       "is_interactive": true
     },
+    "PhoneHistory.dc.html": {
+      "x": 2060,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: full history",
+      "page": "phone",
+      "is_interactive": true
+    },
+    "PhoneWan.dc.html": {
+      "x": 3090,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: outside address history",
+      "page": "phone",
+      "is_interactive": true
+    },
+    "PhoneLogs.dc.html": {
+      "x": 0,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: logs",
+      "page": "phone",
+      "is_interactive": true
+    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1093,7 +1188,7 @@
       "x": 904,
       "y": 0,
       "w": 1176,
-      "h": 200,
+      "h": 560,
       "title": "Top bar (shared component)",
       "page": "components",
       "is_interactive": true
@@ -1174,6 +1269,12 @@
     "BrotherMad.dc.html",
     "MissileLaunch.dc.html",
     "RebootTimeline.dc.html",
+    "FullHistory.dc.html",
+    "WanHistory.dc.html",
+    "Logs.dc.html",
+    "Recorder.dc.html",
+    "MotionLanguage.dc.html",
+    "LiveNoRedraw.dc.html",
     "Household.dc.html",
     "Leaderboard.dc.html",
     "WifiDiag.dc.html",
@@ -1194,6 +1295,9 @@
     "PhoneSettings.dc.html",
     "PhoneSuper.dc.html",
     "PhoneMad.dc.html",
+    "PhoneHistory.dc.html",
+    "PhoneWan.dc.html",
+    "PhoneLogs.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
@@ -1670,7 +1774,7 @@
     },
     "s_language": {
       "x": 1500,
-      "y": 2380,
+      "y": 2420,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -1678,7 +1782,7 @@
     },
     "s_focus": {
       "x": 3580,
-      "y": 2380,
+      "y": 2420,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -1686,7 +1790,7 @@
     },
     "s_locks": {
       "x": 5660,
-      "y": 2380,
+      "y": 2420,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -1694,7 +1798,7 @@
     },
     "s_regex": {
       "x": 1500,
-      "y": 4140,
+      "y": 4180,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -1702,7 +1806,7 @@
     },
     "s_updates": {
       "x": 3580,
-      "y": 4140,
+      "y": 4180,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -2024,6 +2128,72 @@
       "page": "danger",
       "text": "Two keys, four keys, the brother warnings, the reboot launch and its live timeline"
     },
+    "s_fullhistory": {
+      "x": 1500,
+      "y": 0,
+      "w": 440,
+      "page": "history5",
+      "fill": "pink",
+      "text": "The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder. Try: the seven tabs; any tall mark on the strip; Only with changes; Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer. Stands for: change history and the History manager, which only know what this app wrote. Unbuilt in the app: The five-minute repository, the strip and every tab here are design only."
+    },
+    "s_wanhistory": {
+      "x": 3580,
+      "y": 0,
+      "w": 440,
+      "page": "history5",
+      "fill": "pink",
+      "text": "Every public address the line has had in 30 days, kept in the same repository. The current address large with its gateway and name servers, the notice that says whether the provider shares the address, one duration bar per address with the outages underneath, and the list with first seen, last seen and how long. All addresses are from the documentation ranges. Try: any bar or row (the two follow each other), Copy, Export, the Provider NAT switch (a canvas preview of the notice), Tweaks > dark, lang, stage. Stands for: the single current address on the internet screen. Unbuilt in the app: The address history and the NAT check are design only."
+    },
+    "s_logs": {
+      "x": 5660,
+      "y": 0,
+      "w": 440,
+      "page": "history5",
+      "fill": "pink",
+      "text": "Everything that is not a setting, in one place and detailed enough to find a fault: router log lines, app server entries, SSH commands with their time, and browser errors. Level and source filters, search with the pattern builder, repeats grouped with a count, the slow commands, the failed requests and the browser errors each in their own panel, and Copy for a bug report, which masks before it copies. Try: the levels, the sources, the regex button (a ready pattern narrows to eth7 and wl), any row (its lines open), Copy for a bug report, Tweaks > stage, dark, lang, motion off. Stands for: Logs and tools, which shows only the router log. Unbuilt in the app: Grouping, the timings, the browser errors and the masked copy are design only."
+    },
+    "s_recorder": {
+      "x": 1500,
+      "y": 1680,
+      "w": 440,
+      "page": "history5",
+      "fill": "pink",
+      "text": "The recorder itself: a ring that fills until the next commit, the last commit, how many today, the size and Pack now, what is kept and what is masked, the errors, the last commits and Pause, which only the owner can do and which asks for the two keys. Try: Pack now, Pause the recorder (asks first, then the ring empties), Start again, Tweaks > role operator (Pause is off), stage, dark, lang, motion off. Stands for: nothing yet. Unbuilt in the app: The recorder is design only."
+    },
+    "t_history5": {
+      "kind": "title1",
+      "x": 0,
+      "y": -300,
+      "w": 1900,
+      "maxW": 6100,
+      "page": "history5",
+      "text": "Full history and logs"
+    },
+    "s_motionlanguage": {
+      "x": 1500,
+      "y": 0,
+      "w": 440,
+      "page": "motion5",
+      "fill": "purple",
+      "text": "Every motion the app uses, one per tile, each with its duration and easing named: page arrive, group open, list stagger, press, switch, segment glide, the roll on a live value, chart draw, toast, dialog, the success sweep along the line, the failure that stops it, unlock and reboot. The resting picture of each tile is its final frame. Try: Play on any tile, Play them all, Tweaks > motion calm and off (every tile stands at its final frame), dark, accent, lang. Stands for: the animation editor in Appearance, which lists these kinds. Unbuilt in the app: The names and timings are the contract for the app; the app does not use all of them yet."
+    },
+    "s_livenoredraw": {
+      "x": 3580,
+      "y": 0,
+      "w": 440,
+      "page": "motion5",
+      "fill": "purple",
+      "text": "The rule for live pages: only the cell that changed moves. Left, the right way: one table and one chart where a new reading rolls just its own number with a soft tick and the chart slides by one sample; rows keep their place, focus and selection. Right, the wrong way for contrast, labelled: the whole table fades out and back on every reading. The counter says what each has touched since the page opened. Try: Next reading, Play eight readings, click into the note field and play (it keeps its focus on the left), Tweaks > motion off (numbers change without moving), dark, lang. Stands for: the live tables on Overview and Devices, which are rebuilt on every reading. Unbuilt in the app: Design only."
+    },
+    "t_motion5": {
+      "kind": "title1",
+      "x": 0,
+      "y": -300,
+      "w": 1900,
+      "maxW": 4020,
+      "page": "motion5",
+      "text": "Motion"
+    },
     "s_household": {
       "x": 1500,
       "y": 0,
@@ -2255,6 +2425,30 @@
       "page": "phone",
       "fill": "pink",
       "text": "Level 3 at phone width: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it. Try: the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
+    },
+    "s_phonehistory": {
+      "x": 2510,
+      "y": 2600,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The full history at phone width: the day strip across the whole width, then one compact row per change. Compare and One setting use the same strip and lane. Try: Timeline, One setting and Compare; any tall mark; Tweaks > dark, lang both. Stands for: change history at phone width. Unbuilt in the app: Design only. Devices, logs and the recorder have their own phone rows in the menu."
+    },
+    "s_phonewan": {
+      "x": 3540,
+      "y": 2600,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The outside address at phone width: the address now, the provider notice, the 30 day bars and one row per address. Try: Copy, any row, Tweaks > dark, lang both. Stands for: the internet screen at phone width. Unbuilt in the app: Design only."
+    },
+    "s_phonelogs": {
+      "x": 450,
+      "y": 3900,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The logs at phone width: the levels as one row of counts that are also the filter, the sources as chips, then grouped rows that open in place. Try: the levels, the sources, any row, Copy for a bug report, Tweaks > dark, lang both. Stands for: logs at phone width. Unbuilt in the app: Design only."
     },
     "t_phone": {
       "kind": "title1",
