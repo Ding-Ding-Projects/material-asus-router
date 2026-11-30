@@ -2,13 +2,28 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 93 boards (91 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 105 boards (103 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: the Signal line
+## What changed in this pass: drama, history and live pages
+
+Design is not implementation. Every board below is design only and says so in its note.
+
+- **Two-key confirmation** (page `danger`): two key cylinders on the signal line, a line that charges cell by cell, a bolt that is pushed to the router, what will be written always on screen, and an emergency exit that drains the line. Eight states.
+- **Prepare for brother mad**: rebuilt in three strengths, with the calm still of each on the same board. Level 3 snaps the line between the router and the devices.
+- **Full history, Outside address history, Logs, Recorder** (new page `history5`): one mark per five-minute commit of every router setting, one setting over time, comparison with secret values shown only as changed, the outside addresses, grouped logs with a masked copy, and the recorder itself.
+- **Motion language and Live without redrawing** (new page `motion5`): every motion with its duration and easing, and the rule that a live page moves only the cell that changed.
+- **Phone boards** for the two keys, the warning, the full history, the outside address and the logs.
+- **Panels that stopped short**: about fifty panels with an empty foot were filled with content that belongs to them (`feet.mjs`), and charts now grow to their panel. Frame heights were measured again.
+- **State motion on every board**: tags, new values in a diff, switch ticks and chip ticks now answer a change.
+- **Navigation**: Full history and Recorder under Home, Outside addresses under Internet, Logs under App.
+
+Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
+
+## What changed in the pass before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -28,7 +43,7 @@ Generator files: `line.mjs` (the line and the small line), `shell.mjs`, `theme4.
 
 ## Stageshow pass
 
-Skill commit `299140f`. Read: SKILL.md, the first 90 lines of references/craft.md and the opening of references/rehearse.md; references/review.md was not read; references/framing.md was not opened and was consulted only through the skill's own summary. Applied: one thing leads per screen, real words where the eye lands, aligned columns, 8 to 12 px between a control and its neighbour, no near-tangents, sentence case, one icon set, the still frame reads alone. Not applicable: cropping, bleeds, satellites, filler bars, a scripted cursor and loops, the React kit and its film gate, because these are whole app screens and not product shots. Findings and fixes are in `REHEARSAL.md`; reviewed frames are in `frames/`.
+Skill commit `299140f`. Read in full for this pass: SKILL.md, references/craft.md, references/framing.md, references/rehearse.md and references/review.md. Not read: the other references (motion, kit, verify, teaching, annotations, bento, looks). Applied: one thing leads each frame; real words where the eye lands; no empty foot under a list; no near-tangents; the still frame reads alone; motion filmed mid-flight and not only at rest; both widths and both themes looked at; the largest visible fault fixed first. Not applicable: crops, bleeds, satellites, filler bars, a scripted cursor, loops, the React kit and its film gate, because these are whole app screens. No fresh-eye reviewer was used: the author looked at the frames, which the skill says is weaker. Findings and fixes are in `REHEARSAL.md`; frames are in `frames/`.
 
 ## Tweaks carried by every board
 
@@ -44,7 +59,7 @@ Every board, including the two shell components, declares the same Tweaks with t
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 82 of the 91 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory and Release notes. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
+`stage` is on 85 of the 103 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Motion language, Live without redrawing and the five new phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 
@@ -60,13 +75,13 @@ What each Tweak does on every board:
 
 Motion lives in `theme.css` as keyframes and transitions. State computed in `renderVals` sets classes and inline custom properties (`--idx`, `--p`, `left`, `top`, path data), so interacting on the canvas replays the motion.
 
-**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the Level 3 warning; the reboot launch; the dim sum moment; start-up.
+**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the two keys and the bolt; the three brother warnings; the reboot launch; the dim sum moment; start-up.
 
 **Normal motion, everywhere:** short staggered entrances, switch and segment springs, groups that unfold, details that rise under their row, charts that wipe in, menus that grow from their button, press feedback, focus rings. The resting frame is the designed frame.
 
 ## Interactive boards
 
-Every board is interactive: all 2 300 or so handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
+Every board is interactive: all 2 779 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
 
 - **One-click modes**: opening a mode, the preview sheet with old and new values, apply, undo.
 - **Mode builder**: pick a palette card, drop it on the canvas, flip its value, remove it.
@@ -88,7 +103,11 @@ Every board is interactive: all 2 300 or so handlers are wired to board state, a
 - **Live mode**: flip a switch for an undo toast, or turn Live mode off and watch the change queue instead.
 - **History manager**: select, compare two points, restore, per-setting trail, simulation side.
 - **Four-key confirmation**: a switch, a pick, a dial and a final turn, with wrong answers handled.
-- **Level 3 warning**: preview each level; lift and show the takeover.
+- **Two-key confirmation**: key 1, hold key 2, the bolt, the exit, and a switch for the eight states.
+- **Prepare for brother mad**: play each strength again, hold to continue, back out, fill the board.
+- **Full history**: seven tabs, marks that can be picked, two-point comparison, put a value back.
+- **Outside address history**, **Logs**, **Recorder**: linked bars and rows, filters, masked copy, pause behind the keys.
+- **Motion language** and **Live without redrawing**: play every motion; step or run the readings.
 - **Reboot launch sequence**: start, launch, abort, reset.
 - **Live reboot timeline**: step through the seven stages.
 - **Household**: presence states and the allowed level.

@@ -152,7 +152,7 @@ export const CSS5 = `
 .whor .grow{display:flex;gap:10px;align-items:baseline;min-width:0}.whor .grow>span{color:var(--sub);min-width:0}
 .whoi{display:grid;color:var(--sub)}
 .whor em{font-style:normal;font-weight:600;font-size:13px;white-space:nowrap}.whor .w3{color:var(--on-bad-c)}.whor .w2{color:var(--on-warn-c)}.whor .w1{color:var(--sub)}
-.bm3{position:absolute;inset:0;z-index:2;overflow:hidden;background:oklch(.27 .105 24);color:#fff;display:grid;place-items:center;padding:34px 48px;animation:fade .2s both}
+.bm3{position:absolute;inset:0;z-index:2;overflow:hidden;background:oklch(.27 .105 24);color:#fff;display:grid;place-items:center;padding:34px 48px}
 .bm3::before{content:'';position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,oklch(.5 .2 26),transparent 75%);animation:alarm 1.6s ease-in-out infinite}
 .hz{position:absolute;left:-60px;right:-60px;height:26px;background:repeating-linear-gradient(-55deg,#ffd23f 0 24px,#1b0a08 24px 48px);background-size:58.6px 26px;animation:hz5 1.2s linear infinite}
 .hz.t{top:0}.hz.b{bottom:0;animation-direction:reverse}
@@ -164,7 +164,7 @@ export const CSS5 = `
 .bm3k{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600}
 .bm3t{font-size:68px;font-weight:680;font-stretch:86%;letter-spacing:-.022em;line-height:1;text-wrap:balance;animation:slam5 .52s var(--spring) both}
 .snap{position:relative;width:100%;max-width:620px;aspect-ratio:760/200;margin:2px auto -2px}
-.snap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.snap>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .snap>svg path{fill:none;stroke:#ffd9c9;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .sn0{animation:draw .7s var(--ease) both}
 .snl{transform-origin:300px 100px;transform:rotate(16deg);animation:snapL .55s var(--spring) both .9s}
@@ -378,6 +378,36 @@ export const CSS5 = `
 @keyframes ltint{from{background:color-mix(in oklab,var(--primary) 45%,var(--surf))}}
 @keyframes lroll{from{opacity:0;transform:translateY(70%)}}
 @keyframes fullflash{from{opacity:0;transform:translateY(10px)}35%{opacity:0}}
+
+/* ---------- panels that used to stop short of their frame ---------- */
+.foot5{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.rows+.foot5{border-top:1px solid var(--line);padding-top:0}
+.ink .foot5,.ink2 .foot5{border-color:var(--ink-l)}
+.foot5 .tag{align-self:flex-start}.foot5 .row .tag{align-self:center}
+.tile:not(.stat)>svg.ch{flex:1 1 auto;min-height:90px}
+.tile:not(.stat)>.bars{flex:1 1 auto;height:auto;min-height:var(--h)}
+/* state motion for every board: a panel answers when something inside it changes */
+.tag{animation:tagin .35s var(--spring) both}
+.diff .new,.ba .new,.fhl .new{animation:newin .45s var(--ease) both}
+.sw.on i::after{animation:pop .3s var(--spring) both}
+.chip[aria-pressed=true]::before{animation:pop .25s var(--spring) both}
+@keyframes tagin{from{opacity:0;transform:scale(.8)}}
+@keyframes newin{from{opacity:0;transform:translateX(-10px)}}
+
+/* ---------- narrower frames and both languages ---------- */
+.pho .sno.d{width:30px;height:30px}.pho .sno.d svg{width:15px;height:15px}.pho .sno.r{width:42px;height:42px}
+.lang-both .pho .whor em{flex:1 0 100%;white-space:normal}.lang-both .pho .snap{max-width:210px}.lang-both .pho .whor .grow>span{font-size:12.5px;line-height:1.3}.lang-both .pho .bm3i{gap:6px}.lang-both .pho .bm3f{font-size:12.5px}.lang-both .bm3.pho{padding:30px 14px}.lang-both .pho .bm3k{font-size:12px}.lang-both .pho .bmhold,.lang-both .pho .bmout{min-height:50px;font-size:14px!important}
+.lang-both .fhid{display:none}.lang-both .fhr{grid-template-columns:56px minmax(0,1fr)}.lang-both .fhl{grid-template-columns:170px minmax(0,1fr) 16px minmax(0,1.1fr) 230px}.lang-both .fhl .by{overflow:hidden;text-overflow:ellipsis}
+.seg.wide button{padding:0 6px;overflow:hidden;text-overflow:ellipsis}
+.lang-both .bmst .faux{height:430px}.lang-both .bmst .faux.l3{height:300px}.lang-both .bmfig figcaption span{font-size:13px}
+@media (min-width:800px) and (max-width:1280px){
+.sline2{grid-template-columns:56px minmax(20px,1fr) 150px minmax(30px,1.2fr) 150px minmax(16px,.5fr) 216px minmax(16px,.5fr) 56px}.skey{width:150px;height:150px}.snode{width:56px;height:56px}.sc{padding-left:40px;padding-right:40px}.sline2 .slab{font-size:13px}
+.sch5 h2{font-size:48px}.scw span{grid-template-columns:24px 40px minmax(0,1fr)}
+.fhl{grid-template-columns:128px minmax(0,1fr) 16px minmax(0,1fr) 128px;gap:8px}.fhid{display:none}.fhr{grid-template-columns:50px minmax(0,1fr)}
+.faux.l3{height:760px}.bmst{grid-template-columns:minmax(0,1fr)}.bmst .faux.l3{height:760px}.mini3{width:100%;height:100%;transform:none}.bmst .bm2c{width:min(480px,92%)}.bmst .bm1{left:auto}
+.lgtop{grid-template-columns:repeat(4,minmax(0,1fr))}.lgtop>.grow{grid-column:1/-1}.lgc{min-height:60px}
+.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.seg.wide button{font-size:12.5px}
+}
 
 /* ---------- standard motion removes the dramatic set ---------- */
 .std .sc,.std .s2 .k2 .cyl,.std .s0 .k1 .cb0,.std .s1 .k2 .cb0,.std .s3 .sbolt,.std .s4 .sbolt::after,.std .sflash,.std .sburst *,.std .scell i,.std .bm3::before,.std .hz,.std .siren i,.std .siren b,.std .bm3t,.std .snl,.std .snr,.std .spk circle,.std .sno.d,.std .bmr i,.std .bm2c,.std .m-ok path.b,.std .m-ok .z,.std .m-no .z,.std .m-no path.b,.std .m-unlock path,.std .m-reboot g circle{animation:none!important}
