@@ -877,7 +877,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1770,
+      "h": 1810,
       "title": "Four-key confirmation",
       "page": "danger",
       "is_interactive": true,
@@ -887,7 +887,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 4390,
+      "h": 4660,
       "title": "Prepare for brother mad",
       "page": "danger",
       "is_interactive": true,
@@ -895,7 +895,7 @@
     },
     "Level4.dc.html": {
       "x": 0,
-      "y": 4590,
+      "y": 4860,
       "w": 1440,
       "h": 1340,
       "title": "Level 4: permanent",
@@ -905,7 +905,7 @@
     },
     "Nuclear.dc.html": {
       "x": 2080,
-      "y": 4590,
+      "y": 4860,
       "w": 1440,
       "h": 1120,
       "title": "World War 3 warning",
@@ -915,7 +915,7 @@
     },
     "LevelScale.dc.html": {
       "x": 4160,
-      "y": 4590,
+      "y": 4860,
       "w": 1440,
       "h": 1620,
       "title": "The five levels",
@@ -925,7 +925,7 @@
     },
     "MadeUpWords.dc.html": {
       "x": 0,
-      "y": 6410,
+      "y": 6680,
       "w": 1440,
       "h": 1810,
       "title": "Made-up words",
@@ -935,7 +935,7 @@
     },
     "MissileLaunch.dc.html": {
       "x": 2080,
-      "y": 6410,
+      "y": 6680,
       "w": 1440,
       "h": 1510,
       "title": "Reboot missile launch sequence",
@@ -945,7 +945,7 @@
     },
     "RebootTimeline.dc.html": {
       "x": 4160,
-      "y": 6410,
+      "y": 6680,
       "w": 1440,
       "h": 1730,
       "title": "Live reboot timeline",
@@ -957,7 +957,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1880,
+      "h": 2640,
       "title": "Permanent brother record",
       "page": "record",
       "is_interactive": true,
@@ -967,7 +967,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 2080,
+      "h": 2120,
       "title": "Warnings everywhere",
       "page": "record",
       "is_interactive": true,
@@ -977,7 +977,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1190,
+      "h": 1240,
       "title": "Level 1: a small blip is enough",
       "page": "record",
       "is_interactive": true,
@@ -985,7 +985,7 @@
     },
     "RecordRefusal.dc.html": {
       "x": 0,
-      "y": 2280,
+      "y": 2840,
       "w": 1440,
       "h": 1290,
       "title": "Not right now",
@@ -997,7 +997,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1580,
+      "h": 1690,
       "title": "Full history",
       "page": "history5",
       "is_interactive": true,
@@ -1025,7 +1025,7 @@
     },
     "Recorder.dc.html": {
       "x": 0,
-      "y": 1780,
+      "y": 1890,
       "w": 1440,
       "h": 1340,
       "title": "Recorder",
@@ -1057,7 +1057,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1170,
+      "h": 1210,
       "title": "Household",
       "page": "household",
       "is_interactive": true,
@@ -2254,7 +2254,7 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. At Level 4 key 1 asks for five ticks, the fifth being that it stays changed until somebody changes it back, and key 4 is held for 4 seconds instead of 1.5. Try: Level 4 in the header of the keys (key 1 becomes five ticks, key 4 a four-second hold), turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang. Stands for: the two-key confirmation for destructive actions that the app already has. Unbuilt in the app: Four keys, the three different key controls, the arming bar and the expiry are design only."
+      "text": "The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. At Level 4 key 1 asks for five ticks, the fifth being that it stays changed until somebody changes it back, and key 4 is held for 4 seconds instead of 1.5. Over the keys a calm line says that the owner is in control and why the keys are there. Try: Level 4 in the header of the keys (key 1 becomes five ticks, key 4 a four-second hold), turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang. Stands for: the two-key confirmation for destructive actions that the app already has. Unbuilt in the app: Four keys, the three different key controls, the arming bar and the expiry are design only."
     },
     "s_brothermad": {
       "x": 5660,
@@ -2262,11 +2262,11 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a small sheet in the corner (Lots mode). Levels 2, 3 and 4 have a block He will bring up with three to five dated past changes, each stamped Really happened, the same setting first, and a third button, Wait until nobody is on the Wi-Fi, between Back out and going on. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and two questions, Level 3 five and three, Level 4 eight (five drawn, three counted) and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
+      "text": "The warning about the brother in its four strengths, each playing inside a small picture of the app. In each of them a small grain of rice turns around beside the sentence about super high expectations. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a small sheet in the corner (Lots mode). Levels 2, 3 and 4 have a block He will bring up with three to five dated past changes, each stamped Really happened, the same setting first, and a third button, Wait until nobody is on the Wi-Fi, between Back out and going on. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and two questions, Level 3 five and three, Level 4 eight (five drawn, three counted) and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
     },
     "s_level4": {
       "x": 1500,
-      "y": 4590,
+      "y": 4860,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2274,15 +2274,15 @@
     },
     "s_nuclear": {
       "x": 3580,
-      "y": 4590,
+      "y": 4860,
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers. Try: wait three seconds and Launch anyway; Stand down; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both. Stands for: the World War 3 warning of the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. Escape backs out."
+      "text": "The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. A small turning grain of rice carries the sentence about super high expectations. Under the meter a calm line says that the owner is in control and why the limit is there. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers. Try: wait three seconds and Launch anyway; Stand down; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both. Stands for: the World War 3 warning of the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. Escape backs out."
     },
     "s_levelscale": {
       "x": 5660,
-      "y": 4590,
+      "y": 4860,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2290,7 +2290,7 @@
     },
     "s_madeupwords": {
       "x": 1500,
-      "y": 6410,
+      "y": 6680,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2298,15 +2298,15 @@
     },
     "s_missilelaunch": {
       "x": 3580,
-      "y": 6410,
+      "y": 6680,
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "Restarting the router, staged as a launch so that it is impossible to do absent-mindedly: a night-sky launch pad with the rocket on it, a go or hold checklist, a ten-second count with Abort in reach the whole time, lift-off when the command is really sent, and then a hand-over to the live reboot timeline. Below: the sequence, what is actually sent, abort rules and how to switch the show off. Try: Abort (the pad says nothing was sent), Reset, Start the count (flames and smoke start, the count runs), Launch now (lift-off: the rocket climbs, the tower falls away, the scene shakes), Watch the reboot live; Tweaks > motion calm (a still pad with a plain 10), role operator (owner only), stage success and failure, lang. Stands for: the reboot command behind the two-key confirmation. Unbuilt in the app: The launch pad, the checklist, the count with abort and the hand-over to the timeline are design only."
+      "text": "Restarting the router, staged as a launch so that it is impossible to do absent-mindedly: a night-sky launch pad with the rocket on it, a go or hold checklist, a ten-second count with Abort in reach the whole time, lift-off when the command is really sent, and then a hand-over to the live reboot timeline. Below: the sequence, what is actually sent, abort rules and how to switch the show off. The target panel carries the short line that the owner can still do it. Try: Abort (the pad says nothing was sent), Reset, Start the count (flames and smoke start, the count runs), Launch now (lift-off: the rocket climbs, the tower falls away, the scene shakes), Watch the reboot live; Tweaks > motion calm (a still pad with a plain 10), role operator (owner only), stage success and failure, lang. Stands for: the reboot command behind the two-key confirmation. Unbuilt in the app: The launch pad, the checklist, the count with abort and the hand-over to the timeline are design only."
     },
     "s_reboottimeline": {
       "x": 5660,
-      "y": 6410,
+      "y": 6680,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2327,7 +2327,7 @@
       "w": 440,
       "page": "record",
       "fill": "red",
-      "text": "The record of every time a change started something at home. The hero says one of three things: Peace with the days since the last incident, War with the hours since an incident nobody made peace about, or Settling with the strict days that are left; beside it the last twelve months, one mark per entry, and the stamp of the last event. A ruled strip says what that means now: what is allowed, when keys are asked, who may override, and that waiting until nobody is on the Wi-Fi is always allowed. The timeline mixes incidents, stamped Really happened with the date and what he really said, with past changes of Level 2 and above out of the change history, which say He may bring this up. Nothing can be deleted: the actions are Make peace, Add a note and Mark as a mistake, which stays, struck through, and is never mentioned in a warning. Beside it the chain check, the settings, the exports and the rule. Seven states: peace, war, settling, add an incident, empty, nothing found, altered outside the app. Try: the state switch at the foot; Add an incident (day, time, level, the two texts, the related change; empty the first text), then Put it on the record: the war starts and the stamp hits the new entry; Make peace; mark the open incident as a mistake, and the war is over; It started something on a past change; Add a note; Mark as a mistake; search, the regex button and the kinds; JSON and CSV; Lots, the strict switch and the days; Tweaks > record, dark, lang both, motion off, role viewer. Stands for: the record screen that is being built in the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. The peace, war and settling states use three different sets of demo data. Escape closes the form without writing."
+      "text": "The record of every time a change started something at home. The hero says one of three things: Peace with the days since the last incident, War with the hours since an incident nobody made peace about, or Settling with the strict days that are left; beside it the last twelve months, one mark per entry, and the stamp of the last event. A ruled strip says what that means now: what goes through, when keys are asked, who may go past it, and that waiting until nobody is on the Wi-Fi is always allowed; under it a calm line says that the owner is in control and why the limit is there. The timeline mixes incidents, stamped Really happened with the date and what he really said, with past changes of Level 2 and above out of the change history, which say He may bring this up. Nothing can be deleted: the actions are Make peace, Add a note and Mark as a mistake, which stays, struck through, and is never mentioned in a warning. An incident is about the Router or about Cleanliness: a choice in the form, a mark on each row, and three chips that filter. Super high expectations draws both side by side: a bowl of rice in which one grain turns around, and a router whose light goes out for 0.1 s, with the same alarm rings. Beside the timeline the cleanliness check (six things before he sees it, empty again every day), the chain check, the settings, the exports and the rule. Seven states: peace, war, settling, add an incident, empty, nothing found, altered outside the app. Try: the state switch at the foot; Add an incident (day, time, level, the two texts, the related change; empty the first text), then Put it on the record: the war starts and the stamp hits the new entry; Make peace; mark the open incident as a mistake, and the war is over; It started something on a past change; Add a note; Mark as a mistake; Cleanliness in the form; the area chips; tick all six of the check; search, the regex button and the kinds; JSON and CSV; Lots, the strict switch and the days; Tweaks > record, dark, lang both, motion off, role viewer. Stands for: the record screen that is being built in the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. The peace, war and settling states use three different sets of demo data. Escape closes the form without writing."
     },
     "s_recordwarnings": {
       "x": 3580,
@@ -2335,7 +2335,7 @@
       "w": 440,
       "page": "record",
       "fill": "red",
-      "text": "Where the record shows up on every other screen, in its three states under each other: the strip under the top bar with the count and the link, the line under every row of Level 1 and above with You changed this before and the date, the bar of waiting changes, and the Undo toast, which after a change of Level 2 and above also offers It started something: put it on the record. Below them six places that carry the same line: the review dialog, the four keys, Apply later, the reboot launch, and Undo and Redo, which ask too. Back out comes first in each of them and has the focus. Try: It started something in each toast; Peace, Settling and War over the six places; Tweaks > record (the strip of this page and of every other board follows), dark, lang both, motion off. Stands for: the strip, the row lines, the waiting bar, the toast and the dialogs of the app. Unbuilt in the app: Design only. The strip and the waiting bar are also drawn on the other boards through the shared parts, the row lines on Wi-Fi; the other boards do not have the row lines yet. The buttons of the six places are pictures."
+      "text": "Where the record shows up on every other screen, in its three states under each other: the strip under the top bar with the count and the link, the line under every row of Level 1 and above with You changed this before and the date, the bar of waiting changes, and the Undo toast, which after a change of Level 2 and above also offers It started something: put it on the record. Below them six places that carry the same line: the review dialog, the four keys, Apply later, the reboot launch, and Undo and Redo, which ask too. Back out comes first in each of them and has the focus, and over them stands the line that says who is in control. Try: It started something in each toast; Peace, Settling and War over the six places; Tweaks > record (the strip of this page and of every other board follows), dark, lang both, motion off. Stands for: the strip, the row lines, the waiting bar, the toast and the dialogs of the app. Unbuilt in the app: Design only. The strip and the waiting bar are also drawn on the other boards through the shared parts, the row lines on Wi-Fi; the other boards do not have the row lines yet. The buttons of the six places are pictures."
     },
     "s_recordlevel1": {
       "x": 5660,
@@ -2343,15 +2343,15 @@
       "w": 440,
       "page": "record",
       "fill": "red",
-      "text": "The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level. Try: Lots and Only when it matters; the three buttons; Show it again; Tweaks > motion off (the gap stands still), dark, lang both, role viewer. Stands for: the Level 1 sheet of the app. Unbuilt in the app: Design only. Escape backs out."
+      "text": "The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now; over the buttons stands the short line that the owner can still do it. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level. Try: Lots and Only when it matters; the three buttons; Show it again; Tweaks > motion off (the gap stands still), dark, lang both, role viewer. Stands for: the Level 1 sheet of the app. Unbuilt in the app: Design only. Escape backs out."
     },
     "s_recordrefusal": {
       "x": 1500,
-      "y": 2280,
+      "y": 2840,
       "w": 440,
       "page": "record",
       "fill": "red",
-      "text": "What the app answers when the record does not allow a change: it names the reason, shows the entry that caused it with its date, what he really said and the stamp Really happened, repeats what was asked for, and gives three ways on: Back out, first and focused, Wait until nobody is on the Wi-Fi, which is always allowed, and the override with four keys, which only the owner has. Under them Open the record and, in war, Make peace first. Two reasons: war and settling. Try: War and Settling; each button; Show it again; Tweaks > role operator and viewer (the override is locked), dark, lang both, motion off. Stands for: the Not right now answer of the app. Unbuilt in the app: Naming the record, Wait and Make peace in this dialog are design only. Escape backs out."
+      "text": "What the app answers when a change waits because of the record. The way on comes first in the sentence, then the reason; a calm line says that the owner is in control and the limit is only there so that the brother does not get mad (for everybody else: so that nobody at home gets mad, and the owner can go past it). It shows the entry that caused it with its date, what he really said and the stamp Really happened, repeats what was asked for, and gives three ways on: Back out, first and focused, Wait until nobody is on the Wi-Fi, which is always allowed, and Go past it with four keys, which belongs to the owner. Under them Open the record and, in war, Make peace first. Two reasons: war and settling. Try: War and Settling; each button; Show it again; Tweaks > role operator and viewer (Go past it belongs to the owner, and the sentences change), dark, lang both, motion off. Stands for: the Not right now answer of the app. Unbuilt in the app: Naming the record, Wait and Make peace in this dialog are design only. Escape backs out."
     },
     "t_record": {
       "kind": "title1",
@@ -2368,7 +2368,7 @@
       "w": 440,
       "page": "history5",
       "fill": "pink",
-      "text": "The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. A commit with a permanent change has the Level 4 colour and mark. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder. Try: the seven tabs; any tall mark on the strip; Only with changes; Permanent (only the Level 4 commit); Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer. Stands for: change history and the History manager, which only know what this app wrote. Unbuilt in the app: The five-minute repository, the strip and every tab here are design only."
+      "text": "The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. A commit with a permanent change has the Level 4 colour and mark. Four settings the router rewrites all the time are left out of the timeline by the chip Hide busy settings, on by default; the line under it names them, says 4 hidden, still recorded, and shows them again. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder. Try: the seven tabs; any tall mark on the strip; Only with changes; Permanent (only the Level 4 commit); Hide busy settings, or Show them; Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer. Stands for: change history and the History manager, which only know what this app wrote. Unbuilt in the app: The five-minute repository, the strip and every tab here are design only."
     },
     "s_wanhistory": {
       "x": 3580,
@@ -2388,7 +2388,7 @@
     },
     "s_recorder": {
       "x": 1500,
-      "y": 1780,
+      "y": 1890,
       "w": 440,
       "page": "history5",
       "fill": "pink",
@@ -2434,7 +2434,7 @@
       "w": 440,
       "page": "household",
       "fill": "teal",
-      "text": "The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with Level 4 under them as a row that cannot be chosen, and the first person with the devices that say he is home. Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer. Stands for: the household screen. Unbuilt in the app: The day bars are design only; the app has the hours as fields."
+      "text": "The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home. Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer. Stands for: the household screen. Unbuilt in the app: The day bars are design only; the app has the hours as fields."
     },
     "s_leaderboard": {
       "x": 3580,
@@ -2682,7 +2682,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "The World War 3 warning at phone width: the sign, the line, the meter, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown. Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer. Stands for: the World War 3 warning at phone width. Unbuilt in the app: Design only. The phone vibrates once when it opens, unless vibration is off."
+      "text": "The World War 3 warning at phone width: the sign, the line, the turning grain, the meter, the short line that the owner can still do it, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown. Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer. Stands for: the World War 3 warning at phone width. Unbuilt in the app: Design only. The phone vibrates once when it opens, unless vibration is off."
     },
     "s_phonerecord": {
       "x": 1480,
@@ -2690,7 +2690,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "The record at phone width. The strip is the first thing under the app bar, then the hero with its one number, then three tabs so that nothing of the desktop screen is missing: Record (search with its regex button, the timeline and its actions, which scroll), Rules (what is allowed now, the chain check, the exports) and Settings. Add an incident opens a sheet from the bottom. All seven states. Try: the three tabs; Add an incident; Make peace; the actions of an entry; search; Tweaks > record, dark, lang both, motion off. Stands for: the record screen at phone width. Unbuilt in the app: Design only. The state switch is canvas only and is in Settings."
+      "text": "The record at phone width. The strip is the first thing under the app bar, then the hero with its one number, then three tabs so that nothing of the desktop screen is missing: Record (search with its regex button, the timeline and its actions, which scroll), Rules (what goes through now, the line that says who is in control, the two pictures of super high expectations, the cleanliness check, the chain check, the exports) and Settings. Add an incident opens a sheet from the bottom. All seven states. Try: the three tabs; the six ticks in Rules; the area chips; Add an incident; Make peace; the actions of an entry; search; Tweaks > record, dark, lang both, motion off. Stands for: the record screen at phone width. Unbuilt in the app: Design only. The state switch is canvas only and is in Settings."
     },
     "s_phonerecordlevel1": {
       "x": 2510,
@@ -2698,7 +2698,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "The Level 1 sheet at phone width, over Wi-Fi: the row it came from with its warning line, the two things he will bring up, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus. Try: the three buttons, Show it again, Tweaks > record, dark, lang both, motion off. Stands for: the Level 1 sheet at phone width. Unbuilt in the app: Design only."
+      "text": "The Level 1 sheet at phone width, over Wi-Fi: the row it came from with its warning line, the two things he will bring up, the short line that the owner can still do it, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus. Try: the three buttons, Show it again, Tweaks > record, dark, lang both, motion off. Stands for: the Level 1 sheet at phone width. Unbuilt in the app: Design only."
     },
     "s_phonehistory": {
       "x": 3540,
@@ -2706,7 +2706,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "The full history at phone width: the day strip across the whole width, then one compact row per change. Compare and One setting use the same strip and lane. Try: Timeline, One setting and Compare; any tall mark; Tweaks > dark, lang both. Stands for: change history at phone width. Unbuilt in the app: Design only. Devices, logs and the recorder have their own phone rows in the menu."
+      "text": "The full history at phone width: the day strip across the whole width, then the chip that hides busy settings, then one compact row per change. Compare and One setting use the same strip and lane. Try: Timeline, One setting and Compare; any tall mark; Tweaks > dark, lang both. Stands for: change history at phone width. Unbuilt in the app: Design only. Devices, logs and the recorder have their own phone rows in the menu."
     },
     "s_phonewan": {
       "x": 450,

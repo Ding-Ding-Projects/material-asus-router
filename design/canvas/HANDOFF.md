@@ -8,7 +8,22 @@ This folder holds the design canvas for Material Asus Router, a self-hosted web 
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: the permanent brother record
+## What changed in this pass: you are in control
+
+Design is not implementation. Nothing here is evidence about the app.
+
+- **The tone of every limit.** The owner is in control; a limit is only there so that his brother does not get mad. The full sentence (owner, or everybody else) and a short form for tight places are in `kit.mjs` and follow the `role` Tweak. They stand on the record, Warnings everywhere, the Level 1 sheet, Not right now, the World War 3 warning, Household, the four keys, the reboot launch and the phone boards of these. The policy bar reads Locked so he doesn't get mad and keeps its Unlock button.
+- **The way forward first.** Not right now starts with wait, make peace or use your four keys. Override became Go past it; Only the owner became The owner can. The keys, the levels and who may go past them are unchanged.
+- **Super high expectations** (record, desktop and phone): a bowl of rice in which one grain turns around, and a router whose light is out for 0.1 s, with the same alarm rings. One event in six seconds, no strobe; motion off, calm, standard and reduced motion show a still with the grain turned and the rings drawn. A small turning grain with the sentence is in the scenes of Levels 1 to 4 and in the World War 3 warning.
+- **Area of an incident**: Router or Cleanliness, in the form, as a mark on each row and as three chips. There is one demo incident about cleanliness (2026-07-09), so the counts are 3, 5 and 4 on record.
+- **Cleanliness check** (record): six things before he sees it, empty again every day at 00:00, with a shine when all six are ticked.
+- **Full history**, desktop and phone: Hide busy settings, on by default (sys_uptime_now, app_login_timestamp, cfg_device_list, asus_device_list), with 4 hidden, still recorded and a way to show them. The counts above the strip leave them out either way.
+
+Kept as they were: the three-word screen, what the app never writes over SSH, the guard that refuses to cut this computer off, and the plain Owner only tags. These are not about the brother.
+
+Generator files added: `boards20.mjs`, `theme11.mjs`.
+
+## What changed in the pass before: the permanent brother record
 
 Design is not implementation. The app work was going on in another lane at the same time; nothing here is evidence about it.
 
@@ -30,7 +45,7 @@ Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, fo
 
 Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
 
-## What changed in the pass before: split view
+## Two passes before: split view
 
 Design is not implementation. The app screen was being built on dockview in another lane at the same time; nothing here is evidence about it.
 
@@ -45,7 +60,7 @@ No older board said that split panes were missing; the card that says so is in t
 
 Generator files added: `boards17.mjs`, `theme8.mjs`.
 
-## Two passes before: made-up words at Levels 2, 3 and 4
+## Three passes before: made-up words at Levels 2, 3 and 4
 
 Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
 
@@ -61,7 +76,7 @@ A change can drop a meeting while he is at work through this network, so the inv
 
 Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
 
-## Three passes before: Level 4
+## Four passes before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
@@ -78,7 +93,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## Four passes before: drama, history and live pages
+## Five passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -93,7 +108,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Five passes before: the Signal line
+## Six passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -153,7 +168,7 @@ Motion lives in `theme.css` as keyframes and transitions. State computed in `ren
 
 ## Interactive boards
 
-Every board is interactive: all 2 994 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
+Every board is interactive: all 3 311 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
 
 - **One-click modes**: opening a mode, the preview sheet with old and new values, apply, undo.
 - **Mode builder**: pick a palette card, drop it on the canvas, flip its value, remove it.
@@ -181,7 +196,8 @@ Every board is interactive: all 2 994 handlers are wired to board state, and the
 - **Level 4**: at work, hide the words, play again, back out, the four-second hold, six states.
 - **The five levels**: search, with or without a regular expression.
 - **Prepare for brother mad**: play each strength again, hold to continue, back out, fill the board.
-- **Full history**: seven tabs, marks that can be picked, two-point comparison, put a value back.
+- **Permanent brother record**: the area of an incident, area chips, the six ticks of the cleanliness check.
+- **Full history**: seven tabs, Hide busy settings, marks that can be picked, two-point comparison, put a value back.
 - **Outside address history**, **Logs**, **Recorder**: linked bars and rows, filters, masked copy, pause behind the keys.
 - **Motion language** and **Live without redrawing**: play every motion; step or run the readings.
 - **Reboot launch sequence**: start, launch, abort, reset.
@@ -963,7 +979,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Four-key confirmation** (`FourKey.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. At Level 4 key 1 asks for five ticks, the fifth being that it stays changed until somebody changes it back, and key 4 is held for 4 seconds instead of 1.5.
+- Shows: The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. At Level 4 key 1 asks for five ticks, the fifth being that it stays changed until somebody changes it back, and key 4 is held for 4 seconds instead of 1.5. Over the keys a calm line says that the owner is in control and why the keys are there.
 - Try: Level 4 in the header of the keys (key 1 becomes five ticks, key 4 a four-second hold), turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: Each key rotates a quarter turn in its lock and its card lifts and turns green; the next key to turn pulses; the arming bar grows through green, amber and red; the open launch pad action is the one filled button.
@@ -973,7 +989,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a small sheet in the corner (Lots mode). Levels 2, 3 and 4 have a block He will bring up with three to five dated past changes, each stamped Really happened, the same setting first, and a third button, Wait until nobody is on the Wi-Fi, between Back out and going on. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and two questions, Level 3 five and three, Level 4 eight (five drawn, three counted) and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out.
+- Shows: The warning about the brother in its four strengths, each playing inside a small picture of the app. In each of them a small grain of rice turns around beside the sentence about super high expectations. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a small sheet in the corner (Lots mode). Levels 2, 3 and 4 have a block He will bring up with three to five dated past changes, each stamped Really happened, the same setting first, and a third button, Wait until nobody is on the Wi-Fi, between Back out and going on. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and two questions, Level 3 five and three, Level 4 eight (five drawn, three counted) and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out.
 - Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: Level 3: the title slams in (520 ms), two sirens sweep every 1.6 s, the stripes run, the line stretches and snaps with eight sparks at 900 ms, the three devices go dark in turn, the hold fills in 3 s. Level 2: one shake of 600 ms and three rings. Level 1: one nudge of 420 ms and a gap that runs along the line. The past changes are stamped one after the other.
@@ -993,7 +1009,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **World War 3 warning** (`Nuclear.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers.
+- Shows: The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. A small turning grain of rice carries the sentence about super high expectations. Under the meter a calm line says that the owner is in control and why the limit is there. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers.
 - Try: wait three seconds and Launch anyway; Stand down; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: One soft fade of 1.2 s when it opens, never a strobe: nothing flashes more than once. The sign turns once in 14 s; three hazard rings spread from it, 1.1 s apart, 5 s each; the long bar of the meter fills in 1.6 s; the countdown ring empties in 3 s.
@@ -1023,7 +1039,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Reboot missile launch sequence** (`MissileLaunch.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Restarting the router, staged as a launch so that it is impossible to do absent-mindedly: a night-sky launch pad with the rocket on it, a go or hold checklist, a ten-second count with Abort in reach the whole time, lift-off when the command is really sent, and then a hand-over to the live reboot timeline. Below: the sequence, what is actually sent, abort rules and how to switch the show off.
+- Shows: Restarting the router, staged as a launch so that it is impossible to do absent-mindedly: a night-sky launch pad with the rocket on it, a go or hold checklist, a ten-second count with Abort in reach the whole time, lift-off when the command is really sent, and then a hand-over to the live reboot timeline. Below: the sequence, what is actually sent, abort rules and how to switch the show off. The target panel carries the short line that the owner can still do it.
 - Try: Abort (the pad says nothing was sent), Reset, Start the count (flames and smoke start, the count runs), Launch now (lift-off: the rocket climbs, the tower falls away, the scene shakes), Watch the reboot live; Tweaks > motion calm (a still pad with a plain 10), role operator (owner only), stage success and failure, lang.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: Stars twinkle; during the count the engine flickers, smoke billows and the rocket trembles while the number counts down from ten; at lift-off the flame triples, the rocket climbs, the tower swings away and the whole scene shakes; the launch action is the one filled button.
@@ -1045,17 +1061,17 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Permanent brother record** (`BrotherRecord.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The record of every time a change started something at home. The hero says one of three things: Peace with the days since the last incident, War with the hours since an incident nobody made peace about, or Settling with the strict days that are left; beside it the last twelve months, one mark per entry, and the stamp of the last event. A ruled strip says what that means now: what is allowed, when keys are asked, who may override, and that waiting until nobody is on the Wi-Fi is always allowed. The timeline mixes incidents, stamped Really happened with the date and what he really said, with past changes of Level 2 and above out of the change history, which say He may bring this up. Nothing can be deleted: the actions are Make peace, Add a note and Mark as a mistake, which stays, struck through, and is never mentioned in a warning. Beside it the chain check, the settings, the exports and the rule. Seven states: peace, war, settling, add an incident, empty, nothing found, altered outside the app.
-- Try: the state switch at the foot; Add an incident (day, time, level, the two texts, the related change; empty the first text), then Put it on the record: the war starts and the stamp hits the new entry; Make peace; mark the open incident as a mistake, and the war is over; It started something on a past change; Add a note; Mark as a mistake; search, the regex button and the kinds; JSON and CSV; Lots, the strict switch and the days; Tweaks > record, dark, lang both, motion off, role viewer.
+- Shows: The record of every time a change started something at home. The hero says one of three things: Peace with the days since the last incident, War with the hours since an incident nobody made peace about, or Settling with the strict days that are left; beside it the last twelve months, one mark per entry, and the stamp of the last event. A ruled strip says what that means now: what goes through, when keys are asked, who may go past it, and that waiting until nobody is on the Wi-Fi is always allowed; under it a calm line says that the owner is in control and why the limit is there. The timeline mixes incidents, stamped Really happened with the date and what he really said, with past changes of Level 2 and above out of the change history, which say He may bring this up. Nothing can be deleted: the actions are Make peace, Add a note and Mark as a mistake, which stays, struck through, and is never mentioned in a warning. An incident is about the Router or about Cleanliness: a choice in the form, a mark on each row, and three chips that filter. Super high expectations draws both side by side: a bowl of rice in which one grain turns around, and a router whose light goes out for 0.1 s, with the same alarm rings. Beside the timeline the cleanliness check (six things before he sees it, empty again every day), the chain check, the settings, the exports and the rule. Seven states: peace, war, settling, add an incident, empty, nothing found, altered outside the app.
+- Try: the state switch at the foot; Add an incident (day, time, level, the two texts, the related change; empty the first text), then Put it on the record: the war starts and the stamp hits the new entry; Make peace; mark the open incident as a mistake, and the war is over; It started something on a past change; Add a note; Mark as a mistake; Cleanliness in the form; the area chips; tick all six of the check; search, the regex button and the kinds; JSON and CSV; Lots, the strict switch and the days; Tweaks > record, dark, lang both, motion off, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
-- Dramatic motion: The stamp slams onto the page (420 ms) after the marks of the year have been written one after the other, 70 ms apart; a new entry is stamped the same way and the page shakes once; in the altered state the chain breaks at the link that does not match.
+- Dramatic motion: The stamp slams onto the page (420 ms) after the marks of the year have been written one after the other, 70 ms apart; a new entry is stamped the same way and the page shakes once; the grain turns, the light goes out once in six seconds and rings spread for two; a shine crosses the check when all six are ticked; in the altered state the chain breaks at the link that does not match.
 - Normal motion: Entries rise 55 ms apart; the links of the chain close in order; the hero changes colour over 500 ms.
 - Stands for: the record screen that is being built in the app.
 - Still unbuilt in the real app: Drawn while the app work was going on; not evidence about it. The peace, war and settling states use three different sets of demo data. Escape closes the form without writing.
 
 **Warnings everywhere** (`RecordWarnings.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Where the record shows up on every other screen, in its three states under each other: the strip under the top bar with the count and the link, the line under every row of Level 1 and above with You changed this before and the date, the bar of waiting changes, and the Undo toast, which after a change of Level 2 and above also offers It started something: put it on the record. Below them six places that carry the same line: the review dialog, the four keys, Apply later, the reboot launch, and Undo and Redo, which ask too. Back out comes first in each of them and has the focus.
+- Shows: Where the record shows up on every other screen, in its three states under each other: the strip under the top bar with the count and the link, the line under every row of Level 1 and above with You changed this before and the date, the bar of waiting changes, and the Undo toast, which after a change of Level 2 and above also offers It started something: put it on the record. Below them six places that carry the same line: the review dialog, the four keys, Apply later, the reboot launch, and Undo and Redo, which ask too. Back out comes first in each of them and has the focus, and over them stands the line that says who is in control.
 - Try: It started something in each toast; Peace, Settling and War over the six places; Tweaks > record (the strip of this page and of every other board follows), dark, lang both, motion off.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: In war the strip arrives with one red sweep. A thing put on the record is stamped (380 ms).
@@ -1065,7 +1081,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Level 1: a small blip is enough** (`RecordLevel1.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level.
+- Shows: The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now; over the buttons stands the short line that the owner can still do it. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level.
 - Try: Lots and Only when it matters; the three buttons; Show it again; Tweaks > motion off (the gap stands still), dark, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: None; it is the small one.
@@ -1075,8 +1091,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Not right now** (`RecordRefusal.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: What the app answers when the record does not allow a change: it names the reason, shows the entry that caused it with its date, what he really said and the stamp Really happened, repeats what was asked for, and gives three ways on: Back out, first and focused, Wait until nobody is on the Wi-Fi, which is always allowed, and the override with four keys, which only the owner has. Under them Open the record and, in war, Make peace first. Two reasons: war and settling.
-- Try: War and Settling; each button; Show it again; Tweaks > role operator and viewer (the override is locked), dark, lang both, motion off.
+- Shows: What the app answers when a change waits because of the record. The way on comes first in the sentence, then the reason; a calm line says that the owner is in control and the limit is only there so that the brother does not get mad (for everybody else: so that nobody at home gets mad, and the owner can go past it). It shows the entry that caused it with its date, what he really said and the stamp Really happened, repeats what was asked for, and gives three ways on: Back out, first and focused, Wait until nobody is on the Wi-Fi, which is always allowed, and Go past it with four keys, which belongs to the owner. Under them Open the record and, in war, Make peace first. Two reasons: war and settling.
+- Try: War and Settling; each button; Show it again; Tweaks > role operator and viewer (Go past it belongs to the owner, and the sentences change), dark, lang both, motion off.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: The entry is stamped once (380 ms) when the dialog opens.
 - Normal motion: The dialog springs up; the answer replaces it.
@@ -1087,8 +1103,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Full history** (`FullHistory.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. A commit with a permanent change has the Level 4 colour and mark. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder.
-- Try: the seven tabs; any tall mark on the strip; Only with changes; Permanent (only the Level 4 commit); Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer.
+- Shows: The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. A commit with a permanent change has the Level 4 colour and mark. Four settings the router rewrites all the time are left out of the timeline by the chip Hide busy settings, on by default; the line under it names them, says 4 hidden, still recorded, and shows them again. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder.
+- Try: the seven tabs; any tall mark on the strip; Only with changes; Permanent (only the Level 4 commit); Hide busy settings, or Show them; Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None.
 - Normal motion: The marks grow from the baseline in time order; the range between A and B fills; lane segments draw in order; rows arrive 35 ms apart.
@@ -1151,7 +1167,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Household** (`Household.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with Level 4 under them as a row that cannot be chosen, and the first person with the devices that say he is home.
+- Shows: The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home.
 - Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None.
@@ -1387,7 +1403,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: World War 3 warning** (`PhoneNuclear.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: The World War 3 warning at phone width: the sign, the line, the meter, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown.
+- Shows: The World War 3 warning at phone width: the sign, the line, the turning grain, the meter, the short line that the owner can still do it, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown.
 - Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: One soft fade, the sign turns, the rings spread.
@@ -1397,8 +1413,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: permanent brother record** (`PhoneRecord.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: The record at phone width. The strip is the first thing under the app bar, then the hero with its one number, then three tabs so that nothing of the desktop screen is missing: Record (search with its regex button, the timeline and its actions, which scroll), Rules (what is allowed now, the chain check, the exports) and Settings. Add an incident opens a sheet from the bottom. All seven states.
-- Try: the three tabs; Add an incident; Make peace; the actions of an entry; search; Tweaks > record, dark, lang both, motion off.
+- Shows: The record at phone width. The strip is the first thing under the app bar, then the hero with its one number, then three tabs so that nothing of the desktop screen is missing: Record (search with its regex button, the timeline and its actions, which scroll), Rules (what goes through now, the line that says who is in control, the two pictures of super high expectations, the cleanliness check, the chain check, the exports) and Settings. Add an incident opens a sheet from the bottom. All seven states.
+- Try: the three tabs; the six ticks in Rules; the area chips; Add an incident; Make peace; the actions of an entry; search; Tweaks > record, dark, lang both, motion off.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: The stamp slams onto the hero, unless motion is off.
 - Normal motion: Entries rise one after the other; the sheet springs up.
@@ -1407,7 +1423,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: the Level 1 sheet** (`PhoneRecordLevel1.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: The Level 1 sheet at phone width, over Wi-Fi: the row it came from with its warning line, the two things he will bring up, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus.
+- Shows: The Level 1 sheet at phone width, over Wi-Fi: the row it came from with its warning line, the two things he will bring up, the short line that the owner can still do it, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus.
 - Try: the three buttons, Show it again, Tweaks > record, dark, lang both, motion off.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: None.
@@ -1417,7 +1433,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: full history** (`PhoneHistory.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: The full history at phone width: the day strip across the whole width, then one compact row per change. Compare and One setting use the same strip and lane.
+- Shows: The full history at phone width: the day strip across the whole width, then the chip that hides busy settings, then one compact row per change. Compare and One setting use the same strip and lane.
 - Try: Timeline, One setting and Compare; any tall mark; Tweaks > dark, lang both.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: None.
