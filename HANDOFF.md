@@ -2,6 +2,15 @@
 
 State of the project for whoever picks it up next. See `ROADMAP.md` for the full checklist.
 
+## Interface
+
+- `public/js/nav-model.js` is the one navigation map (nine groups). `public/js/shell.js` draws the side
+  bar, the phone bar and the top bar panels; the tabs feature draws its rows inside the side bar when
+  docked left. `public/js/signal.js` draws the page head and the small line.
+- `public/js/takeover.js` is the full-screen result; `public/js/markdown-view.js` renders other people's text.
+- `server/data-repo.mjs` keeps the local history of the data folder; it never pushes.
+- The design is `design/canvas`; the boards are reference, not proof.
+
 ## Where things are
 
 - Main branch: every feature lane from the third wave is merged, plus the router add-on, Kick and

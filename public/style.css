@@ -114,7 +114,7 @@ button.navsec:hover{background:var(--surf-high);color:var(--text)}
 .more-safety .safety-bar{padding:4px}
 .acct{display:flex;align-items:center;gap:12px;padding:6px 8px 10px;border-bottom:1px solid var(--line);margin-bottom:2px}
 .botbar{display:none}
-@container bar (max-width:1080px){.bar .live-switch button,.bar>.safety-bar .allow-chip span:last-child{font-size:0;gap:0}.bar>.safety-bar .live-switch button{padding:0 12px}.bar>.safety-bar .allow-chip{padding:2px 6px}}
+@container bar (max-width:1080px){.bar>.safety-bar .live-switch button,.bar>.safety-bar .allow-chip span:last-child{font-size:0;gap:0}.bar>.safety-bar .live-switch button{padding:0 12px}.bar>.safety-bar .allow-chip{padding:2px 6px}}
 
 /* page head and the small signal line */
 .pagehead{display:flex;flex-direction:column;gap:14px}
@@ -529,11 +529,11 @@ dialog.tko.bad{background:oklch(.24 .07 25)}
 .tko .btn.o{color:inherit;border-color:oklch(1 0 0 / .5)}
 .tko .btn.f{background:oklch(.97 .01 200);color:oklch(.22 .03 200)}
 .tko-line{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.tko-line i{position:absolute;left:0;right:0;height:3px;top:calc(12% + var(--n,0) * 19%);background:repeating-linear-gradient(90deg,oklch(from var(--accent) .7 .1 h / .45) 0 24px,transparent 24px 60px);animation:tkoline 1.1s cubic-bezier(.3,.8,.3,1) both;animation-delay:calc(var(--n,0) * 70ms)}
+.tko-line i{position:absolute;left:0;right:0;height:3px;top:calc(3% + var(--n,0) * 2.6%);background:repeating-linear-gradient(90deg,oklch(from var(--accent) .7 .1 h / .45) 0 24px,transparent 24px 60px);animation:tkoline 1.1s cubic-bezier(.3,.8,.3,1) both;animation-delay:calc(var(--n,0) * 12ms)}
 .tko-line i:nth-child(2){--n:1}
 .tko-line i:nth-child(3){--n:2}
-.tko-line i:nth-child(4){--n:3}
-.tko-line i:nth-child(5){--n:4}
+.tko-line i:nth-child(4){--n:34}
+.tko-line i:nth-child(5){--n:35.5}
 .bad .tko-line i{background:repeating-linear-gradient(90deg,oklch(.7 .17 25 / .5) 0 8px,transparent 8px 46px)}
 @keyframes tkoline{from{transform:translateX(-100%)}to{transform:none}}
 @keyframes tkomark{from{transform:scale(0) rotate(-40deg)}}
@@ -563,3 +563,6 @@ dialog.tko.bad{background:oklch(.24 .07 25)}
 @media (max-width:720px){.tbl.devs .rowacts{flex-wrap:wrap}}
 .ov-head>.h2{flex:1 1 170px}
 @media (max-width:720px){.row>.grow{flex:1 1 180px}.tbl.devs tbody tr{grid-template-columns:20px minmax(0,1fr) auto}.tbl.devs td:nth-child(2)>*{min-width:0;overflow-wrap:anywhere}.tbl.devs td{flex-wrap:wrap}.tbl.devs .devcell{min-width:0}}
+@media (max-width:720px){.schedule{grid-template-columns:32px repeat(var(--cols,24),minmax(0,1fr));gap:1px}.schedule .slot{min-width:0}.schedulepick,.setting .ctl>*{max-width:100%}.tbl.stack td,.tbl.stack td *{overflow-wrap:anywhere;min-width:0}}
+.tbl input[type=checkbox]{min-width:20px!important;flex:none}
+.setting .ctl .muted{white-space:nowrap;flex:none}

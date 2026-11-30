@@ -28,7 +28,7 @@ export const INVENTORY = [
   f("logo-customization", "built", "Your own logo", "自訂標誌", "logo-customization"),
   f("overlay-panels", "partial", "Floating panels", "浮動面板", "feature-settings", "Ordinary dialogs cannot be resized."),
   f("collapse-filters", "partial", "Collapsible filters and statistics", "可收合篩選同統計", "live-charts", "Older screens' own filter rows are not wrapped."),
-  f("accessibility-sizing", "partial", "Accessibility and sizing", "無障礙同大細", "accessibility-sizing", "Every screen was checked at 1440 and 390 pixels in English; other languages and scales are sampled."),
+  f("accessibility-sizing", "partial", "Accessibility and sizing", "無障礙同大細", "accessibility-sizing", "Every screen was checked at 1440 and 390 pixels in English; other languages and scales are only sampled."),
   f("functional-ui", "partial", "Controls that do what they say", "功能完整嘅介面", "functional-ui", "Not every small control has been audited."),
   f("onboarding-wizard", "built", "Setup guide", "設定指南", "setup"),
   f("extension-support", "partial", "Extensions", "擴充功能", "extensions", "Extensions run in this app only; there is no shared catalogue."),

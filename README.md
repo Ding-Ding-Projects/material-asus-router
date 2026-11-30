@@ -16,6 +16,8 @@ two-key super confirmation can release one change once. See
 
 ## What it does
 
+- One side bar holds every screen in nine task groups, and is also the workspace tabs. Overview draws
+  the network as one live line, and each page shows which part of that line it is about.
 - Reads the router's real settings and shows them as typed controls; a setting the router does not
   have is switched off with the reason.
 - Live mode applies each change at once; review mode shows a preview first. Every change has an
@@ -34,9 +36,13 @@ two-key super confirmation can release one change once. See
   shows the countdown and a Lock now button, the window ends by itself, and a restart comes back
   locked.
 
-| Kick and ban | Routers |
+| Wi-Fi | Devices |
 | --- | --- |
-| ![Kick and ban](docs/captures/kick-and-ban.png) | ![Routers](docs/captures/routers.png) |
+| ![Wi-Fi](docs/captures/wifi.png) | ![Devices](docs/captures/devices.png) |
+
+| Kick and ban | Routers | Every feature |
+| --- | --- | --- |
+| ![Kick and ban](docs/captures/kick-and-ban.png) | ![Routers](docs/captures/routers.png) | ![Every feature](docs/captures/every-feature.png) |
 
 | Phone: overview | Phone: Kick and ban | Phone: Unkick page |
 | --- | --- | --- |
@@ -68,3 +74,5 @@ records how captures were made).
 ## Licence
 
 MIT. See `LICENSE`.
+
+Earlier captures are kept in [the capture archive](docs/captures/archive/README.md).

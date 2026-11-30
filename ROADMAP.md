@@ -3,6 +3,20 @@
 A box is ticked only when the work is built, tested and, where it shows something, checked in a
 real browser. Unticked items say what is still missing.
 
+## Interface (Signal line)
+
+- [x] One left column: the tabs are the side bar rows; docked to another edge the side bar shows plain links
+- [x] One-row top bar at 1024 pixels and wider; phone bar, five places and a menu sheet
+- [x] Overview as a live line; tables become lists on a phone; blank screens say why they are empty
+- [x] 129 screens opened at 1440 and 390 pixels in English with a layout probe and looked at; dark, both languages, 1024 and 360 pixels sampled
+- [x] Data folders, Every feature, the update result screen, Markdown notes, documentation inside the published image
+- [ ] Split panes with the required docking library: it lives in a private repository whose contents may not be published, so the owner has to decide how it may be shipped here
+- [ ] Publish to a code host from the app
+- [ ] Choose and move the data folder from inside the app
+- [ ] Local models screen: one card is 14 pixels too wide at 390 pixels
+- [ ] Every screen in Cantonese and both languages, and at 125, 150 and 200 percent scale
+- [ ] The merlin-pro script test fails on Windows (it failed before this work too)
+
 ## Core
 
 - [x] Sign-in with the app's own accounts; the first account becomes the owner; any number of people signed in at once
@@ -18,7 +32,7 @@ real browser. Unticked items say what is still missing.
 - [x] A blocked control stays visible, says Super confirmation required, and its tooltip lists the exact router setting names it writes
 - [x] Two-key super confirmation as the exception: a finished dialog returns a single-use token bound to this person and this exact set of settings, and the token is refused after one use
 - [ ] Browser check of the lock line, the writes tooltip and the super-confirmation retry on the real router (the built screens are covered by the policy tests, not yet by a live capture)
-- [ ] Trim the remaining router-management screens out of the primary navigation; they are read-only today but still listed under Router settings (locked)
+- [x] One side bar with nine task groups in place of the section list and the tab column; only the current group is open
 - [x] Live mode (on by default), local change history, undo and redo, impact levels 1 to 3, four-key confirmation
 - [x] Stay signed in: a sign-in lasts 90 days from the last use and survives a restart or an update of the app; signing out, a role or password change and removing a person still end it (checked in a browser on 2026-11-25 by restarting the app under a signed-in page)
 - [x] Live mode applies every change by itself after a short pause, with nothing to review; it asks for the keys only when the change needs them (checked in a browser on 2026-11-25)
@@ -27,7 +41,7 @@ real browser. Unticked items say what is still missing.
 - [x] Start-up failures show the error and a way out instead of a blank page; a loading card shows progress after sign-in
 - [x] Screens that refresh by themselves change only what differs: no flicker, no replayed entrance animations and no loading flash after a live change (all 127 screens of the demo measured while idle, and clicks checked after refreshes, on 2026-11-29)
 - [ ] The same flicker check on the real router's own readings, signed in on the live host
-- [ ] Wi-Fi diagnostics device table: at 1440 pixels with the screen tab column open, narrow columns break words apart
+- [x] Wi-Fi diagnostics device table: at 1440 pixels with the screen tab column open, narrow columns break words apart
 - [ ] Device traffic total chart: the top axis label is cut off
 - [ ] Reboot launch: the retry while both keys are held calls a message helper that does not exist, so an unexpected refusal there shows no message
 
