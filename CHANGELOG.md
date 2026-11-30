@@ -6,6 +6,7 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- A quick Enable button on the connection accounting warning: it runs a real action, asks for the two-key super confirmation, turns the setting on and keeps it in a firewall-start script when one can be created safely. An existing script is left alone. (5a78fe8b7c5753a1b8f0dd6b78cc35f023449b7c)
 - A strict read-only monitor policy: every router write is refused by default, and a speed guard blocks every Wi-Fi, traffic-control, hardware-acceleration, WAN, LAN, VPN, filtering, inspection, USB, routing and system setting that can change throughput or the wireless link. A blocked control stays visible, says Super confirmation required, and lists the exact setting names it writes; a finished two-key super confirmation releases one change once. (e8dd8b88f92330503040f13f5362891a15abf22d)
 - A "My Wi-Fi is slow" screen: it reads each band's air, noise, temperature and devices plus the router's settings, lists problems to fix and recommendations, and sends each fix to the pending-changes bar so it goes through the usual preview, keys and undo. (c03a9a27723c6f797b7b684762242789521d2afb)
 - Staying signed in: a sign-in lasts 90 days from the last use and survives a restart or an update of the app. Sign-ins are saved as a hash of each session cookie, never the cookie itself. (9e9894956b58c3bc69dc41e38f5fb46cf1ba0b18)
