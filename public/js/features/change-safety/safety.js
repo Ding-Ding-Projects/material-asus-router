@@ -3,7 +3,8 @@
 // sequence, the live progress timeline and quiet apply. The pieces that need no
 // browser live in model.js; the pictures live in sims/.
 import { api, bus, clear, getLang, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
-import { INVENTED, PERMANENT, buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
+import { PERMANENT, buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
+import { nextTurn, pickWords, someoneAtWork, thinkFirst, wordsOn } from "./words.js";
 import { simulateChange } from "./sims/index.js";
 
 // The original post, kept before the app-wide guard below wraps api.post for everyone else.
@@ -154,12 +155,30 @@ const homeNow = () => {
 // The network line as the warning shows it: from the internet to the house, cut in the middle.
 const cutLine = () => h("div", { class: "mad-line", "aria-hidden": "true" }, icon("public"), h("i"), icon("router"), h("i", { class: "cut" }), icon("home"));
 
+// The words somebody may make up, each with its stamp. Nothing when the person hid them.
+function madeUp(level) {
+  if (!wordsOn()) return null;
+  const list = pickWords(level, { atWork: Boolean(someoneAtWork(safety.allowance)), turn: nextTurn() });
+  return h("div", { class: `l4-words w${level}`, role: "note", "aria-label": t("Words he may make up", "佢可能作出嚟嘅嘢") },
+    list.map((word, i) => { const b = h("span", { class: "l4-word" }, h("b", {}, tt(word)), h("em", {}, t("made up", "作出嚟"))); b.style.setProperty("--i", String(i)); return b; }));
+}
+// What is really worth a thought, and whose working hours it is now.
+function think(level) {
+  const worker = someoneAtWork(safety.allowance);
+  return h("div", { class: "think-first" },
+    h("b", {}, icon("psychology_alt", "sm"), t("Think first", "諗清楚先")),
+    worker ? h("p", { class: "think-work" }, icon("work", "sm"), t(`${worker.name}: the schedule says working hours now, ${worker.block.from} to ${worker.block.to}. A meeting may be going on.`, `${worker.nameYue ?? worker.name}：時間表話而家係返工時間，${worker.block.from} 至 ${worker.block.to}，可能開緊會。`)) : null,
+    h("ul", {}, thinkFirst(level, Boolean(worker)).map((q) => h("li", {}, tt(q)))));
+}
+
 // Level 1 never interrupts, Level 2 is a card that shakes, Level 3 fills the screen,
 // Level 4 is for what stays changed: the house goes dark and the invented words arrive.
 let warned = { at: 0, level: 0 };
 export async function warnBrother(level, { name = "" } = {}) {
   // The same decision is not asked twice: a yes holds for the confirmations that follow it.
   if (level <= warned.level && Date.now() - warned.at < 60000) return true;
+  // Working hours decide which words come first, so they are read when missing, but never waited for long.
+  if (level >= 2 && !safety.allowance) await Promise.race([refreshAllowance(), wait(700)]);
   const yes = level >= PERMANENT ? await warnLevel4({ name }) : level === 3 ? await warnLevel3() : level === 2 ? await warnLevel2() : true;
   if (yes && level >= 2) warned = { at: Date.now(), level };
   return yes;
@@ -176,12 +195,15 @@ export async function warnLevel2() {
         h("div", { class: "warn2-face", "aria-hidden": "true" }, h("i"), h("i"), icon("sentiment_extremely_dissatisfied")),
         h("h2", { id: "warn2-title", class: "warn2-title" }, t("Your brother will notice this", "你兄弟會留意到")),
         h("p", {}, t("Wi-Fi may drop for a moment. Calls, games and streams can stop until devices come back.", "Wi-Fi 可能會斷一陣。通話、遊戲同影片可能要等裝置連返先得。")),
+        madeUp(2),
+        think(2),
         home ? h("p", { class: "warn2-home" }, icon("family_restroom", "sm"), home) : null,
         cutLine(),
         h("div", { class: "actions" }, h("button", { class: "btn f", onClick: () => closeIt(false) }, icon("close", "sm"), t("Not now", "而家唔好")), go)),
     ];
   }, { label: t("Your brother will notice this", "你兄弟會留意到") });
   dlg.sheet.classList.add("warn2-sheet");
+  dlg.sheet.querySelector(".actions .btn")?.focus({ preventScroll: true });
   return (await dlg.closed) === true;
 }
 
@@ -198,13 +220,16 @@ export async function warnLevel3() {
           h("div", { class: "warn3-icon", "aria-hidden": "true" }, icon("emergency_home", "lg"), icon("crisis_alert", "lg"), icon("emergency_home", "lg")),
           h("h1", { id: "warn3-title", class: "disp warn3-title" }, t("Prepare for brother mad", "預備你兄弟發火")),
           h("p", { class: "warn3-sub" }, t("This change can take the internet or the router down. Devices may need to be reconnected by hand.", "呢個改動可能令上網或路由器停頓，裝置可能要人手重新連線。")),
+          madeUp(3),
+          think(3),
           homeNow() ? h("p", { class: "warn3-sub" }, homeNow()) : null,
           cutLine(),
           h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => closeIt(false) }, icon("close", "sm"), t("Cancel, take me back", "取消，返轉頭")), go))),
     ];
   }, { label: t("Prepare for brother mad", "預備你兄弟發火") });
   dlg.sheet.parentNode.classList.add("fs-warning");
-  dlg.sheet.classList.add("fs");
+  dlg.sheet.classList.add("fs", "l3");
+  dlg.sheet.querySelector(".actions .btn")?.focus({ preventScroll: true });
   return (await dlg.closed) === true;
 }
 
@@ -235,7 +260,6 @@ export async function warnLevel4({ name = "" } = {}) {
     go.addEventListener("pointerdown", start);
     go.addEventListener("keydown", start);
     for (const ev of ["pointerup", "pointerleave", "pointercancel", "keyup", "blur"]) go.addEventListener(ev, stop);
-    const words = INVENTED.map((w, i) => { const b = h("span", { class: "l4-word" }, h("b", {}, tt(w)), h("em", {}, t("made up", "作出嚟"))); b.style.setProperty("--i", String(i)); return b; });
     const devices = ["smartphone", "tv", "stadia_controller", "laptop_mac", "print", "speaker"].map((n, i) => { const d = h("span", {}, icon(n, "lg")); d.style.setProperty("--i", String(i)); return d; });
     return [
       h("div", { class: `warn4 ${still ? "still" : ""}`, role: "alertdialog", "aria-labelledby": "warn4-title", "aria-describedby": "warn4-about" },
@@ -245,11 +269,11 @@ export async function warnLevel4({ name = "" } = {}) {
           h("div", { class: "l4-badge" }, icon("sentiment_extremely_dissatisfied"), t("Level 4, permanent", "第 4 級，永久")),
           h("h1", { id: "warn4-title", class: "disp warn4-title" }, t("He will make things up about this", "呢鑊佢會作嘢鬧你")),
           h("p", { id: "warn4-about", class: "warn3-sub" }, name ? t(`${name} stays changed until somebody changes it back.`, `「${name}」會一直係改咗嘅樣，直到有人改返。`) : t("This stays changed until somebody changes it back.", "呢項會一直係改咗嘅樣，直到有人改返。")),
-          h("div", { class: "l4-words", role: "note", "aria-label": t("Words he may make up", "佢可能作出嚟嘅嘢") }, words),
-          h("ul", { class: "l4-ledger" },
+          madeUp(4),
+          h("div", { class: "l4-facts" }, think(4), h("ul", { class: "l4-ledger" },
             h("li", {}, icon("devices", "sm"), t("Every device has to be joined again by hand", "所有裝置要逐部人手重新連線")),
             h("li", {}, icon("schedule", "sm"), t("Waiting does not fix it", "等幾耐都唔會自己好返")),
-            h("li", {}, icon("undo", "sm"), t("Undo puts the setting back, but the devices drop a second time", "還原可以改返設定，但裝置會再斷一次"))),
+            h("li", {}, icon("undo", "sm"), t("Undo puts the setting back, but the devices drop a second time", "還原可以改返設定，但裝置會再斷一次")))),
           homeNow() ? h("p", { class: "warn3-sub" }, homeNow()) : null,
           h("div", { class: "actions" }, h("button", { class: "btn f l4-back", onClick: () => closeIt(false) }, icon("arrow_back", "sm"), t("Back out, keep the peace", "返轉頭，求其平靜")), go))),
     ];

@@ -5,6 +5,7 @@
 // safety.js and are wired into the shell by public/js/main.js and dock.js.
 import { historyScreen } from "./history-screen.js";
 import { LEVELS, SHORTCUTS, isTextTarget } from "./model.js";
+import { setWordsOn, wordsOn } from "./words.js";
 import { launchSequence, levelBadge, loadSafety, redo, safety, setLiveMode, undo } from "./safety.js";
 
 const label = { en: "History manager", yue: "改動記錄管理" };
@@ -17,6 +18,12 @@ def({ id: "router.undo", keys: "Mod+Z", label: { en: "Undo the last router chang
 def({ id: "router.redo", keys: "Mod+Shift+Z", label: { en: "Redo the router change", yue: "重做路由器改動" }, when: free, run: () => redo() });
 def({ id: "router.redo-y", keys: "Mod+Y", alias: true, label: { en: "Redo the router change (same)", yue: "重做路由器改動（同一個）" }, when: free, run: () => redo() });
 
+function wordsSwitch({ h, t }) {
+  const name = t("Show the made-up words on warnings", "警告上顯示作出嚟嘅嘢");
+  const sw = h("button", { class: "sw", role: "switch", "aria-checked": String(wordsOn()), "aria-label": name, onClick: () => { setWordsOn(!wordsOn()); sw.setAttribute("aria-checked", String(wordsOn())); } }, h("i"));
+  return h("div", { class: "row" }, h("div", { class: "grow" }, h("b", {}, name), h("div", { class: "t2" }, t("Level 2, 3 and 4. The warnings, the questions and the keys stay when this is off.", "第 2、3、4 級。關咗都仲有警告、問題同鎖匙。"))), sw);
+}
+
 function legend(ctx) {
   const { h, tt, t } = ctx;
   return h("section", { class: "card rise legend" },
@@ -24,6 +31,7 @@ function legend(ctx) {
     h("div", { class: "legend-grid" }, LEVELS.map((l) => h("div", { class: `legend-item lv${l.level}` }, levelBadge(l.level), h("div", { class: "t2" }, tt(l.about))))),
     h("div", { class: "row" }, h("div", { class: "grow" }, h("b", {}, t("Live mode", "即時模式")), h("div", { class: "t2" }, t("Live: changes apply as you make them, with an Undo toast. Review: you check every change first.", "即時：改動會即刻套用，並有「還原」提示。檢查：每項改動要先檢查。"))),
       h("div", { class: "seg", role: "radiogroup", "aria-label": t("Change mode", "改動模式") }, [[true, t("Live", "即時")], [false, t("Review", "檢查")]].map(([on, text]) => h("button", { role: "radio", "aria-checked": String(safety.live === on), class: safety.live === on ? "on" : "", onClick: async (e) => { await setLiveMode(on); [...e.target.closest(".seg").children].forEach((b, i) => { const isOn = (i === 0) === safety.live; b.classList.toggle("on", isOn); b.setAttribute("aria-checked", String(isOn)); }); } }, text)))),
+    wordsSwitch(ctx),
     h("div", { class: "t2" }, t(`Shortcuts: ${SHORTCUTS.undo} undo, ${SHORTCUTS.redo} or Ctrl+Y redo. They do not run while you are typing in a field.`, `快速鍵：${SHORTCUTS.undo} 還原，${SHORTCUTS.redo} 或 Ctrl+Y 重做。喺輸入欄入面打字時唔會生效。`)));
 }
 

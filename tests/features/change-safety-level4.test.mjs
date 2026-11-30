@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { Confirmations, PERMANENT_HOLD_MS } from "../../server/changes/confirm.mjs";
 import { LEVELS, MOST_ALLOWED, PERMANENT, impactOfAction, impactOfItem, levelInfo } from "../../server/changes/impact.mjs";
 import * as model from "../../public/js/features/change-safety/model.js";
+import * as words from "../../public/js/features/change-safety/words.js";
 import { startApp } from "../helpers.mjs";
 
 const level = (key, extra = {}) => impactOfItem({ key, ...extra }).level;
@@ -92,11 +93,36 @@ test("change-safety-level4: the browser knows the level, its fifth key and that 
   assert.equal(model.keyState(detail, { ...input, permanent: true }).ready, true);
   assert.equal(model.buildProof(detail, { ...input, permanent: true }).permanent, true);
   assert.ok(!("permanent" in model.buildProof({ ...detail, steps: { ...detail.steps, permanent: undefined } }, input)));
-  assert.ok(model.INVENTED.some((w) => /Selfish/.test(w.en) && /自私/.test(w.yue)));
   assert.match(model.outageText(4).en, /by hand/);
   const ui = await readFile(new URL("../../public/js/features/change-safety/safety.js", import.meta.url), "utf8");
   assert.match(ui, /t\("made up", "作出嚟"\)/, "every word is stamped as made up");
   assert.match(ui, /l4-back"\)\?\.focus\(\{ preventScroll: true \}\)/, "going back has the focus");
   const css = await readFile(new URL("../../public/js/features/change-safety/style.css", import.meta.url), "utf8");
   assert.match(css, /\.warn4\.still \.l4-word/, "there is a calm still frame");
+});
+
+test("change-safety-words: Level 2, 3 and 4 have words, work leads during working hours, and each call moves on", () => {
+  for (const level of [0, 1]) assert.deepEqual(words.pickWords(level), [], "a small change has no words");
+  for (const level of [2, 3, 4]) {
+    assert.equal(words.pickWords(level).length, words.WORDS_SHOWN[level]);
+    for (let turn = 0; turn < 60; turn += 1) for (const atWork of [true, false]) {
+      const got = words.pickWords(level, { atWork, turn }).map((w) => w.en);
+      assert.equal(new Set(got).size, got.length, `no repeats in one warning: ${level} ${turn}`);
+    }
+    assert.ok(words.WORK_WORDS.includes(words.pickWords(level, { atWork: true })[0]), "the meeting leads");
+    assert.notDeepEqual(words.pickWords(level, { turn: 0 }), words.pickWords(level, { turn: 1 }));
+    assert.ok(words.thinkFirst(level).length >= 2);
+    assert.ok(words.thinkFirst(level, true).includes(words.THINK.meeting));
+  }
+  assert.ok(words.pickWords(2).some((w) => words.WORK_WORDS.includes(w)), "a call can be at any time");
+  const all = [...words.WORK_WORDS, ...Object.values(words.WORD_SETS).flat(), ...Object.values(words.THINK)];
+  assert.ok(all.length >= 40);
+  for (const w of all) assert.ok(w.en && /[\u4e00-\u9fff]/.test(w.yue), w.en);
+  assert.ok(words.STAY_WORDS.some((w) => /Selfish/.test(w.en) && /自私/.test(w.yue)));
+});
+
+test("change-safety-words: working hours come only from the schedule that was read", () => {
+  assert.equal(words.someoneAtWork(null), null);
+  assert.equal(words.someoneAtWork({ people: [{ name: "Alex", block: { kind: "home" } }] }), null);
+  assert.equal(words.someoneAtWork({ people: [{ name: "Alex", block: { kind: "work" } }] }).name, "Alex");
 });

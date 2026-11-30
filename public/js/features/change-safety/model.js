@@ -14,12 +14,6 @@ export const LEVELS = [
 export const PERMANENT = 4;
 export const levelOf = (value) => LEVELS[Math.min(Math.max(Number(value) || 0, 0), PERMANENT)];
 
-// What he may make up. Nobody really said any of it.
-export const INVENTED = [
-  { en: "Selfish!", yue: "自私！" }, { en: "You only think of yourself.", yue: "你淨係諗自己。" }, { en: "You always do this.", yue: "次次都係你。" }, { en: "You never asked anyone.", yue: "冇問過人。" },
-  { en: "Control freak.", yue: "控制狂。" }, { en: "Everything worked before you touched it.", yue: "你未掂之前乜都好好地。" }, { en: "You did it on purpose.", yue: "你特登㗎。" }, { en: "I was winning.", yue: "我就贏㗎喇。" },
-];
-
 // Rough seconds the household is disturbed, by level. Shown as an estimate only.
 export const OUTAGE_SECONDS = [0, 5, 15, 90, 90];
 export const outageText = (level, reboot = false) => {
