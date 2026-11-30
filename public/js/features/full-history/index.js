@@ -185,7 +185,7 @@ async function render(ctx) {
         const out = await get("/logs", { day: view.day, level: view.level, source: view.source, limit: 2000, ...queryOf(search) });
         // The totals are many and calm: they show when asked for.
         groups = groupLogs(out.items.filter((r) => view.source || !/ totals$/.test(r.source)));
-        note.textContent = t(`${out.items.length}${out.more ? "+" : ""} lines in ${groups.length} groups`, `${out.items.length}${out.more ? "+" : ""} 行，${groups.length} 組`);
+        note.textContent = t(`${groups.reduce((n, g) => n + g.n, 0)}${out.more ? "+" : ""} lines in ${groups.length} groups`, `${groups.reduce((n, g) => n + g.n, 0)}${out.more ? "+" : ""} 行，${groups.length} 組`);
         patch(list, ...(groups.length ? groups.slice(0, 200).map((g) => h("div", { class: "fh-row", "data-key": g.key }, h("span", { class: `fh-ic ${g.level === "error" ? "bad" : g.level === "warn" ? "warn" : ""}` }, icon(g.level === "error" ? "error" : g.level === "warn" ? "warning" : "notes", "sm")), h("div", { class: "grow" }, h("div", { class: "fh-msg" }, g.message), h("div", { class: "t2" }, `${g.source} · ${when(g.last)}${g.stack ? ` · ${g.stack}` : ""}`)), g.n > 1 ? h("span", { class: "tag" }, `× ${g.n}`) : null)) : [empty(t("No line matches.", "冇符合嘅行。"))]));
       }
       for (const [v, n] of [["", t("All", "全部")], ["error", t("Errors", "錯誤")], ["warn", t("Warnings", "警告")], ["info", t("Info", "資訊")]]) seg.append(h("button", { role: "radio", "data-v": v, onClick: () => { view.level = v; load(); } }, n));

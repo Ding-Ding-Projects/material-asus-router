@@ -20,7 +20,10 @@ export async function collectRoutes() {
   for (const entry of (await readdir(featureDir, { withFileTypes: true })).filter((e) => e.isDirectory()).sort((a, b) => a.name.localeCompare(b.name))) {
     const id = entry.name;
     const src = await readFile(path.join(featureDir, id, "index.mjs"), "utf8").catch(() => "");
-    for (const m of src.matchAll(/api\.(get|post|put|patch|delete)\(\s*"([^"]*)"/g)) routes.push({ method: m[1].toUpperCase(), path: `/api/x/${id}${m[2]}`, group: `Features / ${id}`, source: `server/features/${id}/index.mjs` });
+    // Routes a feature mounts from another file of its folder count too.
+    const others = (await readdir(path.join(featureDir, id)).catch(() => [])).filter((f) => f.endsWith(".mjs") && f !== "index.mjs");
+    const rest = (await Promise.all(others.map((f) => readFile(path.join(featureDir, id, f), "utf8")))).join(" ");
+    for (const m of `${src} ${rest}`.matchAll(/api\.(get|post|put|patch|delete)\(\s*"([^"]*)"/g)) routes.push({ method: m[1].toUpperCase(), path: `/api/x/${id}${m[2]}`, group: `Features / ${id}`, source: `server/features/${id}/index.mjs` });
     // App preferences come from the kit's appPrefs helper, which adds GET and PUT /prefs.
     if (/\.routes\(api\)/.test(src) && /appPrefs\(/.test(src)) for (const method of ["GET", "PUT"]) routes.push({ method, path: `/api/x/${id}/prefs`, group: `Features / ${id}`, source: `server/features/${id}/index.mjs` });
     const domains = src.match(/domainMeta:\s*\[([\s\S]*?)\]\s*,\s*\n/);
