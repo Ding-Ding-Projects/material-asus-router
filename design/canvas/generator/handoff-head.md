@@ -2,20 +2,35 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 109 boards (107 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 111 boards (109 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: made-up words at Levels 2, 3 and 4
+## What changed in this pass: split view
+
+Design is not implementation. The app screen was being built on dockview in another lane at the same time; nothing here is evidence about it.
+
+- **Split view** (new, page `navigation`): several screens side by side, each a panel with a tab. Eleven states: saved layout, rearranged with a floating group and a named coloured group, a tab over a drop target, maximised, the tab menu, Add a screen, Reset layout, reset with Undo, a saved layout that could not be loaded, loading, empty. Tab search with a regular-expression button, the name of the layout and for whom it was saved, Close in words on every tab.
+- **Phone: split view** (new, page `phone`): one group, every panel in the row of tabs and in the list of panels.
+- **Theme**: the chrome uses only existing tokens. Group strip `--surf-low`, active tab and panel `--surf`, hairline `--line`, active line and drop target `--primary`, sash `--primary` on hover, floating shadow `--e3`.
+- **Navigation**: Split view under Home; a link from Tabs; a row in the feature inventory.
+- **Made-up words**: the words and the questions are now read from `public/js/features/change-safety/words.js`, so the boards cannot differ from the app. With them came the counts of the app: Level 2 three words and two questions, Level 3 five and three, Level 4 eight and three (five drawn, three counted). The list and the panels beside it end together.
+- **Phone warnings**: the canvas-only switches are at the foot, off the status bar. Phone Wi-Fi carries the Level 4 mark on name, password and security.
+
+No older board said that split panes were missing; the card that says so is in the app, not on the canvas.
+
+Generator files added: `boards17.mjs`, `theme8.mjs`.
+
+## What changed in the pass before: made-up words at Levels 2, 3 and 4
 
 Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
 
 A change can drop a meeting while he is at work through this network, so the invented lines reach Levels 2 and 3 too. Nobody said any of them, and every line on every board carries a Made up stamp.
 
 - **Prepare for brother mad**, desktop and phone: Level 2 has three lines, Level 3 five. A switch puts him at work; then the chip says so, the rows name the meeting, and the meeting lines take the place of the others. Another switch hides the words while the warnings and the questions stay. The calm stills show the lines of when he is home.
-- **Think first**: one question at Level 2, two at Level 3, three at Level 4.
+- **Think first**: questions before the buttons (two at Level 2 and three above since the pass after).
 - **Back out** is there from the first frame of every warning, carries `autofocus` and is drawn with its focus ring. Level 2 now has it too, first in the row.
 - **Made-up words** (new, page `danger`): the pool by level and by where he is, search with a regular-expression button, the switch that hides the words, and the Level 2 warning as it would be now.
 - **Level 4**: the three questions stand large in the middle for the first three seconds, then stay as a strip; every bubble is stamped; at work and hidden words have states.
@@ -24,7 +39,7 @@ A change can drop a meeting while he is at work through this network, so the inv
 
 Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
 
-## What changed in the pass before: Level 4
+## Two passes before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
@@ -41,7 +56,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## Two passes before: drama, history and live pages
+## Three passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -56,7 +71,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Three passes before: the Signal line
+## Four passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -92,7 +107,7 @@ Every board, including the two shell components, declares the same Tweaks with t
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 85 of the 107 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Made-up words, Motion language, Live without redrawing and the six newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
+`stage` is on 85 of the 109 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Made-up words, Split view, Motion language, Live without redrawing and the seven newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 
@@ -114,7 +129,7 @@ Motion lives in `theme.css` as keyframes and transitions. State computed in `ren
 
 ## Interactive boards
 
-Every board is interactive: all 2 894 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
+Every board is interactive: all 2 994 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
 
 - **One-click modes**: opening a mode, the preview sheet with old and new values, apply, undo.
 - **Mode builder**: pick a palette card, drop it on the canvas, flip its value, remove it.
@@ -137,6 +152,7 @@ Every board is interactive: all 2 894 handlers are wired to board state, and the
 - **History manager**: select, compare two points, restore, per-setting trail, simulation side.
 - **Four-key confirmation**: a switch, a pick, a dial and a final turn, with wrong answers handled.
 - **Two-key confirmation**: key 1, hold key 2, the bolt, the exit, and a switch for the eight states.
+- **Split view**: eleven states, tab search, add a screen, pin, lock, colours, reset and Undo.
 - **Made-up words**: search, where he is, hide the words.
 - **Level 4**: at work, hide the words, play again, back out, the four-second hold, six states.
 - **The five levels**: search, with or without a regular expression.
