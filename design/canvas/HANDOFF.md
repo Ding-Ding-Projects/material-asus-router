@@ -844,7 +844,17 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the app change history with undo for single entries.
 - Still unbuilt in the real app: Compare between two points, per-setting history, restore to a point, statistics and the simulation panel are design only.
 
-### Four keys, the Level 3 warning, the reboot launch and its live timeline (page id `danger`)
+### Two keys, four keys, the brother warnings, the reboot launch and its live timeline (page id `danger`)
+
+**Two-key confirmation** (`SuperConfirm.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The full-screen super confirmation. Two key cylinders sit on the signal line between this app and the router. Turning key 1 charges the first half of the line, holding key 2 for two seconds charges the rest cell by cell, then a bolt is pushed along the line; when it reaches the router the line connects and the panel says what is running now. What will be written is on screen the whole time, and so is the emergency exit. The states are idle, key 1, holding key 2, both keys, sliding, done, cancelled and expired.
+- Try: key 1, then key 2 (it turns itself after two seconds; click it again to let go), then drag the bolt or Slide it for me; Emergency exit at any moment and watch the line drain back; the state switch at the foot jumps to any state; Tweaks > motion standard, calm and off, dark, accent, lang both, role viewer (the keys do nothing).
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: The plug and its key turn a quarter, the 32 marks round it light in turn, the line cells charge one after another, the cylinder rumbles while held, the bolt drags sparks, and on completion the line flashes end to end with three rings and eighteen rays. Cancelling drains the cells in reverse order. 320 ms per turn, 2 s for the hold, 900 ms for the connection.
+- Normal motion: The panels rise; the step list follows the state.
+- Stands for: the two-key confirmation the app already asks for before a destructive action.
+- Still unbuilt in the real app: The full-screen scene, the cylinders and the sliding bolt are design only. On the canvas the hold is one click; the app uses a real press and hold, with the Space key for keyboards.
 
 **Four-key confirmation** (`FourKey.dc.html`, 1440 wide, fills, interactive)
 
@@ -856,15 +866,15 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the two-key confirmation for destructive actions that the app already has.
 - Still unbuilt in the real app: Four keys, the three different key controls, the arming bar and the expiry are design only.
 
-**Level 3: Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
+**Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The full-screen Level 3 warning, "Prepare for brother mad", which takes over the whole app when an action would cut someone off for minutes in the middle of something that matters: hazard stripes, an angry face that shakes and steams, exactly what he is doing and what he will lose, and three ways on (wait until he is done, warn him first, or accept it and go to the four keys). Under it: the four levels as cards and what decides the level.
-- Try: Wait until he is done (the warning lifts), Show the Level 3 warning again, the four level cards (the meter and the wording follow; only Level 3 has the takeover), I accept (goes to the four keys), Tweaks > motion standard and calm (stripes, shaking and steam stop), dark, accent, lang, stage.
-- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The warning slams in and the screen shakes three times; hazard stripes scroll; a yellow frame breathes; the face shakes with steam puffing from both sides; the lines below rise in one after another; the top bar of the meter flickers like a flame.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: nothing yet. The app knows which devices are online; it does not yet know what they are doing.
-- Still unbuilt in the real app: Levels, activity detection and the full-screen warning are design only.
+- Shows: The warning about the brother in its three strengths, each playing inside a small picture of the app. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same three as calm stills. Nothing blocks input for longer than the three-second hold, and Escape always backs out.
+- Try: Play again on each; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: Level 3: the title slams in (520 ms), two sirens sweep every 1.6 s, the stripes run, the line stretches and snaps with eight sparks at 900 ms, the three devices go dark in turn, the hold fills in 3 s. Level 2: one shake of 600 ms and three rings. Level 1: one nudge of 420 ms.
+- Normal motion: Who is home arrives row by row.
+- Stands for: the warning the app shows when an action would disturb somebody.
+- Still unbuilt in the real app: The three strengths and the snapping line are design only; knowing what each person is doing needs the household screen.
 
 **Reboot missile launch sequence** (`MissileLaunch.dc.html`, 1440 wide, fills, interactive)
 
@@ -1084,6 +1094,26 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the language and theme choices the app stores.
 - Still unbuilt in the real app: The notification stack and motion choice are design only.
 
+**Phone: two-key confirmation** (`PhoneSuper.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The two keys at phone width: the same scene with the line turned upright. What will be written is at the top, the two cylinders and the bolt go down the line to the router, and the emergency exit stays at the foot under the thumb.
+- Try: key 1, key 2, then the bolt or Slide it for me; Emergency exit; Tweaks > motion, dark, accent, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: The keys turn, the upright line charges, the bolt runs down to the router and the line connects.
+- Normal motion: None.
+- Stands for: the two-key confirmation at phone width.
+- Still unbuilt in the real app: Design only.
+
+**Phone: prepare for brother mad** (`PhoneMad.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: Level 3 at phone width: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it.
+- Try: the hold, Back out, Tweaks > motion off, dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: The title slams, the sirens sweep, the line snaps, the hold fills in 3 s.
+- Normal motion: None.
+- Stands for: the warning at phone width.
+- Still unbuilt in the real app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off.
+
 ### Shared shell components (page id `components`)
 
 **Navigation (shared component)** (`Rail.dc.html`, 264 px wide component, interactive)
@@ -1144,5 +1174,3 @@ Everything else on the canvas is design only, as stated per board above. The lar
 - Boards that were not rebuilt keep their earlier content and structure under the new look; several still have dark number panels and tinted panels with spare room at the foot.
 - Saved routers, Lock IP and the router add-on page are taller than the phone frame and scroll inside it.
 - With both languages on, long labels in the top bar are shortened with an ellipsis.
-
-The frames were taken before the last contrast and alignment fix, so they differ slightly from the boards. The app was implemented beside these boards and differs in places: its Overview line ends in one count of devices instead of one branch for each device, its hero is dark in both themes, and the More panel is an icon button. The earlier hosted canvas could not be opened from the account used for this pass, so this pass is on a new private canvas.

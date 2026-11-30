@@ -112,7 +112,7 @@
     },
     {
       "id": "danger",
-      "name": "Four keys, the Level 3 warning, the reboot launch and its live timeline"
+      "name": "Two keys, four keys, the brother warnings, the reboot launch and its live timeline"
     },
     {
       "id": "household",
@@ -841,8 +841,18 @@
       "is_interactive": true,
       "expand": "fill"
     },
-    "FourKey.dc.html": {
+    "SuperConfirm.dc.html": {
       "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Two-key confirmation",
+      "page": "danger",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "FourKey.dc.html": {
+      "x": 2080,
       "y": 0,
       "w": 1440,
       "h": 1660,
@@ -852,18 +862,18 @@
       "expand": "fill"
     },
     "BrotherMad.dc.html": {
-      "x": 2080,
+      "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1260,
-      "title": "Level 3: Prepare for brother mad",
+      "h": 1730,
+      "title": "Prepare for brother mad",
       "page": "danger",
       "is_interactive": true,
       "expand": "fill"
     },
     "MissileLaunch.dc.html": {
-      "x": 4160,
-      "y": 0,
+      "x": 0,
+      "y": 1930,
       "w": 1440,
       "h": 1460,
       "title": "Reboot missile launch sequence",
@@ -872,8 +882,8 @@
       "expand": "fill"
     },
     "RebootTimeline.dc.html": {
-      "x": 0,
-      "y": 1860,
+      "x": 2080,
+      "y": 1930,
       "w": 1440,
       "h": 1690,
       "title": "Live reboot timeline",
@@ -1052,6 +1062,24 @@
       "page": "phone",
       "is_interactive": true
     },
+    "PhoneSuper.dc.html": {
+      "x": 0,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: two-key confirmation",
+      "page": "phone",
+      "is_interactive": true
+    },
+    "PhoneMad.dc.html": {
+      "x": 1030,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: prepare for brother mad",
+      "page": "phone",
+      "is_interactive": true
+    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1065,7 +1093,7 @@
       "x": 904,
       "y": 0,
       "w": 1176,
-      "h": 560,
+      "h": 200,
       "title": "Top bar (shared component)",
       "page": "components",
       "is_interactive": true
@@ -1141,6 +1169,7 @@
     "DimSumOnly.dc.html",
     "LiveMode.dc.html",
     "HistoryManager.dc.html",
+    "SuperConfirm.dc.html",
     "FourKey.dc.html",
     "BrotherMad.dc.html",
     "MissileLaunch.dc.html",
@@ -1163,6 +1192,8 @@
     "PhoneTools.dc.html",
     "PhoneSetup.dc.html",
     "PhoneSettings.dc.html",
+    "PhoneSuper.dc.html",
+    "PhoneMad.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
@@ -1944,8 +1975,16 @@
       "page": "live",
       "text": "Live mode and the History manager"
     },
-    "s_fourkey": {
+    "s_superconfirm": {
       "x": 1500,
+      "y": 0,
+      "w": 440,
+      "page": "danger",
+      "fill": "red",
+      "text": "The full-screen super confirmation. Two key cylinders sit on the signal line between this app and the router. Turning key 1 charges the first half of the line, holding key 2 for two seconds charges the rest cell by cell, then a bolt is pushed along the line; when it reaches the router the line connects and the panel says what is running now. What will be written is on screen the whole time, and so is the emergency exit. The states are idle, key 1, holding key 2, both keys, sliding, done, cancelled and expired. Try: key 1, then key 2 (it turns itself after two seconds; click it again to let go), then drag the bolt or Slide it for me; Emergency exit at any moment and watch the line drain back; the state switch at the foot jumps to any state; Tweaks > motion standard, calm and off, dark, accent, lang both, role viewer (the keys do nothing). Stands for: the two-key confirmation the app already asks for before a destructive action. Unbuilt in the app: The full-screen scene, the cylinders and the sliding bolt are design only. On the canvas the hold is one click; the app uses a real press and hold, with the Space key for keyboards."
+    },
+    "s_fourkey": {
+      "x": 3580,
       "y": 0,
       "w": 440,
       "page": "danger",
@@ -1953,24 +1992,24 @@
       "text": "The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. Try: turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang. Stands for: the two-key confirmation for destructive actions that the app already has. Unbuilt in the app: Four keys, the three different key controls, the arming bar and the expiry are design only."
     },
     "s_brothermad": {
-      "x": 3580,
+      "x": 5660,
       "y": 0,
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The full-screen Level 3 warning, \"Prepare for brother mad\", which takes over the whole app when an action would cut someone off for minutes in the middle of something that matters: hazard stripes, an angry face that shakes and steams, exactly what he is doing and what he will lose, and three ways on (wait until he is done, warn him first, or accept it and go to the four keys). Under it: the four levels as cards and what decides the level. Try: Wait until he is done (the warning lifts), Show the Level 3 warning again, the four level cards (the meter and the wording follow; only Level 3 has the takeover), I accept (goes to the four keys), Tweaks > motion standard and calm (stripes, shaking and steam stop), dark, accent, lang, stage. Stands for: nothing yet. The app knows which devices are online; it does not yet know what they are doing. Unbuilt in the app: Levels, activity detection and the full-screen warning are design only."
+      "text": "The warning about the brother in its three strengths, each playing inside a small picture of the app. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same three as calm stills. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: Play again on each; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The three strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
     },
     "s_missilelaunch": {
-      "x": 5660,
-      "y": 0,
+      "x": 1500,
+      "y": 1930,
       "w": 440,
       "page": "danger",
       "fill": "red",
       "text": "Restarting the router, staged as a launch so that it is impossible to do absent-mindedly: a night-sky launch pad with the rocket on it, a go or hold checklist, a ten-second count with Abort in reach the whole time, lift-off when the command is really sent, and then a hand-over to the live reboot timeline. Below: the sequence, what is actually sent, abort rules and how to switch the show off. Try: Abort (the pad says nothing was sent), Reset, Start the count (flames and smoke start, the count runs), Launch now (lift-off: the rocket climbs, the tower falls away, the scene shakes), Watch the reboot live; Tweaks > motion calm (a still pad with a plain 10), role operator (owner only), stage success and failure, lang. Stands for: the reboot command behind the two-key confirmation. Unbuilt in the app: The launch pad, the checklist, the count with abort and the hand-over to the timeline are design only."
     },
     "s_reboottimeline": {
-      "x": 1500,
-      "y": 1860,
+      "x": 3580,
+      "y": 1930,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -1983,7 +2022,7 @@
       "w": 1900,
       "maxW": 6100,
       "page": "danger",
-      "text": "Four keys, the Level 3 warning, the reboot launch and its live timeline"
+      "text": "Two keys, four keys, the brother warnings, the reboot launch and its live timeline"
     },
     "s_household": {
       "x": 1500,
@@ -2200,6 +2239,22 @@
       "page": "phone",
       "fill": "pink",
       "text": "Phone settings: the four notifications that need you as a stack, then look, language and motion as thumb-size segmented controls, and the app lock switch. Try: the language, theme and motion buttons (they mirror the Tweaks), the lock switch, Tweaks > lang, dark, motion. Stands for: the language and theme choices the app stores. Unbuilt in the app: The notification stack and motion choice are design only."
+    },
+    "s_phonesuper": {
+      "x": 450,
+      "y": 2600,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The two keys at phone width: the same scene with the line turned upright. What will be written is at the top, the two cylinders and the bolt go down the line to the router, and the emergency exit stays at the foot under the thumb. Try: key 1, key 2, then the bolt or Slide it for me; Emergency exit; Tweaks > motion, dark, accent, lang both. Stands for: the two-key confirmation at phone width. Unbuilt in the app: Design only."
+    },
+    "s_phonemad": {
+      "x": 1480,
+      "y": 2600,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "Level 3 at phone width: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it. Try: the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
     },
     "t_phone": {
       "kind": "title1",

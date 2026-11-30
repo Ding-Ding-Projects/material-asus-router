@@ -48,7 +48,7 @@
  "LiveMode.dc.html": 1450,
  "HistoryManager.dc.html": 2530,
  "FourKey.dc.html": 1660,
- "BrotherMad.dc.html": 1260,
+ "BrotherMad.dc.html": 1730,
  "MissileLaunch.dc.html": 1460,
  "RebootTimeline.dc.html": 1690,
  "Leaderboard.dc.html": 1590,
@@ -76,6 +76,6 @@
  "FeatureInventory.dc.html": 1790,
  "DataFolders.dc.html": 1060,
  "ReleaseNotes.dc.html": 1160,
- "TopBar.dc.html": 560,
+ "TopBar.dc.html": 200,
  "Rail.dc.html": 1180
 }

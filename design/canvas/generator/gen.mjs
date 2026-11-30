@@ -18,7 +18,9 @@ import { B8 } from './boards8.mjs';
 import { B9 } from './boards9.mjs';
 import { B11 } from './boards11.mjs';
 import { B12 } from './boards12.mjs';
+import { B13 } from './boards13.mjs';
 import { CSS4 } from './theme4.mjs';
+import { CSS5 } from './theme5.mjs';
 import { CSS2 } from './theme2.mjs';
 import { CSS3 } from './theme3.mjs';
 import { LCSS } from './line.mjs';
@@ -26,10 +28,10 @@ import { LCSS } from './line.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PROJ = path.join(here, '..', 'project');
 const PREV = process.env.PREVIEW_DIR || '';
-const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12];
+const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13];
 const errors = [];
 
-fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4);
+fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5);
 fs.writeFileSync(path.join(PROJ, 'Rail.dc.html'), rail());
 fs.writeFileSync(path.join(PROJ, 'TopBar.dc.html'), topbar());
 const keep = new Set(['Rail.dc.html', 'TopBar.dc.html', ...SPECS.map(s => s.file)]);
@@ -94,10 +96,11 @@ for (const spec of [...SPECS, { file: 'Rail.dc.html' }, { file: 'TopBar.dc.html'
   if (errors.some(e => e.startsWith(spec.file))) continue;
   const base = spec.file.replace('.dc.html', '');
   const runs = Object.entries(VAR).map(([sfx, props]) => [sfx, props]);
+  if (spec.states) for (const [k, v] of Object.entries(spec.states)) runs.push(['_' + k, {}, { v }]);
   if (spec.hasStage) for (const stg of ['loading', 'empty', 'ready', 'success', 'failure']) if (stg !== (spec.stage || 'ready')) runs.push(['_' + stg, { stage: stg }]);
-  for (const [sfx, props] of runs) {
+  for (const [sfx, props, state] of runs) {
     const miss = new Set();
-    try { const html = render(spec.file, props, miss); const raw = html.match(/[A-Za-z.!?)]\|[㐀-鿿]/); if (raw) errors.push(`${spec.file}${sfx}: untranslated text near ${html.slice(Math.max(0, raw.index - 60), raw.index + 20)}`); if (miss.size) errors.push(`${spec.file}${sfx}: unresolved ${[...miss].slice(0, 8).join(' | ')}`); if (PREV) { fs.writeFileSync(path.join(PREV, base + sfx + '.html'), shell(html)); jobs.push({ name: base + sfx, w: spec.kind === 'phone' ? 390 : spec.file === 'Rail.dc.html' ? 264 : spec.file === 'TopBar.dc.html' ? 1176 : 1440, phone: spec.kind === 'phone' }); } } catch (e) { errors.push(`${spec.file}${sfx}: render failed ${e.message}`); }
+    try { const html = render(spec.file, props, miss, state); const raw = html.match(/[A-Za-z.!?)]\|[㐀-鿿]/); if (raw) errors.push(`${spec.file}${sfx}: untranslated text near ${html.slice(Math.max(0, raw.index - 60), raw.index + 20)}`); if (miss.size) errors.push(`${spec.file}${sfx}: unresolved ${[...miss].slice(0, 8).join(' | ')}`); if (PREV) { fs.writeFileSync(path.join(PREV, base + sfx + '.html'), shell(html)); jobs.push({ name: base + sfx, w: spec.kind === 'phone' ? 390 : spec.file === 'Rail.dc.html' ? 264 : spec.file === 'TopBar.dc.html' ? 1176 : 1440, phone: spec.kind === 'phone' }); } } catch (e) { errors.push(`${spec.file}${sfx}: render failed ${e.message}`); }
   }
   // operate every handler once, from a fresh state each time, and re-render
   try {
@@ -127,10 +130,10 @@ const PAGES = [
   ['app', 'Settings, tabs, appearance, language, modes, locks, regex, updates', 'purple', ['Settings', 'Tabs', 'Appearance', 'Language', 'Focus', 'Locks', 'Regex', 'Updates']], ['updates', 'App updates, results and release notes', 'purple', ['AppUpdate', 'StatusTakeover', 'ReleaseNotes']], ['navigation', 'Navigation and the More menu', 'blue', ['Navigation', 'MoreMenu']], ['tables', 'Table states', 'teal', ['TableStates']], ['inventory', 'Feature inventory and data folders', 'gray', ['FeatureInventory', 'DataFolders']],
   ['toolbox', 'Toolbox and server manager', 'green', ['Toolbox', 'ServerManager']], ['deploy', 'Deploy assistant and instances', 'gray', ['Deploy']], ['docs', 'Documentation website and offline docs', 'gray', ['Docs', 'Help']],
   ['ssh', 'SSH action catalogue, owner terminal, Entware, flash backup', 'red', ['SshActions', 'Terminal', 'Entware', 'FlashBackup']], ['fwup', 'Firmware upload, the dim sum moment and the three-word screen', 'orange', ['FirmwareUpload', 'DimSumOnly']],
-  ['live', 'Live mode and the History manager', 'pink', ['LiveMode', 'HistoryManager']], ['danger', 'Four keys, the Level 3 warning, the reboot launch and its live timeline', 'red', ['FourKey', 'BrotherMad', 'MissileLaunch', 'RebootTimeline']],
+  ['live', 'Live mode and the History manager', 'pink', ['LiveMode', 'HistoryManager']], ['danger', 'Two keys, four keys, the brother warnings, the reboot launch and its live timeline', 'red', ['SuperConfirm', 'FourKey', 'BrotherMad', 'MissileLaunch', 'RebootTimeline']],
   ['household', 'Household and who is using the most', 'teal', ['Household', 'Leaderboard']], ['wdiag', 'Wi-Fi diagnostics', 'teal', ['WifiDiag']], ['hardware', 'Ports and hardware', 'orange', ['PortsHardware']],
   ['services', 'Network services, web access and cloud', 'green', ['Services', 'Cloud']], ['fwint', 'Firewall internals', 'red', ['FirewallInternals']], ['guest', 'Guest Pro and captive portal', 'purple', ['GuestPro']], ['dsl', 'DSL', 'gray', ['Dsl']], ['addon', 'The router add-on page', 'orange', ['RouterAddon']],
-  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
+  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
 ];
 const heights = fs.existsSync(path.join(here, 'heights.json')) ? JSON.parse(fs.readFileSync(path.join(here, 'heights.json'), 'utf8')) : {};
 const meta = {
