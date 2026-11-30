@@ -5,33 +5,42 @@ Copy this into a new session to continue the work.
 ```
 Continue Material Asus Router (public repository Ding-Ding-Projects/material-asus-router).
 
-State on 2026-11-29:
-- Fixed: screens flickered while they refreshed. Redraws now go through public/js/patch.js (see
-  public/js/features/README.md, "Redrawing without flicker"). Code commit
-  1f6ffeeacf137c798c0e2bfaff9f6fab7ab8944b, merged with the router diagnostics API commit
-  daa122e32eb0 on branch ai/fix/20261129-live-refresh-flicker and then main.
-- Verified before the merge, against the demo router in a headless browser: all 127 screens idle
-  with no replayed entrance animation and no element churn beyond new chart bars; 15 click-through
-  checks pass across refreshes (the old code passes 3 of them).
-- Tests on the fixed code: 953 tests; every one passed in the full run or on its own, except the
-  live-dock "typing waits" test, which fails on this Windows host while deleting its temporary
-  folder, the same way on the unchanged code. One test needs a Unix shell and is skipped.
-- Deployed on 2026-11-29: image sha-7a8db1c7725c was published by the Image workflow and applied to
-  the running Docker app through its own updater at 07:28:40 UTC. The container is healthy with no
-  restarts, /health answers on ports 80 and 8790, the served redraw scripts match the source, and
-  /api/diagnostics refuses a signed-out request. The previous tag was sha-daa122e32eb0.
-- The diagnostics API's signed-in path on the running app has not been checked; it needs the owner's
-  sign-in. Keep live router logs private.
+State on 2026-11-30:
+- Added: a read-only "Who changed what" page, titled "My brother is mad", in the Records section.
+  It joins the router change ledger (the account that applied each change, with the exact value
+  before and after), the app settings revisions, the accounts and the live sessions, with a person
+  and kind filter, plain or regex search through the shared builder, a details dialog with every
+  value, and a JSON export that keeps secret values hidden. Code and docs commit
+  0efbe55801fdf05567080435d0f01a8d4d14dbc3; changelog and evidence commit
+  a0e32807bdff6196072783113721b85dd80748d6, both on main.
+- The source badge reads "others" with no personal wording file loaded, and uses that file's own
+  name for a self-hosted web app once one is loaded, because the page layer already rewords visible
+  labels. Nothing private is written into the source; the mapping was checked against the shipped
+  personal wording file, and the "others" state was captured.
+- Reading the recorded revisions moved to server/features/history-kit.mjs, re-exported through
+  server/features/kit.mjs, so Version history and the new page share one parser and one secret mask
+  without a feature importing another feature. Version history still installs the recorder; the new
+  page only reads.
+- Verified: tests/features/brother-watch.test.mjs (5 tests) and tests/features/local-history.test.mjs
+  (6 tests) pass. A task-only headless browser at 1440 x 1000 and 390 x 844 showed the page with no
+  console error, no remote request and no horizontal overflow. The captures are in docs/captures
+  with their hashes in docs/evidence/README.md.
+- Deployed on 2026-11-30: image sha-a0e32807bdff was published by the Image workflow and applied to
+  the running Docker app through its own updater at 04:49:52 UTC. The container is healthy, the new
+  module and stylesheet answer 200 at http://192.168.50.2/, /health answers 200, and the audit route
+  refuses a signed-out request with 401.
+- Not run: the full test suite to a verdict on this Windows host. It was started; the long control
+  sweep (tests/real-controls.test.mjs) and tests/features/visual-editors-render.test.mjs were still
+  running after about 30 minutes. Separately, the "server code imports only the kit" check already
+  fails on the parent commit for server/features/qos-pro/conditions.mjs, which this change does not
+  touch.
+- Not published: a Status Hub session record for this task.
 
 Open:
-1. Look at the live screens on the real router, signed in, and confirm nothing flickers there.
-2. Wi-Fi diagnostics device table breaks words apart in narrow columns at 1440 pixels with the tab
+1. On the live app, signed in as the owner, open Records > "My brother is mad" and confirm the real
+   router changes and their accounts read correctly.
+2. Look at the live screens on the real router, signed in, and confirm nothing flickers there.
+3. Wi-Fi diagnostics device table breaks words apart in narrow columns at 1440 pixels with the tab
    column open.
-3. Device traffic total chart cuts off its top axis label.
-4. public/js/features/change-safety/safety.js: the reboot launch's keys-held retry calls errText,
-   which does not exist there (errorText is meant).
-
-Rules: every router write goes through server/changes/engine.mjs; secrets stay in the vault; tests
-use the pretend router; only reserved example addresses in code and docs; commit messages in English
-with a short Cantonese line.
+4. Device traffic total chart cuts off its top axis label.
 ```
