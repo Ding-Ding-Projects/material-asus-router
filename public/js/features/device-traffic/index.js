@@ -1,6 +1,7 @@
 // Device traffic screen: a sortable live table, a total chart and the busiest
 // devices. It reads /api/x/device-traffic/sample every few seconds while the
 // screen is open and stops when it is left.
+import { postAction } from "../../core.js";
 import { barChart, lineChart } from "./chart.js";
 import { createLeaders } from "./leaders.js";
 
@@ -50,7 +51,8 @@ async function screen(ctx) {
     const accountingOff = view.accounting === false
       ? h("div", { class: "card warn" }, h("div", { class: "k" }, t("Byte counting is off", "未開位元組計數")),
         h("div", { class: "t1" }, t("The router lists connections but does not count their bytes, so speeds cannot be worked out.", "路由器有列出連線，但冇計位元組，所以計唔到速度。")),
-        h("div", { class: "t2" }, t("On Asuswrt-Merlin, turn on connection accounting (nf_conntrack_acct) in a firewall-start script, then reload this page.", "喺 Asuswrt-Merlin，可以喺 firewall-start script 開啟連線計數（nf_conntrack_acct），之後重新載入呢頁。")))
+        h("div", { class: "t2" }, t("On Asuswrt-Merlin, turn on connection accounting (nf_conntrack_acct) in a firewall-start script, then reload this page.", "喺 Asuswrt-Merlin，可以喺 firewall-start script 開啟連線計數（nf_conntrack_acct），之後重新載入呢頁。")),
+        h("div", { class: "actions" }, h("button", { type: "button", class: "btn f sm", disabled: !ctx.state.canWrite, onClick: async () => { try { await postAction("device-traffic.accounting"); ctx.toast(t("Connection accounting is on.", "連線計數已開啟。")); await poll(); } catch (error) { ctx.toast(error.message, "bad"); } } }, icon("bolt", "sm"), t("Enable now", "即刻開啟"))))
       : null;
     const visible = view.devices.filter((r) => !config.hideIdle || r.down + r.up > 0 || view.warm);
     const rows = sortRows(visible, sort.key, sort.direction);

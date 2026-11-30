@@ -7,6 +7,23 @@ import { startApp } from "./helpers.mjs";
 
 const strict = { mode: "read-only", grants: [], speedGuard: true, allowServices: false };
 
+const pause = (ms = 150) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Walks the two-key dialog and returns its single-use token.
+async function confirm(app, action) {
+  const begin = await app.owner.post("/api/x/super-confirmation/begin", { action, summary: "test" });
+  assert.equal(begin.status, 200);
+  await pause();
+  assert.equal((await app.owner.post("/api/x/super-confirmation/key", { id: begin.data.id, key: 1 })).status, 200);
+  await pause();
+  assert.equal((await app.owner.post("/api/x/super-confirmation/key", { id: begin.data.id, key: 2 })).status, 200);
+  await pause();
+  assert.equal((await app.owner.post("/api/x/super-confirmation/slide", { id: begin.data.id, value: 100 })).status, 200);
+  const finish = await app.owner.post("/api/x/super-confirmation/finish", { id: begin.data.id });
+  assert.equal(finish.status, 200);
+  return finish.data.token;
+}
+
 test("the speed guard blocks every Wi-Fi and throughput key", () => {
   for (const key of [
     "wl1_chanspec", "wl0_bw", "wl1_txpower", "wl1_11ax", "wl1_mumimo", "wl1.1_ssid",
@@ -129,7 +146,6 @@ test("the owner can see the mode but a viewer cannot change it", async (t) => {
 test("a finished super confirmation lets the blocked change through once", async (t) => {
   const app = await startApp({ policy: strict });
   t.after(() => app.stop());
-  const wait = () => new Promise((resolve) => setTimeout(resolve, 150));
 
   const blocked = await app.owner.post("/api/changes/preview", { changes: [{ id: "wl1.channel", value: "36" }] });
   assert.equal(blocked.status, 428);
@@ -137,23 +153,42 @@ test("a finished super confirmation lets the blocked change through once", async
   assert.ok(challenge.action.startsWith("policy:"));
   assert.deepEqual(challenge.keys, ["wl1_chanspec"]);
 
-  const begin = await app.owner.post("/api/x/super-confirmation/begin", { action: challenge.action, summary: "test" });
-  assert.equal(begin.status, 200);
-  await wait();
-  assert.equal((await app.owner.post("/api/x/super-confirmation/key", { id: begin.data.id, key: 1 })).status, 200);
-  await wait();
-  assert.equal((await app.owner.post("/api/x/super-confirmation/key", { id: begin.data.id, key: 2 })).status, 200);
-  await wait();
-  assert.equal((await app.owner.post("/api/x/super-confirmation/slide", { id: begin.data.id, value: 100 })).status, 200);
-  const finish = await app.owner.post("/api/x/super-confirmation/finish", { id: begin.data.id });
-  assert.equal(finish.status, 200);
-  assert.ok(finish.data.token);
+  const token = await confirm(app, challenge.action);
 
-  const allowed = await app.owner.post("/api/changes/preview", { changes: [{ id: "wl1.channel", value: "36" }], superToken: finish.data.token });
+  const allowed = await app.owner.post("/api/changes/preview", { changes: [{ id: "wl1.channel", value: "36" }], superToken: token });
   assert.equal(allowed.status, 200);
   assert.equal(allowed.data.items[0].key, "wl1_chanspec");
 
   // The token is single use.
-  const again = await app.owner.post("/api/changes/preview", { changes: [{ id: "wl1.channel", value: "36" }], superToken: finish.data.token });
+  const again = await app.owner.post("/api/changes/preview", { changes: [{ id: "wl1.channel", value: "36" }], superToken: token });
   assert.equal(again.status, 428);
+});
+
+test("the connection accounting warning has a working quick action", async (t) => {
+  const app = await startApp({ policy: strict });
+  t.after(() => app.stop());
+  app.router.conntrackAcct = false;
+
+  const blocked = await app.owner.post("/api/actions/device-traffic.accounting");
+  assert.equal(blocked.status, 428);
+  assert.equal(blocked.data.code, "SUPER_CONFIRMATION");
+  assert.deepEqual(blocked.data.detail.super.keys, ["nf_conntrack_acct"]);
+
+  const token = await confirm(app, blocked.data.detail.super.action);
+  const done = await app.owner.post("/api/actions/device-traffic.accounting", { superToken: token });
+  assert.equal(done.status, 200);
+  assert.equal(done.data.enabled, true);
+  assert.equal(done.data.persisted, true);
+});
+
+test("the connection accounting quick action refuses stock firmware", async (t) => {
+  const app = await startApp({ policy: strict, firmware: "stock" });
+  t.after(() => app.stop());
+  app.router.conntrackAcct = false;
+  const blocked = await app.owner.post("/api/actions/device-traffic.accounting");
+  assert.equal(blocked.status, 428);
+  const token = await confirm(app, blocked.data.detail.super.action);
+  const done = await app.owner.post("/api/actions/device-traffic.accounting", { superToken: token });
+  assert.equal(done.status, 409);
+  assert.match(done.data.error, /firewall-start|Merlin/i);
 });

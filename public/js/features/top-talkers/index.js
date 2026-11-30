@@ -3,6 +3,7 @@
 // The numbers come from the router's connection tracking table, read every few
 // seconds, so the list moves while you watch. Blocking or renaming a device waits
 // in the pending-changes dock like every other change.
+import { postAction } from "../../core.js";
 import { METRICS, accumulate, bytesText, rank, rateText, sparkline } from "./model.js";
 
 // Appends children, skipping empty ones and flattening lists. (The native append would print "null" for a gap.)
@@ -65,7 +66,7 @@ async function screen(ctx) {
     const total = view.total;
     ctx.patch(status,
       view.warm ? h("div", { class: "note" }, icon("hourglass_top"), t("Warming up. The first reading only starts the clock; speeds appear after the next one.", "預熱緊。第一次讀取只係開始計時，下一次先會見到速度。")) : null,
-      view.accounting === false ? h("div", { class: "note warn" }, icon("info"), t("This router is not counting bytes for each connection, so speeds cannot be worked out. Turn on connection accounting on the router.", "呢部路由器冇計算每條連線嘅位元組，所以計唔到速度。請喺路由器開啟連線計數。")) : null,
+      view.accounting === false ? h("div", { class: "note warn" }, icon("info"), h("div", { class: "grow" }, t("This router is not counting bytes for each connection, so speeds cannot be worked out. Turn on connection accounting on the router.", "呢部路由器冇計算每條連線嘅位元組，所以計唔到速度。請喺路由器開啟連線計數。")), h("button", { type: "button", class: "btn f sm", disabled: !canWrite, onClick: async () => { try { await postAction("device-traffic.accounting"); ctx.toast(t("Connection accounting is on.", "連線計數已開啟。")); failure = null; await poll(); } catch (error) { ctx.toast(error.message, "bad"); } } }, icon("bolt", "sm"), t("Enable", "開啟"))) : null,
       h("div", { class: "chips" },
         h("span", { class: "tag good" }, icon("download", "sm"), `${t("Everyone down", "全部下載")} ${rateText(total.down, unit)}`),
         h("span", { class: "tag" }, icon("upload", "sm"), `${t("Everyone up", "全部上載")} ${rateText(total.up, unit)}`),

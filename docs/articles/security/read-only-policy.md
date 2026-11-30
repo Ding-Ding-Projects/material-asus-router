@@ -56,6 +56,10 @@ Every control still appears. Nothing is hidden. A blocked control carries:
 The control is not dead. It is gated. Editing it stages the change, and pressing Apply opens the
 two-key super confirmation.
 
+A warning that names the setting it needs, such as connection accounting on the traffic screen, also
+carries a quick **Enable** button. The button uses the same two-key confirmation and the same
+single-use token; it is a shortcut to the gate, not a way around it.
+
 ## The super confirmation exception
 
 A block is not a dead end. When a blocked change is previewed, the server answers

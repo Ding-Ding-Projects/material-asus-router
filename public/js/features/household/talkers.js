@@ -2,7 +2,7 @@
 // people they belong to) taken from the router's connection table, refreshed
 // every few seconds while the tab is open. The household's devices carry their
 // owner's name. Nothing here is presence: it never tells where anyone is.
-import { api, clear, h, icon, patch, t, tt } from "../../core.js";
+import { api, clear, h, icon, patch, postAction, t, tt } from "../../core.js";
 import { METRICS, rankPeople, rankTalkers, rateText } from "./model.js";
 
 const errText = (e) => e?.message ?? String(e);
@@ -24,7 +24,7 @@ export async function talkersPanel(root, { members = [] } = {}) {
     const view = state.view;
     if (!view) return patch(body, h("div", { class: "row" }, h("div", { class: "spin" }), t("Reading the router…", "讀緊路由器…")));
     if (view.accounting === false)
-      return patch(body, h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router lists connections but does not count their bytes, so nobody can be ranked. Turn on connection accounting on the router and reload.", "路由器有列出連線但冇計位元組，所以排唔到名。請喺路由器開啟連線計數，之後重新載入。"))));
+      return patch(body, h("div", { class: "note warn" }, icon("info"), h("div", { class: "grow" }, t("The router lists connections but does not count their bytes, so nobody can be ranked. Turn on connection accounting on the router and reload.", "路由器有列出連線但冇計位元組，所以排唔到名。請喺路由器開啟連線計數，之後重新載入。")), h("button", { type: "button", class: "btn f sm", onClick: async () => { try { await postAction("device-traffic.accounting"); await poll(); } catch (error) { state.error = errText(error); draw(); } } }, icon("bolt", "sm"), t("Enable", "開啟"))));
     const total = METRICS[state.metric].total;
     const average = !total && state.window === "recent";
     const rows = rankTalkers(view, members, state.metric, { average });

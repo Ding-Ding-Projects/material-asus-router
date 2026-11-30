@@ -91,8 +91,56 @@ export default {
     });
   },
 
+  actions: {
+    // Turns on per-connection byte counting. It is blocked by the speed guard,
+    // so the button asks for the two-key super confirmation first.
+    accounting: {
+      risk: "network",
+      writes: ["nf_conntrack_acct"],
+      run: async ({ exec, info }) => {
+        if (!info.merlin) throw Object.assign(new Error("Connection accounting is kept in a firewall-start script, which this firmware does not have. Use Asuswrt-Merlin."), { status: 409 });
+        const dir = await exec("test -d /jffs/scripts", { timeoutMs: 8000 }).catch(() => ({ code: 1 }));
+        if (dir.code !== 0) throw Object.assign(new Error("This router has no /jffs/scripts folder, so the setting cannot be kept after a restart."), { status: 409 });
+        await exec("echo 1 > /proc/sys/net/netfilter/nf_conntrack_acct", { timeoutMs: 8000 });
+        const read = await exec("head -n 1 /proc/sys/net/netfilter/nf_conntrack_acct", { timeoutMs: 8000 });
+        const enabled = String(read.stdout ?? "").trim() === "1";
+        let persisted = false;
+        let note = "";
+        const has = await exec("grep -q nf_conntrack_acct /jffs/scripts/firewall-start", { timeoutMs: 8000 }).catch(() => ({ code: 1 }));
+        if (has.code === 0) persisted = true;
+        else {
+          const exists = await exec("test -f /jffs/scripts/firewall-start", { timeoutMs: 8000 }).catch(() => ({ code: 1 }));
+          if (exists.code !== 0) {
+            await exec("printf '%s\\n' '#!/bin/sh' 'echo 1 > /proc/sys/net/netfilter/nf_conntrack_acct' > /jffs/scripts/firewall-start", { timeoutMs: 8000 });
+            await exec("chmod +x /jffs/scripts/firewall-start", { timeoutMs: 8000 });
+            persisted = true;
+          } else {
+            note = "The setting is on now. The existing firewall-start script was left alone, so add the same line there to keep it after a restart.";
+          }
+        }
+        return { enabled, persisted, note, readBack: String(read.stdout ?? "").trim() };
+      },
+    },
+  },
+
   fakeRouter: {
     handlers: [
+      (command, router) => {
+        if (command === "echo 1 > /proc/sys/net/netfilter/nf_conntrack_acct") {
+          router.conntrackAcct = true;
+          return { stdout: "" };
+        }
+        if (command === "head -n 1 /proc/sys/net/netfilter/nf_conntrack_acct") return { stdout: router.conntrackAcct === false ? "0\n" : "1\n" };
+        if (command === "test -d /jffs/scripts") return { code: router.nvram["3rd-party"] === "merlin" ? 0 : 1 };
+        if (command === "test -f /jffs/scripts/firewall-start") return { code: router.nvram["3rd-party"] === "merlin" ? 0 : 1 };
+        if (command === "grep -q nf_conntrack_acct /jffs/scripts/firewall-start") return { code: router.conntrackAcct === false ? 1 : 0 };
+        if (command.startsWith("printf ") && command.includes("/jffs/scripts/firewall-start")) {
+          router.firewallStart = true;
+          return { stdout: "" };
+        }
+        if (command === "chmod +x /jffs/scripts/firewall-start") return { stdout: "" };
+        return undefined;
+      },
       (command, router) => {
         if (command !== "head -n 100000 /proc/net/nf_conntrack") return undefined;
         // Each device moves data at a steady pretend rate (bytes per second) so two readings differ predictably.
