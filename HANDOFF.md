@@ -33,8 +33,8 @@ State of the project for whoever picks it up next. See `ROADMAP.md` for the full
   blocked actions, the one successful override and the spent token. The test helper starts the other
   suites with an explicit permissive test policy so the change-engine tests still exercise their own
   paths.
-- The running container on `192.168.50.232` still runs `sha-7a8db1c7725c`; this policy is in the
-  source and needs a new image before the live host shows the lock lines.
+- The live host on `192.168.50.232` runs `sha-aefa07a2e339` (updated 2026-11-30 04:31 UTC,
+  healthy), which includes the policy and the connection-accounting quick action.
 
 ## Redrawing without flicker
 
