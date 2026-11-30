@@ -255,7 +255,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: The internet side: a hero with the public address and a live latency line, connection type as large segmented buttons, DNS as resolver cards with a privacy switch, a world path from router to provider to the internet with moving packets, dynamic DNS and the WAN details as real controls.
 - Try: the connection type buttons, the DNS privacy switch and resolver picker, MTU slider, dynamic DNS switch (the dock counts the changes and Apply runs under the guard), Tweaks > stage success and failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Aurora hero; the latency line draws in with a sweep; packets travel the path from router to the internet; the public address chip pulses while live; guard success bursts and failure shakes.
+- Dramatic motion: The latency line draws in with a sweep; packets travel the path from router to the internet; the public address chip pulses while live; guard success bursts and failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the internet domain in the catalogue: connection type, DNS servers, DNS privacy, MTU, dynamic DNS.
 - Still unbuilt in the real app: Latency history, the path picture and resolver speed comparison are design only.

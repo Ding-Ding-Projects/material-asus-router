@@ -18,6 +18,7 @@ Looked at closely: Overview (light, dark, 1024, empty, failure), Devices (light,
 | Output lines in the failed update lost their text | No bar characters in output lines |
 | Signal marks faded for viewers | Their class no longer collides with the write lock |
 | The household day contradicted its own text | Text, bars and limits agree at 19:49 |
+| Firewall chain, guest page preview and reboot stops were unreadable or collapsed after the re-theme | Colours and widths set for the light lead panel |
 | Ground and panels read as cyan | Chroma cut to near neutral |
 
 Still open: boards that were not rebuilt keep some tall dark panels with spare room; the live canvas runtime itself was not used, only its stand-in.

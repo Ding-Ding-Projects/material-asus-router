@@ -189,7 +189,8 @@ export const CSS = `/* Material Asus Router: shared Signal line theme for every 
 /* ---------- lead panel ---------- */
 .hero{position:relative;border-radius:18px;padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;background:var(--surf);box-shadow:var(--e1);color:var(--text)}
 .hero.one{grid-template-columns:1fr}
-.hero-l{display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:flex-start;min-width:0}
+.hero-l{display:flex;flex-direction:column;gap:10px;justify-content:center;min-width:0}
+.hero-l>.seg,.hero-l>.stp,.hero-l>.btn,.hero-l>.tag,.hero-l>.kick{align-self:flex-start}
 .hero-l>*{max-width:100%}
 .hero h2{font-size:24px;font-weight:650;line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
 .hero .hsub{font-size:14.5px;max-width:56ch;color:var(--sub)}

@@ -234,5 +234,18 @@ export const CSS4 = `
 .menus .rgrp .i{color:var(--ink-s)}
 .menus .rib{width:44px;height:44px}
 .pbar2{display:flex;align-items:center;gap:10px}
+.hero .chainf .cb{background:var(--surf-low);color:var(--text);border:1px solid var(--line)}
+.hero .chainf .cb .t2{color:var(--sub)}
+.hero .chainf .cb[aria-pressed=true],.chainf .cb[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.hero .chainf .cb[aria-pressed=true] .t2,.chainf .cb[aria-pressed=true] *{color:inherit}
+.pphone .scr,.pphone .scr h4,.pphone .scr .t2,.pphone .scr .sub,.pphone .scr p{color:#fff}
+.pphone .scr .av,.pphone .scr .tag{background:rgb(255 255 255 / .2)!important;color:#fff!important}
+.pphone .scr .tag *{color:#fff}
+.hero .cdbig{text-shadow:none;font-size:72px;font-weight:600}
+.pod:not(.p1){background:var(--surf-high);border:0}
+.sky .kick,.sky .unit,.take .kick,.ink .kick{color:#fff}
+.ink .dropz,.ink2 .dropz{color:#fff}
+.ink .hb span,.ink2 .hb span{background:rgb(255 255 255 / .16)}.ink .hb span i,.ink2 .hb span i{background:var(--ink-p)}
+.hero .htl .mk span{color:var(--text)}.ink .htl .mk span,.ink2 .htl .mk span{color:#fff}
 @media (max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)!important}}
 `;
