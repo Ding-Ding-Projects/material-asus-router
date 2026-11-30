@@ -10,6 +10,7 @@ import { startApp } from "../helpers.mjs";
 
 const { body } = installDom();
 body.isRoot = true;
+globalThis.MutationObserver ??= class { observe() {} disconnect() {} };
 // Loaded after the stand-in exists, so the redraw helper sees every listener the screens add.
 const { arrange, fingerprint, patch, settle } = await import("../../public/js/patch.js");
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

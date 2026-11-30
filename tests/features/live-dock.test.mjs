@@ -15,13 +15,17 @@ const core = await import("../../public/js/core.js");
 const { app, dock, renderDock, runPreview, LIVE_PAUSE_MS } = await import("../../public/js/dock.js");
 const { loadSafety, oneClick, safety, setLiveMode } = await import("../../public/js/features/change-safety/safety.js");
 
+const { loadRecord } = await import("../../public/js/features/change-safety/record.js");
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dialogs = () => document.body.children.filter((c) => c.tag === "dialog" && c.open);
 const button = (root, text) => root.all("button").find((b) => b.textContent.includes(text));
 
-async function boot(options) {
+async function boot(options, warnings = "some") {
   const t = await startApp(options);
+  // One click is the "Less" choice of warnings; with "Lots" even a small blip asks first (last test).
+  await t.owner.post("/api/safety/record/settings", { warnings });
   const real = globalThis.fetch;
   globalThis.fetch = (url, init = {}) => real(url.startsWith("/") ? t.base + url : url, { ...init, headers: { ...(init.headers ?? {}), Cookie: t.owner.cookie } });
   core.auth.csrf = t.owner.csrf;
@@ -30,6 +34,7 @@ async function boot(options) {
   app.canWrite = true;
   app.catalog = await core.api.get("/api/catalog");
   await loadSafety({ role: "owner" });
+  await loadRecord();
   const bar = core.h("div", { class: "dock" });
   // The same two subscriptions the shell makes.
   const offs = [core.bus.on("dock", () => renderDock(bar)), core.bus.on("safety", () => renderDock(bar))];
@@ -161,4 +166,19 @@ test("review mode: nothing applies by itself, and switching to Live takes over t
 test("the shell redraws the pending-changes bar when the Live and Review switch or the busy state changes", async () => {
   const main = await readFile(path.join(ROOT, "public", "js", "main.js"), "utf8");
   assert.match(main, /bus\.on\("dock", \(\) => renderDock\(dockEl\)\), bus\.on\("safety", \(\) => renderDock\(dockEl\)\)/);
+});
+
+test("live mode: with lots of warnings even a small blip asks first, and backing out changes nothing", async () => {
+  const s = await boot(undefined, "lots");
+  try {
+    dock.setEntry(s.entry("qos.up"), "23000");
+    const warning = await waitFor(() => dialogs().find((d) => d.textContent.includes("A small blip is enough")));
+    button(warning, "Not now").click();
+    await sleep(600);
+    assert.equal((await core.api.get("/api/safety/undo-state")).undo.length, 0, "nothing was applied");
+    assert.equal(dock.count(), 1, "the change waits in the bar");
+    assert.equal(dialogs().length, 0, "and it does not ask again by itself");
+  } finally {
+    await s.stop();
+  }
 });

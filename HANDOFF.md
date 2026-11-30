@@ -2,6 +2,15 @@
 
 State of the project for whoever picks it up next. See `ROADMAP.md` for the full checklist.
 
+## Permanent brother record (2026-11-30)
+
+- `server/changes/brother-record.mjs` keeps `brother-record.jsonl` (append only, hash chained). `SafetyService.allowance`
+  lowers the household's allowance from it; every check must use that, not `household.allowance`.
+- `gate()` in `public/js/features/change-safety/safety.js` is the one look before anything is sent. A new way of
+  applying a change must call it (or go through `api.post`, which does); the last test in
+  `tests/features/brother-record.test.mjs` lists the ones that exist.
+- The notification centre used to flatten a toast's buttons into text, so Undo could not be pressed; they stay buttons now.
+
 ## Split view (2026-11-30)
 
 - `public/vendor/dockview` is the pinned build (dockview 8.9.1, MIT, from the project's fork at fa29ad7e4);

@@ -3,7 +3,8 @@
 // sequence, the live progress timeline and quiet apply. The pieces that need no
 // browser live in model.js; the pictures live in sims/.
 import { api, bus, clear, getLang, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
-import { PERMANENT, buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
+import { OUTAGE_SECONDS, PERMANENT, buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
+import { PATIENCE_SECONDS, enoughLine, enoughNote, isNuclear, loadRecord, lots, pastBlock, record, tooLong } from "./record.js";
 import { nextTurn, pickWords, someoneAtWork, thinkFirst, wordsOn } from "./words.js";
 import { simulateChange } from "./sims/index.js";
 
@@ -36,6 +37,7 @@ export async function loadSafety(me = null) {
     safety.undo = undo.undo ?? [];
     safety.redo = undo.redo ?? [];
     safety.loaded = true;
+    loadRecord();
   } catch {
     safety.loaded = false;
   }
@@ -171,20 +173,106 @@ function think(level) {
     h("ul", {}, thinkFirst(level, Boolean(worker)).map((q) => h("li", {}, tt(q)))));
 }
 
-// Level 1 never interrupts, Level 2 is a card that shakes, Level 3 fills the screen,
+// One look at what is coming before anything is sent: how bad it is, what is on the record, and
+// what he may bring up. Resolves false when the person backs out or chooses to wait instead.
+export async function gate(query, { level = 0, name = "", later = null, onLater = null } = {}) {
+  let ahead = null;
+  try {
+    ahead = await rawPost("/api/safety/ahead", query);
+    if (ahead.standing) { record.standing = ahead.standing; bus.emit("record"); }
+  } catch {
+    // The router or the preview may be gone: the request itself says so, and the server keeps its own keys.
+  }
+  const answer = await warnBrother(Math.max(level, ahead?.level ?? 0), { name: name || ahead?.name || "", past: ahead?.past ?? [], later, repeat: Boolean(query.action) });
+  if (answer === "later") {
+    const out = await scheduleDialog(later);
+    if (out) onLater?.();
+    return false;
+  }
+  return answer === true;
+}
+// Waits until nobody is on the Wi-Fi, instead of doing it now.
+const laterButton = (later, closeIt) => (later ? h("button", { class: "btn o rec-later", onClick: () => closeIt("later") }, icon("nights_stay", "sm"), t("Wait until nobody is on the Wi-Fi", "等到冇人用 Wi-Fi 先")) : null);
+const recordLine = (level) => { const line = enoughLine(level, record.standing.state); return line ? h("p", { class: `rec-enough ${record.standing.state}` }, icon("gavel", "sm"), tt(line)) : null; };
+
+// Level 1 is a small sheet (only with lots of warnings), Level 2 is a card that shakes, Level 3 fills the screen,
 // Level 4 is for what stays changed: the house goes dark and the invented words arrive.
-let warned = { at: 0, level: 0 };
-export async function warnBrother(level, { name = "" } = {}) {
-  // The same decision is not asked twice: a yes holds for the confirmations that follow it.
-  if (level <= warned.level && Date.now() - warned.at < 60000) return true;
+let warned = { at: 0, level: 0, name: "", any: false };
+export async function warnBrother(level, { name = "", past = null, later = null, chain = false, keys = [], repeat = false } = {}) {
+  if (level < 1) return true;
+  // The same decision is not asked twice: the two keys asked first pass their yes to the change that
+  // follows, once, and one action sent to several things asks once. Everything else gets its own
+  // warning, however soon it comes (an undo too: it is a second drop).
+  if (level <= warned.level && Date.now() - warned.at < 60000 && (warned.any || (repeat && warned.name === name))) {
+    if (warned.any) warned = { at: 0, level: 0, name: "", any: false };
+    return true;
+  }
+  past ??= (await rawPost("/api/safety/ahead", { keys }).catch(() => null))?.past ?? [];
   // Working hours decide which words come first, so they are read when missing, but never waited for long.
   if (level >= 2 && !safety.allowance) await Promise.race([refreshAllowance(), wait(700)]);
-  const yes = level >= PERMANENT ? await warnLevel4({ name }) : level === 3 ? await warnLevel3() : level === 2 ? await warnLevel2() : true;
-  if (yes && level >= 2) warned = { at: Date.now(), level };
-  return yes;
+  const scene = { name, past, later };
+  let answer = level >= PERMANENT ? await warnLevel4(scene) : level === 3 ? await warnLevel3(scene) : level === 2 ? await warnLevel2(scene) : lots() ? await warnLevel1(scene) : true;
+  if (answer === true && isNuclear(level, record.standing.state, lots())) answer = await warnNuclear(level, scene);
+  if (answer === true) warned = { at: Date.now(), level, name, any: chain };
+  return answer;
 }
 
-export async function warnLevel2() {
+// The nuclear warning. One soft glow and slow rings, never a strobe. Launching stays locked for a
+// three second count; backing out is there from the first moment.
+const NUKE_SECONDS = 3;
+export async function warnNuclear(level, { name = "", later = null, seconds = null } = {}) {
+  let timer = null;
+  const cut = seconds ?? OUTAGE_SECONDS[Math.min(level, 4)];
+  const forever = level >= PERMANENT;
+  const dlg = openDialog((closeIt) => {
+    const still = reducedMotion();
+    const left = h("span", {}, String(NUKE_SECONDS));
+    const label = h("span", {}, t("Launch anyway", "照樣發射"));
+    const go = h("button", { class: "btn d nuke-go", disabled: true, onClick: () => closeIt(true) }, icon("rocket_launch", "sm"), label, left);
+    let n = NUKE_SECONDS;
+    timer = setInterval(() => { n -= 1; left.textContent = n > 0 ? String(n) : ""; if (n <= 0) { clearInterval(timer); go.disabled = false; } }, 1000);
+    return [
+      h("div", { class: `nuke ${still ? "still" : ""}`, role: "alertdialog", "aria-labelledby": "nuke-title", "aria-describedby": "nuke-line" },
+        h("div", { class: "nuke-core" },
+          h("div", { class: "nuke-top", "aria-hidden": "true" }, h("div", { class: "nuke-waves" }, h("i"), h("i"), h("i")), h("div", { class: "nuke-sign" }, h("i"), h("i"), h("i"), h("b"))),
+          h("h1", { id: "nuke-title", class: "disp nuke-title" }, t("World War 3 warning", "第三次世界大戰警告")),
+          h("p", { id: "nuke-line", class: "nuke-line" }, t("0.1 seconds offline is enough for World War 3.", "斷 0.1 秒就夠打第三次世界大戰。")),
+          name ? h("p", { class: "nuke-name" }, name) : null,
+          h("dl", { class: "nuke-meter" },
+            h("div", {}, h("dt", {}, t("He puts up with", "佢忍到")), h("dd", {}, `${PATIENCE_SECONDS} s`)),
+            h("div", { class: "over" }, h("dt", {}, t("This takes about (an estimate)", "呢個大約要（估計）")), h("dd", {}, forever ? t("for good", "永久") : `${cut} s`)),
+            h("div", { class: "over" }, h("dt", {}, t("Too long by", "長咗")), h("dd", {}, forever ? "∞" : t(`${tooLong(cut)} times`, `${tooLong(cut)} 倍`)))),
+          h("div", { class: "nuke-bar", "aria-hidden": "true" }, h("i"), h("b")),
+          recordLine(level),
+          homeNow() ? h("p", { class: "nuke-name" }, homeNow()) : null,
+          h("div", { class: "actions" }, h("button", { class: "btn f nuke-back", onClick: () => closeIt(false) }, icon("arrow_back", "sm"), t("Stand down", "收手")), laterButton(later, closeIt), go))),
+    ];
+  }, { label: t("World War 3 warning", "第三次世界大戰警告") });
+  dlg.sheet.parentNode.classList.add("fs-warning");
+  dlg.sheet.classList.add("fs", "nk");
+  dlg.sheet.querySelector(".nuke-back")?.focus({ preventScroll: true });
+  const answer = (await dlg.closed) ?? false;
+  clearInterval(timer);
+  return answer;
+}
+
+export async function warnLevel1({ name = "", past = [], later = null } = {}) {
+  const dlg = openDialog((closeIt) => [
+    h("div", { class: `warn1 ${record.standing.state}`, role: "alertdialog", "aria-labelledby": "warn1-title" },
+      h("div", { class: "warn1-head" }, h("span", { class: "warn1-icon", "aria-hidden": "true" }, icon("bolt")), h("h2", { id: "warn1-title", class: "h2" }, t("A small blip is enough", "閃一閃都夠"))),
+      name ? h("p", { class: "t2" }, name) : null,
+      recordLine(1),
+      h("p", {}, t("A call, a game or a film can stop for a moment, and that moment is the one he remembers.", "通話、遊戲或者影片可能會停一停，而佢記住嘅就係嗰一下。")),
+      pastBlock(past.slice(0, 3)),
+      homeNow() ? h("p", { class: "warn2-home" }, icon("family_restroom", "sm"), homeNow()) : null,
+      h("div", { class: "actions" }, h("button", { class: "btn f", onClick: () => closeIt(false) }, icon("close", "sm"), t("Not now", "而家唔好")), laterButton(later, closeIt), h("button", { class: "btn o", onClick: () => closeIt(true) }, icon("arrow_forward", "sm"), t("Do it anyway", "照做")))),
+  ], { label: t("A small blip is enough", "閃一閃都夠") });
+  dlg.sheet.classList.add("warn1-sheet");
+  dlg.sheet.querySelector(".actions .btn")?.focus({ preventScroll: true });
+  return (await dlg.closed) ?? false;
+}
+
+export async function warnLevel2({ past = [], later = null } = {}) {
   const dlg = openDialog((closeIt) => {
     const still = reducedMotion();
     const go = h("button", { class: "btn d", disabled: !still, onClick: () => closeIt(true) }, icon("arrow_forward", "sm"), t("They will notice, continue", "佢哋會留意到，繼續"));
@@ -195,19 +283,21 @@ export async function warnLevel2() {
         h("div", { class: "warn2-face", "aria-hidden": "true" }, h("i"), h("i"), icon("sentiment_extremely_dissatisfied")),
         h("h2", { id: "warn2-title", class: "warn2-title" }, t("Your brother will notice this", "你兄弟會留意到")),
         h("p", {}, t("Wi-Fi may drop for a moment. Calls, games and streams can stop until devices come back.", "Wi-Fi 可能會斷一陣。通話、遊戲同影片可能要等裝置連返先得。")),
+        recordLine(2),
+        pastBlock(past.slice(0, 3)),
         madeUp(2),
         think(2),
         home ? h("p", { class: "warn2-home" }, icon("family_restroom", "sm"), home) : null,
         cutLine(),
-        h("div", { class: "actions" }, h("button", { class: "btn f", onClick: () => closeIt(false) }, icon("close", "sm"), t("Not now", "而家唔好")), go)),
+        h("div", { class: "actions" }, h("button", { class: "btn f", onClick: () => closeIt(false) }, icon("close", "sm"), t("Not now", "而家唔好")), laterButton(later, closeIt), go)),
     ];
   }, { label: t("Your brother will notice this", "你兄弟會留意到") });
   dlg.sheet.classList.add("warn2-sheet");
   dlg.sheet.querySelector(".actions .btn")?.focus({ preventScroll: true });
-  return (await dlg.closed) === true;
+  return (await dlg.closed) ?? false;
 }
 
-export async function warnLevel3() {
+export async function warnLevel3({ past = [], later = null } = {}) {
   const dlg = openDialog((closeIt) => {
     const still = reducedMotion();
     const go = h("button", { class: "btn d", disabled: !still, onClick: () => closeIt(true) }, icon("arrow_forward", "sm"), t("I understand, continue", "我明白，繼續"));
@@ -220,24 +310,26 @@ export async function warnLevel3() {
           h("div", { class: "warn3-icon", "aria-hidden": "true" }, icon("emergency_home", "lg"), icon("crisis_alert", "lg"), icon("emergency_home", "lg")),
           h("h1", { id: "warn3-title", class: "disp warn3-title" }, t("Prepare for brother mad", "預備你兄弟發火")),
           h("p", { class: "warn3-sub" }, t("This change can take the internet or the router down. Devices may need to be reconnected by hand.", "呢個改動可能令上網或路由器停頓，裝置可能要人手重新連線。")),
+          recordLine(3),
+          pastBlock(past.slice(0, 4)),
           madeUp(3),
           think(3),
           homeNow() ? h("p", { class: "warn3-sub" }, homeNow()) : null,
           cutLine(),
-          h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => closeIt(false) }, icon("close", "sm"), t("Cancel, take me back", "取消，返轉頭")), go))),
+          h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => closeIt(false) }, icon("close", "sm"), t("Cancel, take me back", "取消，返轉頭")), laterButton(later, closeIt), go))),
     ];
   }, { label: t("Prepare for brother mad", "預備你兄弟發火") });
   dlg.sheet.parentNode.classList.add("fs-warning");
   dlg.sheet.classList.add("fs", "l3");
   dlg.sheet.querySelector(".actions .btn")?.focus({ preventScroll: true });
-  return (await dlg.closed) === true;
+  return (await dlg.closed) ?? false;
 }
 
 // Level 4. Three things in order: the devices go dark and stay dark, the words he may make up
 // slam in (each clearly stamped as made up), and what really stays changed. Going back is one
 // press; going on is a four second hold.
 const L4_HOLD_MS = 4000;
-export async function warnLevel4({ name = "" } = {}) {
+export async function warnLevel4({ name = "", past = [], later = null } = {}) {
   let timer = null;
   const dlg = openDialog((closeIt) => {
     const still = reducedMotion();
@@ -269,19 +361,21 @@ export async function warnLevel4({ name = "" } = {}) {
           h("div", { class: "l4-badge" }, icon("sentiment_extremely_dissatisfied"), t("Level 4, permanent", "第 4 級，永久")),
           h("h1", { id: "warn4-title", class: "disp warn4-title" }, t("He will make things up about this", "呢鑊佢會作嘢鬧你")),
           h("p", { id: "warn4-about", class: "warn3-sub" }, name ? t(`${name} stays changed until somebody changes it back.`, `「${name}」會一直係改咗嘅樣，直到有人改返。`) : t("This stays changed until somebody changes it back.", "呢項會一直係改咗嘅樣，直到有人改返。")),
+          recordLine(4),
+          pastBlock(past),
           madeUp(4),
           h("div", { class: "l4-facts" }, think(4), h("ul", { class: "l4-ledger" },
             h("li", {}, icon("devices", "sm"), t("Every device has to be joined again by hand", "所有裝置要逐部人手重新連線")),
             h("li", {}, icon("schedule", "sm"), t("Waiting does not fix it", "等幾耐都唔會自己好返")),
             h("li", {}, icon("undo", "sm"), t("Undo puts the setting back, but the devices drop a second time", "還原可以改返設定，但裝置會再斷一次")))),
           homeNow() ? h("p", { class: "warn3-sub" }, homeNow()) : null,
-          h("div", { class: "actions" }, h("button", { class: "btn f l4-back", onClick: () => closeIt(false) }, icon("arrow_back", "sm"), t("Back out, keep the peace", "返轉頭，求其平靜")), go))),
+          h("div", { class: "actions" }, h("button", { class: "btn f l4-back", onClick: () => closeIt(false) }, icon("arrow_back", "sm"), t("Back out, keep the peace", "返轉頭，求其平靜")), laterButton(later, closeIt), go))),
     ];
   }, { label: t("He will make things up about this", "呢鑊佢會作嘢鬧你") });
   dlg.sheet.parentNode.classList.add("fs-warning");
   dlg.sheet.classList.add("fs", "l4");
   dlg.sheet.querySelector(".l4-back")?.focus({ preventScroll: true });
-  const yes = (await dlg.closed) === true;
+  const yes = (await dlg.closed) ?? false;
   clearInterval(timer);
   return yes;
 }
@@ -291,7 +385,7 @@ export async function warnLevel4({ name = "" } = {}) {
 // Resolves with the proof to send, or null when the person cancels.
 export async function confirmDialog(detail, context = {}) {
   const level = detail.impact ?? context.level ?? 1;
-  if (level >= 2 && !context.skipWarning && !(await warnBrother(level, { name: detail.steps?.typeName?.shortName ?? "" }))) return null;
+  if (!context.skipWarning && !context.warned && (await warnBrother(level, { name: detail.steps?.typeName?.shortName ?? "" })) !== true) return null;
   const people = detail.steps?.acknowledge?.people ?? [];
   const input = { acked: [], typed: "", holdMs: 0, chord: false, tapNext: 1, noPeopleAck: people.length === 0 ? false : true };
   const minMs = detail.steps?.hold?.minMs ?? 1500;
@@ -320,6 +414,7 @@ export async function confirmDialog(detail, context = {}) {
     return [
       h("div", { class: "sheet-head" }, levelBadge(level), h("h2", { class: "h2" }, detail.steps?.permanent ? t("Five keys to turn", "要轉五把匙") : t("Four keys to turn", "要轉四把匙"))),
       impactBanner(level, detail.target === "action:reboot"),
+      enoughNote(level),
       detail.steps ? null : h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router did not ask for any keys.", "路由器冇要求任何匙。"))),
       h("div", { class: "keys" },
         h("section", { class: "key" }, h("div", { class: "key-h" }, mark(s.keys.acknowledge), h("b", {}, t("Key 1 · Acknowledge", "第 1 把 · 確認"))), ackBox),
@@ -402,6 +497,8 @@ async function allowanceDialog(detail) {
   const dlg = openDialog((close) => [
     h("div", { class: "sheet-head" }, levelBadge(detail.impact ?? 1), h("h2", { class: "h2" }, t("Not right now", "依家唔得"))),
     h("div", { class: "note warn" }, icon("family_restroom"), h("div", {}, t(`The household allows up to Level ${detail.allowed ?? 0} right now, and this change is Level ${detail.impact ?? "?"}.`, `屋企依家最多容許級數 ${detail.allowed ?? 0}，而呢個改動係級數 ${detail.impact ?? "?"}。`))),
+    detail.record ? h("div", { class: "note bad" }, icon("swords"), h("div", {}, h("b", {}, tt(detail.record.state === "war" ? { en: "There is a war on the record.", yue: "記錄上面開緊戰。" } : detail.record.state === "settling" ? { en: "Peace is new.", yue: "啱啱先和解。" } : { en: "The record can not be read.", yue: "讀唔到記錄。" })), " ", t("Make peace first, or let the change wait until nobody is on the Wi-Fi.", "先和解，或者等到冇人用 Wi-Fi 先做。"))) : null,
+    enoughNote(detail.impact ?? 1),
     h("div", {}, (detail.people ?? []).map((p) => h("div", { class: "row" }, icon(p.presence === "home" ? "home" : p.presence === "away" ? "directions_walk" : "help", "sm"), h("div", { class: "grow" }, h("b", {}, tt({ en: p.name, yue: p.nameYue ?? p.name })), h("div", { class: "t2" }, p.reason ? tt(p.reason) : "")), levelBadge(p.allowed, { label: false })))),
     h("div", { class: "actions" }, h("button", { class: "btn f", onClick: () => close(false) }, t("Wait, do it later", "等陣，遲啲先做")),
       owner ? h("button", { class: "btn d", onClick: () => close(true) }, icon("gavel", "sm"), t("Override as the owner", "以擁有人身份覆寫")) : h("span", { class: "muted" }, t("Only the owner can override this.", "只有擁有人可以覆寫。"))),
@@ -460,11 +557,12 @@ export function recordSummary(record) {
 }
 
 // Live apply: preview and apply in one step.
-export async function applyLive(body, { preview = null, title } = {}) {
+export async function applyLive(body, { preview = null, title, later = null, onLater = null } = {}) {
   safety.busy = true;
   bus.emit("safety");
   try {
-    const call = () => guarded((extra) => rawPost("/api/changes/live", { ...body, ...extra }), { preview });
+    if (!(await gate(body.previewId ? { previewId: body.previewId } : {}, { level: preview?.impact?.level ?? 0, later, onLater }))) return null;
+    const call = () => guarded((extra) => rawPost("/api/changes/live", { ...body, ...extra }), { preview, warned: true });
     // A change under the router's safety timer can take a while, so its steps are shown while it runs.
     const record = preview?.guard?.armed ? await withProgress(call, { previewId: body.previewId ?? null, title, preview }) : await call();
     if (!record) return null;
@@ -483,7 +581,8 @@ export async function applyPreviewId(previewId, { verifyHost, preview = null, ti
   safety.busy = true;
   bus.emit("safety");
   try {
-    const record = await guarded((extra) => rawPost("/api/changes/apply", { previewId, verifyHost, ...extra }), { preview, previewId });
+    if (!(await gate({ previewId }, { level: preview?.impact?.level ?? 0 }))) return null;
+    const record = await guarded((extra) => rawPost("/api/changes/apply", { previewId, verifyHost, ...extra }), { preview, previewId, warned: true });
     if (!record) return null;
     await afterApply(record, preview, title);
     return record;
@@ -505,14 +604,26 @@ async function afterApply(record, preview, title) {
   if (record.status === "applied") undoToast(record, preview);
 }
 
+const record_level = (rec, preview) => Math.max(rec?.impact ?? 0, preview?.impact?.level ?? 0);
+// Opens the record with the form filled in. Nothing is added until the person says so.
+export function reportIncident(draft) {
+  reportIncident.draft = draft;
+  location.hash = "#/brother-record";
+  bus.emit("record:draft");
+}
+
 // A toast with an Undo button, kept for eight seconds.
 export function undoToast(record, preview) {
   const host = document.querySelector("#toasts");
   if (!host) return;
   const el = h("div", { class: "toast undo-toast", role: "status" }, icon("check_circle", "sm"), h("span", { class: "grow" }, t("Applied.", "已套用。"), preview?.items?.length ? ` ${tt(preview.items[0].label)}${preview.items.length > 1 ? ` +${preview.items.length - 1}` : ""}` : ""),
     h("button", { class: "btn t sm", onClick: async () => { el.remove(); await undo(); } }, icon("undo", "sm"), t("Undo", "還原"), h("kbd", {}, SHORTCUTS.undo)));
+  const level = record_level(record, preview);
+  // It dropped something. If that started anything, it goes on the record while it is fresh.
+  if (level >= 2) el.append(h("button", { class: "btn t sm", onClick: () => { el.remove(); reportIncident({ level, keys: (preview?.items ?? record.items ?? []).map((i) => i.key) }); } }, icon("gavel", "sm"), t("It started something", "搞出事")));
+  el.dataset.ttl = String(level >= 2 ? 25000 : 8000);
   host.append(el);
-  setTimeout(() => el.remove(), 8000);
+  setTimeout(() => el.remove(), level >= 2 ? 25000 : 8000);
 }
 
 // ---- undo and redo --------------------------------------------------------------------------------------
@@ -528,7 +639,8 @@ export async function stackStep(kind) {
   bus.emit("safety");
   try {
     if (safety.live) {
-      const record = await guarded((extra, ctx) => (ctx.previewId ? rawPost("/api/changes/apply", { previewId: ctx.previewId, ...extra }) : rawPost(`/api/safety/${kind}`, { apply: true, ...extra })), {});
+      if (!(await gate({ keys: list[0].items.map((i) => i.key) }, { level: list[0].impact ?? 0, name: list[0].items.map((i) => tt(i.label)).slice(0, 2).join(", ") }))) return null;
+      const record = await guarded((extra, ctx) => (ctx.previewId ? rawPost("/api/changes/apply", { previewId: ctx.previewId, ...extra }) : rawPost(`/api/safety/${kind}`, { apply: true, ...extra })), { warned: true });
       if (!record) return null;
       await afterApply(record, null, kind === "undo" ? t("Undoing", "還原緊") : t("Redoing", "重做緊"));
       return record;
@@ -559,6 +671,7 @@ export async function scheduleDialog(body, { preview = null } = {}) {
       ? h("label", { class: "field" }, h("span", {}, t("Time", "時間")), h("input", { type: "datetime-local", value: input.at, onInput: (e) => (input.at = e.target.value) }))
       : [h("p", { class: "muted" }, t("The change waits until nobody's devices are on the home Wi-Fi, then applies by itself. Nothing is stored about who was home.", "改動會等到冇人嘅裝置連住屋企 Wi-Fi，然後自動套用。唔會記錄邊個喺屋企。")),
         h("div", { class: "grid2" }, h("label", { class: "field" }, h("span", {}, t("Not before", "唔早過")), h("input", { type: "datetime-local", value: input.notBefore, onInput: (e) => (input.notBefore = e.target.value) })), h("label", { class: "field" }, h("span", {}, t("Not after", "唔遲過")), h("input", { type: "datetime-local", value: input.notAfter, onInput: (e) => (input.notAfter = e.target.value) })))],
+    input.mode === "at" ? enoughNote(Math.max(2, preview?.impact?.level ?? 0)) : h("div", { class: "rec-note peace" }, icon("nights_stay", "sm"), h("span", {}, t("The peaceful way. This one is allowed even during a war, because nobody is on the Wi-Fi when it happens.", "最太平嘅做法。就算開緊戰都得，因為做嗰陣冇人用緊 Wi-Fi。"))),
     h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => close(null) }, t("Cancel", "取消")), h("button", { class: "btn f", onClick: () => close({ ...input }) }, icon("schedule", "sm"), t("Schedule it", "安排"))),
   ], { label: t("Apply later", "遲啲再套用") });
   const chosen = await dlg.closed;
@@ -571,7 +684,7 @@ export async function scheduleDialog(body, { preview = null } = {}) {
       const begin = await rawPost("/api/safety/confirm/begin", { schedule: body });
       if (begin.required && !extra.confirmation) throw Object.assign(new Error("keys"), { code: "CONFIRM_REQUIRED", data: { detail: { confirmation: begin } } });
       return rawPost("/api/safety/pending", { ...body, when, ...extra });
-    }, { preview });
+    }, { preview, warned: chosen.mode === "quiet" });
     if (out) toast(t("Scheduled. You can cancel it from History.", "已安排，可以喺「改動記錄」取消。"));
     bus.emit("safety");
     return out;
@@ -585,7 +698,8 @@ export async function scheduleDialog(body, { preview = null } = {}) {
 
 export async function runAction(name, body = {}, { title } = {}) {
   try {
-    const out = await guarded((extra) => rawPost(`/api/actions/${name}`, { ...body, ...extra }), { skipWarning: false });
+    if (name !== "reboot" && !(await gate({ action: name, body }))) return null;
+    const out = await guarded((extra) => rawPost(`/api/actions/${name}`, { ...body, ...extra }), { warned: true });
     if (out?.runId) openProgress(out.runId, title);
     return out;
   } catch (error) {
@@ -677,6 +791,7 @@ function runLaunch(first) {
       return [
         h("div", { class: "launch" },
           h("div", { class: "launch-head" }, h("span", { class: "launch-led on" }), h("h2", { class: "h2 disp" }, t("Router reboot: launch control", "路由器重啟：發射控制")), h("span", { class: `launch-state` }, st)),
+          enoughNote(3),
           h("div", { class: "launch-board", "aria-live": "polite" },
             h("div", { class: `panel-cover ${st === "covered" ? "closed" : "open"}` }, h("div", { class: "cover-plate" }, st === "covered" ? t("SAFETY COVER", "安全蓋") : t("COVER OPEN", "蓋已打開")),
               st === "covered" ? h("button", { class: "btn d", onClick: () => step("open-cover") }, icon("lock_open", "sm"), t("Lift the cover", "打開安全蓋")) : null),
@@ -779,6 +894,9 @@ export function installApiGuard() {
   api.__guarded = true;
   api.post = async (url, body = {}) => {
     if (/^\/api\/(safety|changes\/(live|preview)|login|logout|setup)/.test(url)) return RAW_POST(url, body);
+    const action = /^\/api\/actions\/([^/?]+)$/.exec(url)?.[1];
+    const query = url === "/api/changes/apply" && body.previewId ? { previewId: body.previewId } : action && action !== "reboot" ? { action: decodeURIComponent(action), body } : null;
+    if (query && !(await gate(query))) throw Object.assign(new Error(t("Cancelled.", "已取消。")), { code: "CANCELLED" });
     try {
       const out = await RAW_POST(url, body);
       if (/^\/api\/(changes\/apply|actions\/)/.test(url)) refreshUndo();
@@ -790,7 +908,7 @@ export function installApiGuard() {
         throw Object.assign(new Error(t("Cancelled.", "已取消。")), { code: "CANCELLED" });
       }
       if (!["CONFIRM_REQUIRED", "ALLOWANCE"].includes(error.code)) throw error;
-      const out = await withProgress(() => guarded((extra) => RAW_POST(url, { ...body, ...extra }), { previewId: body.previewId }, error), { previewId: body.previewId ?? null });
+      const out = await withProgress(() => guarded((extra) => RAW_POST(url, { ...body, ...extra }), { previewId: body.previewId, warned: Boolean(query) }, error), { previewId: body.previewId ?? null });
       if (out === null) throw Object.assign(new Error(t("Cancelled.", "已取消。")), { code: "CANCELLED" });
       refreshUndo();
       return out;
@@ -809,8 +927,16 @@ export function mountBadges(entries) {
     for (const row of rows) {
       const title = row.querySelector(".t1");
       const entry = byId.get(row.id.slice(2));
-      if (!title || !entry?.impact || title.querySelector(".lvl")) continue;
-      title.append(" ", levelBadge(entry.impact.level, { label: entry.impact.level > 0 }));
+      if (!title || !entry?.impact) continue;
+      if (!title.querySelector(".lvl")) title.append(" ", levelBadge(entry.impact.level, { label: entry.impact.level > 0 }));
+      // The warning under the setting itself, before anybody touches it.
+      const at = title.parentNode;
+      const old = at.querySelector(":scope > .rec-note");
+      const note = lots() || entry.impact.level >= 2 ? enoughNote(entry.impact.level, { keys: [entry.key] }) : null;
+      if (note) note.dataset.keep = "";
+      if (old && note && old.textContent === note.textContent) continue;
+      old?.remove();
+      if (note) at.append(note);
     }
   };
   const observer = new MutationObserver((records) => {
@@ -818,5 +944,6 @@ export function mountBadges(entries) {
   });
   observer.observe(document.body, { childList: true, subtree: true });
   decorate(document.body);
-  return () => observer.disconnect();
+  const off = bus.on("record", () => decorate(document.body));
+  return () => { observer.disconnect(); off(); };
 }

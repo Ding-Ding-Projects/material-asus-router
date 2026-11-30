@@ -24,7 +24,9 @@ async function ask(ctx, detail) {
   detail.claimed = true;
   const opener = document.activeElement;
   const level = askLevel(detail, ctx.state?.catalog?.entries);
-  if (level >= 2 && !(await warnBrother(level, { name: detail.title ?? "" }))) {
+  // The setting's own name, when the ask names one; the dialog's title is no name for a change.
+  const named = (ctx.state?.catalog?.entries ?? []).find((e) => (detail.affects ?? []).some((a) => String(a).split(/[^\w.]+/).includes(e.key)));
+  if ((await warnBrother(level, { name: named ? ctx.tt(named.label) : "", keys: named ? [named.key] : [], chain: true })) !== true) {
     opener?.focus?.();
     return detail.respond(null);
   }

@@ -5,8 +5,9 @@
 // four keys, the household allowance and the live progress timeline come from
 // features/change-safety/safety.js.
 import { api, bus, clear, h, icon, openDialog, patch, superConfirm, t, toast, tt } from "./core.js";
-import { applyLive, guarded, levelBadge, markSeen, oneClick, progressTimeline, rawPost, refreshUndo, safety, scheduleDialog, simulationHost, undoToast, watchRun } from "./features/change-safety/safety.js";
+import { applyLive, guarded, levelBadge, markSeen, oneClick, progressTimeline, rawPost, refreshUndo, gate, safety, scheduleDialog, simulationHost, undoToast, watchRun } from "./features/change-safety/safety.js";
 import { levelOf, outageText } from "./features/change-safety/model.js";
+import { enoughNote } from "./features/change-safety/record.js";
 
 export const app = { me: null, router: null, catalog: null, route: "overview", canWrite: false, notices: [], unseen: 0 };
 
@@ -114,6 +115,7 @@ export function renderDock(host) {
     icon("edit_note"),
     h("b", {}, levelBadge(level, { label: false }), " ", t(`${lines.length} change${lines.length === 1 ? "" : "s"} waiting`, `${lines.length} 項改動等緊`), h("span", { class: "muted" }, ` ${lines.slice(0, 2).join(" · ")}${lines.length > 2 ? " …" : ""}`),
       auto ? h("span", { class: "muted dock-auto" }, ` · ${typing() ? t("applies when you leave the field or press Enter", "離開欄位或者撳 Enter 就會套用") : t("applying", "套用緊")}`) : null),
+    enoughNote(level, { keys: [...dock.changes.values()].map((c) => c.key ?? app.catalog?.entries?.find((e) => e.id === c.id)?.key).filter(Boolean) }),
     h("button", { class: "btn o sm", onClick: () => dock.clear() }, t("Discard", "放棄")),
     h("button", { class: "btn o sm", title: t("Apply later, or when the house is quiet", "遲啲，或者屋企冇人用嗰陣套用"), onClick: async () => { const out = await scheduleDialog(dock.toBody()); if (out) dock.clear(); } }, icon("schedule", "sm"), t("Later", "遲啲")),
     safety.live
@@ -147,7 +149,7 @@ async function applyNow() {
   const preview = await previewOf(body);
   if (!preview) return;
   const lan = preview.items.find((i) => i.key === "lan_ipaddr");
-  const record = await applyLive({ previewId: preview.id, verifyHost: lan ? lan.new : undefined }, { preview });
+  const record = await applyLive({ previewId: preview.id, verifyHost: lan ? lan.new : undefined }, { preview, later: body, onLater: () => dock.clear() });
   if (record && record.status === "applied") dock.clear();
 }
 
@@ -213,6 +215,7 @@ function impactSummary(preview) {
   return h("div", { class: `impact-banner lv${info.level}` },
     h("div", { class: "ib-head" }, levelBadge(info.level), h("b", {}, tt(info.about))),
     (imp.reasons ?? []).slice(0, 4).map((r) => h("div", { class: "row" }, levelBadge(r.level, { label: false }), h("div", { class: "grow" }, h("span", { class: "t1" }, tt(r.label)), r.why ? h("div", { class: "t2" }, tt(r.why)) : null))),
+    enoughNote(info.level, { keys: preview.items.map((i) => i.key) }),
     h("div", { class: "t2" }, icon("timer", "sm"), tt(outageText(info.level))),
     preview.allowance && imp.level >= 1 ? h("div", { class: `note ${preview.allowance.ok ? "" : "warn"}` }, icon(preview.allowance.ok ? "family_restroom" : "block"), h("div", {}, preview.allowance.ok
       ? t("The household allows this right now.", "屋企依家容許呢個改動。")
@@ -223,7 +226,7 @@ function impactSummary(preview) {
 // the change needs no keys and the household allows it, and closes by itself when it worked.
 export function runPreview(preview, { clearOnApplied = false, title, applyVia, review = false } = {}) {
   const direct = !review && oneClick(preview);
-  let phase = direct ? "applying" : "review";
+  let phase = "review";
   let closeSheet = null;
   let record = null;
   let error = null;
@@ -239,7 +242,10 @@ export function runPreview(preview, { clearOnApplied = false, title, applyVia, r
     counter.textContent = `${left}s`;
   };
 
+  // Waiting is offered only when every value can be sent again later (a hidden or removed one can not).
+  const later = preview.items.length && preview.items.every((i) => !i.secret && !i.removed && typeof i.new === "string") ? { changes: preview.items.map((i) => ({ key: i.key, value: i.new })) } : null;
   const apply = async (render) => {
+    if (!(await gate({ previewId: preview.id }, { level: preview.impact?.level ?? 0, later, onLater: () => closeSheet?.(true) }))) return;
     phase = "applying";
     started = Date.now();
     render();
@@ -248,7 +254,7 @@ export function runPreview(preview, { clearOnApplied = false, title, applyVia, r
     stopWatch = watchRun({ previewId: preview.id, since, onFound: (run) => { markSeen(run.id); line = progressTimeline(run.id); render(); } });
     try {
       const doit = (extra) => (applyVia ? applyVia(extra) : rawPost("/api/changes/apply", { previewId: preview.id, verifyHost: lan && verify ? lan.new : undefined, ...extra }));
-      record = await guarded(doit, { preview, previewId: preview.id });
+      record = await guarded(doit, { preview, previewId: preview.id, warned: true });
       if (!record) {
         phase = "review";
         return render();

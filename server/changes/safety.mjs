@@ -11,11 +11,14 @@
 //   history        every applied change, undo and restore becomes a version in a
 //                  local version-control repository
 //   undo / redo    a stack per person over that history
+//   the record     one incident at home is enough: while there is no peace about it the
+//                  household allows Level 0, whoever is home
 //   quiet apply    a change can wait for a time, or for "nobody is on the Wi-Fi"
 //   reboot         only through the launch sequence
 //   progress       live steps for anything that takes time
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import path from "node:path";
+import { BrotherRecord } from "./brother-record.mjs";
 import { Confirmations, LaunchSequences } from "./confirm.mjs";
 import { ConfigHistory } from "./history-repo.mjs";
 import { Household } from "./household.mjs";
@@ -33,6 +36,11 @@ const slug = (text) => String(text ?? "person").toLowerCase().replace(/[^a-z0-9]
 const clip = (value, n = 160) => {
   const t = String(value ?? "");
   return t.length > n ? `${t.slice(0, n)}...` : t;
+};
+const RECORD_WHY = {
+  war: { en: "There is an incident on the permanent record with no peace made about it.", yue: "永久記錄上面有單嘢仲未和解。" },
+  settling: { en: "Peace was made only a short while ago.", yue: "啱啱先和解冇幾耐。" },
+  unreadable: { en: "The permanent record can not be read, so the careful answer is no.", yue: "讀唔到永久記錄，所以小心啲，唔得。" },
 };
 const SOURCE_PREFIX = { undo: "Undo", redo: "Redo", restore: "Restore", quiet: "Quiet apply" };
 
@@ -54,6 +62,7 @@ export class SafetyService {
     this.launch = new LaunchSequences({ now, countdownMs: this.options.countdownMs ?? 10000, keysTogetherMs: this.options.keysTogetherMs });
     this.household = new Household({ store, vault, fetchImpl: this.options.fetch ?? fetch, now: () => new Date(now()) });
     this.history = new ConfigHistory({ dir: path.join(dataDir, "history", "router-config"), now });
+    this.record = new BrotherRecord({ store, dir: dataDir, history: this.history, now });
     this.ticking = false;
     engine.observer = {
       step: (runId, key, label, state, detail) => this.progress.step(runId, key, label, state, detail),
@@ -88,6 +97,14 @@ export class SafetyService {
     return { liveMode: this.liveMode, enforcement: { fourKey: this.options.fourKey, launch: this.options.launch }, holdMs: this.confirm.holdMs, countdownMs: this.launch.countdownMs };
   }
 
+  // What the household allows right now, lowered by the permanent record.
+  async allowance(ctx, { ignoreRecord = false } = {}) {
+    const a = await this.household.allowance(ctx);
+    if (ignoreRecord) return a;
+    const record = await this.record.cap();
+    return record.cap !== null && record.cap < a.allowed ? { ...a, allowed: record.cap, record } : a;
+  }
+
   // ---- previews and the gate --------------------------------------------------
 
   #who(who) {
@@ -108,8 +125,8 @@ export class SafetyService {
       let allowance = null;
       try {
         const ctx = await this.session.context();
-        allowance = await this.household.allowance(ctx);
-        out.allowance = { allowed: allowance.allowed, ok: level <= allowance.allowed || (level === PERMANENT && !allowance.configured), madness: allowance.madness, people: allowance.people, configured: allowance.configured };
+        allowance = await this.allowance(ctx);
+        out.allowance = { record: allowance.record ?? null, allowed: allowance.allowed, ok: level <= allowance.allowed || (level === PERMANENT && !allowance.configured && !allowance.record), madness: allowance.madness, people: allowance.people, configured: allowance.configured };
       } catch {
         out.allowance = null;
       }
@@ -118,15 +135,16 @@ export class SafetyService {
     return out;
   }
 
-  async #allowanceCheck(level, who, override, { source = "change" } = {}) {
+  async #allowanceCheck(level, who, override, { source = "change", ignoreRecord = false } = {}) {
     if (level < 1) return { note: null, allowance: null };
     const ctx = await this.session.context({ fresh: true });
-    const allowance = await this.household.allowance(ctx);
+    const allowance = await this.allowance(ctx, { ignoreRecord });
     // Nobody has set the household up: there is no limit to be over. A permanent change still takes its keys.
-    if (level <= allowance.allowed || (level === PERMANENT && !allowance.configured)) return { note: null, allowance };
+    if (level <= allowance.allowed || (level === PERMANENT && !allowance.configured && !allowance.record)) return { note: null, allowance };
     const why = allowance.people.filter((p) => p.allowed < level);
-    const detail = { impact: level, allowed: allowance.allowed, limitedBy: allowance.limitedBy, people: why.map((p) => ({ id: p.id, name: p.name, nameYue: p.nameYue, presence: p.presence, allowed: p.allowed, reason: p.reason })) };
-    if (!override) throw refuse(`This change would disturb the household more than allowed right now (level ${level}, allowed ${allowance.allowed}). ${why[0]?.reason.en ?? ""}`.trim(), `呢個改動會比家人而家容許嘅更擾人（影響級數 ${level}，容許 ${allowance.allowed}）。${why[0]?.reason.yue ?? ""}`.trim(), "ALLOWANCE", 403, detail);
+    const detail = { impact: level, allowed: allowance.allowed, limitedBy: allowance.limitedBy, record: allowance.record ?? null, people: why.map((p) => ({ id: p.id, name: p.name, nameYue: p.nameYue, presence: p.presence, allowed: p.allowed, reason: p.reason })) };
+    const because = allowance.record ? RECORD_WHY[allowance.record.state] : why[0]?.reason;
+    if (!override) throw refuse(`This change would disturb the household more than allowed right now (level ${level}, allowed ${allowance.allowed}). ${because?.en ?? ""}`.trim(), `呢個改動會比家人而家容許嘅更擾人（影響級數 ${level}，容許 ${allowance.allowed}）。${because?.yue ?? ""}`.trim(), "ALLOWANCE", 403, detail);
     if (who.role !== "owner") throw refuse("Only the owner can override the household allowance.", "只有擁有人先可以越過家人容許嘅程度。", "OVERRIDE_OWNER", 403, detail);
     return { note: `allowance: level ${level} above ${allowance.allowed}${source === "quiet" ? " (set when scheduled)" : ""}`, allowance };
   }
@@ -138,7 +156,7 @@ export class SafetyService {
     if (level < 1 || !this.options.fourKey) return false;
     if (level >= PERMANENT || level > this.household.state().madness) return true;
     try {
-      allowance ??= await this.household.allowance(await this.session.context());
+      allowance ??= await this.allowance(await this.session.context());
       return level > allowance.allowed;
     } catch {
       return true;
@@ -590,7 +608,7 @@ export class SafetyService {
       const level = view.impact.level;
       let overrideNote = null;
       try {
-        overrideNote = (await this.#allowanceCheck(level, who, Boolean(p.override), { source: "quiet" })).note;
+        overrideNote = (await this.#allowanceCheck(level, who, Boolean(p.override), { source: "quiet", ignoreRecord: p.when.type === "quiet" })).note;
       } catch (error) {
         if (error.code === "ALLOWANCE") {
           this.engine.previews.delete(view.id);

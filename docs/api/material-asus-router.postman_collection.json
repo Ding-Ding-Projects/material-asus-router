@@ -1323,6 +1323,226 @@
           }
         },
         {
+          "name": "GET /api/safety/record/summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/record/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "record",
+                "summary"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "GET /api/safety/record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/record",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "record"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "GET /api/safety/record/export",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/record/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "record",
+                "export"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/record/settings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/record/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "record",
+                "settings"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/record/incidents",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/record/incidents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "record",
+                "incidents"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/record/incidents/:id/note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/record/incidents/{{id}}/note",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "record",
+                "incidents",
+                "{{id}}",
+                "note"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/record/incidents/:id/peace",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/record/incidents/{{id}}/peace",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "record",
+                "incidents",
+                "{{id}}",
+                "peace"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/record/incidents/:id/mistake",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/record/incidents/{{id}}/mistake",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "record",
+                "incidents",
+                "{{id}}",
+                "mistake"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/ahead",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/ahead",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "ahead"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
           "name": "GET /api/safety/runs",
           "request": {
             "method": "GET",

@@ -18,6 +18,8 @@ real browser. Unticked items say what is still missing.
 - [x] Two-key confirmation scene, Level 2 and Level 3 warnings, arrival motion, reduced motion respected
 - [x] Live pages change in place: 26 live screens watched for 40 seconds in the demo, no element removed
 - [ ] The same watch on the real router, signed in
+- [x] Permanent brother record: incidents that only grow, war and settling rules, warnings on every screen, setting and change
+- [ ] Permanent brother record on the real router, and the warning first on features with their own apply route
 - [x] Split view with the required docking library (the owner allowed its bundle here)
 - [ ] Split view: side bar tabs on the same library, background panes that rest, touch and real router checks
 - [ ] Publish to a code host from the app

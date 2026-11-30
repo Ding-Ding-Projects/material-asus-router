@@ -116,6 +116,56 @@ export function defineSafetyRoutes(app, route, { liveContext, readDevices, actio
   route("POST", "/api/safety/launch/:id/abort", ({ params, who }) => safety().launch.abort(params.id, uid(who)));
   route("POST", "/api/safety/launch/:id/launch", async ({ params, who }) => safety().fireLaunch(params.id, who));
 
+  // ---- the permanent brother record ---------------------------------------------------------------
+  // Everyone sees whether there is peace; what happened is for the owner.
+
+  const record = () => app.safety.record;
+  route("GET", "/api/safety/record/summary", async ({ who }) => record().summary(who));
+  route("GET", "/api/safety/record", async ({ who }) => {
+    ownerOnly(who);
+    return record().view();
+  });
+  route("GET", "/api/safety/record/export", async ({ query, who }) => {
+    ownerOnly(who);
+    const out = await record().export(query.format === "csv" ? "csv" : "json");
+    return httpRaw(out.body, { "Content-Type": out.type, "Content-Disposition": `attachment; filename="${out.name}"`, "Cache-Control": "no-store" });
+  });
+  route("POST", "/api/safety/record/settings", async ({ body, who }) => {
+    ownerOnly(who);
+    return record().setSettings(body);
+  });
+  route("POST", "/api/safety/record/incidents", async ({ body, who }) => {
+    ownerOnly(who);
+    return http(201, await record().addIncident(body, who));
+  });
+  route("POST", "/api/safety/record/incidents/:id/note", async ({ params, body, who }) => {
+    ownerOnly(who);
+    return record().addTo(params.id, "note", body, who);
+  });
+  route("POST", "/api/safety/record/incidents/:id/peace", async ({ params, body, who }) => {
+    ownerOnly(who);
+    return record().addTo(params.id, "peace", body, who);
+  });
+  route("POST", "/api/safety/record/incidents/:id/mistake", async ({ params, body, who }) => {
+    ownerOnly(who);
+    return record().addTo(params.id, "mistake", body, who);
+  });
+
+  // Asked before anything is applied: how bad it is and what may be brought up. Changes nothing.
+  route("POST", "/api/safety/ahead", async ({ body, who }) => {
+    if (body.previewId) {
+      const p = app.engine.peek(String(body.previewId));
+      if (!p) throw bad("That preview expired. Preview the changes again.", 410);
+      return { level: p.impact.level, name: p.shortName, ...(await record().ahead(who, p.items.map((i) => i.key))) };
+    }
+    if (body.action) {
+      const name = String(body.action);
+      if (!ACTIONS.includes(name) && !actionInfo(name)) throw bad("That action does not exist.", 404);
+      return { level: safety().actionImpact(name, body.body ?? {}).level, name: safety().actionShortName(name, body.body ?? {}), ...(await record().ahead(who)) };
+    }
+    return { level: 0, name: "", ...(await record().ahead(who, (Array.isArray(body.keys) ? body.keys : []).map(String).slice(0, 50))) };
+  });
+
   // ---- live progress ------------------------------------------------------------------------------
 
   route("GET", "/api/safety/runs", () => ({ items: safety().progress.list() }));
@@ -156,7 +206,7 @@ export function defineSafetyRoutes(app, route, { liveContext, readDevices, actio
     return { networks: networks.map((n) => ({ ...n, clients: clients?.find((c) => c.ifname === n.ifname)?.clients.length ?? null })) };
   });
   route("GET", "/api/household/presence", async () => household().presence(await liveContext(app)));
-  route("GET", "/api/household/allowance", async () => household().allowance(await liveContext(app)));
+  route("GET", "/api/household/allowance", async () => safety().allowance(await liveContext(app)));
   route("GET", "/api/household/quiet", async () => household().isQuiet(await liveContext(app)));
   route("PUT", "/api/household/homeassistant", async ({ body, who }) => {
     ownerOnly(who);

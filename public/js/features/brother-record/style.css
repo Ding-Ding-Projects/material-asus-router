@@ -1,0 +1,115 @@
+/* The permanent brother record, and the warnings it puts on every screen. */
+.rec-strip{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:calc(100% - 48px);min-height:40px;margin:12px 24px 0;padding:6px 14px;border:1px solid color-mix(in srgb,var(--good) 40%,var(--line));border-radius:14px;background:var(--surf-low);color:var(--text);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
+.rec-strip[hidden]{display:none}
+.rec-strip:hover{background:var(--surf-high)}
+.rec-strip .ms{color:var(--good)}
+.rec-strip .grow{flex:1;min-width:0}
+.rec-strip b{color:var(--bad)}
+.rec-count{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;color:var(--sub)}
+.rec-strip[data-state=settling]{border-color:var(--warn);background:color-mix(in srgb,var(--warn-c) 60%,var(--surf))}
+.rec-strip[data-state=settling] .ms{color:inherit}
+.rec-strip:is([data-state=war],[data-state=unreadable]){border-color:var(--bad);background:var(--bad-c);animation:recwar 1.6s ease-in-out infinite}
+.rec-strip:is([data-state=war],[data-state=unreadable]) .ms{color:var(--bad)}
+@keyframes recwar{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 30%,transparent)}}
+.rec-note{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--sub)}
+.rec-note .ms{flex:none;margin-top:1px}
+.rec-note.lv2,.rec-note.lv3,.rec-note.lv4,.rec-note.settling{color:oklch(from var(--warn) calc(.42 + var(--dark) * .42) c h)}
+.rec-note.lv3,.rec-note.lv4,.rec-note.war,.rec-note.unreadable{color:oklch(from var(--bad) calc(.42 + var(--dark) * .4) c h);font-weight:600}
+.dock .rec-note{flex:1 1 220px;min-width:0}
+.rec-enough{display:flex;gap:8px;align-items:center;justify-content:center;margin:0;padding:8px 16px;border-radius:14px;background:var(--bad);color:#fff;font-weight:700}
+.warn2 .rec-enough{animation:recstamp .5s .5s cubic-bezier(.2,1.6,.4,1) both}
+.warn3:not(.still) .rec-enough,.warn4:not(.still) .rec-enough{animation:recstamp .55s 1.3s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes recstamp{0%{opacity:0;transform:scale(2.6) rotate(-8deg)}70%{transform:scale(.94)}}
+.warn4 .rec-enough{background:oklch(.68 .24 335);color:oklch(.16 .06 330)}
+.warn1 .rec-enough{justify-content:flex-start;background:var(--warn-c);color:var(--text)}
+.rec-past{width:min(680px,100%);text-align:left}
+.rec-past>b{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.rec-past ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rec-past li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,currentColor 10%,transparent);overflow-wrap:anywhere;animation:recpast .45s calc(.8s + var(--i) * .22s) cubic-bezier(.2,1.3,.4,1) both}
+.rec-past li.same{outline:2px solid currentColor}
+.rec-past time{font-weight:700;font-variant-numeric:tabular-nums}
+.rec-past .grow{flex:1 1 180px;min-width:0}
+.rec-past em{font-style:normal;font-size:12px;font-weight:700;padding:1px 8px;border-radius:8px;border:1.5px solid currentColor}
+@keyframes recpast{from{opacity:0;transform:translateX(-28px)}}
+.warn1-sheet{width:min(480px,calc(100vw - 24px));border:2px solid var(--primary)}
+.warn1{display:flex;flex-direction:column;gap:12px}
+.warn1-head{display:flex;gap:12px;align-items:center}
+.warn1-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--primary-c);color:var(--on-primary-c);animation:recblip 1.4s ease-in-out infinite}
+.warn1.war{--x:1}
+.warn1.war .warn1-icon{background:var(--bad);color:#fff}
+.warn1 p{margin:0}
+@keyframes recblip{0%,88%,100%{opacity:1}90%,94%{opacity:.25}92%{opacity:1}}
+:is(.warn1,.warn2) .actions{flex-wrap:wrap}
+:is(.warn1,.warn2,.warn3,.warn4) .actions .btn{min-height:48px}
+.warn3 .rec-later,.warn4 .rec-later{color:inherit;border-color:currentColor}
+.undo-toast{flex-wrap:wrap}
+.br-hero{display:flex;flex-flow:row wrap;gap:16px 20px;align-items:center;border:2px solid color-mix(in srgb,var(--good) 45%,var(--line))}
+.br-hero .grow{flex:1 1 240px;min-width:0}
+.br-hero h2{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.15}
+.br-hero p{margin:6px 0 0}
+.br-seal{flex:none;display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:26px;background:var(--good-c);animation:recstamp .6s cubic-bezier(.2,1.5,.4,1) both}
+.br-hero[data-state=settling]{border-color:var(--warn)}.br-hero[data-state=settling] .br-seal{background:var(--warn-c)}
+.br-hero:is([data-state=war],[data-state=unreadable]){border-color:var(--bad);background:var(--bad-c)}
+.br-hero:is([data-state=war],[data-state=unreadable]) .br-seal{background:var(--bad);color:#fff}
+.br-num{display:grid;justify-items:center}.br-num b{font-size:40px;line-height:1}
+.br-actions{justify-content:flex-start;margin:14px 0;flex-wrap:wrap}
+.br-tools{display:flex;flex-wrap:wrap;gap:10px}.br-tools .search{flex:1 1 260px}
+.br-list{display:grid;gap:10px}
+.br-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--surf-low);overflow-wrap:anywhere;animation:rise .35s both}
+.br-row.incident{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.br-row.open{border:2px solid var(--bad)}
+.br-row.mistake .t1,.br-row.mistake .br-said{text-decoration:line-through;color:var(--sub)}
+.br-row .grow{flex:1 1 240px;min-width:0}.br-row p{margin:0 0 4px}
+.br-when{display:grid;gap:6px;justify-items:start;font-weight:700;font-variant-numeric:tabular-nums}
+.br-said{font-style:italic}
+.br-row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.br-stamp{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border:1.5px solid currentColor;border-radius:8px;color:var(--sub)}
+.br-row.incident .br-stamp{color:oklch(from var(--bad) calc(.45 + var(--dark) * .35) c h);rotate:-2deg}
+.br-days{width:96px}
+.br-lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media (max-width:600px){.rec-strip{width:calc(100% - 24px);margin:8px 12px 0;min-height:48px}.br-num{grid-auto-flow:column;gap:8px;align-items:baseline}.br-actions .btn,.br-row-actions .btn,.warn1 .actions .btn{min-height:48px}.rec-past li{padding:7px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.rec-strip,.rec-enough,.rec-past li,.warn1-icon,.br-seal,.br-row{animation:none!important}}
+.br-hero>.br-seal{padding:0!important}
+.dock .rec-note{color:inherit;font-weight:600}
+.dock .lvl{width:max-content}
+.dock .muted{color:inherit;opacity:.8}
+/* The nuclear warning: warm yellow on black, slow rings, one soft glow. */
+.sheet.fs.nk{background:oklch(.16 .03 95);color:oklch(.97 .03 100);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(max-content,1fr) auto;justify-items:stretch;overflow-x:clip;overflow-y:auto}
+.sheet.fs.nk>.vx-tone{margin:0;padding:8px 22px 14px;text-align:center}
+.nuke{position:relative;display:grid;place-items:center;overflow:clip;min-height:100%}
+.nuke-core{position:relative;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;width:min(860px,100%);box-sizing:border-box;padding:24px 20px}
+.nuke-core p{margin:0}
+.nuke-top{position:relative}.nuke-core>:not(.nuke-top):not(.actions){position:relative}
+.nuke .actions{z-index:2}
+.nuke-waves{position:absolute;inset:0;pointer-events:none}
+.nuke-waves i{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;border:4px solid oklch(.85 .18 95 / .55);animation:nukewave 4.5s ease-out infinite}
+.nuke-waves i:nth-child(2){animation-delay:1.5s}.nuke-waves i:nth-child(3){animation-delay:3s}
+@keyframes nukewave{from{transform:scale(.6);opacity:.8}to{transform:scale(9);opacity:0}}
+.nuke-sign{position:relative;width:148px;height:148px;border-radius:50%;background:oklch(.87 .18 95);box-shadow:0 0 60px oklch(.85 .18 95 / .5);animation:nukespin 18s linear infinite,nukeglow 3s ease-in-out infinite}
+.nuke-sign i{position:absolute;inset:12px;border-radius:50%;background:conic-gradient(from -30deg,oklch(.18 .03 95) 60deg,transparent 0)}
+.nuke-sign i:nth-child(2){rotate:120deg}.nuke-sign i:nth-child(3){rotate:240deg}
+.nuke-sign b{position:absolute;inset:56px;border-radius:50%;background:oklch(.18 .03 95);box-shadow:0 0 0 8px oklch(.87 .18 95)}
+@keyframes nukespin{to{transform:rotate(1turn)}}
+@keyframes nukeglow{50%{box-shadow:0 0 110px oklch(.85 .18 95 / .75)}}
+.nuke-title{margin:0;font-size:clamp(34px,7vw,84px);line-height:1;color:oklch(.9 .17 95);animation:recstamp .6s cubic-bezier(.2,1.5,.4,1) both}
+.nuke-line{font-size:clamp(17px,2.4vw,24px);font-weight:700}
+.nuke-name{opacity:.85}
+.nuke-meter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin:0}
+.nuke-meter div{padding:12px;border-radius:16px;background:oklch(1 0 0 / .08)}
+.nuke-meter dt{font-size:13px}.nuke-meter dd{margin:4px 0 0;font-size:clamp(20px,3.6vw,34px);font-weight:800}
+.nuke-meter .over dd{color:oklch(.78 .19 45)}
+.nuke-bar{position:relative;width:100%;height:16px;border-radius:8px;background:oklch(1 0 0 / .12);overflow:clip}
+.nuke-bar i{position:absolute;inset:0;background:linear-gradient(90deg,oklch(.85 .18 95),oklch(.62 .24 28));transform-origin:left;animation:nukebar 2.4s cubic-bezier(.2,.8,.2,1) both}
+.nuke-bar b{position:absolute;left:1%;top:0;bottom:0;width:3px;background:#fff}
+@keyframes nukebar{from{transform:scaleX(.01)}}
+.nuke .rec-enough{background:oklch(.62 .24 28);color:#fff}
+.nuke .actions{position:sticky;bottom:0;justify-content:center;flex-wrap:wrap;width:100%;padding:10px 0;background:linear-gradient(transparent,oklch(.16 .03 95) 14px)}
+.nuke .actions .btn{min-height:52px}
+.nuke-back{background:oklch(.9 .17 95);color:oklch(.18 .03 95)}
+.nuke .rec-later{color:inherit;border-color:currentColor}
+.nuke-go{font-variant-numeric:tabular-nums}
+.nuke-go:disabled{opacity:.75;color:#fff}
+.nuke.still :is(.nuke-waves,.x){display:none}
+.nuke.still *{animation:none!important}
+@media (max-width:600px){.nuke-core{padding:18px 12px;gap:12px}.nuke-sign{width:104px;height:104px}.nuke-sign i{inset:8px}.nuke-sign b{inset:39px;box-shadow:0 0 0 6px oklch(.87 .18 95)}.nuke-meter{gap:6px}.nuke-meter div{padding:8px}.nuke .actions .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.nuke *{animation:none!important}.nuke-waves{display:none}}

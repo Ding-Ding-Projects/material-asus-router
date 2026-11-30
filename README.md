@@ -42,6 +42,14 @@ two-key super confirmation can release one change once. See
 | --- | --- |
 | ![Full history](docs/captures/full-history.png) | ![Two-key confirmation](docs/captures/super-confirmation.png) |
 
+| Permanent brother record | Level 4, with the past |
+| --- | --- |
+| ![Permanent brother record](docs/captures/brother-record.png) | ![Level 4 warning with what really happened](docs/captures/brother-warning-level-4-past.png) |
+
+| Nuclear warning | Nuclear warning, phone |
+| --- | --- |
+| ![Nuclear warning](docs/captures/brother-warning-nuclear.png) | ![Nuclear warning on a phone](docs/captures/brother-warning-nuclear-phone.png) |
+
 | Split view | Split view, dark |
 | --- | --- |
 | ![Split view](docs/captures/split-view.png) | ![Split view in dark](docs/captures/split-view-dark.png) |

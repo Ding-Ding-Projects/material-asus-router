@@ -61,7 +61,7 @@ export function show(opts) {
     h("div", { class: "nt-row" }, icon(ICON[entry.kind], "sm"), h("div", { class: "grow" }, entry.text), h("button", { type: "button", class: "nt-x", "aria-label": t("Dismiss notification", "關閉通知"), onClick: () => dismiss(id) }, icon("close", "sm"))),
     bar, actions.length ? h("div", { class: "nt-actions" }, actions) : null);
   host.append(el);
-  const ttl = opts.sticky ? 0 : toastTtl(entry.kind);
+  const ttl = opts.sticky ? 0 : opts.ttl || toastTtl(entry.kind);
   const rec = { el, bar, timer: 0, kind: entry.kind };
   live.set(id, rec);
   if (ttl) {
@@ -95,10 +95,13 @@ function adoptStock(node) {
   if (!node.classList?.contains("toast")) return;
   const kind = node.classList.contains("bad") ? "bad" : "good";
   const copy = node.cloneNode(true);
-  copy.querySelector(".ms")?.remove();
+  // A toast's own buttons (Undo, for one) stay buttons; only the words become the text.
+  const buttons = [...node.querySelectorAll("button")];
+  const actions = buttons.map((b) => { const c = b.cloneNode(true); c.querySelectorAll(".ms, kbd").forEach((x) => x.remove()); return { label: c.textContent.trim(), run: () => b.click() }; });
+  copy.querySelectorAll(".ms, button").forEach((x) => x.remove());
   const text = copy.textContent.trim();
   node.remove();
-  if (text) show({ kind, text, source: "toast" });
+  if (text) show({ kind, text, source: "toast", actions, ttl: Number(node.dataset.ttl) || 0 });
 }
 
 let seenNotice = null;
