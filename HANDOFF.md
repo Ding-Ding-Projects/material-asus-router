@@ -2,6 +2,13 @@
 
 State of the project for whoever picks it up next. See `ROADMAP.md` for the full checklist.
 
+## Split view (2026-11-30)
+
+- `public/vendor/dockview` is the pinned build (dockview 8.9.1, MIT, from the project's fork at fa29ad7e4);
+  `tests/features/dockview-workspace.test.mjs` holds its hashes. Update the files and the hashes together.
+- `public/js/features/dockview-workspace` is the screen. A pane is `/?pane=1#/screen`; `main.js` hides the bars
+  there and `server/app.mjs` lets only that address be framed, by the app itself.
+
 ## Level 4 (2026-11-30)
 
 - `server/changes/impact.mjs` decides what is Level 4 (`PERMANENT`), `confirm.mjs` checks the fifth key

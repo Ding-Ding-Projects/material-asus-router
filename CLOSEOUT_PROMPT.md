@@ -7,7 +7,7 @@ Continue Material Asus Router (public repository Ding-Ding-Projects/material-asu
 
 State on 2026-11-30:
 - On main: the Signal line interface, the recorder and Full history (0703f01, b5edeca), tighter masking
-  (a1b1b19) and the design boards (108 boards on 38 pages in design/canvas).
+  (a1b1b19) and the design boards (111 boards on 38 pages in design/canvas).
 - The recorder commits every router setting, readings, events, logs and internet addresses to
   history/recorder in the data folder every five minutes. It only reads the router, secrets are kept as
   fingerprints, nothing is sent anywhere. RECORD=0 turns it off.
@@ -26,13 +26,14 @@ State on 2026-11-30:
 - Tests without the two long sweeps: 992 passed, 3 failed. change-safety passes
   alone; merlin-pro and live-dock also fail on the earlier main on Windows.
 - Made-up words on Level 2, 3 and 4 (e8674b7): words.js, working hours from the weekly schedule, a switch, phone layouts fixed.
+- Split view with dockview 8.9.1 (7cffdc8): hashes tested, framing only for panes. 994 tests pass, 3 fail (owner-terminal passes
+  alone; merlin-pro and live-dock failed before).
 
 Open:
-0. Level 4 on the real router. The app has no remove-node button. The "five levels" board lists hiding the
-   name at Level 2 while the app has it at Level 4; the boards show what stays changed in more detail than
+0. Level 4 on the real router. The app has no remove-node button. The boards show what stays changed in more detail than
    the app. On a phone in both languages two bubbles of the board partly cover each other.
 1. Watch the live pages signed in on the real router; check Full history there.
-2. Split panes (private docking library), publish to a code host, choose or move the data folder in the app.
+2. Side bar tabs on dockview, publish to a code host, choose or move the data folder in the app.
 3. The app's warnings are simpler than the boards: no list of what each person is doing, no hold to
    continue; the Recorder screen has no pause and no commit grid.
 4. merlin-pro test on Windows; the two long sweeps have no verdict.

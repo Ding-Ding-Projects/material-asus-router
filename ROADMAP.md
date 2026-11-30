@@ -18,7 +18,8 @@ real browser. Unticked items say what is still missing.
 - [x] Two-key confirmation scene, Level 2 and Level 3 warnings, arrival motion, reduced motion respected
 - [x] Live pages change in place: 26 live screens watched for 40 seconds in the demo, no element removed
 - [ ] The same watch on the real router, signed in
-- [ ] Split panes with the required docking library: it lives in a private repository whose contents may not be published, so the owner has to decide how it may be shipped here
+- [x] Split view with the required docking library (the owner allowed its bundle here)
+- [ ] Split view: side bar tabs on the same library, background panes that rest, touch and real router checks
 - [ ] Publish to a code host from the app
 - [ ] Choose and move the data folder from inside the app
 - [ ] Local models screen: one card is 14 pixels too wide at 390 pixels

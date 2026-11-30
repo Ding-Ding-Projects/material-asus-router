@@ -42,6 +42,10 @@ two-key super confirmation can release one change once. See
 | --- | --- |
 | ![Full history](docs/captures/full-history.png) | ![Two-key confirmation](docs/captures/super-confirmation.png) |
 
+| Split view | Split view, dark |
+| --- | --- |
+| ![Split view](docs/captures/split-view.png) | ![Split view in dark](docs/captures/split-view-dark.png) |
+
 | Level 2 warning | Level 3 warning |
 | --- | --- |
 | ![The Level 2 warning](docs/captures/brother-warning.png) | ![The Level 3 warning](docs/captures/brother-warning-level-3.png) |
