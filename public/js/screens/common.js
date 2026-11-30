@@ -36,10 +36,19 @@ export function domainInfo(id) {
 export function header(id, extra) {
   const domain = domainInfo(id);
   const [en, yue] = LEDE[id] ?? ["", ""];
+  const opening = app.policy?.unlock;
+  const unlockApi = globalThis.marNav?.policyUnlock;
   return h("div", { class: "rise" },
     h("h1", { class: "disp" }, tt(domain.label)),
     h("p", { class: "lede" }, t(en, yue)),
-    app.policy?.readOnly ? h("div", { class: "pill t" }, icon("lock", "sm"), t("Read-only. Router settings are locked by policy.", "唯讀。路由器設定已被政策鎖定。")) : null,
+    opening?.active
+      ? h("div", { class: "pill p" }, icon("lock_open", "sm"),
+          t(`Unlocked. Every restriction is off for ${Math.max(1, Math.ceil(opening.secondsLeft / 60))} more minute${Math.ceil(opening.secondsLeft / 60) === 1 ? "" : "s"}.`, `已解鎖。所有限制都關咗，仲有 ${Math.max(1, Math.ceil(opening.secondsLeft / 60))} 分鐘。`),
+          unlockApi ? h("button", { class: "btn o sm", onClick: () => unlockApi.lock() }, t("Lock now", "而家上鎖")) : null)
+      : app.policy?.readOnly
+        ? h("div", { class: "pill t" }, icon("lock", "sm"), t("Read-only. Router settings are locked by policy.", "唯讀。路由器設定已被政策鎖定。"),
+            unlockApi ? h("button", { class: "btn o sm", onClick: () => unlockApi.open() }, t("Unlock for 10 minutes", "解鎖 10 分鐘")) : null)
+        : null,
     app.canWrite ? null : h("div", { class: "pill t" }, icon("visibility", "sm"), t("View only. Your account cannot change settings.", "只可以睇。你嘅帳戶唔可以改設定。")),
     extra,
   );

@@ -18,6 +18,11 @@ export const WRITE_MODES = Object.freeze(["read-only", "scoped"]);
 export const DEFAULT_WRITE_MODE = "read-only";
 export const DEFAULT_WRITE_GRANTS = Object.freeze([]);
 
+// A temporary, deliberate opening of every gate. The owner grants it through the
+// two-key super confirmation and a whack-a-mole challenge, it never lasts longer
+// than this, and it lives in memory only: a restart always comes back locked.
+export const UNLOCK_MS = 10 * 60 * 1000;
+
 // Domains kept in the main navigation. Everything else is still reachable, and
 // still read-only, but it is not part of the monitoring workflow.
 export const MONITOR_DOMAINS = Object.freeze(["overview", "devices", "logs", "history", "system"]);
@@ -270,7 +275,13 @@ export function createPolicy(store, overrides = {}) {
   const speedGuard = () => read().speedGuard !== false;
   const allowServices = () => overrides.allowServices === true;
   const allowCommands = () => overrides.allowCommands === true;
-  const decide = (key) => classifyKey(key, { mode: mode(), grants: grants(), speedGuard: speedGuard() });
+
+  // The temporary opening. It is checked before every other rule, and it is
+  // never read from saved settings, so nothing can restore it after a restart.
+  let unlock = null;
+  const unlocked = () => Boolean(unlock && unlock.until > Date.now());
+
+  const decide = (key) => (unlocked() ? { ok: true, code: null, reason: null, rule: null } : classifyKey(key, { mode: mode(), grants: grants(), speedGuard: speedGuard() }));
 
   const policy = {
     get mode() {
@@ -283,7 +294,30 @@ export function createPolicy(store, overrides = {}) {
       return speedGuard();
     },
     get readOnly() {
-      return mode() !== "scoped";
+      return !unlocked() && mode() !== "scoped";
+    },
+
+    // The opening, as the browser shows it: when it ends, who granted it and how
+    // many seconds are left.
+    get unlock() {
+      return unlocked()
+        ? { active: true, at: unlock.at, until: unlock.until, by: unlock.by, secondsLeft: Math.max(0, Math.ceil((unlock.until - Date.now()) / 1000)), maxMinutes: UNLOCK_MS / 60000 }
+        : { active: false, until: null, by: null, secondsLeft: 0, maxMinutes: UNLOCK_MS / 60000 };
+    },
+
+    // Grants the opening for a bounded time. Anything longer is clamped, so a
+    // bad or hostile caller cannot ask for an hour.
+    unlockFor(ms, who) {
+      const wanted = Number(ms);
+      const bounded = Math.min(Math.max(Number.isFinite(wanted) ? wanted : UNLOCK_MS, 1000), UNLOCK_MS);
+      unlock = { until: Date.now() + bounded, at: new Date().toISOString(), by: who?.name ?? "", userId: who?.userId ?? null };
+      return policy.unlock;
+    },
+
+    // Ends the opening now. The owner can always lock sooner than the clock.
+    lock() {
+      unlock = null;
+      return policy.unlock;
     },
 
     describe: (key) => decide(key),
@@ -310,6 +344,7 @@ export function createPolicy(store, overrides = {}) {
       if (allowCommands()) return;
       const parsed = classifyCommand(command);
       if (!parsed.mutating) return;
+      if (unlocked()) return;
       const serviceAllowed = allowServices() || (options.override === true && parsed.services.length > 0 && parsed.services.every((service) => (options.services ?? []).includes(service)));
       if (parsed.services.length && !serviceAllowed) throw blocked({ code: "SERVICE_BLOCKED", reason: SERVICE_REASON });
       if (options.write === true) {
@@ -341,7 +376,7 @@ export function createPolicy(store, overrides = {}) {
       }
       if (services.length && !allowServices()) return { writes, services, blocked: withSuper("SERVICE_BLOCKED", SERVICE_REASON) };
       if (action?.readOnly === true || (writes.length === 0 && services.length === 0)) return { writes: [], services, blocked: null };
-      if (mode() !== "scoped") return { writes, services, blocked: withSuper("READ_ONLY", READ_ONLY_REASON) };
+      if (!unlocked() && mode() !== "scoped") return { writes, services, blocked: withSuper("READ_ONLY", READ_ONLY_REASON) };
       for (const key of writes) {
         const verdict = decide(key);
         if (!verdict.ok) return { writes, services, blocked: withSuper(verdict.code, verdict.reason) };
@@ -350,10 +385,12 @@ export function createPolicy(store, overrides = {}) {
     },
 
     view() {
+      const opening = policy.unlock;
       return {
         mode: mode(),
         modes: WRITE_MODES,
-        readOnly: mode() !== "scoped",
+        readOnly: !opening.active && mode() !== "scoped",
+        unlock: opening,
         grants: grants(),
         speedGuard: speedGuard(),
         monitorDomains: MONITOR_DOMAINS,

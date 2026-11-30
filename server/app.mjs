@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { COOKIE, Sessions, checkPassword, hashPassword } from "./auth.mjs";
 import { ACTIONS, generateKey, installKeyChange, publicKey, runAction, runFeatureAction, uploadKey } from "./actions.mjs";
-import { createPolicy, WRITE_MODES } from "./security/policy.mjs";
+import { createPolicy, UNLOCK_MS, WRITE_MODES } from "./security/policy.mjs";
 import { ChangeEngine, validateRaw } from "./changes/engine.mjs";
 import { createLimitConditions } from "./features/qos-pro/conditions.mjs";
 import { impactOfEntry } from "./changes/impact.mjs";
@@ -557,6 +557,63 @@ function defineRoutes(app, route) {
       state.settings.writeMode = mode;
     });
     return { policy: app.policy.view() };
+  });
+
+  // -- the temporary opening -------------------------------------------------
+  // "Remove every restriction for ten minutes" is three separate things that
+  // must all line up: the owner's account, a fresh single-use token from the
+  // two-key super confirmation for exactly this action, and a whack-a-mole game
+  // the server has not seen before. The opening lives in memory only, so a
+  // restart always comes back locked.
+  const CHALLENGE_MS = 5 * 60 * 1000;
+  const REQUIRED_HITS = 6;
+  const GAME_WINDOW_MS = 30000;
+
+  route("GET", "/api/policy/challenge", ({ who }) => {
+    if (who.role !== "owner") throw bad("Only the owner can unlock the router.", 403);
+    const challenges = (app.unlockChallenges ??= new Map());
+    const now = Date.now();
+    for (const [id, item] of challenges) if (item.exp < now) challenges.delete(id);
+    const id = crypto.randomUUID();
+    challenges.set(id, { id, userId: who.userId, at: now, exp: now + CHALLENGE_MS, used: false });
+    return { id, holes: 9, requiredHits: REQUIRED_HITS, windowMs: GAME_WINDOW_MS, expiresAt: now + CHALLENGE_MS };
+  });
+
+  route("POST", "/api/policy/unlock", async ({ who, body }) => {
+    if (who.role !== "owner") throw bad("Only the owner can unlock the router.", 403);
+    const token = String(body.token ?? "");
+    const spent = app.superTokens?.get(token);
+    if (!spent || spent.userId !== who.userId || spent.exp < Date.now() || spent.action !== "policy:unlock") {
+      throw bad("The super confirmation is missing, expired or for something else. Nothing was unlocked.", 403, { code: "NEEDS_SUPER" });
+    }
+    app.superTokens.delete(token);
+
+    const challenges = (app.unlockChallenges ??= new Map());
+    const challenge = challenges.get(String(body.challengeId ?? ""));
+    if (!challenge || challenge.userId !== who.userId || challenge.exp < Date.now() || challenge.used) {
+      throw bad("That game expired. Start the unlock again.", 410, { code: "CHALLENGE_EXPIRED" });
+    }
+    challenge.used = true;
+
+    const hits = Number(body.hits);
+    const elapsed = Number(body.elapsedMs);
+    if (!Number.isInteger(hits) || hits < REQUIRED_HITS) throw bad(`Hit at least ${REQUIRED_HITS} moles. Nothing was unlocked.`, 400, { code: "TOO_FEW_HITS" });
+    if (!Number.isFinite(elapsed) || elapsed < hits * 150 || elapsed > GAME_WINDOW_MS + 5000) {
+      throw bad("That game did not look like a person playing. Nothing was unlocked.", 400, { code: "GAME_TIMING" });
+    }
+
+    const unlock = app.policy.unlockFor(UNLOCK_MS, who);
+    await store.update((state) => {
+      state.settings ??= {};
+      state.settings.lastUnlock = { at: unlock.at, by: who.name, until: unlock.until, minutes: unlock.maxMinutes };
+    });
+    return { policy: app.policy.view(), unlock };
+  });
+
+  route("POST", "/api/policy/lock", ({ who }) => {
+    if (who.role !== "owner") throw bad("Only the owner can lock the router.", 403);
+    app.policy.lock();
+    return { policy: app.policy.view(), unlock: app.policy.unlock };
   });
 
   route("GET", "/api/catalog", async () => {

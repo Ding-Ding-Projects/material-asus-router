@@ -29,6 +29,10 @@ two-key super confirmation can release one change once. See
 - A read-only "Who changed what" page, whose screen is titled "My brother is mad": every recorded
   router change with the account that applied it and the exact value before and after, search with
   a regex builder, filters, a details dialog and a JSON export.
+- Read-only by policy, with one deliberate exception: the owner can open every restriction for ten
+  minutes by winning a short whack-a-mole round and then passing the two-key confirmation. The banner
+  shows the countdown and a Lock now button, the window ends by itself, and a restart comes back
+  locked.
 
 | Kick and ban | Routers |
 | --- | --- |

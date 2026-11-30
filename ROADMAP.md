@@ -14,6 +14,7 @@ real browser. Unticked items say what is still missing.
 - [x] Save routers by name as Main or Testing and switch between them; a badge shows while a Testing router is in use
 - [x] Change engine: preview, router-side safety timer, apply, read back, undo
 - [x] Strict read-only monitor policy: every router write is refused by default, and a speed guard blocks every setting that can change throughput, airtime, the data path or the wireless link, even when a grant names it
+- [x] A ten-minute unlock for the owner: a whack-a-mole round, then the two-key confirmation, opens every restriction for ten minutes, shows a countdown with a Lock now button, ends by itself, and a restart comes back locked
 - [x] A blocked control stays visible, says Super confirmation required, and its tooltip lists the exact router setting names it writes
 - [x] Two-key super confirmation as the exception: a finished dialog returns a single-use token bound to this person and this exact set of settings, and the token is refused after one use
 - [ ] Browser check of the lock line, the writes tooltip and the super-confirmation retry on the real router (the built screens are covered by the policy tests, not yet by a live capture)

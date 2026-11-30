@@ -451,6 +451,19 @@
             "en": "The same app as a Windows program.",
             "zh": "同一個程式，以 Windows 程式形式提供。"
           }
+        },
+        {
+          "id": "policy-unlock",
+          "article": "app/policy-unlock",
+          "status": "ready",
+          "title": {
+            "en": "The ten-minute unlock",
+            "zh": "解鎖十分鐘"
+          },
+          "summary": {
+            "en": "Open every router restriction for ten minutes, after a whack-a-mole round and the two-key confirmation.",
+            "zh": "玩一局扑傻瓜，再過雙鑰確認，就可以開放路由器所有限制十分鐘。"
+          }
         }
       ]
     },
