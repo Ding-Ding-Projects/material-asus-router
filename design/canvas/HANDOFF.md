@@ -2,13 +2,28 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 93 boards (91 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 105 boards (103 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: the Signal line
+## What changed in this pass: drama, history and live pages
+
+Design is not implementation. Every board below is design only and says so in its note.
+
+- **Two-key confirmation** (page `danger`): two key cylinders on the signal line, a line that charges cell by cell, a bolt that is pushed to the router, what will be written always on screen, and an emergency exit that drains the line. Eight states.
+- **Prepare for brother mad**: rebuilt in three strengths, with the calm still of each on the same board. Level 3 snaps the line between the router and the devices.
+- **Full history, Outside address history, Logs, Recorder** (new page `history5`): one mark per five-minute commit of every router setting, one setting over time, comparison with secret values shown only as changed, the outside addresses, grouped logs with a masked copy, and the recorder itself.
+- **Motion language and Live without redrawing** (new page `motion5`): every motion with its duration and easing, and the rule that a live page moves only the cell that changed.
+- **Phone boards** for the two keys, the warning, the full history, the outside address and the logs.
+- **Panels that stopped short**: about fifty panels with an empty foot were filled with content that belongs to them (`feet.mjs`), and charts now grow to their panel. Frame heights were measured again.
+- **State motion on every board**: tags, new values in a diff, switch ticks and chip ticks now answer a change.
+- **Navigation**: Full history and Recorder under Home, Outside addresses under Internet, Logs under App.
+
+Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
+
+## What changed in the pass before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -28,7 +43,7 @@ Generator files: `line.mjs` (the line and the small line), `shell.mjs`, `theme4.
 
 ## Stageshow pass
 
-Skill commit `299140f`. Read: SKILL.md, the first 90 lines of references/craft.md and the opening of references/rehearse.md; references/review.md was not read; references/framing.md was not opened and was consulted only through the skill's own summary. Applied: one thing leads per screen, real words where the eye lands, aligned columns, 8 to 12 px between a control and its neighbour, no near-tangents, sentence case, one icon set, the still frame reads alone. Not applicable: cropping, bleeds, satellites, filler bars, a scripted cursor and loops, the React kit and its film gate, because these are whole app screens and not product shots. Findings and fixes are in `REHEARSAL.md`; reviewed frames are in `frames/`.
+Skill commit `299140f`. Read in full for this pass: SKILL.md, references/craft.md, references/framing.md, references/rehearse.md and references/review.md. Not read: the other references (motion, kit, verify, teaching, annotations, bento, looks). Applied: one thing leads each frame; real words where the eye lands; no empty foot under a list; no near-tangents; the still frame reads alone; motion filmed mid-flight and not only at rest; both widths and both themes looked at; the largest visible fault fixed first. Not applicable: crops, bleeds, satellites, filler bars, a scripted cursor, loops, the React kit and its film gate, because these are whole app screens. No fresh-eye reviewer was used: the author looked at the frames, which the skill says is weaker. Findings and fixes are in `REHEARSAL.md`; frames are in `frames/`.
 
 ## Tweaks carried by every board
 
@@ -44,7 +59,7 @@ Every board, including the two shell components, declares the same Tweaks with t
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 82 of the 91 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory and Release notes. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
+`stage` is on 85 of the 103 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Motion language, Live without redrawing and the five new phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 
@@ -60,13 +75,13 @@ What each Tweak does on every board:
 
 Motion lives in `theme.css` as keyframes and transitions. State computed in `renderVals` sets classes and inline custom properties (`--idx`, `--p`, `left`, `top`, path data), so interacting on the canvas replays the motion.
 
-**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the Level 3 warning; the reboot launch; the dim sum moment; start-up.
+**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the two keys and the bolt; the three brother warnings; the reboot launch; the dim sum moment; start-up.
 
 **Normal motion, everywhere:** short staggered entrances, switch and segment springs, groups that unfold, details that rise under their row, charts that wipe in, menus that grow from their button, press feedback, focus rings. The resting frame is the designed frame.
 
 ## Interactive boards
 
-Every board is interactive: all 2 300 or so handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
+Every board is interactive: all 2 779 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
 
 - **One-click modes**: opening a mode, the preview sheet with old and new values, apply, undo.
 - **Mode builder**: pick a palette card, drop it on the canvas, flip its value, remove it.
@@ -88,7 +103,11 @@ Every board is interactive: all 2 300 or so handlers are wired to board state, a
 - **Live mode**: flip a switch for an undo toast, or turn Live mode off and watch the change queue instead.
 - **History manager**: select, compare two points, restore, per-setting trail, simulation side.
 - **Four-key confirmation**: a switch, a pick, a dial and a final turn, with wrong answers handled.
-- **Level 3 warning**: preview each level; lift and show the takeover.
+- **Two-key confirmation**: key 1, hold key 2, the bolt, the exit, and a switch for the eight states.
+- **Prepare for brother mad**: play each strength again, hold to continue, back out, fill the board.
+- **Full history**: seven tabs, marks that can be picked, two-point comparison, put a value back.
+- **Outside address history**, **Logs**, **Recorder**: linked bars and rows, filters, masked copy, pause behind the keys.
+- **Motion language** and **Live without redrawing**: play every motion; step or run the readings.
 - **Reboot launch sequence**: start, launch, abort, reset.
 - **Live reboot timeline**: step through the seven stages.
 - **Household**: presence states and the allowed level.
@@ -844,7 +863,17 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the app change history with undo for single entries.
 - Still unbuilt in the real app: Compare between two points, per-setting history, restore to a point, statistics and the simulation panel are design only.
 
-### Four keys, the Level 3 warning, the reboot launch and its live timeline (page id `danger`)
+### Two keys, four keys, the brother warnings, the reboot launch and its live timeline (page id `danger`)
+
+**Two-key confirmation** (`SuperConfirm.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The full-screen super confirmation. Two key cylinders sit on the signal line between this app and the router. Turning key 1 charges the first half of the line, holding key 2 for two seconds charges the rest cell by cell, then a bolt is pushed along the line; when it reaches the router the line connects and the panel says what is running now. What will be written is on screen the whole time, and so is the emergency exit. The states are idle, key 1, holding key 2, both keys, sliding, done, cancelled and expired.
+- Try: key 1, then key 2 (it turns itself after two seconds; click it again to let go), then drag the bolt or Slide it for me; Emergency exit at any moment and watch the line drain back; the state switch at the foot jumps to any state; Tweaks > motion standard, calm and off, dark, accent, lang both, role viewer (the keys do nothing).
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: The plug and its key turn a quarter, the 32 marks round it light in turn, the line cells charge one after another, the cylinder rumbles while held, the bolt drags sparks, and on completion the line flashes end to end with three rings and eighteen rays. Cancelling drains the cells in reverse order. 320 ms per turn, 2 s for the hold, 900 ms for the connection.
+- Normal motion: The panels rise; the step list follows the state.
+- Stands for: the two-key confirmation the app already asks for before a destructive action.
+- Still unbuilt in the real app: The full-screen scene, the cylinders and the sliding bolt are design only. On the canvas the hold is one click; the app uses a real press and hold, with the Space key for keyboards.
 
 **Four-key confirmation** (`FourKey.dc.html`, 1440 wide, fills, interactive)
 
@@ -856,15 +885,15 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the two-key confirmation for destructive actions that the app already has.
 - Still unbuilt in the real app: Four keys, the three different key controls, the arming bar and the expiry are design only.
 
-**Level 3: Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
+**Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The full-screen Level 3 warning, "Prepare for brother mad", which takes over the whole app when an action would cut someone off for minutes in the middle of something that matters: hazard stripes, an angry face that shakes and steams, exactly what he is doing and what he will lose, and three ways on (wait until he is done, warn him first, or accept it and go to the four keys). Under it: the four levels as cards and what decides the level.
-- Try: Wait until he is done (the warning lifts), Show the Level 3 warning again, the four level cards (the meter and the wording follow; only Level 3 has the takeover), I accept (goes to the four keys), Tweaks > motion standard and calm (stripes, shaking and steam stop), dark, accent, lang, stage.
-- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The warning slams in and the screen shakes three times; hazard stripes scroll; a yellow frame breathes; the face shakes with steam puffing from both sides; the lines below rise in one after another; the top bar of the meter flickers like a flame.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: nothing yet. The app knows which devices are online; it does not yet know what they are doing.
-- Still unbuilt in the real app: Levels, activity detection and the full-screen warning are design only.
+- Shows: The warning about the brother in its three strengths, each playing inside a small picture of the app. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same three as calm stills. Nothing blocks input for longer than the three-second hold, and Escape always backs out.
+- Try: Play again on each; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: Level 3: the title slams in (520 ms), two sirens sweep every 1.6 s, the stripes run, the line stretches and snaps with eight sparks at 900 ms, the three devices go dark in turn, the hold fills in 3 s. Level 2: one shake of 600 ms and three rings. Level 1: one nudge of 420 ms.
+- Normal motion: Who is home arrives row by row.
+- Stands for: the warning the app shows when an action would disturb somebody.
+- Still unbuilt in the real app: The three strengths and the snapping line are design only; knowing what each person is doing needs the household screen.
 
 **Reboot missile launch sequence** (`MissileLaunch.dc.html`, 1440 wide, fills, interactive)
 
@@ -885,6 +914,70 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: nothing yet: today the app simply loses its connection during a restart.
 - Still unbuilt in the real app: Listening for the router during a restart, the timeline, the ping strip and the rejoin list are design only.
+
+### Full history and logs (page id `history5`)
+
+**Full history** (`FullHistory.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder.
+- Try: the seven tabs; any tall mark on the strip; Only with changes; Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
+- Dramatic motion: None.
+- Normal motion: The marks grow from the baseline in time order; the range between A and B fills; lane segments draw in order; rows arrive 35 ms apart.
+- Stands for: change history and the History manager, which only know what this app wrote.
+- Still unbuilt in the real app: The five-minute repository, the strip and every tab here are design only.
+
+**Outside address history** (`WanHistory.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Every public address the line has had in 30 days, kept in the same repository. The current address large with its gateway and name servers, the notice that says whether the provider shares the address, one duration bar per address with the outages underneath, and the list with first seen, last seen and how long. All addresses are from the documentation ranges.
+- Try: any bar or row (the two follow each other), Copy, Export, the Provider NAT switch (a canvas preview of the notice), Tweaks > dark, lang, stage.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
+- Dramatic motion: None.
+- Normal motion: Bars grow from the left in order; outage ticks drop in; the notice cross-fades.
+- Stands for: the single current address on the internet screen.
+- Still unbuilt in the real app: The address history and the NAT check are design only.
+
+**Logs** (`Logs.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Everything that is not a setting, in one place and detailed enough to find a fault: router log lines, app server entries, SSH commands with their time, and browser errors. Level and source filters, search with the pattern builder, repeats grouped with a count, the slow commands, the failed requests and the browser errors each in their own panel, and Copy for a bug report, which masks before it copies.
+- Try: the levels, the sources, the regex button (a ready pattern narrows to eth7 and wl), any row (its lines open), Copy for a bug report, Tweaks > stage, dark, lang, motion off.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
+- Dramatic motion: None.
+- Normal motion: The hourly bars grow in order; a row opens under itself; the report slides up.
+- Stands for: Logs and tools, which shows only the router log.
+- Still unbuilt in the real app: Grouping, the timings, the browser errors and the masked copy are design only.
+
+**Recorder** (`Recorder.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The recorder itself: a ring that fills until the next commit, the last commit, how many today, the size and Pack now, what is kept and what is masked, the errors, the last commits and Pause, which only the owner can do and which asks for the two keys.
+- Try: Pack now, Pause the recorder (asks first, then the ring empties), Start again, Tweaks > role operator (Pause is off), stage, dark, lang, motion off.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
+- Dramatic motion: None.
+- Normal motion: The ring fills over the five minutes; the seconds count down; the commit squares fill in order.
+- Stands for: nothing yet.
+- Still unbuilt in the real app: The recorder is design only.
+
+### Motion (page id `motion5`)
+
+**Motion language** (`MotionLanguage.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Every motion the app uses, one per tile, each with its duration and easing named: page arrive, group open, list stagger, press, switch, segment glide, the roll on a live value, chart draw, toast, dialog, the success sweep along the line, the failure that stops it, unlock and reboot. The resting picture of each tile is its final frame.
+- Try: Play on any tile, Play them all, Tweaks > motion calm and off (every tile stands at its final frame), dark, accent, lang.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: Success, failure, unlock and reboot are the dramatic ones and stop under standard.
+- Normal motion: All the others.
+- Stands for: the animation editor in Appearance, which lists these kinds.
+- Still unbuilt in the real app: The names and timings are the contract for the app; the app does not use all of them yet.
+
+**Live without redrawing** (`LiveNoRedraw.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The rule for live pages: only the cell that changed moves. Left, the right way: one table and one chart where a new reading rolls just its own number with a soft tick and the chart slides by one sample; rows keep their place, focus and selection. Right, the wrong way for contrast, labelled: the whole table fades out and back on every reading. The counter says what each has touched since the page opened.
+- Try: Next reading, Play eight readings, Tweaks > motion off (numbers change without moving), dark, lang.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: A changed number rolls up 450 ms with a tint that fades in 900 ms; the chart slides 1 200 ms linear.
+- Stands for: the live tables on Overview and Devices, which are rebuilt on every reading.
+- Still unbuilt in the real app: Design only.
 
 ### Household and who is using the most (page id `household`)
 
@@ -1084,6 +1177,56 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the language and theme choices the app stores.
 - Still unbuilt in the real app: The notification stack and motion choice are design only.
 
+**Phone: two-key confirmation** (`PhoneSuper.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The two keys at phone width: the same scene with the line turned upright. What will be written is at the top, the two cylinders and the bolt go down the line to the router, and the emergency exit stays at the foot under the thumb.
+- Try: key 1, key 2, then the bolt or Slide it for me; Emergency exit; Tweaks > motion, dark, accent, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: The keys turn, the upright line charges, the bolt runs down to the router and the line connects.
+- Normal motion: None.
+- Stands for: the two-key confirmation at phone width.
+- Still unbuilt in the real app: Design only.
+
+**Phone: prepare for brother mad** (`PhoneMad.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: Level 3 at phone width: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it.
+- Try: the hold, Back out, Tweaks > motion off, dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: The title slams, the sirens sweep, the line snaps, the hold fills in 3 s.
+- Normal motion: None.
+- Stands for: the warning at phone width.
+- Still unbuilt in the real app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off.
+
+**Phone: full history** (`PhoneHistory.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The full history at phone width: the day strip across the whole width, then one compact row per change. Compare and One setting use the same strip and lane.
+- Try: Timeline, One setting and Compare; any tall mark; Tweaks > dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: The marks grow in time order.
+- Stands for: change history at phone width.
+- Still unbuilt in the real app: Design only. Devices, logs and the recorder have their own phone rows in the menu.
+
+**Phone: outside address history** (`PhoneWan.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The outside address at phone width: the address now, the provider notice, the 30 day bars and one row per address.
+- Try: Copy, any row, Tweaks > dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: The bars grow from the left.
+- Stands for: the internet screen at phone width.
+- Still unbuilt in the real app: Design only.
+
+**Phone: logs** (`PhoneLogs.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The logs at phone width: the levels as one row of counts that are also the filter, the sources as chips, then grouped rows that open in place.
+- Try: the levels, the sources, any row, Copy for a bug report, Tweaks > dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: A row opens under itself.
+- Stands for: logs at phone width.
+- Still unbuilt in the real app: Design only.
+
 ### Shared shell components (page id `components`)
 
 **Navigation (shared component)** (`Rail.dc.html`, 264 px wide component, interactive)
@@ -1119,12 +1262,16 @@ Everything else on the canvas is design only, as stated per board above. The lar
 5. Live data visuals: traffic chart, network map, heat maps, gauges.
 6. The owner tools and safety sequence from the second pass: the SSH action catalogue, the owner terminal, the four keys, the brother level with its Level 3 warning, the launch sequence and the live reboot timeline, Live mode and the History manager.
 7. Household, the leaderboard, and the diagnostics and services pages (Wi-Fi diagnostics, ports and hardware, services, cloud, firewall internals, Guest Pro, DSL).
-8. App-side areas: notifications centre, tabs, appearance and motion editor, language tone, app modes, locks and roles, regex builder, updates, toolbox, server manager, deploy assistant.
+8. The five-minute recorder and everything that reads it: full history, outside addresses, devices seen, the logs; and the rule that live pages change only the cell that changed.
+9. The two-key scene and the three warnings.
+10. App-side areas: notifications centre, tabs, appearance and motion editor, language tone, app modes, locks and roles, regex builder, updates, toolbox, server manager, deploy assistant.
 
 ## How the canvas was checked
 
 - `node gen.mjs` writes every file, then runs a small stand-in for the canvas runtime over every board: every value hole must resolve in the default Tweaks, in Cantonese + dark + stock firmware + viewer + calm, and in each of the other four stages; tags must balance; every handler is called once from a fresh state and the board re-rendered; and every file is scanned for the repository rules (no private-range IPv4, no forbidden word, no account prefix before an address, no long dash, no machine path, no bare input).
 - Each board was pre-rendered to static HTML with `theme.css`, opened in headless Microsoft Edge at its board size, and captured in the default Tweaks and in calm + dark + Cantonese + stock + viewer. Hero boards were captured twice 600 ms apart to confirm that things move. The captures were looked at and the boards corrected.
+
+- The new boards were also run in a second stand-in that keeps page nodes between renders, so the key turns, the hold, the cancel in the middle of a hold, the dragged bolt, the two-point comparison, putting a value back and the eight readings were operated with their timers. In that stand-in the six rows of the right-hand way kept their nodes through eight readings and the wrong way kept none.
 
 ## Known gaps in the canvas itself
 
@@ -1141,8 +1288,10 @@ Everything else on the canvas is design only, as stated per board above. The lar
 - Captures on the documentation website board are placeholders until real captures of a built release exist.
 - Colour roles on relative `oklch()` colours, counters on `@property`, packets on `offset-path` and tables on `subgrid` need a current Chromium, which both delivery forms of the app use.
 
-- Boards that were not rebuilt keep their earlier content and structure under the new look; several still have dark number panels and tinted panels with spare room at the foot.
+- Boards that were not rebuilt keep their earlier content and structure under the new look. About twenty panels still end 45 to 65 px above their frame.
+- Demo times differ between older boards (14:02) and the new ones (19:49).
+- The full-height overlays (two keys, Level 3 filling the board) cover the first 1 000 px of their board.
+- With both languages on, the seven tabs of Full history and the dates in the address table are shortened with an ellipsis, and a title that wraps can start its second line with the separator dot.
+- The hold on key 2 and on the Level 3 button is one click on the canvas because the runtime exposes click and input handlers only.
 - Saved routers, Lock IP and the router add-on page are taller than the phone frame and scroll inside it.
 - With both languages on, long labels in the top bar are shortened with an ellipsis.
-
-The frames were taken before the last contrast and alignment fix, so they differ slightly from the boards. The app was implemented beside these boards and differs in places: its Overview line ends in one count of devices instead of one branch for each device, its hero is dark in both themes, and the More panel is an icon button. The earlier hosted canvas could not be opened from the account used for this pass, so this pass is on a new private canvas.

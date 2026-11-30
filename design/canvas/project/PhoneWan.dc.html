@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone: outside address history</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mx ph {{motionCls}} {{rootCls}}" style="position:relative;--accent:{{accent}};--dark:{{darkNum}}"><div class="sb" aria-hidden="true"><span>19:49</span><span style="display:flex;gap:6px;align-items:center"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0 M5 12.5a10 10 0 0 1 14 0 M8.5 16a5 5 0 0 1 7 0 M12 19.5h.01"/></svg><svg width="26" height="13" viewBox="0 0 26 13"><rect x=".7" y=".7" width="22" height="11.6" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2.4" y="2.4" width="15" height="8.2" rx="2" fill="currentColor"/></svg></span></div><header class="ab"><a class="icb" href="PhoneNav.dc.html" aria-label="{{t.k13}}"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a><h1>{{title}}</h1><a class="icb" href="PhoneNav.dc.html" aria-label="{{t.k14}}"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14 M20 20l-3.5-3.5"/></svg></a><a class="icb" href="PhoneSettings.dc.html" aria-label="{{t.k15}}"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z M10 21h4"/></svg><span class="dotb">4</span></a><a class="avb" href="PhoneSettings.dc.html" aria-label="{{t.k16}}">P</a></header><main class="pc"><sc-if value="{{viewer}}" hint-placeholder-val="{{ false }}"><div class="ro" role="status"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>{{readOnly}}</span></div></sc-if><section class="tile" style="padding:12px 16px"><div class="rowx" style="flex-wrap:nowrap"><span class="grow"><span class="t2">{{t.k0}}</span><span class="wbig">203.0.113.24</span></span><button class="btn ton sm" onClick="{{x.copy}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9z M5 15H4V4h11v1"/></svg><span>{{x.copyT}}</span></button></div></section><div class="{{x.natCls}} pnote" role="status"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span><b>{{x.natT}}</b> {{x.natS}}</span></div><section class="tile wphone" style="padding:12px 14px"><div class="wch"><div class="wrows"><sc-for list="{{x.rows}}" as="r" hint-placeholder-count="5"><div class="wr5"><span class="wa">{{r.a}}</span><span class="wt"><button class="{{r.cls}}" style="{{r.style}}" aria-pressed="{{r.on}}" aria-label="{{r.a}} {{r.d}}" onClick="{{r.pick}}"></button></span><span class="wd">{{r.d}}</span></div></sc-for><div class="wr5 o"><span class="wa">{{t.k1}}</span><span class="wt"><i class="wout" style="left:23.50%;--j:0" title="{{t.k2}}"></i><i class="wout" style="left:44.00%;--j:1" title="{{t.k3}}"></i><i class="wout" style="left:64.67%;--j:2" title="{{t.k4}}"></i><i class="wout" style="left:67.87%;--j:3" title="{{t.k5}}"></i><i class="wout" style="left:97.23%;--j:4" title="{{t.k6}}"></i></span><span class="wd">{{t.k7}}</span></div></div><div class="wax"><span>{{t.k8}}</span><span>{{t.k9}}</span><span>{{t.k10}}</span><span>{{t.k11}}</span><span>{{t.k12}}</span></div></div></section><div class="pscroll"><div class="pl2"><sc-for list="{{x.rows}}" as="r" hint-placeholder-count="5"><button class="pr2" aria-pressed="{{r.on}}" onClick="{{r.pick}}"><span class="grow"><span class="t1">{{r.a}}</span><span class="t2">{{r.f}}</span></span><span class="t2">{{r.d}}</span></button></sc-for></div></div></main><nav class="bn" aria-label="{{t.k17}}"><a class="" href="Phone.dc.html"><span class="pl"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>{{t.k18}}</a><a class="" href="PhoneDevices.dc.html"><span class="pl"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H5z M2 19h20"/></svg></span>{{t.k19}}</a><a class="" href="PhoneWifi.dc.html"><span class="pl"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0 M5 12.5a10 10 0 0 1 14 0 M8.5 16a5 5 0 0 1 7 0 M12 19.5h.01"/></svg></span>Wi-Fi</a><a class="" href="PhoneGuard.dc.html"><span class="pl"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7 M3 4v5h5 M12 8v4l3 2"/></svg></span>{{t.k20}}</a><a class="on" href="PhoneNav.dc.html" aria-current="page"><span class="pl"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>{{t.k13}}</a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0b7285","options":["#0b7285","#1864ab","#2b7a3e","#a61e4d","#b35309"],"section":"Look"},"dark":{"editor":"boolean","default":false,"section":"Look"},"motion":{"editor":"enum","options":["off","calm","standard","expressive"],"default":"expressive","section":"Look"},"firmware":{"editor":"enum","options":["merlin","stock"],"default":"merlin","section":"Router"},"role":{"editor":"enum","options":["owner","operator","viewer"],"default":"owner","section":"Router"},"lang":{"editor":"enum","options":["en","yue","both"],"default":"en","section":"Language"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const D = {"tx":[["Address now, since 00:14","而家嘅地址，由 00:14"],["Outages","斷線"],["9 min","9 分鐘"],["24 min","24 分鐘"],["1 h 45 min","1 個鐘 45 分鐘"],["10 min","10 分鐘"],["5 min","5 分鐘"],["5, 2 h 33 min","5 次，2 個鐘 33 分鐘"],["31 Oct","10 月 31 日"],["7 Nov","11 月 7 日"],["14 Nov","11 月 14 日"],["21 Nov","11 月 21 日"],["now","而家"],["Menu","選單"],["Search everything","搜尋所有嘢"],["Notifications, 4 unread","通知，4 則未讀"],["Account: Pat","帳戶：Pat"],["Main areas","主要功能"],["Overview","概覽"],["Devices","裝置"],["Changes","變更"]],"sw":{},"sg":{},"num":{},"gr":{},"x":[["203.0.113.24",29.2,30,"30 Nov 00:14|11 月 30 日 00:14","now|而家","19 h 35 min|19 個鐘 35 分鐘","203.0.113.1","192.0.2.53, 192.0.2.54"],["203.0.113.87",20.4,29.17,"21 Nov 05:20|11 月 21 日 05:20","30 Nov 00:09|11 月 30 日 00:09","8 d 19 h|8 日 19 個鐘","203.0.113.65","192.0.2.53"],["203.0.113.102",19.5,20.36,"20 Nov 08:05|11 月 20 日 08:05","21 Nov 05:10|11 月 21 日 05:10","21 h|21 個鐘","203.0.113.97","192.0.2.53"],["192.0.2.140",7.1,19.4,"7 Nov 22:40|11 月 7 日 22:40","20 Nov 06:20|11 月 20 日 06:20","12 d 8 h|12 日 8 個鐘","192.0.2.129","192.0.2.53"],["203.0.113.87",0,7.05,"before 31 Oct|10 月 31 日之前","7 Nov 22:31|11 月 7 日 22:31","at least 7 d|最少 7 日","203.0.113.65","192.0.2.53"]],"stage0":"ready","pend":0,"tabs":["Overview","概覽"],"title":["Outside address","對外地址"]};
+    const p = this.props || {}, s = this.state || {};
+    const lang = p.lang ?? 'en', role = p.role ?? 'owner', firmware = p.firmware ?? 'merlin', motion = p.motion ?? 'expressive';
+    const accent = p.accent || '#0b7285';
+    const dark = p.dark === true || p.dark === 'true' || p.dark === 1 || p.dark === '1';
+    const T = (en, yue) => (yue === undefined || en === yue || lang === 'en') ? en : lang === 'yue' ? yue : en + ' · ' + yue;
+    const canWrite = role !== 'viewer';
+    const V = s.v || {};
+    const stageP = p.stage ?? D.stage0;
+    const stage = (s.stf === stageP && s.st) || stageP;
+    const set = (o) => this.setState({ v: Object.assign({}, V, o) });
+    const put = (k, val) => { if (k[0] === '_' || canWrite) set({ [k]: val }); };
+    const t = {}, c = {}, a = {}, b = {}, nb = {}, f = {}, g = {}, gi = {}, is = {}, n = {}, pc = {}, gd = {}, st = {}, stp = {};
+    D.tx.forEach((r, i) => { t['k' + i] = T(r[0], r[1]); });
+    Object.keys(D.sw).forEach(k => { const on = k in V ? !!V[k] : !!D.sw[k]; c[k] = on ? 'on' : ''; a[k] = on ? 'true' : 'false'; b[k] = on; nb[k] = !on; f[k] = () => put(k, !on); });
+    Object.keys(D.sg).forEach(k => { const cur = k in V ? V[k] : D.sg[k][1]; gi[k] = cur; for (let i = 0; i < D.sg[k][0]; i++) { g[k + '_' + i] = cur === i ? 'true' : 'false'; is[k + '_' + i] = cur === i; f[k + '_' + i] = () => put(k, i); } });
+    Object.keys(D.num).forEach(k => { const q = D.num[k], def = q[0], step = q[1], mn = q[2], mx = q[3], pre = q[4] || [], span = q[5]; const cur = k in V ? V[k] : def; const cl = (z) => Math.max(mn, Math.min(mx, z)); n[k] = cur; pc[k] = (span ? cur / span * 100 : mx > mn ? (cur - mn) / (mx - mn) * 100 : 0).toFixed(1) + '%'; f[k + '_up'] = () => put(k, cl(cur + step)); f[k + '_dn'] = () => put(k, cl(cur - step)); f[k + '_in'] = (e) => { const z = Number(e && e.target ? e.target.value : NaN); if (!isNaN(z)) put(k, cl(z)); }; pre.forEach((pv, i) => { f[k + '_p' + i] = () => put(k, pv); }); });
+    Object.keys(D.gr).forEach(k => { const G = D.gr[k], Cn = G.c; const cur = V[k] ?? G.d; const br = V['_br_' + k] ?? 1; const an = V['_an_' + k] ?? -1;
+      gd[k] = G.r.map((lab, ri) => ({ l: T(lab[0], lab[1]), cells: Array.from({ length: Cn }, (_, ci) => { const idx = ri * Cn + ci, on = cur[idx] === '1'; return { cls: (on ? 'on' : '') + (an === idx ? ' an' : ''), a: on ? 'true' : 'false', lb: T(lab[0], lab[1]) + ' ' + ci + ':00', f: () => { if (!canWrite) return; if (an < 0) { set({ [k]: cur.slice(0, idx) + br + cur.slice(idx + 1), ['_an_' + k]: idx }); return; } const r0 = Math.min(Math.floor(an / Cn), ri), r1 = Math.max(Math.floor(an / Cn), ri), c0 = Math.min(an % Cn, ci), c1 = Math.max(an % Cn, ci); const o = cur.split(''); for (let r = r0; r <= r1; r++) for (let q = c0; q <= c1; q++) o[r * Cn + q] = String(br); set({ [k]: o.join(''), ['_an_' + k]: -1 }); } }; }) }));
+      gi['br_' + k] = br === 1 ? 0 : 1; g['br_' + k + '_1'] = br === 1 ? 'true' : 'false'; g['br_' + k + '_0'] = br === 0 ? 'true' : 'false'; f['br_' + k + '_1'] = () => set({ ['_br_' + k]: 1 }); f['br_' + k + '_0'] = () => set({ ['_br_' + k]: 0 });
+      (G.p || []).forEach((bits, i) => { f[k + '_p' + i] = () => { if (canWrite) set({ [k]: bits, ['_an_' + k]: -1 }); }; });
+      n[k + '_on'] = cur.split('').filter(z => z === '1').length; });
+    const SG = ['loading', 'empty', 'ready', 'success', 'failure'];
+    SG.forEach(k => { st[k] = stage === k; stp[k] = stage === k ? 'true' : 'false'; f['st_' + k] = () => this.setState({ st: k, stf: stageP }); });
+    st.main = stage === 'ready' || stage === 'success' || stage === 'failure';
+    const pendKeys = Object.keys(V).filter(k => k[0] !== '_');
+    const views = {}; Object.keys(V).forEach(k => { if (k[0] === '_') views[k] = V[k]; });
+    f.discard = () => this.setState({ v: views });
+    f.apply = () => this.setState({ v: views, st: 'success', stf: stageP });
+    const h = { D, p, s, V, set, put, T, lang, role, firmware, canWrite, stage, f, self: this, owner: role === 'owner', merlin: firmware === 'merlin' };
+    const LOGIC = function wanLogic(h) {
+  const { V, T, set, D, stage } = h; const sp = (s) => { const q = String(s).split('|'); return T(q[0], q[1] === undefined ? q[0] : q[1]); };
+  const sel = V._w ?? 0, nat = V._nat ?? 0;
+  const rows = D.x.map((r, i) => ({ a: r[0], f: sp(r[3]), l: sp(r[4]), d: sp(r[5]), g: r[6], n: r[7], on: i === sel ? 'true' : 'false', cls: 'wbar' + (i === sel ? ' on' : '') + (i === 0 ? ' cur' : ''), tcls: 'tr' + (i === sel ? ' on' : ''), style: 'left:' + (r[1] / .3).toFixed(2) + '%;width:' + ((r[2] - r[1]) / .3).toFixed(2) + '%;--j:' + i, pick: () => set({ _w: i }) }));
+  return { rows, cur: rows[sel], nat: !!nat, direct: !nat, natCls: nat ? 'note warn' : 'note ok', natT: nat ? T('Behind provider NAT', '喺供應商 NAT 後面') : T('A real public address', '真正嘅公開地址'), natS: nat ? T('The router holds an address the provider shares. The outside sees 192.0.2.77, so port forwarding and remote access from outside cannot work.', '路由器攞到嘅係供應商共用地址。出面見到嘅係 192.0.2.77，所以開端口同由出面連返嚟都唔會得。') : T('The address on the router is the one the outside sees. Port forwarding works.', '路由器上面嘅地址就係出面見到嗰個。開端口用得。'), copied: !!V._cp, copy: () => set({ _cp: V._cp ? 0 : 1 }), copyT: V._cp ? T('Copied', '抄咗') : T('Copy', '抄低'), exp: !!V._ex, flipExp: () => set({ _ex: V._ex ? 0 : 1 }), expOn: V._ex ? 'true' : 'false' };
+};
+    const x = LOGIC ? LOGIC(h) : {};
+    const extra = (h.extraPend || 0);
+    return {
+      accent, dark, darkNum: dark ? 1 : 0, lang, role, firmware, motion,
+      motionCls: motion === 'calm' || motion === 'off' ? 'calm' : motion === 'standard' ? 'std' : '',
+      rootCls: 'role-' + role + ' fw-' + firmware + ' lang-' + lang + ' st-' + stage,
+      viewer: role === 'viewer', canWrite, notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
+      fwName: firmware === 'merlin' ? 'Asuswrt-Merlin 388.8_4' : T('Stock ASUS 388.24198', '原廠 ASUS 388.24198'),
+      readOnly: T('Read-only role. Router controls are off.', '唯讀角色。路由器控制項已閂。'),
+      pendCount: D.pend + pendKeys.length + extra, pendN: pendKeys.length + extra, hasPend: pendKeys.length + extra > 0,
+      stIdx: SG.indexOf(stage),
+      tabsStr: D.tabs[0].split(',').map((e, i) => T(e, D.tabs[1].split(',')[i] || e)).join(','), title: T(D.title[0], D.title[1]),
+      t, c, a, b, nb, f, g, gi, is, n, pc, gd, st, stp, x
+    };
+  }
+}
+</script>
+</body>
+</html>
