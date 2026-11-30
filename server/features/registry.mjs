@@ -45,6 +45,9 @@ function check(feature, id) {
     if (!ID.test(name)) return `action name "${name}" must be lowercase letters, digits and dashes`;
     if (!isObject(action) || typeof action.run !== "function") return `action ${name} needs a run function`;
     if (!RISKS.has(action.risk)) return `action ${name} needs a risk of low, network or destructive`;
+    if (action.writes !== undefined && (!Array.isArray(action.writes) || action.writes.some((key) => typeof key !== "string" || key === ""))) return `action ${name}: writes must be a list of setting names`;
+    if (action.services !== undefined && (!Array.isArray(action.services) || action.services.some((item) => typeof item !== "string" || item === ""))) return `action ${name}: services must be a list of service names`;
+    if (action.readOnly !== undefined && typeof action.readOnly !== "boolean") return `action ${name}: readOnly must be true or false`;
     if (action.confirm !== undefined && (!Array.isArray(action.confirm) || action.confirm.some((c) => !CONFIRMS.has(c)))) return `action ${name}: confirm must list model and/or hold`;
   }
   for (const [type, control] of Object.entries(feature.controls ?? {}))

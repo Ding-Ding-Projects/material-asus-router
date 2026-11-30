@@ -110,6 +110,47 @@ export const api = {
   del: (url) => request("DELETE", url),
 };
 
+// ---- super confirmation for a blocked write ---------------------------------
+
+// Asks the two-key super confirmation and resolves with its single-use token.
+// If no feature answers the ask, the answer is null: nothing destructive runs on
+// the strength of a missing dialog.
+export function superConfirm({ action, title, affects = [] }) {
+  return new Promise((resolve) => {
+    let answered = false;
+    const detail = {
+      action,
+      title,
+      affects,
+      respond: (token) => {
+        if (answered) return;
+        answered = true;
+        resolve(typeof token === "string" ? token : null);
+      },
+    };
+    bus.emit("superconfirm:ask", detail);
+    if (!detail.claimed) resolve(null);
+  });
+}
+
+// Posts an action and, when the server asks for it, runs the super confirmation
+// and retries once with its token. The token is spent by the server.
+export async function postAction(name, body = {}) {
+  try {
+    return await api.post(`/api/actions/${name}`, body);
+  } catch (error) {
+    const challenge = error.status === 428 && error.code === "SUPER_CONFIRMATION" ? error.data?.detail?.super : null;
+    if (!challenge) throw error;
+    const token = await superConfirm({
+      action: challenge.action,
+      title: t("Super confirmation required", "需要超級確認"),
+      affects: [...(challenge.keys ?? []), ...(challenge.services ?? [])],
+    });
+    if (!token) throw Object.assign(new Error(t("The action was not confirmed, so nothing changed.", "未完成確認，所以冇改動。")), { code: "CANCELLED" });
+    return api.post(`/api/actions/${name}`, { ...body, superToken: token });
+  }
+}
+
 // ---- toasts and dialogs -----------------------------------------------------
 
 export function toast(message, kind = "") {

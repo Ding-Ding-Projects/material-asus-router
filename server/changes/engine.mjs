@@ -38,10 +38,11 @@ export function validateRaw(key, value) {
 const maskIf = (secret, value) => (secret ? (value === null || value === "" ? "" : MASK) : value);
 
 export class ChangeEngine {
-  constructor({ session, store, vault, guardSeconds = 90, pollMs = 3000, watchDeadlineMs = null }) {
+  constructor({ session, store, vault, policy = null, guardSeconds = 90, pollMs = 3000, watchDeadlineMs = null }) {
     this.session = session;
     this.store = store;
     this.vault = vault;
+    this.policy = policy;
     this.defaults = { guardSeconds, pollMs, watchDeadlineMs };
     this.previews = new Map();
     this.applying = false;
@@ -128,6 +129,9 @@ export class ChangeEngine {
       });
     }
     if (!items.length) throw bad("Nothing would change.", 400);
+    // The policy runs before anything is stored: a blocked key never reaches a
+    // preview, a guard or an SSH write.
+    const superConfirmed = this.policy?.assertKeys(items.map((item) => item.key), { token: meta.superToken, userId: meta.userId }) === true;
     if (items.length > MAX_ITEMS) throw bad(`That is ${items.length} changes at once. Limit: ${MAX_ITEMS}.`);
     const maxRisk = items.reduce((max, item) => (RISK_ORDER[item.risk] > RISK_ORDER[max] ? item.risk : max), "low");
     const services = [...new Set(restarts.filter(Boolean))];
@@ -137,7 +141,7 @@ export class ChangeEngine {
     this.#sweep(now);
     const impact = impactOfChange({ items, explicitServices });
     const shortName = shortNameOf(impact.reasons);
-    this.previews.set(id, { items, services, maxRisk, expiresAt: now + PREVIEW_MS, user, restoring, undoOf, guardSeconds: this.guardSeconds, impact, shortName, meta: { mode: "review", source: "change", ...meta } });
+    this.previews.set(id, { items, services, maxRisk, expiresAt: now + PREVIEW_MS, user, restoring, undoOf, guardSeconds: this.guardSeconds, impact, shortName, superConfirmed, meta: { mode: "review", source: "change", ...meta } });
     return this.#previewView(id, this.previews.get(id), guardArmed);
   }
 
@@ -203,7 +207,7 @@ export class ChangeEngine {
       if (guarded) {
         this.#step(runId, "guard", step("Starting the router's safety timer", "啟動路由器嘅安全計時器"), "running");
         const script = buildRevertScript(id, preview.items, preview.services);
-        const out = await this.session.exec(buildGuardCommand(id, preview.guardSeconds, script));
+        const out = await this.session.exec(buildGuardCommand(id, preview.guardSeconds, script), { write: true, keys: preview.items.map((item) => item.key), services: preview.services, override: preview.superConfirmed === true });
         if (out.code !== 0) throw bad("The router would not start its safety timer, so nothing was changed.", 502);
         pid = parsePid(out.stdout);
         await this.#patch(id, { guard: { ...record.guard, pid, armedAt: new Date().toISOString() } });
@@ -213,15 +217,15 @@ export class ChangeEngine {
       try {
         const writing = step(`Writing ${preview.items.length} setting(s) to the router`, `寫入 ${preview.items.length} 項設定去路由器`);
         this.#step(runId, "write", writing, "running");
-        for (const item of preview.items) await this.session.run(item.new === null ? nvramUnset(item.key) : nvramSet(item.key, item.new));
+        for (const item of preview.items) await this.session.run(item.new === null ? nvramUnset(item.key) : nvramSet(item.key, item.new), { write: true, keys: [item.key], override: preview.superConfirmed === true });
         this.#step(runId, "write", writing, "done");
         this.#step(runId, "commit", step("Saving the settings on the router", "喺路由器儲存設定"), "running");
-        await this.session.run("nvram commit");
+        await this.session.run("nvram commit", { write: true, keys: [], override: preview.superConfirmed === true });
         this.#step(runId, "commit", step("Saving the settings on the router", "喺路由器儲存設定"), "done");
         for (const name of preview.services) {
           const label = step(`Restarting ${name.replace(/^restart_/, "")}`, `重新啟動 ${name.replace(/^restart_/, "")}`);
           this.#step(runId, `service:${name}`, label, "running");
-          await this.session.run(service(name));
+          await this.session.run(service(name), { write: true, keys: [], services: [name], override: preview.superConfirmed === true });
           this.#step(runId, `service:${name}`, label, "done");
         }
       } catch (error) {

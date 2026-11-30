@@ -18,9 +18,10 @@ const bandLabel = (nband) => ({ "2": "2.4 GHz", "1": "5 GHz", "4": "6 GHz" })[St
 const PASSED_FIELDS = ["options", "values", "min", "max", "step", "unit", "minLength", "maxLength", "presets", "pattern", "delimiter", "maxItems", "network", "allowRange", "within", "accept", "encoding", "minPrefix", "maxPrefix", "freeText", "freeTextReason", "readOnly", "feature", "columns", "item", "hint", "counter", "meta"];
 
 // A catalogue entry plus its current value, safe to send to the browser.
-export function describeEntry(entry, nvram) {
+export function describeEntry(entry, nvram, policy = null) {
   const raw = get(nvram, entry.key);
   const secret = isSecret(entry.key, entry);
+  const verdict = policy ? policy.describe(entry.key) : null;
   const out = {
     id: entry.id,
     domain: entry.domain,
@@ -38,13 +39,15 @@ export function describeEntry(entry, nvram) {
     value: secret ? "" : raw,
     hasValue: raw !== "",
     masked: secret && raw !== "",
+    writes: [entry.key],
+    blocked: verdict && !verdict.ok ? { code: verdict.code, rule: verdict.rule ?? null, reason: verdict.reason } : null,
   };
   for (const field of PASSED_FIELDS)
     if (entry[field] !== undefined) out[field] = entry[field];
   return out;
 }
 
-const entriesFor = (ctx, domain) => ctx.catalog.filter((e) => e.domain === domain).map((e) => describeEntry(e, ctx.nvram));
+const entriesFor = (ctx, domain) => ctx.catalog.filter((e) => e.domain === domain).map((e) => describeEntry(e, ctx.nvram, ctx.policy));
 
 async function run(ctx, command) {
   try {

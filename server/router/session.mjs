@@ -62,6 +62,7 @@ export class RouterSession {
   }
 
   async exec(command, options) {
+    this.policy?.assertCommand(command, options ?? {});
     const connection = await this.ensure();
     return connection.exec(command, options);
   }
@@ -96,7 +97,7 @@ export class RouterSession {
 
   async context(options) {
     const [info, nvram] = [await this.info(options), await this.nvram()];
-    return { session: this, exec: (c, o) => this.exec(c, o), nvram, info, catalog: buildCatalog(info) };
+    return { session: this, exec: (c, o) => this.exec(c, o), nvram, info, policy: this.policy, catalog: buildCatalog(info) };
   }
 
   // A brand-new connection that does not share anything with the main one.

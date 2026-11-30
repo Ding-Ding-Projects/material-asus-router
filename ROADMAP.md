@@ -13,6 +13,11 @@ real browser. Unticked items say what is still missing.
 - [x] The connect screen starts from the suggested router address and user name, and the approve step can change the user name and sign-in method
 - [x] Save routers by name as Main or Testing and switch between them; a badge shows while a Testing router is in use
 - [x] Change engine: preview, router-side safety timer, apply, read back, undo
+- [x] Strict read-only monitor policy: every router write is refused by default, and a speed guard blocks every setting that can change throughput, airtime, the data path or the wireless link, even when a grant names it
+- [x] A blocked control stays visible, says Super confirmation required, and its tooltip lists the exact router setting names it writes
+- [x] Two-key super confirmation as the exception: a finished dialog returns a single-use token bound to this person and this exact set of settings, and the token is refused after one use
+- [ ] Browser check of the lock line, the writes tooltip and the super-confirmation retry on the real router (the built screens are covered by the policy tests, not yet by a live capture)
+- [ ] Trim the remaining router-management screens out of the primary navigation; they are read-only today but still listed under Router settings (locked)
 - [x] Live mode (on by default), local change history, undo and redo, impact levels 1 to 3, four-key confirmation
 - [x] Stay signed in: a sign-in lasts 90 days from the last use and survives a restart or an update of the app; signing out, a role or password change and removing a person still end it (checked in a browser on 2026-11-25 by restarting the app under a signed-in page)
 - [x] Live mode applies every change by itself after a short pause, with nothing to review; it asks for the keys only when the change needs them (checked in a browser on 2026-11-25)

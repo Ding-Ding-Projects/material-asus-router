@@ -17,6 +17,25 @@ State of the project for whoever picks it up next. See `ROADMAP.md` for the full
 - `GET /api/diagnostics` uses the existing session and viewer permissions to return recent router logs and a bounded, read-only ping round. It does not update the latency monitor history.
 - See `docs/api/README.md` for use and interpretation. Live deployment readback is tracked separately.
 
+## Read-only monitor policy
+
+- The app is a monitor: device traffic, logs and a speed test. `server/security/policy.mjs` holds the
+  three layers: the write mode (`read-only` by default), the speed guard (every `wl*` key, traffic
+  control, hardware acceleration, WAN, LAN, VPN, filtering, inspection, USB, routing and system
+  service) and the command classifier for direct SSH writes.
+- The engine refuses a blocked key before a preview is stored. `RouterSession.exec` refuses a writing
+  command that a caller did not declare. The catalogue sends `writes` and `blocked` for every entry,
+  so the browser disables the control and shows the exact setting names.
+- A blocked change is not a dead end: the server answers `428 SUPER_CONFIRMATION` with a challenge,
+  the browser runs the two-key dialog, and the single-use token is bound to this person and this exact
+  set of keys. The token is spent at preview and refused a second time.
+- `tests/policy.test.mjs` covers the guard, the read-only default, the catalogue metadata, the
+  blocked actions, the one successful override and the spent token. The test helper starts the other
+  suites with an explicit permissive test policy so the change-engine tests still exercise their own
+  paths.
+- The running container on `192.168.50.232` still runs `sha-7a8db1c7725c`; this policy is in the
+  source and needs a new image before the live host shows the lock lines.
+
 ## Redrawing without flicker
 
 - Anything already on screen is redrawn with `ctx.patch` (`public/js/patch.js`), never emptied and

@@ -22,8 +22,9 @@ const SCREENS = { overview, devices, wifi: generic("wifi"), internet: generic("i
 const CORE_SCREENS = new Set(Object.keys(SCREENS));
 const SECTIONS = [
   [["Monitor", "監察"], ["overview", "devices", "logs", "history"]],
-  [["Network", "網絡"], ["wifi", "internet", "lan", "forwarding", "firewall", "parental", "qos", "vpn", "aimesh"]],
-  [["Router", "路由器"], ["usb", "tools", "jobs", "backup", "firmware", "system", "maintenance", "merlin", "advanced"]],
+  [["Tools", "工具"], ["tools", "firmware"]],
+  [["Router (read-only)", "路由器（唯讀）"], ["wifi", "internet", "lan", "aimesh", "system"]],
+  [["Router settings (locked)", "路由器設定（已鎖定）"], ["forwarding", "firewall", "parental", "qos", "vpn", "usb", "jobs", "backup", "maintenance", "merlin", "advanced"]],
 ];
 
 // The rail: the stock sections, plus any screen a feature or the server adds
@@ -90,7 +91,7 @@ async function boot() {
   window.__marStarted = !(session.signedIn && session.router?.configured);
   if (session.setup === "needed") return setupScreen(root, async () => (await boot()));
   if (!session.signedIn) return signInScreen(root, boot);
-  Object.assign(app, { me: session.user, canWrite: session.canWrite, router: session.router });
+  Object.assign(app, { me: session.user, canWrite: session.canWrite, router: session.router, policy: session.policy });
   if (!session.router.configured) return connectScreen(root, boot, { owner: session.user.role === "owner", setup: true });
   try {
     await enterApp();

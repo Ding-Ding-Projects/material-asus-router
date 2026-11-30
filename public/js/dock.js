@@ -4,7 +4,7 @@
 // change needs them; in Review mode it is previewed and checked first. Either way the
 // four keys, the household allowance and the live progress timeline come from
 // features/change-safety/safety.js.
-import { api, bus, clear, h, icon, openDialog, patch, t, toast, tt } from "./core.js";
+import { api, bus, clear, h, icon, openDialog, patch, superConfirm, t, toast, tt } from "./core.js";
 import { applyLive, guarded, levelBadge, markSeen, oneClick, progressTimeline, rawPost, refreshUndo, safety, scheduleDialog, simulationHost, undoToast, watchRun } from "./features/change-safety/safety.js";
 import { levelOf, outageText } from "./features/change-safety/model.js";
 
@@ -155,8 +155,24 @@ async function previewOf(body) {
   try {
     return await rawPost("/api/changes/preview", body);
   } catch (error) {
-    toast(error.message, "bad");
-    return null;
+    const challenge = error.status === 428 && error.code === "SUPER_CONFIRMATION" ? error.data?.detail?.super : null;
+    if (!challenge) {
+      toast(error.message, "bad");
+      return null;
+    }
+    // A blocked setting is not a dead end: it asks for the two-key super
+    // confirmation, then retries once with the single-use token.
+    const token = await superConfirm({ action: challenge.action, title: t("Super confirmation required", "需要超級確認"), affects: challenge.keys ?? [] });
+    if (!token) {
+      toast(t("The change was not confirmed, so nothing changed.", "未完成確認，所以冇改動。"), "bad");
+      return null;
+    }
+    try {
+      return await rawPost("/api/changes/preview", { ...body, superToken: token });
+    } catch (again) {
+      toast(again.message, "bad");
+      return null;
+    }
   }
 }
 

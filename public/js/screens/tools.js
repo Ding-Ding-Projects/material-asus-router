@@ -1,5 +1,5 @@
 // Logs, network tools and scheduled jobs: read-mostly screens.
-import { api, copyText, h, icon, patch, t, toast, tt } from "../core.js";
+import { api, copyText, h, icon, patch, postAction, t, toast, tt } from "../core.js";
 import { app } from "../dock.js";
 import { header, loadDomain, tableOf, unsupported } from "./common.js";
 
@@ -49,7 +49,7 @@ export async function tools(root) {
     out.hidden = false;
     out.textContent = t("Running…", "運行緊…");
     try {
-      const res = await api.post(`/api/actions/${name}`, { host, ...extra });
+      const res = await postAction(name, { host, ...extra });
       out.textContent = res.output?.trim() || (res.ok ? t("Done.", "完成。") : t("The command failed.", "指令失敗。"));
     } catch (e) {
       out.textContent = e.message;

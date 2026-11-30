@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { COOKIE, Sessions, checkPassword, hashPassword } from "./auth.mjs";
 import { ACTIONS, generateKey, installKeyChange, publicKey, runAction, runFeatureAction, uploadKey } from "./actions.mjs";
+import { createPolicy, WRITE_MODES } from "./security/policy.mjs";
 import { ChangeEngine, validateRaw } from "./changes/engine.mjs";
 import { createLimitConditions } from "./features/qos-pro/conditions.mjs";
 import { impactOfEntry } from "./changes/impact.mjs";
@@ -73,8 +74,17 @@ export async function createApp(options = {}) {
     return user ? { role: user.role, name: user.name } : null;
   });
   const session = new RouterSession({ store, vault, verifyTimeoutMs: options.verifyTimeoutMs ?? 8000, cacheTtlMs: options.cacheTtlMs ?? 3000 });
-  const engine = new ChangeEngine({ session, store, vault, guardSeconds: options.guardSeconds ?? 90, pollMs: options.pollMs ?? 3000, watchDeadlineMs: options.watchDeadlineMs ?? null });
-  const app = { store, vault, sessions, session, engine, pendingHostKey: null, demoRouter: null };
+  const policy = await createPolicy(store, options.policy ?? {}).normalize();
+  session.policy = policy;
+  const engine = new ChangeEngine({ session, store, vault, policy, guardSeconds: options.guardSeconds ?? 90, pollMs: options.pollMs ?? 3000, watchDeadlineMs: options.watchDeadlineMs ?? null });
+  const app = { store, vault, sessions, session, engine, policy, pendingHostKey: null, demoRouter: null };
+  policy.verifySuperToken = (token, action, userId) => {
+    const value = String(token ?? "");
+    const record = app.superTokens?.get(value);
+    if (!record || record.userId !== userId || record.exp <= Date.now() || record.action !== action) return false;
+    app.superTokens.delete(value);
+    return true;
+  };
   const areaLabel = (id) => [...DOMAINS, ...featureDomainMeta()].find((d) => d.id === id)?.label ?? { en: id, yue: id };
   app.safety = new SafetyService({ store, vault, session, engine, dataDir, options: { ...options, pollMs: options.pollMs ?? 3000 }, areaLabel, readDevices, actionInfo: featureAction });
 
@@ -289,6 +299,17 @@ async function liveContext(app) {
 
 const domainView = (domain, info) => ({ ...domain, supported: domain.feature ? (!domain.firmware || (domain.firmware === "merlin" && info.merlin)) && (!domain.requires || info.capabilities.includes(domain.requires)) : domain.id === "merlin" || domain.id === "jobs" ? info.merlin : domain.id === "aimesh" ? info.capabilities.includes("amas") : domain.id === "usb" ? info.capabilities.includes("usbX1") : true });
 
+// A blocked action asks for the two-key super confirmation instead of refusing
+// outright. The token is single-use, tied to this user and this exact action,
+// and it is spent when the action runs.
+function requireSuper(app, descriptor, body, who) {
+  const allowed = app.policy.actionView(descriptor);
+  if (!allowed.blocked) return null;
+  const challenge = allowed.blocked.super;
+  if (app.policy.verifySuperToken?.(body.superToken, challenge.action, who.userId)) return null;
+  throw Object.assign(bad(allowed.blocked.reason.en, 428), { code: "SUPER_CONFIRMATION", detail: { super: challenge } });
+}
+
 // ---- routes -------------------------------------------------------------
 
 function defineRoutes(app, route) {
@@ -319,6 +340,7 @@ function defineRoutes(app, route) {
       user: who ? { name: who.name, role: who.role } : null,
       csrf: who?.csrf ?? null,
       canWrite: who ? who.role !== "viewer" : false,
+      policy: app.policy.view(),
       router: who ? routerView(app) : { configured: Boolean(state.router?.host) },
     };
   }, { public: true });
@@ -515,12 +537,35 @@ function defineRoutes(app, route) {
   });
 
   // -- reading --
+  route("GET", "/api/policy", () => {
+    const actions = {};
+    for (const name of ACTIONS) {
+      const services = ["restart-service", "reboot"].includes(name) ? [name] : [];
+      const writes = name === "install-key" ? ["sshd_authkeys"] : [];
+      actions[name] = app.policy.actionView({ writes, services });
+    }
+    for (const name of featureActionNames()) actions[name] = app.policy.actionView(featureAction(name));
+    return { policy: app.policy.view(), actions };
+  });
+
+  route("POST", "/api/policy/mode", async ({ body, who }) => {
+    if (who.role !== "owner") throw bad("Only the owner can change the write mode.", 403);
+    const mode = String(body.mode ?? "");
+    if (!WRITE_MODES.includes(mode)) throw bad("Choose read-only or scoped.", 400);
+    await store.update((state) => {
+      state.settings ??= {};
+      state.settings.writeMode = mode;
+    });
+    return { policy: app.policy.view() };
+  });
+
   route("GET", "/api/catalog", async () => {
     const ctx = await liveContext(app);
     return {
       info: ctx.info,
+      policy: app.policy.view(),
       domains: [...DOMAINS, ...featureDomainMeta().filter((m) => !DOMAINS.some((d) => d.id === m.id))].map((d) => domainView(d, ctx.info)),
-      entries: ctx.catalog.map((e) => ({ ...describeEntry(e, ctx.nvram), impact: impactOfEntry(e) })),
+      entries: ctx.catalog.map((e) => ({ ...describeEntry(e, ctx.nvram, app.policy), impact: impactOfEntry(e) })),
     };
   });
 
@@ -560,7 +605,7 @@ function defineRoutes(app, route) {
   });
 
   // -- changing --
-  route("POST", "/api/changes/preview", async ({ body, who }) => app.safety.previewChange(body, who, { mode: app.safety.liveMode ? "live" : "review" }));
+  route("POST", "/api/changes/preview", async ({ body, who }) => app.safety.previewChange(body, who, { mode: app.safety.liveMode ? "live" : "review", superToken: body.superToken }));
   route("POST", "/api/changes/apply", async ({ body, who }) => app.safety.commit(String(body.previewId ?? ""), { who, confirmation: body.confirmation, override: body.override === true, verifyHost: body.verifyHost || null }));
   route("GET", "/api/changes/history", () => ({ items: engine.history() }));
   route("GET", "/api/changes/history/:id", ({ params }) => {
@@ -574,15 +619,17 @@ function defineRoutes(app, route) {
     const custom = featureAction(params.name);
     if (custom || ACTIONS.includes(params.name)) await app.safety.gateAction(params.name, body, who);
     if (custom) {
+      requireSuper(app, custom, body, who);
       const info = await session.info();
-      return runFeatureAction(custom, body, { session, info, who, exec: (c, o) => session.exec(c, o), nvram: () => session.nvram({ fresh: true }), preview: async (input) => app.safety.decorate(await engine.preview(input, { user: who.name, meta: { mode: app.safety.liveMode ? "live" : "review", userId: who.userId } })) });
+      return runFeatureAction(custom, body, { session, info, who, policy: app.policy, exec: (c, o) => session.exec(c, o), nvram: () => session.nvram({ fresh: true }), preview: async (input) => app.safety.decorate(await engine.preview(input, { user: who.name, meta: { mode: app.safety.liveMode ? "live" : "review", userId: who.userId } })) }, { allowBlocked: true });
     }
     if (!ACTIONS.includes(params.name)) throw bad("That action does not exist.", 404);
     if (params.name === "install-key") {
       if (who.role !== "owner") throw bad("Only the owner can allow a new SSH key.", 403);
       const input = await installKeyChange({ vault, session });
-      return app.safety.previewChange(input, who);
+      return app.safety.previewChange(input, who, { superToken: body.superToken });
     }
+    requireSuper(app, { feature: "app", name: params.name, writes: [], services: ["restart-service", "reboot"].includes(params.name) ? [params.name] : [] }, body, who);
     const info = await session.info();
     return runAction(params.name, body, { session, info });
   });

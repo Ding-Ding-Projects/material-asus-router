@@ -26,7 +26,7 @@ export default {
   routes(api) {
     api.post("/begin", ({ app, who, body, bad }) => {
       const action = String(body.action ?? "");
-      if (!/^[a-z][a-z0-9.-]{2,60}$/.test(action)) throw bad("Say which action this confirms.");
+      if (!/^[a-z][a-z0-9._:-]{2,200}$/.test(action)) throw bad("Say which action this confirms.");
       const summary = String(body.summary ?? "").slice(0, 300);
       const pending = pendingOf(app);
       sweep(pending);

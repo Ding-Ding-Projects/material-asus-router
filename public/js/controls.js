@@ -100,10 +100,13 @@ function control(entry, current, commit, locked) {
 
 // One labelled row: label, help button, control and edit marker.
 export function settingRow(entry) {
+  const blocked = Boolean(entry.blocked);
+  const writes = entry.writes ?? [entry.key];
+  const writeText = `${t("Writes", "會寫入")}: ${writes.join(", ")}`;
   const locked = !app.canWrite || Boolean(entry.disabled);
   const current = () => (dock.has(entry.id) ? dock.value(entry.id) : entry.secret ? "" : entry.value);
   const row = h("div", { class: "setting", id: `s-${entry.id}` });
-  const help = h("div", { class: "help", hidden: true }, tt(entry.help), h("div", { class: "mono t2" }, entry.key));
+  const help = h("div", { class: "help", hidden: true }, tt(entry.help), h("div", { class: "mono t2" }, writeText), blocked ? h("div", { class: "t2" }, tt(entry.blocked.reason)) : null);
   let ctl;
   const mark = () => row.classList.toggle("edited", dock.has(entry.id));
   const revert = h("button", { class: "btn t sm", hidden: true, onClick() { dock.setEntry(entry, entry.secret ? "" : entry.value); ctl.sync?.(); mark(); revert.hidden = true; } }, icon("undo", "sm"), t("Undo edit", "取消編輯"));
@@ -117,11 +120,14 @@ export function settingRow(entry) {
     h("div", { class: "top" },
       h("div", { class: "grow" },
         h("div", { class: "t1" }, tt(entry.label), " ", entry.risk === "network" ? h("span", { class: "tag warn", title: t("A change here is applied with the safety net.", "改呢度會用安全機制套用。") }, icon("shield", "sm"), t("Safety net", "安全機制")) : null),
-        entry.disabled ? h("div", { class: "t2" }, icon("lock", "sm"), " ", tt(entry.disabled)) : null),
-      h("div", { class: "ctl" }, ctl.el, revert, info)),
+        entry.disabled || blocked
+          ? h("div", { class: "t2 lockline", title: writeText }, icon("lock", "sm"), " ", blocked ? t("Super confirmation required", "需要超級確認") : tt(entry.disabled), " ", blocked ? tt(entry.blocked.reason) : null, " ", h("span", { class: "mono" }, writes.join(", ")))
+          : null),
+      h("div", { class: "ctl", title: writeText }, ctl.el, revert, info)),
     help,
   );
-  if (entry.disabled) row.classList.add("off");
+  if (entry.disabled || blocked) row.classList.add("off");
+  if (blocked) row.classList.add("blocked");
   mark();
   revert.hidden = !dock.has(entry.id);
   return row;

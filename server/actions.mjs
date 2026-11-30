@@ -86,7 +86,7 @@ export async function runAction(name, body, { session, info }) {
     case "restart-service": {
       const name = String(body.service ?? "");
       if (!SERVICES.has(name)) throw bad("That service cannot be restarted from here.");
-      const out = await session.exec(service(name));
+      const out = await session.exec(service(name), { write: true, keys: [], services: [name], override: true });
       session.invalidate();
       return { service: name, ok: out.code === 0 };
     }
@@ -94,7 +94,7 @@ export async function runAction(name, body, { session, info }) {
       // Two keys: type the router's model name exactly, and hold the button.
       if (body.confirm !== info.model) throw Object.assign(bad(`Type the router model, ${info.model}, exactly to confirm.`, 403), { code: "CONFIRM_MODEL" });
       if (body.hold !== true) throw Object.assign(bad("Press and hold the reboot button to confirm.", 403), { code: "CONFIRM_HOLD" });
-      await session.exec("reboot").catch(() => {});
+      await session.exec("reboot", { write: true, keys: [], services: ["reboot"], override: true }).catch(() => {});
       session.close();
       session.invalidate();
       return { ok: true, message: "The router is restarting. It can take a few minutes to come back." };
@@ -107,11 +107,22 @@ export async function runAction(name, body, { session, info }) {
 // Runs an action a feature folder registered (its name is "<feature>.<name>").
 // A destructive action asks for both confirmations the reboot does, unless the
 // feature lists exactly which ones it wants.
-export async function runFeatureAction(action, body, ctx) {
+export async function runFeatureAction(action, body, ctx, { allowBlocked = false } = {}) {
   const needs = action.confirm ?? (action.risk === "destructive" ? ["model", "hold"] : []);
   if (needs.includes("model") && body.confirm !== ctx.info.model) throw Object.assign(bad(`Type the router model, ${ctx.info.model}, exactly to confirm.`, 403), { code: "CONFIRM_MODEL" });
   if (needs.includes("hold") && body.hold !== true) throw Object.assign(bad("Press and hold the button to confirm.", 403), { code: "CONFIRM_HOLD" });
-  const result = await action.run({ ...ctx, body });
+  // A feature action may write only the keys and services it declared, and the
+  // strict policy must allow them before the action runs.
+  const allowed = ctx.policy?.actionView?.(action);
+  if (allowed?.blocked && !allowBlocked) throw Object.assign(bad(allowed.blocked.reason.en, 428), { code: "SUPER_CONFIRMATION", detail: { super: allowed.blocked.super } });
+  const exec = (command, options = {}) => ctx.exec(command, {
+    ...options,
+    write: Array.isArray(action.writes) || Array.isArray(action.services),
+    keys: action.writes ?? [],
+    services: action.services ?? [],
+    override: allowBlocked,
+  });
+  const result = await action.run({ ...ctx, exec, body });
   if (action.risk !== "low") ctx.session.invalidate();
   return result ?? { ok: true };
 }

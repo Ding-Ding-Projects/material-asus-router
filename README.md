@@ -4,6 +4,12 @@ Manage an Asus router (stock ASUS firmware or Asuswrt-Merlin) over SSH from a se
 Every setting is a real control with a preview, a router-side safety timer, a read-back and one-tap
 undo.
 
+**This build is a monitor first.** The write mode is `read-only` by default, and a speed guard blocks
+every setting that can change throughput, airtime or the wireless link. A blocked control stays
+visible, says **Super confirmation required**, and lists the exact router settings it would write. A
+two-key super confirmation can release one change once. See
+[Read-only monitor policy](docs/articles/security/read-only-policy.md).
+
 **Documentation:** <https://ding-ding-projects.github.io/material-asus-router/>
 
 ![Overview](docs/captures/overview.png)

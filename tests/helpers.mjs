@@ -40,7 +40,7 @@ export class Client {
 
 // The four keys and the reboot launch are enforced by default in the real app. Most tests are about something
 // else, so they start with both off; the change-safety tests pass safety: { fourKey: true, launch: true }.
-export async function startApp({ firmware = "merlin", profile = null, configure = true, guardScale = 0.1, guardSeconds = 30, safety = {}, ...options } = {}) {
+export async function startApp({ firmware = "merlin", profile = null, configure = true, guardScale = 0.1, guardSeconds = 30, safety = {}, policy = { mode: "scoped", grants: ["*"], speedGuard: false, allowServices: true, allowCommands: true, allowUndeclared: true }, ...options } = {}) {
   const dir = await mkdtemp(path.join(os.tmpdir(), "mar-test-"));
   const router = await new FakeRouter({ firmware, profile, guardScale }).listen(0, "127.0.0.1");
   const app = await createApp({
@@ -51,6 +51,7 @@ export async function startApp({ firmware = "merlin", profile = null, configure 
     cacheTtlMs: 0,
     log: Boolean(process.env.MAR_TEST_LOG),
     safety: { fourKey: false, launch: false, quietPollMs: 0, ...safety },
+    policy,
     ...(configure ? { preconfigure: { host: "127.0.0.1", port: router.port, username: router.username, authType: "password", password: router.password, hostKey: router.hostKeyFingerprint } } : {}),
     ...options,
   });

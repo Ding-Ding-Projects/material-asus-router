@@ -94,9 +94,9 @@ export class SafetyService {
     return { name: who.name, userId: who.userId ?? who.name, role: who.role ?? "operator" };
   }
 
-  async previewChange(input, who, { mode = "review", source = "change", restoring = false } = {}) {
+  async previewChange(input, who, { mode = "review", source = "change", restoring = false, superToken = null } = {}) {
     const w = this.#who(who);
-    const view = await this.engine.preview(input, { user: w.name, restoring, meta: { mode, source, userId: w.userId } });
+    const view = await this.engine.preview(input, { user: w.name, restoring, meta: { mode, source, userId: w.userId, superToken } });
     return this.decorate(view);
   }
 
@@ -193,7 +193,7 @@ export class SafetyService {
     if (!this.liveMode) throw refuse("Live mode is off. Preview the change, then apply it.", "即時模式已經關閉。請先預覽，再套用。", "LIVE_MODE_OFF", 409);
     const w = this.#who(who);
     let previewId = body.previewId ? String(body.previewId) : null;
-    if (!previewId) previewId = (await this.previewChange({ changes: body.changes, ops: body.ops, restart: body.restart }, w, { mode: "live" })).id;
+    if (!previewId) previewId = (await this.previewChange({ changes: body.changes, ops: body.ops, restart: body.restart }, w, { mode: "live", superToken: body.superToken })).id;
     return this.commit(previewId, { who: w, confirmation: body.confirmation, override: body.override === true, verifyHost: body.verifyHost || null });
   }
 

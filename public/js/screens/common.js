@@ -39,6 +39,7 @@ export function header(id, extra) {
   return h("div", { class: "rise" },
     h("h1", { class: "disp" }, tt(domain.label)),
     h("p", { class: "lede" }, t(en, yue)),
+    app.policy?.readOnly ? h("div", { class: "pill t" }, icon("lock", "sm"), t("Read-only. Router settings are locked by policy.", "唯讀。路由器設定已被政策鎖定。")) : null,
     app.canWrite ? null : h("div", { class: "pill t" }, icon("visibility", "sm"), t("View only. Your account cannot change settings.", "只可以睇。你嘅帳戶唔可以改設定。")),
     extra,
   );

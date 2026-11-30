@@ -1,5 +1,5 @@
 // System, maintenance, backup, firmware and the read-only hardware screens.
-import { api, auth, clear, confirmDialog, copyText, h, icon, openDialog, t, toast, tt } from "../core.js";
+import { api, auth, clear, confirmDialog, copyText, h, icon, openDialog, postAction, t, toast, tt } from "../core.js";
 import { app, runPreview } from "../dock.js";
 import { groupCard, settingGroups } from "../controls.js";
 import { header, loadDomain, settingsScreen, tableOf, unsupported } from "./common.js";
@@ -46,7 +46,7 @@ async function accessCard(data) {
       r.publicKey ? h("div", {}, h("div", { class: "k" }, t("This app's public key", "程式嘅公開金鑰")), h("div", { class: "fp" }, r.publicKey), h("div", { class: "actions" }, h("button", { class: "btn t sm", onClick: () => copyText(r.publicKey) }, icon("content_copy", "sm"), t("Copy", "複製")))) : null,
       app.me.role === "owner" ? h("div", { class: "actions" },
         h("button", { class: "btn t sm", onClick: async () => { try { const res = await api.post("/api/router/key", { replace: r.authType !== "key" }); paint({ ...r, publicKey: res.publicKey, hasKey: true }); toast(t("New key created. Allow it on the router to use it.", "已建立新金鑰，請喺路由器容許佢先可以用。")); } catch (e) { toast(e.message, "bad"); } } }, icon("key", "sm"), r.hasKey ? t("Make a new key", "重新建立金鑰") : t("Create a key", "建立金鑰")),
-        r.hasKey ? h("button", { class: "btn f sm", onClick: async () => { try { runPreview(await api.post("/api/actions/install-key"), { title: t("Allow this app's key on the router", "喺路由器容許程式嘅金鑰") }); } catch (e) { toast(e.message, "bad"); } } }, icon("vpn_key", "sm"), t("Allow key on router", "喺路由器容許金鑰")) : null) : null,
+        r.hasKey ? h("button", { class: "btn f sm", onClick: async () => { try { runPreview(await postAction("install-key"), { title: t("Allow this app's key on the router", "喺路由器容許程式嘅金鑰") }); } catch (e) { toast(e.message, "bad"); } } }, icon("vpn_key", "sm"), t("Allow key on router", "喺路由器容許金鑰")) : null) : null,
       h("div", { class: "row" }, h("div", { class: "grow" }, h("div", { class: "t1" }, t("Safety net length", "安全機制時間")), h("div", { class: "t2" }, t("How long the router waits before putting old settings back if this app cannot reach it.", "如果呢個程式連唔到路由器，路由器等幾耐先還原舊設定。"))),
         h("input", { class: "field", type: "number", min: "20", max: "600", value: String(settings.guardSeconds), "aria-label": t("Safety net seconds", "安全機制秒數"), disabled: !app.canWrite, onChange: async (e) => { try { await api.post("/api/settings", { guardSeconds: Number(e.target.value) }); toast(t("Saved.", "已儲存。")); } catch (err) { toast(err.message, "bad"); } } }), h("span", { class: "muted" }, t("seconds", "秒"))),
       app.me.role === "owner" ? h("div", { class: "actions" }, h("button", { class: "btn o sm", onClick: async () => { if (await confirmDialog({ title: t("Forget this router?", "忘記呢部路由器？"), body: t("The saved password and host key are removed. Change history stays.", "已儲存嘅密碼同主機金鑰會被移除，變更記錄會保留。"), confirm: t("Forget", "忘記"), danger: true })) { await api.post("/api/router/forget"); location.reload(); } } }, icon("link_off", "sm"), t("Forget this router", "忘記呢部路由器"))) : null,
@@ -96,12 +96,12 @@ export async function maintenance(root) {
   const result = h("div", { class: "muted" });
   root.append(h("div", { class: "page" }, header("maintenance"),
     h("section", { class: "card" }, h("h2", { class: "h2" }, t("Restart a part of the router", "重啟路由器嘅部分功能")), h("div", { class: "muted" }, t("Briefly interrupts that feature. Devices reconnect by themselves.", "該功能會短暫中斷，裝置會自動重新連線。")),
-      h("div", { class: "chips" }, data.services.map((s) => h("button", { class: "btn t sm", disabled: !app.canWrite, onClick: async () => { try { await api.post("/api/actions/restart-service", { service: s.id }); toast(t(`${tt(s.label)} restarted.`, `${tt(s.label)} 已重啟。`)); } catch (e) { toast(e.message, "bad"); } } }, icon("restart_alt", "sm"), tt(s.label))))),
+      h("div", { class: "chips" }, data.services.map((s) => h("button", { class: "btn t sm", disabled: !app.canWrite, onClick: async () => { try { await postAction("restart-service", { service: s.id }); toast(t(`${tt(s.label)} restarted.`, `${tt(s.label)} 已重啟。`)); } catch (e) { toast(e.message, "bad"); } } }, icon("restart_alt", "sm"), tt(s.label))))),
     h("section", { class: "card warn" }, h("h2", { class: "h2" }, t("Restart the whole router", "重啟成部路由器")),
       h("div", {}, t("Everything disconnects for a few minutes. This needs two steps so it cannot happen by accident.", "所有連線會中斷幾分鐘。要做兩步確認，避免誤撳。")),
       h("label", { class: "lbl" }, t(`1. Type the router model: ${data.confirmPhrase}`, `1. 輸入路由器型號：${data.confirmPhrase}`), h("input", { class: "field mono", autocomplete: "off", spellcheck: "false", disabled: !app.canWrite, onInput: (e) => (typed = e.target.value) })),
       h("div", { class: "t1" }, t("2. Press and hold the button for two seconds.", "2. 撳住個掣兩秒。")),
-      holdButton(async () => { try { const res = await api.post("/api/actions/reboot", { confirm: typed, hold: true }); result.textContent = res.message; toast(res.message); } catch (e) { result.textContent = e.message; toast(e.message, "bad"); } }, !app.canWrite),
+      holdButton(async () => { try { const res = await postAction("reboot", { confirm: typed, hold: true }); result.textContent = res.message; toast(res.message); } catch (e) { result.textContent = e.message; toast(e.message, "bad"); } }, !app.canWrite),
       result)));
 }
 
