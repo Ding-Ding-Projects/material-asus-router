@@ -45,7 +45,7 @@ Everything else on the canvas is design only, as stated per board above. The lar
 - Saved routers, Lock IP and the router add-on page are taller than the phone frame and scroll inside it.
 - Level 4 covers its whole board like the two keys do. On a phone with both languages the undo texts are one tap away, and while he is at work so are the kinds of device.
 - The Level 4 hold is one click on the canvas. Escape, the Space key and vibration are described, not drawn.
-- The canvas-only switches on the phone warnings sit over the status bar.
+- Split view draws a drag, the sashes and the menu; nothing is dragged on the canvas. The Alt+Shift letters are proposals.
 - Focus is an attribute and a drawn ring; focus moving into the dialog was not observed in the canvas runtime.
 - The Level 4 demo counts (31 devices in five kinds, three permanent changes in eleven months) are made up; boards with other demo days show other permanent changes.
 - With both languages on, long labels in the top bar are shortened with an ellipsis.

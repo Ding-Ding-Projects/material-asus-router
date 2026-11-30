@@ -1,4 +1,26 @@
-# Rehearsal: made-up words
+# Rehearsal: split view
+
+Design review of the canvas only. It is not evidence about the running app.
+
+How: the generator checks, then a stand-in for the canvas runtime in headless Microsoft Edge. Stageshow was not read again for this pass. No fresh-eye reviewer and no film gate.
+
+Looked at: Split view at 1440 px in all eleven states (reset and its Undo in dark Cantonese, empty in dark, the rest light English), the tab search with a regular expression in calm, the saved and the rearranged layout with both languages, the tab menu at 1024 px, the drop target 180 ms in; phone Split view at 390 and 360 in English, Cantonese and both languages, all three panels, the list, Add a screen, reset, could not load, empty; Made-up words light and dark Cantonese with a search; the warning board light, and with both languages at work; Level 3 over the whole board; Level 4 in English and Cantonese at work; both phone warnings at 390 and 360, English and both languages. Not looked at: other accents, every state in dark, the canvas runtime, boards other than the overview after the navigation grew by one row.
+
+| Found | Fixed |
+| --- | --- |
+| Tabs of the named group shrank to their icons | Wider pane, one action button there |
+| The colour of the group did not reach its tabs | It does |
+| The overview panel left its lower third empty | The line and the chart fill it |
+| The catalogue ran out of its dialog to the right | Its columns scroll inside |
+| The note on a maximised panel lay on the last figure | Moved to the top |
+| Phone: the third tab was cut | Tabs without icons |
+| Phone: the toast squeezed its words into a column | It wraps |
+| The word list and the panels beside it did not end together | Tighter rows and a panel on how many are shown |
+| Words, questions and counts differed from the app | Read from the app file |
+
+Still open: at 1024 px the overview panel cuts its last switch; with both languages the third tab on a phone needs a swipe or the list; on the drop target the label and the dragged tab lie over the panel text.
+
+# Earlier rehearsal: made-up words
 
 Design review of the canvas only. It is not evidence about the running app.
 

@@ -26,7 +26,7 @@ export const CSS8 = `
 .dkg:has(.dkgn) .dkt::before{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gc)}.dkg:has(.dkgn) .dkb:not(:first-child){display:none}
 .dkbody{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:14px 18px 12px;gap:8px}
 .dkh{display:flex;align-items:baseline;gap:12px}.dkh h3{font-size:19px;font-weight:650;white-space:nowrap}.dkh .t2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dkov{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;flex:1;min-height:0}.dkvl{min-width:0}.dkvl .vline{height:100%}.dkvl .vline li{flex:1}.dkvl .vline small{white-space:nowrap}.dkov2 svg.ch{flex:1;min-height:80px}.dkov2{display:flex;flex-direction:column;min-width:0}
+.dkov{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;flex:1;min-height:0}.dkvl{min-width:0}.dkvl .vline{height:100%}.dkvl .vline li{flex:1}.dkvl .vline small{white-space:nowrap}.dkov2{justify-content:space-between}.dkov2 svg.ch{flex:0 1 250px;min-height:80px}.dkov2{display:flex;flex-direction:column;min-width:0}
 @container (min-width:590px){.dkov{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px}.dkov .vline li{min-height:64px}}
 .dkl8{display:flex;flex-direction:column;flex:1;min-height:0}
 .dkr{display:flex;align-items:center;gap:12px;flex:1 1 44px;max-height:92px;min-height:40px;font-size:14px;border-top:1px solid var(--line);animation:rise .4s var(--spring) both;animation-delay:calc(var(--j) * 40ms + 120ms)}.dkr:first-child{border-top:0}
@@ -50,7 +50,7 @@ export const CSS8 = `
 .dkcmp{position:absolute;z-index:4;left:36%;top:44%;display:grid;grid-template:repeat(3,46px)/repeat(3,46px);gap:6px}.dkcmp i{border-radius:11px;background:var(--surf);box-shadow:var(--e3)}.dkcmp i::after{content:'';display:block;margin:10px;height:26px;border-radius:5px;background:var(--primary-c)}.dkcmp .on{background:var(--primary)}.dkcmp .on::after{background:var(--on-primary)}.dkcmp .t{grid-area:1/2}.dkcmp .l{grid-area:2/1}.dkcmp .c{grid-area:2/2}.dkcmp .r{grid-area:2/3}.dkcmp .b{grid-area:3/2}
 .dkcmp .l::after{width:12px}.dkcmp .r::after{width:12px;margin-left:24px}.dkcmp .t::after{height:12px}.dkcmp .b::after{height:12px;margin-top:0;transform:translateY(24px)}
 .dkghost{position:absolute;z-index:5;left:17%;top:33%;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:var(--surf);font-size:14px;font-weight:620;box-shadow:var(--e3);rotate:-3deg;animation:dkgh .5s var(--spring) both}
-.dkmax{position:absolute;z-index:5;right:18px;bottom:16px;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:var(--surf);box-shadow:var(--e3);font-size:14px}
+.dkmax{position:absolute;z-index:5;right:18px;top:56px;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:var(--surf);box-shadow:var(--e3);font-size:14px}
 .dkmenu{position:absolute;z-index:6;left:59.5%;top:50px;width:372px;padding:6px;border-radius:16px;background:var(--surf);box-shadow:var(--e3);display:flex;flex-direction:column;transform-origin:20% 0;animation:mopen .3s var(--spring) both}
 .dkmenu>button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 10px!important;border-radius:10px;text-align:left;font-size:14.5px}.dkmenu>button:hover{background:var(--surf-low)}.dkmenu .i{color:var(--sub)}
 .dkmenu kbd{font:inherit;font-size:12.5px;color:var(--sub);white-space:nowrap}
