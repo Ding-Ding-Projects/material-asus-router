@@ -92,7 +92,7 @@ export const B5 = [
     build: (C) => C.seg('_tool', ['Ping', 'Trace|追蹤', 'Lookup|查網址'], 0, 'Tool|工具', 'wide') + C.hero({ one: 1, kick: 'dns.quad9.net', ic: 'target', num: '7', unit: 'ms · 0% lost|ms · 冇甩包', title: '4 of 4 replies|4 個回覆齊晒', viz: `<div style="color:#fff">${C.area([7, 6, 8, 7, 9, 7, 6, 14, 7, 7], { h: 60, col: '#fff' })}</div>`, acts: C.btn('Run again|再行一次', { k: 'wh', hot: 1, ic: 'play', f: 'f.st_success', w: false }) })
       + C.chips('_tg', ['Internet|互聯網', 'Provider|供應商', 'Home-NAS'], [0]) + C.term([['14:02:40 DROP SRC=203.0.113.44 DPT=23', 'dm'], ['14:03:02 wan link up, 1000 Mbps', 'ok'], ['14:04:09 Alex-Tablet deauthenticated', 'hl'], ['14:05:00 nightly backup queued', 'cur']])
   }),
-  P('PhoneSetup', 'Set up|設定', 0, {
+  P('PhoneSetup', 'Set up|設定', 0, { noRec: 1,
     name: 'Phone: first run', stage: 'ready', noNav: true, st: pst(['wifi', 'No router found|搵唔到路由器', 'Join the router\'s Wi-Fi, then scan again.|連咗路由器個 Wi-Fi 再掃描。', 'Scan again|再掃描'], ['Connected and verified|已連接同驗證', 'The app key is installed. Setup is complete.|應用程式金鑰裝好。設定完成。'], ['Could not sign in|登入唔到', 'The router refused the password. SSH may be off.|路由器唔接受密碼。可能未開 SSH。']),
     shows: 'First run on a phone: a radar finds the router, the five steps are a compact pipeline, the sign-in method is two thumb-size buttons, and the single Next action sits in the thumb zone.',
     tryIt: 'the sign-in buttons, the reveal eye, Next (success), Tweaks > stage loading, empty and failure.', real: 'the first-run screens at phone width.', unbuilt: 'The scan radar is design only.',

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>World War 3 warning</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="mx shell {{motionCls}} {{rootCls}}" style="position:relative;--accent:{{accent}};--dark:{{darkNum}}">
+<div class="railwrap"><dc-import name="Rail" page="fourkey" pending="{{pendCount}}" lang="{{lang}}" role="{{role}}" firmware="{{firmware}}" motion="{{motion}}" accent="{{accent}}" dark="{{dark}}" record="{{record}}" hint-size="264px,900px"></dc-import></div>
+<div class="main"><dc-import name="TopBar" title="{{title}}" tabs="{{tabsStr}}" active="0" seg="router" policy="0" lang="{{lang}}" role="{{role}}" firmware="{{firmware}}" motion="{{motion}}" accent="{{accent}}" dark="{{dark}}" record="{{record}}" hint-size="1176px,200px"></dc-import>
+<main class="content"><section class="pn2 rise" style="--i:1"><header class="ph2"><h3>{{t.k20}}</h3><span class="sp2"></span><button class="toy" aria-pressed="{{a._toynk1}}" aria-label="{{t.k21}}" onClick="{{f._toynk1}}"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></header><div class="pb2 gap"><p class="lead">{{t.k19}}</p></div></section></main></div><div class="nk9  {{x.cls}}" role="alertdialog" aria-label="{{t.k7}}"><span class="nkz" aria-hidden="true"></span><span class="nkf" aria-hidden="true"></span><div class="nks" aria-hidden="true"><i class="nkw" style="--j:0"></i><i class="nkw" style="--j:1"></i><i class="nkw" style="--j:2"></i><i class="nkh"></i><svg viewBox="0 0 200 200"><g class="nkt"><path d="M112.00 120.78L144.00 176.21A88 88 0 0 1 56.00 176.21L88.00 120.78A24 24 0 0 0 112.00 120.78Z"/><path d="M76.00 100.00L12.00 100.00A88 88 0 0 1 56.00 23.79L88.00 79.22A24 24 0 0 0 76.00 100.00Z"/><path d="M112.00 79.22L144.00 23.79A88 88 0 0 1 188.00 100.00L124.00 100.00A24 24 0 0 0 112.00 79.22Z"/><circle cx="100" cy="100" r="15"/></g></svg></div>
+<div class="nkc"><span class="nkk"><b>{{x.lvT}}</b><span>{{x.what}}</span><sc-if value="{{x.war}}" hint-placeholder-val="{{ false }}"><em><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4 0 2 .8 3 2 3 1-3-1-5 1-9z"/></svg>{{t.k8}}</em></sc-if></span><h2>{{x.head}}</h2><sc-if value="{{x.ask}}" hint-placeholder-val="{{ true }}"><p class="nkl">{{t.k9}}</p>
+<div class="nkm"><div class="nkr"><span>{{t.k10}}</span><b>{{t.k11}}</b><i><u style="--p:{{x.small}}"></u></i></div><div class="nkr big"><span>{{t.k12}}</span><b>{{x.secs}}</b><i><u style="--p:100%"></u></i></div><div class="nkn"><span class="disp">{{x.times}}</span><span>{{t.k13}}</span></div></div></sc-if><sc-if value="{{x.told}}" hint-placeholder-val="{{ false }}"><p class="nkl">{{x.tell}}</p></sc-if><sc-if value="{{x.go}}" hint-placeholder-val="{{ false }}"><a class="nkg" href="FourKey.dc.html"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a4 4 0 1 1-3.5 6L4 21.5V18h3v-3h3l1.3-1.3A4 4 0 0 1 15 8z M16 9h.01"/></svg><span>{{t.k14}}</span></a></sc-if></div>
+<div class="nka"><sc-if value="{{x.ask}}" hint-placeholder-val="{{ true }}"><button class="nkb foc7" autofocus onClick="{{x.back}}"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>{{t.k15}}</span></button><button class="nkw8" onClick="{{x.wait}}"><svg class="i" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2"/></svg><span>{{t.k16}}</span></button><button class="nkx" aria-disabled="{{x.locked}}" onClick="{{x.launch}}"><sc-if value="{{x.counting}}" hint-placeholder-val="{{ true }}"><svg class="nkq" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle class="v" cx="20" cy="20" r="16" pathLength="100"/></svg><span class="nkd" aria-hidden="true"><i>3</i><i>2</i><i>1</i></span></sc-if><sc-if value="{{x.open}}" hint-placeholder-val="{{ false }}"><svg class="i" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3 4 7 4 11l-2 3h-4l-2-3c0-4 1-8 4-11z M8 14l-3 2v4l3-2 M16 14l3 2v4l-3-2 M10.5 19l1.5 3 1.5-3 M12 8.5h.01"/></svg></sc-if><span>{{x.launchT}}</span></button></sc-if><sc-if value="{{x.told}}" hint-placeholder-val="{{ false }}"><button class="nkb" onClick="{{x.again}}"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8 M20 4v5h-5"/></svg><span>{{t.k17}}</span></button></sc-if></div>
+<span class="nke">{{t.k18}}</span><div class="scbar"><span>{{t.k0}}</span><div class="seg" role="group" aria-label="{{t.k1}}" style="--cnt:3;--idx:{{x.sti}}"><i class="ind"></i><button aria-pressed="{{x.stp.0.pressed}}" onClick="{{x.stp.0.go}}">{{t.k2}}</button><button aria-pressed="{{x.stp.1.pressed}}" onClick="{{x.stp.1.go}}">{{t.k3}}</button><button aria-pressed="{{x.stp.2.pressed}}" onClick="{{x.stp.2.go}}">{{t.k4}}</button></div><div class="seg" role="group" aria-label="{{t.k5}}" style="--cnt:4;--idx:{{x.lvi}}"><i class="ind"></i><button aria-pressed="{{x.lvp.0.pressed}}" onClick="{{x.lvp.0.go}}">1</button><button aria-pressed="{{x.lvp.1.pressed}}" onClick="{{x.lvp.1.go}}">2</button><button aria-pressed="{{x.lvp.2.pressed}}" onClick="{{x.lvp.2.go}}">3</button><button aria-pressed="{{x.lvp.3.pressed}}" onClick="{{x.lvp.3.go}}">4</button></div><button class="lnk" aria-pressed="{{x.warP}}" onClick="{{x.flipW}}">{{t.k6}}</button></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0b7285","options":["#0b7285","#1864ab","#2b7a3e","#a61e4d","#b35309"],"section":"Look"},"dark":{"editor":"boolean","default":false,"section":"Look"},"motion":{"editor":"enum","options":["off","calm","standard","expressive"],"default":"expressive","section":"Look"},"firmware":{"editor":"enum","options":["merlin","stock"],"default":"merlin","section":"Router"},"role":{"editor":"enum","options":["owner","operator","viewer"],"default":"owner","section":"Router"},"record":{"editor":"enum","options":["peace","settling","war"],"default":"peace","section":"Household"},"lang":{"editor":"enum","options":["en","yue","both"],"default":"en","section":"Language"},"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const D = {"tx":[["Canvas only","只限畫布"],["State","狀態"],["Counting","倒數"],["Unlocked","解鎖"],["Calm still","靜態"],["Level","級別"],["During a war","開戰緊"],["World War 3 warning","第三次世界大戰警告"],["War since 2026-11-29 22:47","由 2026-11-29 22:47 開戰"],["0.1 seconds offline is enough for World War 3.","斷 0.1 秒就夠打第三次世界大戰。"],["He puts up with","佢忍到"],["0.1 s","0.1 秒"],["This change","今次改動"],["times too long","倍太耐"],["Open the keys","去鎖匙"],["Stand down","收手"],["Wait until nobody is on the Wi-Fi","等到冇人用 Wi-Fi 先"],["Show it again","再睇一次"],["The seconds are an estimate from the level. Launch goes on to the keys: nothing is written yet, and nothing nuclear happens.","秒數係按級別估計。發射即係去鎖匙嗰步：乜都未寫入，亦都冇核嘢。"],["After the Level 2, 3 and 4 scenes, and after Level 1 in a war.","第 2、3、4 級嘅畫面之後，開戰時第 1 級之後都出。"],["When it comes","幾時出"],["Toy lock for this panel","呢個面板嘅玩具鎖"]],"sw":{"_toynk1":0},"sg":{},"num":{},"gr":{},"x":[["Wi-Fi power, 80% to 60%|Wi-Fi 功率，80% 轉 60%","5","50"],["Change the 5 GHz channel|轉 5 GHz 頻道","15","150"],["Restart the router|重啟路由器","90","900"],["Change the main Wi-Fi name|改主 Wi-Fi 名","",""]],"rs":{"peace":{"k":["0.1 seconds is enough. Alex is on the Wi-Fi now.","0.1 秒就夠。Alex 而家用緊 Wi-Fi。"],"d":"M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z","w":["Peace","太平"],"s":["Peace for 105 days. 0.1 seconds offline is enough.","太平咗 105 日。斷 0.1 秒就夠。"],"n":2},"war":{"k":["War: anything above Level 0 asks for keys, or waits.","開戰：高過第 0 級就要鎖匙，或者等。"],"d":"M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4 0 2 .8 3 2 3 1-3-1-5 1-9z","w":["War","開戰"],"s":["Since 2026-11-29 22:47. Nobody made peace, and 0.1 seconds is enough.","由 2026-11-29 22:47 開始，未有人講和，0.1 秒就夠。"],"n":4},"settling":{"k":["Strict for 7 more days: above Level 1 asks for keys.","仲要嚴 7 日：高過第 1 級就要鎖匙。"],"d":"M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16 M12 10v4 M9 2h6","w":["Settling","冷靜期"],"s":["Peace was made on 2026-11-23. Strict for 7 more days: 0.1 seconds is enough.","2026-11-23 講和咗，仲要嚴 7 日：0.1 秒就夠。"],"n":3}},"stage0":"ready","pend":0,"tabs":["Warning","警告"],"title":["World War 3 warning","第三次世界大戰警告"]};
+    const p = this.props || {}, s = this.state || {};
+    const lang = p.lang ?? 'en', role = p.role ?? 'owner', firmware = p.firmware ?? 'merlin', motion = p.motion ?? 'expressive';
+    const accent = p.accent || '#0b7285';
+    const dark = p.dark === true || p.dark === 'true' || p.dark === 1 || p.dark === '1';
+    const T = (en, yue) => (yue === undefined || en === yue || lang === 'en') ? en : lang === 'yue' ? yue : en + ' · ' + yue;
+    const canWrite = role !== 'viewer';
+    const V = s.v || {};
+    const stageP = p.stage ?? D.stage0;
+    const stage = (s.stf === stageP && s.st) || stageP;
+    const set = (o) => this.setState({ v: Object.assign({}, V, o) });
+    const put = (k, val) => { if (k[0] === '_' || canWrite) set({ [k]: val }); };
+    const t = {}, c = {}, a = {}, b = {}, nb = {}, f = {}, g = {}, gi = {}, is = {}, n = {}, pc = {}, gd = {}, st = {}, stp = {};
+    D.tx.forEach((r, i) => { t['k' + i] = T(r[0], r[1]); });
+    Object.keys(D.sw).forEach(k => { const on = k in V ? !!V[k] : !!D.sw[k]; c[k] = on ? 'on' : ''; a[k] = on ? 'true' : 'false'; b[k] = on; nb[k] = !on; f[k] = () => put(k, !on); });
+    Object.keys(D.sg).forEach(k => { const cur = k in V ? V[k] : D.sg[k][1]; gi[k] = cur; for (let i = 0; i < D.sg[k][0]; i++) { g[k + '_' + i] = cur === i ? 'true' : 'false'; is[k + '_' + i] = cur === i; f[k + '_' + i] = () => put(k, i); } });
+    Object.keys(D.num).forEach(k => { const q = D.num[k], def = q[0], step = q[1], mn = q[2], mx = q[3], pre = q[4] || [], span = q[5]; const cur = k in V ? V[k] : def; const cl = (z) => Math.max(mn, Math.min(mx, z)); n[k] = cur; pc[k] = (span ? cur / span * 100 : mx > mn ? (cur - mn) / (mx - mn) * 100 : 0).toFixed(1) + '%'; f[k + '_up'] = () => put(k, cl(cur + step)); f[k + '_dn'] = () => put(k, cl(cur - step)); f[k + '_in'] = (e) => { const z = Number(e && e.target ? e.target.value : NaN); if (!isNaN(z)) put(k, cl(z)); }; pre.forEach((pv, i) => { f[k + '_p' + i] = () => put(k, pv); }); });
+    Object.keys(D.gr).forEach(k => { const G = D.gr[k], Cn = G.c; const cur = V[k] ?? G.d; const br = V['_br_' + k] ?? 1; const an = V['_an_' + k] ?? -1;
+      gd[k] = G.r.map((lab, ri) => ({ l: T(lab[0], lab[1]), cells: Array.from({ length: Cn }, (_, ci) => { const idx = ri * Cn + ci, on = cur[idx] === '1'; return { cls: (on ? 'on' : '') + (an === idx ? ' an' : ''), a: on ? 'true' : 'false', lb: T(lab[0], lab[1]) + ' ' + ci + ':00', f: () => { if (!canWrite) return; if (an < 0) { set({ [k]: cur.slice(0, idx) + br + cur.slice(idx + 1), ['_an_' + k]: idx }); return; } const r0 = Math.min(Math.floor(an / Cn), ri), r1 = Math.max(Math.floor(an / Cn), ri), c0 = Math.min(an % Cn, ci), c1 = Math.max(an % Cn, ci); const o = cur.split(''); for (let r = r0; r <= r1; r++) for (let q = c0; q <= c1; q++) o[r * Cn + q] = String(br); set({ [k]: o.join(''), ['_an_' + k]: -1 }); } }; }) }));
+      gi['br_' + k] = br === 1 ? 0 : 1; g['br_' + k + '_1'] = br === 1 ? 'true' : 'false'; g['br_' + k + '_0'] = br === 0 ? 'true' : 'false'; f['br_' + k + '_1'] = () => set({ ['_br_' + k]: 1 }); f['br_' + k + '_0'] = () => set({ ['_br_' + k]: 0 });
+      (G.p || []).forEach((bits, i) => { f[k + '_p' + i] = () => { if (canWrite) set({ [k]: bits, ['_an_' + k]: -1 }); }; });
+      n[k + '_on'] = cur.split('').filter(z => z === '1').length; });
+    const SG = ['loading', 'empty', 'ready', 'success', 'failure'];
+    SG.forEach(k => { st[k] = stage === k; stp[k] = stage === k ? 'true' : 'false'; f['st_' + k] = () => this.setState({ st: k, stf: stageP }); });
+    st.main = stage === 'ready' || stage === 'success' || stage === 'failure';
+    const pendKeys = Object.keys(V).filter(k => k[0] !== '_');
+    const views = {}; Object.keys(V).forEach(k => { if (k[0] === '_') views[k] = V[k]; });
+    f.discard = () => this.setState({ v: views });
+    f.apply = () => this.setState({ v: views, st: 'success', stf: stageP });
+    const h = { D, p, s, V, set, put, T, lang, role, firmware, canWrite, stage, f, self: this, owner: role === 'owner', merlin: firmware === 'merlin' };
+    const LOGIC = function nkLogic(h) {
+  const { V, T, D, canWrite, owner, self, set } = h; const sp = (s) => { const q = s.split('|'); return T(q[0], q[1] || q[0]); };
+  const put = (o) => { const cur = (self.state || {}).v || {}; self.setState({ v: Object.assign({}, cur, o) }); };
+  const n = V._n ?? 0, lv = V._lv ?? 2, war = !!V._wr || h.p.record === 'war' || lv === 1, c = D.x[lv - 1], ask = n === 0 || n === 1 || n === 5, can = canWrite && (lv < 4 || owner);
+  if (typeof window !== 'undefined' && n === 0 && self._nk !== (V._again || 0) + 1) { self._nk = (V._again || 0) + 1; setTimeout(() => { if ((((self.state || {}).v || {})._n ?? 0) === 0) put({ _n: 1 }); }, 3000); }
+  return { cls: 'n' + n + (n > 1 && n < 5 ? ' nkcalm' : '') + (war ? ' nkwar' : ''), lvT: T('Level ' + lv, '第 ' + lv + ' 級'), what: sp(c[0]), war, ask, told: !ask, go: n === 4, counting: n === 0 || n === 5, open: n === 1 && can, locked: n === 1 && can ? 'false' : 'true',
+    head: n === 2 ? T('World peace', '世界和平') : n === 3 ? T('A ceasefire', '停火') : n === 4 ? T('On to the keys', '去鎖匙嗰步') : T('World War 3 warning', '第三次世界大戰警告'), tell: n === 2 ? T('Nothing was written. Nobody was cut off, not even for 0.1 seconds.', '乜都冇寫入，冇人斷過，0.1 秒都冇。') : n === 3 ? T('It waits until nobody is on the Wi-Fi. Nothing is written before that.', '等冇人用 Wi-Fi 先。之前乜都唔會寫入。') : T('Nothing is written before the last key turns.', '最後一條鎖匙未扭之前，乜都唔會寫入。'),
+    secs: c[1] ? T('about ' + c[1] + ' s (an estimate)', '大約 ' + c[1] + ' 秒（估計）') : T('for good', '永久'), times: c[2] || '∞', small: c[2] ? (100 / Number(c[2])).toFixed(3) + '%' : '0.02%',
+    launchT: !can ? T('Only the owner can launch', '淨係擁有人可以發射') : n === 1 ? T('Launch anyway', '照樣發射') : T('Launch anyway, after 3 seconds', '照樣發射，等 3 秒'),
+    back: () => put({ _n: 2 }), wait: () => put({ _n: 3 }), launch: () => { if (n === 1 && can) put({ _n: 4 }); }, again: () => put({ _n: 0, _again: (V._again || 0) + 1 }),
+    sti: n === 5 ? 2 : n === 1 ? 1 : 0, stp: [0, 1, 5].map(i => ({ pressed: n === i ? 'true' : 'false', go: () => put({ _n: i, _again: (V._again || 0) + 1 }) })), lvi: lv - 1, lvp: [1, 2, 3, 4].map(i => ({ pressed: lv === i ? 'true' : 'false', go: () => put({ _lv: i }) })), warP: war ? 'true' : 'false', flipW: () => set({ _wr: V._wr ? 0 : 1 }) };
+};
+    const x = LOGIC ? LOGIC(h) : {};
+    const extra = (h.extraPend || 0);
+    const record = h.rec || p.record || 'peace', RS = D.rs[record] || D.rs.peace;
+    return {
+      accent, dark, darkNum: dark ? 1 : 0, lang, role, firmware, motion,
+      motionCls: motion === 'calm' || motion === 'off' ? 'calm' : motion === 'standard' ? 'std' : '',
+      rootCls: 'role-' + role + ' fw-' + firmware + ' lang-' + lang + ' st-' + stage,
+      record: RS === D.rs.peace ? 'peace' : record, recD: RS.d, recW: T(RS.w[0], RS.w[1]), recS: T(RS.s[0], RS.s[1]), recN: RS.n + ' ' + T('on record', '單記錄'), recE: T('0.1 s is enough', '0.1 秒就夠'), recDock: T(RS.k[0], RS.k[1]),
+      viewer: role === 'viewer', canWrite, notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
+      fwName: firmware === 'merlin' ? 'Asuswrt-Merlin 388.8_4' : T('Stock ASUS 388.24198', '原廠 ASUS 388.24198'),
+      readOnly: T('Read-only role. Router controls are off.', '唯讀角色。路由器控制項已閂。'),
+      pendCount: D.pend + pendKeys.length + extra, pendN: pendKeys.length + extra, hasPend: pendKeys.length + extra > 0,
+      stIdx: SG.indexOf(stage),
+      tabsStr: D.tabs[0].split(',').map((e, i) => T(e, D.tabs[1].split(',')[i] || e)).join(','), title: T(D.title[0], D.title[1]),
+      t, c, a, b, nb, f, g, gi, is, n, pc, gd, st, stp, x
+    };
+  }
+}
+</script>
+</body>
+</html>

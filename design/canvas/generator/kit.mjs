@@ -5,6 +5,7 @@ import { IC } from './icons.mjs';
 import { wavyRing } from './theme.mjs';
 import { line } from './line.mjs';
 import { foot } from './feet.mjs';
+import { STRIPD, DOCKW } from './record.mjs';
 
 export const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -66,7 +67,7 @@ export function mk(spec) {
   C.stat = (w, o) => `<!--st:${parseInt(w) || 1}-->` + C.tile(w + ' stat', { tone: o.tone }, `<div class="lbl">${o.ic ? ic(o.ic, 18, 2.2) : ''}${L(o.label)}</div><div class="hnum">${C.num(o.num, o.cls || 'm')}${o.unit ? `<span class="unit">${L(o.unit)}</span>` : ''}</div>${o.spark ? C.spark(o.spark) : ''}${o.delta ? `<div class="delta">${L(o.delta)}</div>` : ''}${o.extra || ''}`);
   // neighbouring number panels become one ruled strip, so no row is four equal cards
   C.bento = (...tiles) => { const out = []; let run = []; const flush = () => { if (!run.length) return; if (run.length === 1) out.push(run[0]); else { const w = run.reduce((a, t) => a + Number(t.match(/^<!--st:(\d+)-->/)[1]), 0); out.push(`<section class="tile strip ${spec.kind === 'phone' ? '' : 'w' + Math.min(12, w)} rise" style="--i:1">${run.join('')}</section>`); } run = []; }; tiles.forEach(t => { const m = t.match(/^<!--st:(\d+)-->/); if (!m) { flush(); out.push(t); return; } const tot = run.reduce((a, q) => a + Number(q.match(/^<!--st:(\d+)-->/)[1]), 0); if (spec.kind !== 'phone' && tot + Number(m[1]) > 12) flush(); run.push(t); }); flush(); return `<div class="bento">${out.join('').replace(/<!--st:\d+-->/g, '')}</div>`; };
-  C.dock = () => `<sc-if value="{{hasPend}}" hint-placeholder-val="{{ false }}"><div class="dock" role="region" aria-label="${L('Pending changes|待套用變更')}"><div class="dn"><b>{{pendN}}</b>${L('changes waiting. Nothing has reached the router yet.|項變更等緊。暫時乜都未寫入路由器。')}</div><button class="btn out" onClick="{{f.discard}}">${L('Discard|唔要')}</button><a class="btn ton" href="Changes.dc.html">${ic('eye', 20)}<span>${L('Preview|預覽')}</span></a><button class="btn fill hot dr" onClick="{{f.apply}}">${ic('shield', 20)}<span>${L('Apply under guard|有守護咁套用')}</span></button></div></sc-if>`;
+  C.dock = () => `<sc-if value="{{hasPend}}" hint-placeholder-val="{{ false }}"><div class="dock" role="region" aria-label="${L('Pending changes|待套用變更')}"><div class="dn"><b>{{pendN}}</b>${L('changes waiting. Nothing has reached the router yet.|項變更等緊。暫時乜都未寫入路由器。')}</div><span class="dkw9 {{record}}">${ic('alert', 17, 2.1)}<span>{{recDock}}</span></span><button class="btn out" onClick="{{f.discard}}">${L('Discard|唔要')}</button><a class="btn ton" href="Changes.dc.html">${ic('eye', 20)}<span>${L('Preview|預覽')}</span></a><button class="btn fill hot dr" onClick="{{f.apply}}">${ic('shield', 20)}<span>${L('Apply under guard|有守護咁套用')}</span></button></div></sc-if>`;
   C.burst = () => `<span class="burst dr" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 25.7}deg;--r:${70 + (i % 4) * 26}px;--c:${['var(--good)', 'var(--b1)', 'var(--b3)', 'var(--warn)'][i % 4]}"></i>`).join('')}</span>`;
   C.ok = (title, text) => `<div class="banner ok" role="status">${C.burst()}<span class="okmark"><span class="bg dr"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="grow"><h2>${L(title)}</h2><div>${L(text)}</div></div><a class="btn out sm" href="Changes.dc.html">${ic('undo', 18)}<span>${L('Undo|還原')}</span></a></div>`;
   C.no = (title, reason, fix = 'Try again|再試') => `<div class="banner no" role="alert"><span class="nomark dr">${ic('alert', 34, 2.2)}</span><div class="grow"><h2>${L(title)}</h2><div>${L('Nothing was left half-applied. The router is as it was before.|冇嘢係做到一半。路由器同之前一模一樣。')}</div></div><button class="btn dng sm" onClick="{{f.st_ready}}">${ic('refresh', 18)}<span>${L(fix)}</span></button><div class="reason">${ic('info', 20)}<span><b>${L('Reason|原因')}:</b> ${L(reason)}</span></div></div>`;
@@ -116,10 +117,12 @@ const RUNTIME = `class Component extends DCLogic {
     const LOGIC = __LOGIC__;
     const x = LOGIC ? LOGIC(h) : {};
     const extra = (h.extraPend || 0);
+    const record = h.rec || p.record || 'peace', RS = D.rs[record] || D.rs.peace;
     return {
       accent, dark, darkNum: dark ? 1 : 0, lang, role, firmware, motion,
       motionCls: motion === 'calm' || motion === 'off' ? 'calm' : motion === 'standard' ? 'std' : '',
       rootCls: 'role-' + role + ' fw-' + firmware + ' lang-' + lang + ' st-' + stage,
+      record: RS === D.rs.peace ? 'peace' : record, recD: RS.d, recW: T(RS.w[0], RS.w[1]), recS: T(RS.s[0], RS.s[1]), recN: RS.n + ' ' + T('on record', '單記錄'), recE: T('0.1 s is enough', '0.1 秒就夠'), recDock: T(RS.k[0], RS.k[1]),
       viewer: role === 'viewer', canWrite, notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
       fwName: firmware === 'merlin' ? 'Asuswrt-Merlin 388.8_4' : T('Stock ASUS 388.24198', '原廠 ASUS 388.24198'),
       readOnly: T('Read-only role. Router controls are off.', '唯讀角色。路由器控制項已閂。'),
@@ -131,7 +134,7 @@ const RUNTIME = `class Component extends DCLogic {
   }
 }`;
 
-export const TWEAKS = (w, h, stage) => { const o = { accent: { editor: 'color', default: '#0b7285', options: ['#0b7285', '#1864ab', '#2b7a3e', '#a61e4d', '#b35309'], section: 'Look' }, dark: { editor: 'boolean', default: false, section: 'Look' }, motion: { editor: 'enum', options: ['off', 'calm', 'standard', 'expressive'], default: 'expressive', section: 'Look' }, firmware: { editor: 'enum', options: ['merlin', 'stock'], default: 'merlin', section: 'Router' }, role: { editor: 'enum', options: ['owner', 'operator', 'viewer'], default: 'owner', section: 'Router' }, lang: { editor: 'enum', options: ['en', 'yue', 'both'], default: 'en', section: 'Language' } }; if (stage) o.stage = { editor: 'enum', options: ['loading', 'empty', 'ready', 'success', 'failure'], default: stage, section: 'Stage' }; o.$preview = { width: w, height: h }; return o; };
+export const TWEAKS = (w, h, stage) => { const o = { accent: { editor: 'color', default: '#0b7285', options: ['#0b7285', '#1864ab', '#2b7a3e', '#a61e4d', '#b35309'], section: 'Look' }, dark: { editor: 'boolean', default: false, section: 'Look' }, motion: { editor: 'enum', options: ['off', 'calm', 'standard', 'expressive'], default: 'expressive', section: 'Look' }, firmware: { editor: 'enum', options: ['merlin', 'stock'], default: 'merlin', section: 'Router' }, role: { editor: 'enum', options: ['owner', 'operator', 'viewer'], default: 'owner', section: 'Router' }, record: { editor: 'enum', options: ['peace', 'settling', 'war'], default: 'peace', section: 'Household' }, lang: { editor: 'enum', options: ['en', 'yue', 'both'], default: 'en', section: 'Language' } }; if (stage) o.stage = { editor: 'enum', options: ['loading', 'empty', 'ready', 'success', 'failure'], default: stage, section: 'Stage' }; o.$preview = { width: w, height: h }; return o; };
 export const attr = (o) => JSON.stringify(o).replace(/&/g, '&amp;').replace(/'/g, '&#39;');
 export const page = (title, markup, props, script) => `<!doctype html>
 <html lang="en">
@@ -168,6 +171,7 @@ export function emit(spec) {
   if (spec.hasStage) body = C.staged(body, Object.assign({}, DEF, spec.st || {}));
   const L = C.L, D = C.D;
   if (spec.data) D.x = spec.data;
+  D.rs = Object.fromEntries(Object.entries(STRIPD).map(([k, v]) => [k, Object.assign({ k: DOCKW[k].split('|') }, v)]));
   // any text node or label still written 'English|Cantonese' becomes a bilingual hole
   const bi = (h) => h.replace(/>([^<>{}]*\|[^<>{}]*)</g, (m, t) => /[㐀-鿿]/.test(t) || /\|/.test(t.trim().slice(1, -1)) ? '>' + L(t.trim()) + '<' : m).replace(/aria-label="([^"{}]*\|[^"{}]*)"/g, (m, t) => 'aria-label="' + L(t) + '"');
   body = bi(body); C.over = bi(C.over);
@@ -183,9 +187,9 @@ export function emit(spec) {
     const sb = `<div class="sb" aria-hidden="true"><span>19:49</span><span style="display:flex;gap:6px;align-items:center">${ic('wifi', 16, 2.4)}<svg width="26" height="13" viewBox="0 0 26 13"><rect x=".7" y=".7" width="22" height="11.6" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2.4" y="2.4" width="15" height="8.2" rx="2" fill="currentColor"/></svg></span></div>`;
     const ab = `<header class="ab"><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Menu|選單')}">${ic('menu')}</a><h1>{{title}}</h1><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Search everything|搜尋所有嘢')}">${ic('search', 20)}</a><a class="icb" href="PhoneSettings.dc.html" aria-label="${L('Notifications, 4 unread|通知，4 則未讀')}">${ic('bell', 20)}<span class="dotb">4</span></a><a class="avb" href="PhoneSettings.dc.html" aria-label="${L('Account: Pat|帳戶：Pat')}">P</a></header>`;
     const bn = `<nav class="bn" aria-label="${L('Main areas|主要功能')}">${PNAV.map((n, i) => `<a class="${i === spec.bn ? 'on' : ''}" href="${n[2]}"${i === spec.bn ? ' aria-current="page"' : ''}><span class="pl">${ic(n[0], 22)}</span>${L(n[1])}</a>`).join('')}</nav>`;
-    markup = `<div class="mx ph {{motionCls}} {{rootCls}}" ${root}>${sb}${spec.bare ? '' : ab}<main class="pc">${spec.bare ? '' : ro}${body}</main>${spec.noNav || spec.bare ? '' : bn}${C.over}</div>`;
+    markup = `<div class="mx ph {{motionCls}} {{rootCls}}" ${root}>${sb}${spec.bare ? '' : ab}${spec.bare || spec.noRec ? '' : `<a class="rs9 ph9 {{record}}" href="PhoneRecord.dc.html"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{recD}}"/></svg><b>{{recW}}</b><span class="grow">{{recN}}, {{recE}}</span>${ic('chev', 16, 2.2)}</a>`}<main class="pc">${spec.bare ? '' : ro}${body}</main>${spec.noNav || spec.bare ? '' : bn}${C.over}</div>`;
   } else {
-    const imp = 'lang="{{lang}}" role="{{role}}" firmware="{{firmware}}" motion="{{motion}}" accent="{{accent}}" dark="{{dark}}"';
+    const imp = 'lang="{{lang}}" role="{{role}}" firmware="{{firmware}}" motion="{{motion}}" accent="{{accent}}" dark="{{dark}}" record="{{record}}"';
     markup = `<div class="mx shell {{motionCls}} {{rootCls}}" ${root}>
 <div class="railwrap"><dc-import name="Rail" page="${spec.nav}" pending="{{pendCount}}" ${imp} hint-size="264px,900px"></dc-import></div>
 <div class="main"><dc-import name="TopBar" title="{{title}}" tabs="{{tabsStr}}" active="0" seg="${spec.seg || SEG[spec.nav] || 'app'}" policy="${spec.policy ? 1 : 0}" ${imp} hint-size="1176px,200px"></dc-import>

@@ -1,4 +1,31 @@
-# Rehearsal: split view
+# Rehearsal: the permanent brother record and the World War 3 warning
+
+Design review of the canvas only. It is not evidence about the running app.
+
+How: the generator checks, then a stand-in for the canvas runtime in headless Microsoft Edge, with a script that looks for cut text, text outside its panel and, on a phone, buttons under 48 px. Stageshow was not read again for this pass. No fresh-eye reviewer and no film gate.
+
+Looked at: the record at 1440 px in its seven states (light English, dark, Cantonese, both languages), a new entry and the page while they are written, a mistake, viewer, motion off, reduced motion, another accent, 1024 px; Warnings everywhere in light, dark, both languages and 1024 px; the Level 1 sheet and the refusal in both settings and both languages, as operator and viewer; Level 4 in English, Cantonese at work, both languages, waiting, 2.3, 3.5 and 4 s in, 1024 px; the warning board in English, both languages and 1024 px; the World War 3 warning counting, unlocked, during a war, calm, launched after the real three seconds, backed out, levels 2, 3 and 4, viewer, motion off, reduced motion, both languages, 1024 px; every phone board of this pass at 390 and 360, English and both languages, scrolled to the end, dark and Cantonese for some; every other phone board in light English after the strip; overview, Wi-Fi, History manager, The five levels and Made-up words after it. Every desktop board was measured again. Not looked at: every state in every language and theme, the other accents, the canvas runtime.
+
+| Found | Fixed |
+| --- | --- |
+| Two class names were taken: rows had frames and marks were filled | Renamed; a script compares all names |
+| The stamp of the war faded for a viewer | Its class was the one that dims controls; renamed |
+| Two actions under each other made every past change tall | Side by side |
+| The stamp lay on the marks of the year | Room above them |
+| The empty state left the panels in one narrow column | Two columns |
+| Marking the only open incident as a mistake left the war on | It ends the war |
+| Stamps of Level 3 broke to a second line | One column |
+| Bubbles on a phone lay over each other with the new block | A list, in a part that scrolls |
+| Phone: the minute fell under the hour, the switch became a square, the buttons of the form were half off with both languages | Own row, a larger hit area instead, a bar that stays |
+| Phone: the kinds of entries were missing | Added |
+| Both languages: the risk lay on the value, the kicker of Level 3 on the heading beside it | Wider column, heading higher |
+| The words and the seconds of the World War 3 warning differed from the app | Taken from the app |
+| What really happened stood after the made-up words at Levels 2 and 3 | Before them |
+| Made-up words: the list ended before the panels beside it | Higher rows |
+
+Still open: on a phone the first view of Levels 3 and 4 ends inside a list, under a fade; on a phone Level 3 shows three of the four past changes; the canvas-only switches of the phone warnings are under 48 px; with both languages the texts of the incident form are longer than their fields. The frames of Level 3 at work and in its slam, the two keys, the update failure and the phone menus of older passes were not filmed again and show the boards without the strip or the new block.
+
+# Earlier rehearsal: split view
 
 Design review of the canvas only. It is not evidence about the running app.
 

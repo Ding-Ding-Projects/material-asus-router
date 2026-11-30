@@ -28,7 +28,7 @@ const FEAT = [
   ['Look and motion|外觀同動態', [['Theme and accent editor|主題同主色編輯', 2, ''], ['Animation editor|動畫編輯', 1, 'Curve editor for sheets|滑板嘅曲線編輯'], ['Full-screen results|全螢幕結果', 1, 'Failure with the last output lines|失敗時顯示最後幾行輸出'], ['Action sounds|動作聲音', 2, '']]],
   ['Language|語言', [['English, Cantonese and both|英文、廣東話同兩種', 2, ''], ['Own wording file|自己用字檔', 2, ''], ['Funny levels|搞笑程度', 1, 'Cantonese level 3 wording|廣東話第 3 級用字']]],
   ['Search|搜尋', [['Search on every screen|每個畫面都有搜尋', 2, ''], ['Regex builder beside every search|每個搜尋隔籬有正則產生器', 1, 'Replace, split and library|取代、分割同資料庫']]],
-  ['Data|資料', [['Choose the data folder|揀資料夾', 1, 'Moving from inside the app|喺應用程式入面搬'], ['History of the data folder|資料夾嘅記錄', 0, 'No history is kept yet|未有記錄'], ['Exports in every format|每種格式都匯出到', 2, '']]],
+  ['Data|資料', [['Choose the data folder|揀資料夾', 1, 'Moving from inside the app|喺應用程式入面搬'], ['History of the data folder|資料夾嘅記錄', 0, 'No history is kept yet|未有記錄'], ['Exports in every format|每種格式都匯出到', 2, ''], ['Permanent brother record|兄弟永久記錄', 1, 'Being built now|而家起緊'], ['World War 3 warning|第三次世界大戰警告', 1, 'Being built now|而家起緊']]],
   ['Delivery|交付', [['Desktop app|桌面版', 2, ''], ['Docker-hosted web app|Docker 網頁版', 2, ''], ['Appliance image|專用機映像', 0, 'Not built|未做'], ['Phone PDF of the docs|文件嘅手機 PDF', 0, 'Not built|未做']]]
 ];
 const FS = [['Not built|未做', 'var(--bad)', 'x'], ['Partial|部分', 'var(--warn)', 'minus'], ['Finished|完成', 'var(--good)', 'check']];

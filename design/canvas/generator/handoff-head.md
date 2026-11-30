@@ -2,13 +2,35 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 111 boards (109 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 119 boards (117 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: split view
+## What changed in this pass: the permanent brother record
+
+Design is not implementation. The app work was going on in another lane at the same time; nothing here is evidence about it.
+
+One incident is enough to start something at home, and it stays on record. Two kinds of words are kept apart everywhere. What really happened has a date and the solid stamp Really happened. What nobody said keeps the outline stamp Made up, stays in the warnings and is never on the record.
+
+- **Permanent brother record** (new, page `record`, navigation id `brother-record`, under Home): a hero in three states (Peace, War, Settling), the rules that follow from the state, a timeline of incidents and of past changes of Level 2 and above, Make peace, Add a note and Mark as a mistake (nothing is deleted), search with a regular-expression button, JSON and CSV, the chain check, and the settings (Lots or Only when it matters, strict after an incident, strict days, 14 by default). Seven states.
+- **Warnings everywhere** (new, page `record`): strip, row lines, waiting bar and Undo toast in the three states, and six places that ask.
+- **Level 1: a small blip is enough** (new, page `record`): the small sheet of the Lots mode, and the nudge of the other mode.
+- **Not right now** (new, page `record`): the refusal names the entry on the record.
+- **Phone: permanent brother record** and **Phone: the Level 1 sheet** (new, page `phone`).
+- **Level 2, 3 and 4 scenes** (Prepare for brother mad, Level 4, both phone boards): the block He will bring up with three, four and five dated items, the same setting first, and a third button, Wait until nobody is on the Wi-Fi. On a phone the middle scrolls and the three buttons stay; a phone shows the first three of the four items at Level 3. Back out is first and holds the focus. Level 4 has a new state, waiting.
+- **World War 3 warning** (new, page `danger`) and **Phone: World War 3 warning** (new, page `phone`): the scene after Levels 2, 3 and 4, and after Level 1 in a war. A turning radiation sign, hazard rings, a meter to scale (0.1 s beside the estimate of the change), and Launch anyway after three seconds, which goes on to the keys. One soft fade and no strobe; motion off, calm, standard and reduced motion show it still. The title, the line, the buttons and the seconds (5, 15 and 90, for good at Level 4) are those of the app; the seconds are estimates and say so.
+- **0.1 seconds** is in the strip, the Level 1 sheet, the Level 1 row line and the waiting bar.
+- **Order**: what really happened comes before the made-up words in every scene.
+- **Shared parts**: the strip is in the top bar component and under the app bar of every signed-in phone board except the set-up one; the waiting bar says what the record means; the line under a row of Level 1 and above is in the shared settings row, which Wi-Fi uses. Every board has a new Tweak, `record` (peace, settling, war). The navigation has one more row.
+- **The five levels, Made-up words, Feature inventory**: follow. All frame heights were measured again; the strip adds 38 px.
+
+Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, for everybody; anything above asks for keys; only the owner overrides; waiting until nobody is on the Wi-Fi is always allowed. Marking the only open incident as a mistake ends the war. The three states use three sets of demo data, with the same past.
+
+Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
+
+## What changed in the pass before: split view
 
 Design is not implementation. The app screen was being built on dockview in another lane at the same time; nothing here is evidence about it.
 
@@ -23,7 +45,7 @@ No older board said that split panes were missing; the card that says so is in t
 
 Generator files added: `boards17.mjs`, `theme8.mjs`.
 
-## What changed in the pass before: made-up words at Levels 2, 3 and 4
+## Two passes before: made-up words at Levels 2, 3 and 4
 
 Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
 
@@ -39,7 +61,7 @@ A change can drop a meeting while he is at work through this network, so the inv
 
 Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
 
-## Two passes before: Level 4
+## Three passes before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
@@ -56,7 +78,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## Three passes before: drama, history and live pages
+## Four passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -71,7 +93,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Four passes before: the Signal line
+## Five passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -104,10 +126,11 @@ Every board, including the two shell components, declares the same Tweaks with t
 | `motion` | enum | `expressive` | `off`, `calm`, `standard`, `expressive` |
 | `firmware` | enum | `merlin` | `merlin`, `stock` |
 | `role` | enum | `owner` | `owner`, `operator`, `viewer` |
+| `record` | enum | `peace` | `peace`, `settling`, `war` (not on the navigation component) |
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 85 of the 109 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Made-up words, Split view, Motion language, Live without redrawing and the seven newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
+`stage` is on 85 of the 117 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Made-up words, Split view, the four record boards, the World War 3 warning, Motion language, Live without redrawing and the ten newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 
@@ -116,6 +139,7 @@ What each Tweak does on every board:
 - **motion** `off` and `calm` still every animation and transition; `standard` keeps normal motion and removes the dramatic set; `expressive` plays everything. The operating system reduced-motion setting also stills everything. The resting frame is the designed frame: numbers show their final value, charts are fully drawn, tiles are in place.
 - **firmware** changes the firmware name in the rail, top bar and heroes; Merlin-only tiles show locked with the reason on stock instead of disappearing.
 - **role** `viewer` dims and disables every control that would change the router and shows a read-only strip. View-only controls (filters, the stage preview, tool pickers) stay usable.
+- **record** puts the household in peace, settling or war: the strip, the allowance in the top bar and the waiting bar follow on every board; the record boards also have their own switch, which wins.
 - **lang** switches every string between English, Hong Kong Cantonese and both side by side.
 - **stage** `loading` shows a shimmering skeleton; `empty` shows a broken piece of the line with one action; `success` adds a banner with a burst of shapes and a drawn tick; `failure` adds a banner that shakes, pulses red and slides the reason in. Each board has its own empty, success and failure wording. A small stage switch at the foot of every desktop board, marked canvas only, does the same from inside the board.
 
@@ -123,7 +147,7 @@ What each Tweak does on every board:
 
 Motion lives in `theme.css` as keyframes and transitions. State computed in `renderVals` sets classes and inline custom properties (`--idx`, `--p`, `left`, `top`, path data), so interacting on the canvas replays the motion.
 
-**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the two keys and the bolt; the four brother warnings; the reboot launch; the dim sum moment; start-up.
+**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the two keys and the bolt; the four brother warnings and the World War 3 warning; the reboot launch; the dim sum moment; start-up.
 
 **Normal motion, everywhere:** short staggered entrances, switch and segment springs, groups that unfold, details that rise under their row, charts that wipe in, menus that grow from their button, press feedback, focus rings. The resting frame is the designed frame.
 
