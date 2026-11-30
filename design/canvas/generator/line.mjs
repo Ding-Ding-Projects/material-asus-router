@@ -45,6 +45,7 @@ export const MINI = (() => {
 export const LCSS = `
 /* ---------- the signal line ---------- */
 .sline{position:relative;border-radius:18px;background:var(--surf);border:1px solid var(--line);overflow:hidden}
+.sline{container-type:inline-size}
 .scan{position:relative;height:300px;margin:18px 26px 10px}
 .scan>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .scan path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
@@ -82,4 +83,5 @@ export const LCSS = `
 .vline li.br .vn{width:30px;height:30px;margin:0 4px;box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--sub)}
 .vline li.br .vn svg{width:15px;height:15px}
 .vf{display:flex;align-items:baseline;gap:4px;color:var(--primary)}.vf small{font-size:12px;color:var(--sub);margin-right:4px}.vf .up{color:var(--tertiary-t)}
+@container (max-width:900px){.sfig small,.sb1 small{display:none}.sdv b{max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sdet{gap:14px;padding:12px 18px}}
 `;

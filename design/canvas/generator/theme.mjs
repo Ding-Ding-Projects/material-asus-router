@@ -14,7 +14,7 @@ export const CSS = `/* Material Asus Router: shared Signal line theme for every 
   --primary:oklch(from var(--accent) calc(min(l,.52) + var(--dark) * (.77 - min(l,.52))) c h);
   --on-primary:oklch(from var(--accent) calc(.99 - var(--dark) * .82) 0.02 h);
   --link:oklch(from var(--accent) calc(0.44 + var(--dark) * 0.38) c h);
-  --primary-c:oklch(from var(--accent) calc(0.945 - var(--dark) * 0.63) calc(c * (.2 + var(--dark) * .15)) h);
+  --primary-c:oklch(from var(--accent) calc(0.945 - var(--dark) * 0.66) calc(c * (.2 + var(--dark) * .15)) h);
   --on-primary-c:oklch(from var(--accent) calc(0.3 + var(--dark) * 0.6) calc(c * 0.8) h);
   --tertiary:oklch(from var(--accent) calc(0.62 + var(--dark) * 0.12) 0.165 calc(h + 150));
   --tertiary-t:oklch(from var(--accent) calc(0.5 + var(--dark) * 0.28) 0.16 calc(h + 150));

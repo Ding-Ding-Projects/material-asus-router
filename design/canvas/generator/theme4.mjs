@@ -46,7 +46,7 @@ export const CSS4 = `
 .ck.on,.ck[aria-checked=true]{background:var(--primary)!important;color:var(--on-primary)!important;box-shadow:none}
 .sig{display:inline-flex;align-items:flex-end;gap:2px;height:16px;vertical-align:-2px;margin-right:8px}
 .sig i{width:4px;border-radius:1px;background:var(--line);height:calc(4px + var(--k) * 4px)}
-.sig i.on{background:var(--good)}.sig.w i.on{background:var(--warn)}.sig.b i.on{background:var(--bad)}
+.sig i.on{background:var(--good)}.sig.wk i.on{background:var(--warn)}.sig.b i.on{background:var(--bad)}
 .fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px}
 .fbar .srch{max-width:none;flex:1 1 260px}
 
@@ -96,9 +96,9 @@ export const CSS4 = `
 .scale .sr>b{position:absolute;left:-72px;top:19px;font-size:14px;font-weight:600}
 .scale .zone{position:absolute;inset:0 0 0 72px;display:flex}
 .scale .zone i{flex:var(--f);background:var(--zc);opacity:.5}
-.sd{position:absolute;top:50%;left:var(--x);transform:translate(-9px,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13.5px;min-height:44px;border-radius:12px;padding-right:8px!important}
+.sd{position:absolute;top:50%;left:var(--x);transform:translate(-9px,-50%);display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:13.5px;min-height:44px;border-radius:12px;padding-right:8px!important}
 .sd::before{content:'';width:18px;height:18px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--surf);flex:none;animation:pop .5s var(--spring) both}
-.sd.w::before{background:var(--warn)}.sd[aria-pressed=true]::before{box-shadow:0 0 0 4px var(--surf),0 0 0 7px var(--primary)}
+.sd.wk::before{background:var(--warn)}.sd[aria-pressed=true]::before{box-shadow:0 0 0 4px var(--surf),0 0 0 7px var(--primary)}
 .sd.lft{flex-direction:row-reverse;transform:translate(calc(-100% + 9px),-50%);padding:0 0 0 8px!important}
 .scax{display:flex;justify-content:space-between;padding-left:72px;font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
 
@@ -171,6 +171,7 @@ export const CSS4 = `
 .take.st .tki{align-items:stretch;gap:26px;width:min(980px,100%);max-width:none}
 .take.st .tkh{font-size:72px;font-weight:650;font-stretch:88%;text-transform:none;letter-spacing:-.02em;line-height:1;text-align:left;text-wrap:balance}
 .take.st p{font-size:17px;color:var(--ink-s);max-width:62ch}
+.take.st.bad p,.take.st.bad .facts small,.take.st.bad .t2{color:rgb(255 255 255 / .86)}
 .take.st.bad{background:oklch(.27 .075 22)}
 .tkline{position:relative;height:64px}
 .tkline svg{width:100%;height:64px;overflow:visible}

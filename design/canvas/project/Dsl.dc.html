@@ -59,7 +59,7 @@ class Component extends DCLogic {
       accent, dark, darkNum: dark ? 1 : 0, lang, role, firmware, motion,
       motionCls: motion === 'calm' || motion === 'off' ? 'calm' : motion === 'standard' ? 'std' : '',
       rootCls: 'role-' + role + ' fw-' + firmware + ' lang-' + lang + ' st-' + stage,
-      viewer: role === 'viewer', notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
+      viewer: role === 'viewer', canWrite, notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
       fwName: firmware === 'merlin' ? 'Asuswrt-Merlin 388.8_4' : T('Stock ASUS 388.24198', '原廠 ASUS 388.24198'),
       readOnly: T('Read-only role. Router controls are off.', '唯讀角色。路由器控制項已閂。'),
       pendCount: D.pend + pendKeys.length + extra, pendN: pendKeys.length + extra, hasPend: pendKeys.length + extra > 0,

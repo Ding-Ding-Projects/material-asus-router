@@ -2,52 +2,33 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 85 boards (83 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 93 boards (91 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass
+## What changed in this pass: the Signal line
 
-Every board was rebuilt from nothing; no markup from the earlier canvas was kept. Ten boards are new: One-click modes, Mode builder and the eight visual editors.
+Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
-The owner's verdict on the earlier canvas was "too plain", "looks like a document", "never just text boxes", "missing animations and dramatic animations". The rebuild answers each point:
+The owner's complaints were generic elements, layout defects, two navigation bars on the left and missing features. The answers:
 
-- **Layout.** Every desktop board is a hero zone over a bento grid of mixed-size tiles, not a column of fields. Phone boards fold the same hero and tiles into two columns.
-- **Depth.** Hero zones are vivid tonal colour fields with an animated aurora behind frosted glass panels (`backdrop-filter`), soft multi-layer shadows and inner highlights. The rail and the search pill are glass as well.
-- **Shape.** Material 3 expressive shapes (cookie, clover, flower, soft burst, blob, pill) are generated as polygons in `theme.mjs` and used as live containers: avatars, badges, the brand mark, mode card ornaments, the current pipeline step, the router cell on the address map.
-- **Data visuals.** Gradient area charts, radial gauges, sparklines, heat maps, bar strips, a radar, wavy rings, a QR pattern and live network maps replace label and value rows.
-- **Real controls.** There is no bare text box. Settings are switches, segmented buttons with a sliding indicator, sliders with units, steppers, a four-part IPv4 picker, a prefix stepper with a network-and-host bar, port pickers with presets, device pickers with MAC addresses, paintable grids, toggle chips and a password control with reveal and strength. The only typed fields are genuine free text (a network name, a host name, a mode name), each with a counter and, where it matters, a validation hint. The generator fails the build if any other kind of input appears.
-- **Motion.** Described in the next section and listed per board below.
+- **The idea.** The home network is one line: Internet, router, the three radios and the wired ports, devices. The overview hero is that live line with real figures on every part and dashes whose speed follows the traffic. Every other screen carries the small line in its header with the part it affects lit. Nothing else is decorative.
+- **One navigation.** 264 px, dark in both themes, router name, filter with a regex button, pinned screens, nine task groups. Each row is the workspace tab for that screen. Collapsed it is 72 px of icons. Docked on top, right or bottom, the tabs move and the bar keeps the same groups. See Navigation states.
+- **One top bar row.** 64 px, never two rows at 1024 px or wider: search with a regex button, allowance, Live or Review, undo, redo, notifications, More, account. Phone: 56 px bar and five items at the bottom.
+- **Colour.** Accent `#0b7285`; download is the accent, upload is coral from hue plus 150. Cool neutral ground, panels one step lighter with a 1 px hairline, no panel shadows, no tinted washes. The dark theme comes from the same roles.
+- **Type.** Roboto Flex. Titles 30 px at weight 650 (24 on a phone), numbers at width 78 and weight 600, labels 13 px or larger in sentence case.
+- **Layout.** Panels of different sizes; rows of number tiles become one ruled strip; settings are ruled lists with the control in one right-aligned column, the risk as one dot with its word, and the details behind the info button; tables keep one line per cell and become list items on a phone; the toy lock sits in the panel header.
+- **Read-only** is one slim bar under the title with the reason and Unlock at the right.
 
-## Added in the second pass
+Rebuilt from nothing: Overview, Devices, Wi-Fi, One-click modes, Household, Wi-Fi diagnostics, Change history, Settings, Tabs, App updates, First run, and the phone overview, menu, devices and Wi-Fi boards. New: Navigation states, More menu, Table states, Update takeover (success and failure), Feature inventory (sample states), Data folders, Release notes. Every other board takes the new look through the shared theme, kit and shell.
 
-Twenty-one boards on eleven new pages, written by three new generator files (`boards6.mjs`, `boards7.mjs`, `boards8.mjs`) and a second theme part (`theme2.mjs`). Every one carries the same six Tweaks plus `stage`, has its sticky note, and sits on a category page with a title note.
+Generator files: `line.mjs` (the line and the small line), `shell.mjs`, `theme4.mjs`, `boards11.mjs`, `boards12.mjs`.
 
-- **SSH** (page `ssh`): the SSH action catalogue, the owner terminal, Entware and add-ons, the read-only flash backup.
-- **Firmware upload** (page `fwup`): the upload with the dim sum moment, and the screen that shows only the words "Hong Kong Dim Sum".
-- **Live and history** (page `live`): Live mode with the undo toast, and the History manager (timeline, diff, compare, per-setting history, restore, statistics, a before-and-after simulation panel).
-- **Dangerous actions** (page `danger`): the four-key confirmation, the Level 3 "Prepare for brother mad" full-screen warning, the reboot launch sequence and the live reboot timeline.
-- **Household** (page `household`): the household screen (Your brother, painted protected hours, Home Assistant, the presence chip, Most brother madness allowed) and the "Who's using the most" leaderboard. The leaderboard has a second tab, "Who's uploading or downloading the most", which ranks the two directions separately.
-- **Diagnostics and services** (pages `wdiag`, `hardware`, `services`, `fwint`, `guest`, `dsl`): Wi-Fi diagnostics, ports and hardware, network services and web access, cloud, firewall internals, Guest Pro with the captive portal, and DSL.
+## Stageshow pass
 
-The rail gained three groups (Owner tools, Household, Diagnostics and services) and two App entries (Live mode, History manager). New shared parts in `theme2.mjs`: full-board takeovers, the launch scene, key locks, vertical and horizontal timelines, the bamboo steamer, undo toasts with a draining bar, the podium and ranked rows, in-board tabs, the back panel, chain boxes, the phone preview and tone bars. It also fixes the pipeline connector, which an unrelated phone rule was padding.
-
-The idea of a "brother level" runs through these boards: every action gets a level from 0 to 3, worked out from who is online and what they are doing. The Cantonese strings call the person 阿哥; the household screen lets the owner rename him.
-
-## Added in the fourth round
-
-Six boards for screens the app already has, written by one new generator file (`boards9.mjs`) and a third theme part (`theme3.mjs`). All six are drawn at phone width (390 by 844) because that is where these screens are hardest to get right, and every one also reads at 360 px wide with nothing sticking out: buttons and tags wrap, rows fold their actions onto a second line, and long content scrolls inside the frame.
-
-- **Kick and ban** (page `kick`): the card for the person who was paused, the Paused now list, the device list with its Kick buttons, the Kick sheet (impact, three ways to pause, the pointer to the speed limiter, durations up to a ban, a note) and the Recent log.
-- **The Unkick page** (page `kick`): the public page with no sign-in, with its paused, banned, not paused, unknown device and lifted states.
-- **Lock IP** (page `devices`): one-tap Lock IP and Unlock IP on the device list, the "IP locked" tag in words, lock to a different address, the selection bar, and the changes panel with the four-key confirmation. Key 4 has its touch form: "No keyboard? Tap in order:" with the buttons 3, 1, 2.
-- **Saved routers** (page `routers`): the router in use, the Main or Testing choice, the saved list, the "Testing router" badge that sits on the top bar, and the key choices on the connect screen with the passphrase refusal.
-- **Start-up** (page `setup`): the loading card with its feature count and the start-up error card.
-- **Router add-on page** (page `addon`): the page the add-on adds to the router's own web interface, drawn in the router's style and not in the app's.
-
-Three of them are not screens of the signed-in app (the Unkick page, Start-up and the router add-on page), so they carry no app bar and no bottom bar (`bare` in the board specification) and they preview their states with their own switcher instead of the `stage` Tweak.
+Skill commit `299140f`. Read: SKILL.md, references/craft.md and the opening of references/rehearse.md and references/review.md; references/framing.md was consulted only through the skill's own summary. Applied: one thing leads per screen, real words where the eye lands, aligned columns, 8 to 12 px between a control and its neighbour, no near-tangents, sentence case, one icon set, the still frame reads alone. Not applicable: cropping, bleeds, satellites, filler bars, a scripted cursor and loops, the React kit and its film gate, because these are whole app screens and not product shots. Findings and fixes are in `REHEARSAL.md`; reviewed frames are in `frames/`.
 
 ## Tweaks carried by every board
 
@@ -55,59 +36,33 @@ Every board, including the two shell components, declares the same Tweaks with t
 
 | Tweak | Editor | Default | Options |
 | --- | --- | --- | --- |
-| `accent` | colour | `#4f5bd5` | `#4f5bd5`, `#00897b`, `#d81b60`, `#f4511e`, `#7c4dff` |
+| `accent` | colour | `#0b7285` | `#0b7285`, `#1864ab`, `#2b7a3e`, `#a61e4d`, `#b35309` |
 | `dark` | boolean | `false` | |
-| `motion` | enum | `expressive` | `calm`, `standard`, `expressive` |
+| `motion` | enum | `expressive` | `off`, `calm`, `standard`, `expressive` |
 | `firmware` | enum | `merlin` | `merlin`, `stock` |
 | `role` | enum | `owner` | `owner`, `operator`, `viewer` |
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 80 of the 83 screen boards. It is not on the two shell components, which have no stages, nor on the Unkick page, Start-up and the router add-on page, which preview their own states with a switcher on the board. The shell components add their own content props: `page` and `pending` on the rail; `title`, `tabs` and `active` on the top bar.
+`stage` is on 82 of the 91 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory and Release notes. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 
-- **accent** re-tones every colour role; all roles, the hero fields and the aurora are derived from the one accent in `theme.css`.
+- **accent** re-tones every colour role; all roles are derived from the one accent in `theme.css`.
 - **dark** flips every surface and text role.
-- **motion** `calm` stills every animation and transition; `standard` keeps normal motion and removes the dramatic set; `expressive` plays everything. The operating system reduced-motion setting also stills everything. The resting frame is the designed frame: numbers show their final value, charts are fully drawn, tiles are in place.
+- **motion** `off` and `calm` still every animation and transition; `standard` keeps normal motion and removes the dramatic set; `expressive` plays everything. The operating system reduced-motion setting also stills everything. The resting frame is the designed frame: numbers show their final value, charts are fully drawn, tiles are in place.
 - **firmware** changes the firmware name in the rail, top bar and heroes; Merlin-only tiles show locked with the reason on stock instead of disappearing.
 - **role** `viewer` dims and disables every control that would change the router and shows a read-only strip. View-only controls (filters, the stage preview, tool pickers) stay usable.
 - **lang** switches every string between English, Hong Kong Cantonese and both side by side.
-- **stage** `loading` shows a shimmering skeleton of the bento; `empty` shows a morphing shape with one action; `success` adds a banner with a burst of shapes and a drawn tick; `failure` adds a banner that shakes, pulses red and slides the reason in. Each board has its own empty, success and failure wording. A small stage switch at the top of every board does the same from inside the board.
+- **stage** `loading` shows a shimmering skeleton; `empty` shows a broken piece of the line with one action; `success` adds a banner with a burst of shapes and a drawn tick; `failure` adds a banner that shakes, pulses red and slides the reason in. Each board has its own empty, success and failure wording. A small stage switch at the foot of every desktop board, marked canvas only, does the same from inside the board.
 
 ## Motion system
 
 Motion lives in `theme.css` as keyframes and transitions. State computed in `renderVals` sets classes and inline custom properties (`--idx`, `--p`, `left`, `top`, path data), so interacting on the canvas replays the motion.
 
-**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm`):
+**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the Level 3 warning; the reboot launch; the dim sum moment; start-up.
 
-- an aurora of three morphing, drifting colour fields behind every hero;
-- shapes that morph between cookie, clover and flower (hero ornament, empty-state shape, active mode card);
-- numbers that count up (an integer `@property`), and real countdowns on the guard, jobs and locks boards;
-- chart lines that draw in with a gradient sweep across the filled area;
-- a radar sweep with blips while scanning (setup, Wi-Fi, spectrum, phone setup);
-- packets flowing along network-map links (`offset-path`), on the overview, mesh, internet, tools, map editor and VPN Director boards;
-- a rotating wavy ring round countdowns and tunnel health;
-- a conic-gradient border that rotates round the one focused action of each hero and the Apply action of the pending dock;
-- success: a burst of shapes and a tick that draws itself; failure: a shake, a red pulse and the reason sliding in;
-- the current pipeline step as a rotating cookie with a shimmering connector;
-- skeleton shimmer while loading;
-- the Level 3 warning: the headline slams in, the screen shakes, hazard stripes scroll, a yellow frame breathes and an angry face shakes with steam;
-- the reboot launch: stars twinkle, the engine flickers, smoke billows, the count runs down from ten, and at lift-off the rocket climbs while the tower swings away and the scene shakes;
-- the dim sum moment: the steamer lid lifts and settles, steam drifts up, buns pop in and bob as stages finish;
-- keys that rotate a quarter turn in their locks, a timeline head that travels, a podium that grows from the floor, undo toasts whose bar drains.
-
-**Normal motion, everywhere:**
-
-- staggered spring entrances for every tile (`--i`) and every list row (`--j`);
-- hover lift and tilt on tiles, hover shift on rows, shape change on avatars;
-- press scale and ripple on buttons; icon buttons morph from circle to squircle;
-- switch thumbs that spring and grow a tick; segmented indicators and the tab indicator that slide with a spring;
-- chips that expand to show their tick; focus rings that animate out;
-- sheets, dialogs and the pending dock that rise with a scrim fade;
-- bars, gauges and progress that grow from zero.
-
-Nothing loops without a reason: the loops are the ambient hero aurora, live indicators, packets on live links, scanning, waiting rings and the focused-action border.
+**Normal motion, everywhere:** short staggered entrances, switch and segment springs, groups that unfold, details that rise under their row, charts that wipe in, menus that grow from their button, press feedback, focus rings. The resting frame is the designed frame.
 
 ## Interactive boards
 

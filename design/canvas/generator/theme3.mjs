@@ -61,9 +61,11 @@ export const CSS3 = `
 /* ---------- Lock IP and the changes panel ---------- */
 .b9 .row .acts9{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
 .lrow .ed9{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-radius:18px;background:var(--surf);animation:pop .45s var(--spring) both}
-.selb{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--sub);color:transparent!important;transition:background .25s,border-radius .35s var(--spring),transform .3s var(--spring)}
+.selb{position:relative;width:26px;height:26px;margin:9px 4px;flex:none;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--sub);color:transparent!important;transition:background .25s,border-radius .35s var(--spring),transform .3s var(--spring)}
+.selb::before{content:'';position:absolute;inset:-9px}
+.selb svg{width:16px;height:16px}
 .selb:active{transform:scale(.88)}
-.selb[aria-checked=true]{background:var(--primary)!important;color:var(--on-primary)!important;box-shadow:none;border-radius:12px}
+.selb[aria-checked=true]{background:var(--primary)!important;color:var(--on-primary)!important;box-shadow:none}
 .icb[aria-pressed=true]{background:var(--primary-c);color:var(--on-primary-c)!important;border-radius:16px}
 .selbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--secondary-c);color:var(--on-secondary-c);animation:pop .45s var(--spring) both}
 .selbar .t1{flex:1 1 100%}

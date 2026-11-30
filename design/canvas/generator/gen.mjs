@@ -113,7 +113,7 @@ if (PREV) fs.writeFileSync(path.join(PREV, 'jobs.json'), JSON.stringify(jobs));
 
 // ---- hard rules over every file in the canvas folder ----
 const bad = [[/\b(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)\b/, 'private address'], [/\bcat\b/i, 'forbidden word'], [/\b(admin|root|docker)@/i, 'account prefix'], [new RegExp(String.fromCharCode(0x2014)), 'em dash'], [/[A-Za-z]:\\\\?Users|\/Users\/|\/home\/\w/, 'machine path'], [/<input(?![^>]*type="(range|text)")/, 'bare input'], [/<textarea|<select/, 'bare form control']];
-const scan = (dir) => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) { const fp = path.join(dir, f.name); if (f.isDirectory()) { scan(fp); continue; } const src = fs.readFileSync(fp, 'utf8'); for (const [re, why] of bad) { if (f.name === 'gen.mjs' && why !== 'em dash') continue; const mm = src.match(re); if (mm) errors.push(`${f.name}: ${why}: ${src.slice(Math.max(0, mm.index - 40), mm.index + 40).replace(/\n/g, ' ')}`); } } };
+const scan = (dir) => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) { const fp = path.join(dir, f.name); if (f.isDirectory()) { scan(fp); continue; } if (f.name.endsWith('.png')) continue; const src = fs.readFileSync(fp, 'utf8'); for (const [re, why] of bad) { if (f.name === 'gen.mjs' && why !== 'em dash') continue; const mm = src.match(re); if (mm) errors.push(`${f.name}: ${why}: ${src.slice(Math.max(0, mm.index - 40), mm.index + 40).replace(/\n/g, ' ')}`); } } };
 scan(path.join(here, '..'));
 
 // ---- canvas.json ----
