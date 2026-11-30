@@ -1,4 +1,25 @@
-# Rehearsal: Level 4
+# Rehearsal: made-up words
+
+Design review of the canvas only. It is not evidence about the running app.
+
+How: the generator checks, then a stand-in for the canvas runtime in headless Microsoft Edge. Nothing was read again from Stageshow for this pass; its craft and framing rules from the pass before were applied. No fresh-eye reviewer and no film gate.
+
+Looked at: Level 4 at 1440 px in English, Cantonese with hidden words, both languages at work, calm at work, 2.3 s into the playing state, and at 1024 px; the warning board in light English, dark Cantonese at work, both languages at work and 1024 px; Level 3 over the whole board at work; Made-up words in light, dark Cantonese with the words hidden, both languages, 1024 px with a regular expression; The five levels in light; the phone warning and phone Level 4 at 390 and 360, English, Cantonese and both languages, at home and at work, hidden, calm, with details open, backed out, 1.8 s in. Wi-Fi after the fifth mark, the held state of Level 4 and Level 3 in the middle of its motion were looked at small. Not looked at: accents, dark for every state, the canvas runtime.
+
+| Found | Fixed |
+| --- | --- |
+| A stamp inside each bubble widened it over the ledger and hid its neighbour | The stamp sits on a corner, outside the words |
+| A stamp with both sides set stretched across its bubble | One side only |
+| Phone positions in the theme never applied, because they are set on the element | Removed; the few that are needed are marked |
+| Level 4 was empty in the middle for three seconds | The three questions stand there |
+| Phone, both languages: ledger under the buttons, bubbles over each other | A list, and the undo texts behind a button |
+| The chip about work squeezed the level on a phone | It takes the place of the action name |
+| Wait until the match ends was shown during a meeting | It follows where he is |
+| Short Level 2 card could not be left with one clear button | Back out comes first and has the focus |
+
+Still open: the invented-word list on Made-up words ends about 100 px above the preview beside it; at 1024 px the ledger text inside the warning board wraps a lot; in English on a phone two bubbles touch at a corner.
+
+# Earlier rehearsal: Level 4
 
 Design review of the canvas only. It is not evidence about the running app.
 

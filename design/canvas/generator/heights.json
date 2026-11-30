@@ -48,7 +48,7 @@
  "LiveMode.dc.html": 1450,
  "HistoryManager.dc.html": 2850,
  "FourKey.dc.html": 1730,
- "BrotherMad.dc.html": 3000,
+ "BrotherMad.dc.html": 3720,
  "MissileLaunch.dc.html": 1470,
  "RebootTimeline.dc.html": 1690,
  "Leaderboard.dc.html": 1630,
@@ -85,6 +85,7 @@
  "Recorder.dc.html": 1300,
  "MotionLanguage.dc.html": 1350,
  "LiveNoRedraw.dc.html": 1180,
- "Level4.dc.html": 1060,
- "LevelScale.dc.html": 1440
+ "Level4.dc.html": 1150,
+ "LevelScale.dc.html": 1510,
+ "MadeUpWords.dc.html": 1160
 }

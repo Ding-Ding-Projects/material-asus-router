@@ -873,7 +873,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 3000,
+      "h": 3720,
       "title": "Prepare for brother mad",
       "page": "danger",
       "is_interactive": true,
@@ -881,9 +881,9 @@
     },
     "Level4.dc.html": {
       "x": 0,
-      "y": 3200,
+      "y": 3920,
       "w": 1440,
-      "h": 1060,
+      "h": 1150,
       "title": "Level 4: permanent",
       "page": "danger",
       "is_interactive": true,
@@ -891,17 +891,27 @@
     },
     "LevelScale.dc.html": {
       "x": 2080,
-      "y": 3200,
+      "y": 3920,
       "w": 1440,
-      "h": 1440,
+      "h": 1510,
       "title": "The five levels",
       "page": "danger",
       "is_interactive": true,
       "expand": "fill"
     },
-    "MissileLaunch.dc.html": {
+    "MadeUpWords.dc.html": {
       "x": 4160,
-      "y": 3200,
+      "y": 3920,
+      "w": 1440,
+      "h": 1160,
+      "title": "Made-up words",
+      "page": "danger",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "MissileLaunch.dc.html": {
+      "x": 0,
+      "y": 5630,
       "w": 1440,
       "h": 1470,
       "title": "Reboot missile launch sequence",
@@ -910,8 +920,8 @@
       "expand": "fill"
     },
     "RebootTimeline.dc.html": {
-      "x": 0,
-      "y": 4870,
+      "x": 2080,
+      "y": 5630,
       "w": 1440,
       "h": 1690,
       "title": "Live reboot timeline",
@@ -1298,6 +1308,7 @@
     "BrotherMad.dc.html",
     "Level4.dc.html",
     "LevelScale.dc.html",
+    "MadeUpWords.dc.html",
     "MissileLaunch.dc.html",
     "RebootTimeline.dc.html",
     "FullHistory.dc.html",
@@ -1482,7 +1493,7 @@
       "w": 440,
       "page": "wifi",
       "fill": "teal",
-      "text": "Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network. Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark. Stands for: the Wi-Fi screen. Unbuilt in the app: The band switcher and the join code panel are design only."
+      "text": "Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, hiding it, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network. Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark. Stands for: the Wi-Fi screen. Unbuilt in the app: The band switcher and the join code panel are design only."
     },
     "s_mesh": {
       "x": 3580,
@@ -2133,35 +2144,43 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up and one is stamped Made up, and a ledger says what stays changed. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
+      "text": "The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and one question, Level 3 five and two, Level 4 five and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
     },
     "s_level4": {
       "x": 1500,
-      "y": 3200,
+      "y": 3920,
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark. Act two: speech bubbles with things he may make up land on each other, and one of them is stamped Made up with what the change history says. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Then Back out, large, and a four-second hold. Six states: playing, settled, holding, continued, backed out, calm still. Try: Back out (the house lights up again), Show it again, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark. Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network. Unbuilt in the app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out."
+      "text": "The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark; meanwhile three honest questions stand large in the middle, and stay above the rest as a strip. Act two: speech bubbles with things he may make up land on each other, and every one is stamped Made up; under them is what the change history says. While he is at work the meeting words take their place, and the words can be hidden without hiding the warning. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Then Back out, large, and a four-second hold. Six states: playing, settled, holding, continued, backed out, calm still. Try: At work and Hide the words at the foot; Back out (the house lights up again), Show it again, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark. Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network. Unbuilt in the app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out."
     },
     "s_levelscale": {
       "x": 3580,
-      "y": 3200,
+      "y": 3920,
       "w": 440,
       "page": "danger",
       "fill": "red",
       "text": "Every level beside the others: its number, icon and colour, what it means for the people at home, what the app asks before it goes on, and the settings and actions at that level. A line under the columns shows how far the household scale goes: it ends at 3, and Level 4 is outside it. The search filters all five lists at once. Try: type in the search, the regex button, Clear; Tweaks > dark, lang yue and both, accent, motion off. Stands for: the levels the app works out for each setting. Unbuilt in the app: One page with all of them, and the search, are design only."
     },
-    "s_missilelaunch": {
+    "s_madeupwords": {
       "x": 5660,
-      "y": 3200,
+      "y": 3920,
+      "w": 440,
+      "page": "danger",
+      "fill": "red",
+      "text": "Every line the warnings may put in his mouth, by level and by where he is, each with its Made up stamp. Nobody said any of them. At Level 2 three are shown, at Levels 3 and 4 five; while he is at work the meeting lines replace the others. The search works with plain text or a regular expression. One switch hides the words everywhere; the warning on the right shows that it stays, with its question, without them. Try: the search and the regex button; Any time, Home and At work (the warning on the right follows); the switch that hides the words; Tweaks > dark, lang yue and both, role viewer, motion off. Stands for: the list of invented lines the app already shows at its strongest warning. Unbuilt in the app: The lines for Levels 2 and 3, the meeting lines, this page and the switch are design only."
+    },
+    "s_missilelaunch": {
+      "x": 1500,
+      "y": 5630,
       "w": 440,
       "page": "danger",
       "fill": "red",
       "text": "Restarting the router, staged as a launch so that it is impossible to do absent-mindedly: a night-sky launch pad with the rocket on it, a go or hold checklist, a ten-second count with Abort in reach the whole time, lift-off when the command is really sent, and then a hand-over to the live reboot timeline. Below: the sequence, what is actually sent, abort rules and how to switch the show off. Try: Abort (the pad says nothing was sent), Reset, Start the count (flames and smoke start, the count runs), Launch now (lift-off: the rocket climbs, the tower falls away, the scene shakes), Watch the reboot live; Tweaks > motion calm (a still pad with a plain 10), role operator (owner only), stage success and failure, lang. Stands for: the reboot command behind the two-key confirmation. Unbuilt in the app: The launch pad, the checklist, the count with abort and the hand-over to the timeline are design only."
     },
     "s_reboottimeline": {
-      "x": 1500,
-      "y": 4870,
+      "x": 3580,
+      "y": 5630,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2472,7 +2491,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it. Try: the Level 3 and Level 4 switch (canvas only), the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
+      "text": "Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line, five stamped lines, who loses what and two questions. At work the meeting words take over. Back out is the large button under the thumb; the slow hold is the small one above it. Try: Level 4, At work and Hide words (canvas only, at the foot), the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
     },
     "s_phonelevel4": {
       "x": 2510,
@@ -2480,7 +2499,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Level 4 at phone width: the house in two rows of rooms, the bubbles, the ledger and the two ways on. Back out is the large button under the thumb, the four-second hold is above it. Try: Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer. Stands for: the Level 4 warning at phone width. Unbuilt in the app: Design only here. The phone also vibrates once for the stamp, unless vibration is off."
+      "text": "Level 4 at phone width: the house in one row, the three questions, the stamped bubbles, the ledger and the two ways on. Back out is the large button under the thumb, the four-second hold is above it. Try: At work and Hide words (canvas only); with both languages See the details; Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer. Stands for: the Level 4 warning at phone width. Unbuilt in the app: Design only here. The phone also vibrates once for the stamp, unless vibration is off."
     },
     "s_phonehistory": {
       "x": 3540,

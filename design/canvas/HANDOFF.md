@@ -2,17 +2,33 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 108 boards (106 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 109 boards (107 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: Level 4
+## What changed in this pass: made-up words at Levels 2, 3 and 4
+
+Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
+
+A change can drop a meeting while he is at work through this network, so the invented lines reach Levels 2 and 3 too. Nobody said any of them, and every line on every board carries a Made up stamp.
+
+- **Prepare for brother mad**, desktop and phone: Level 2 has three lines, Level 3 five. A switch puts him at work; then the chip says so, the rows name the meeting, and the meeting lines take the place of the others. Another switch hides the words while the warnings and the questions stay. The calm stills show the lines of when he is home.
+- **Think first**: one question at Level 2, two at Level 3, three at Level 4.
+- **Back out** is there from the first frame of every warning, carries `autofocus` and is drawn with its focus ring. Level 2 now has it too, first in the row.
+- **Made-up words** (new, page `danger`): the pool by level and by where he is, search with a regular-expression button, the switch that hides the words, and the Level 2 warning as it would be now.
+- **Level 4**: the three questions stand large in the middle for the first three seconds, then stay as a strip; every bubble is stamped; at work and hidden words have states.
+- **Phone: Level 4**: the house is one row. With both languages the lines are a list that does not overlap, the undo texts are behind See the details, and nothing lies under the buttons.
+- **Hide the name** is Level 4 on The five levels and on Wi-Fi; it was listed at Level 2.
+
+Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
+
+## What changed in the pass before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
-Level 4 is for a change that does not heal by itself: the main Wi-Fi name, password or security mode, Smart Connect, the operation mode, removing an AiMesh node, erasing or resetting. Every device is rejoined by hand and the house stays changed. The brother is drawn as inventing accusations; they are always under the heading Things he may make up, one is stamped Made up, and the wording is about the situation, not about a real person. Rules shown on the boards: the household scale ends at 3, so with a household set up only the owner can go on; the four keys are always asked; the hold is 4 seconds instead of 1.5; a fifth tick says that it stays changed until somebody changes it back; guest network names stay Level 1.
+Level 4 is for a change that does not heal by itself: the main Wi-Fi name, password or security mode, Smart Connect, the operation mode, removing an AiMesh node, erasing or resetting. Every device is rejoined by hand and the house stays changed. The brother is drawn as inventing accusations; they are always under the heading Things he may make up, each is stamped Made up, and the wording is about the situation, not about a real person. Rules shown on the boards: the household scale ends at 3, so with a household set up only the owner can go on; the four keys are always asked; the hold is 4 seconds instead of 1.5; a fifth tick says that it stays changed until somebody changes it back; guest network names stay Level 1.
 
 - **Level 4: permanent** (page `danger`): full screen, three acts, six states.
 - **The five levels** (page `danger`): all levels side by side with a search.
@@ -25,7 +41,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## What changed in the pass before: drama, history and live pages
+## Two passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -40,7 +56,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Two passes before: the Signal line
+## Three passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -76,7 +92,7 @@ Every board, including the two shell components, declares the same Tweaks with t
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 85 of the 106 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Motion language, Live without redrawing and the six newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
+`stage` is on 85 of the 107 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Made-up words, Motion language, Live without redrawing and the six newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 
@@ -98,7 +114,7 @@ Motion lives in `theme.css` as keyframes and transitions. State computed in `ren
 
 ## Interactive boards
 
-Every board is interactive: all 2 858 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
+Every board is interactive: all 2 894 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
 
 - **One-click modes**: opening a mode, the preview sheet with old and new values, apply, undo.
 - **Mode builder**: pick a palette card, drop it on the canvas, flip its value, remove it.
@@ -121,7 +137,8 @@ Every board is interactive: all 2 858 handlers are wired to board state, and the
 - **History manager**: select, compare two points, restore, per-setting trail, simulation side.
 - **Four-key confirmation**: a switch, a pick, a dial and a final turn, with wrong answers handled.
 - **Two-key confirmation**: key 1, hold key 2, the bolt, the exit, and a switch for the eight states.
-- **Level 4**: play again, back out, the four-second hold, six states.
+- **Made-up words**: search, where he is, hide the words.
+- **Level 4**: at work, hide the words, play again, back out, the four-second hold, six states.
 - **The five levels**: search, with or without a regular expression.
 - **Prepare for brother mad**: play each strength again, hold to continue, back out, fill the board.
 - **Full history**: seven tabs, marks that can be picked, two-point comparison, put a value back.
@@ -268,7 +285,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Wi-Fi** (`WiFi.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network.
+- Shows: Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, hiding it, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network.
 - Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None. The small line in the header shows the radios this screen affects.
@@ -906,8 +923,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up and one is stamped Made up, and a ledger says what stays changed. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Nothing blocks input for longer than the three-second hold, and Escape always backs out.
-- Try: Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer.
+- Shows: The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and one question, Level 3 five and two, Level 4 five and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out.
+- Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang.
 - Dramatic motion: Level 3: the title slams in (520 ms), two sirens sweep every 1.6 s, the stripes run, the line stretches and snaps with eight sparks at 900 ms, the three devices go dark in turn, the hold fills in 3 s. Level 2: one shake of 600 ms and three rings. Level 1: one nudge of 420 ms.
 - Normal motion: Who is home arrives row by row.
@@ -916,10 +933,10 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Level 4: permanent** (`Level4.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark. Act two: speech bubbles with things he may make up land on each other, and one of them is stamped Made up with what the change history says. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Then Back out, large, and a four-second hold. Six states: playing, settled, holding, continued, backed out, calm still.
-- Try: Back out (the house lights up again), Show it again, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark.
+- Shows: The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark; meanwhile three honest questions stand large in the middle, and stay above the rest as a strip. Act two: speech bubbles with things he may make up land on each other, and every one is stamped Made up; under them is what the change history says. While he is at work the meeting words take their place, and the words can be hidden without hiding the warning. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Then Back out, large, and a four-second hold. Six states: playing, settled, holding, continued, backed out, calm still.
+- Try: At work and Hide the words at the foot; Back out (the house lights up again), Show it again, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark.
 - Tweaks: accent, dark, motion, firmware, role, lang.
-- Dramatic motion: Eight devices go dark 300 ms apart from 0.6 s; five bubbles slam in 260 ms apart from 3.1 s and jitter for one second; the stamp hits at 5.3 s; the ledger is written from 5.9 s. While held, the bubbles jitter. Back out can be pressed at any moment.
+- Dramatic motion: The three questions arrive 750 ms apart from 0.25 s and leave at 3 s. Eight devices go dark 300 ms apart from 0.6 s; five bubbles slam in 260 ms apart from 3.1 s and jitter for one second; the stamp hits at 5.3 s; the ledger is written from 5.9 s. While held, the bubbles jitter. Back out can be pressed at any moment.
 - Normal motion: The rooms light again one by one after Back out.
 - Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network.
 - Still unbuilt in the real app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out.
@@ -933,6 +950,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: The five heads grow from their feet in order; found rows rise 35 ms apart.
 - Stands for: the levels the app works out for each setting.
 - Still unbuilt in the real app: One page with all of them, and the search, are design only.
+
+**Made-up words** (`MadeUpWords.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Every line the warnings may put in his mouth, by level and by where he is, each with its Made up stamp. Nobody said any of them. At Level 2 three are shown, at Levels 3 and 4 five; while he is at work the meeting lines replace the others. The search works with plain text or a regular expression. One switch hides the words everywhere; the warning on the right shows that it stays, with its question, without them.
+- Try: the search and the regex button; Any time, Home and At work (the warning on the right follows); the switch that hides the words; Tweaks > dark, lang yue and both, role viewer, motion off.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: Found rows rise 35 ms apart; the lines in the warning pop in.
+- Stands for: the list of invented lines the app already shows at its strongest warning.
+- Still unbuilt in the real app: The lines for Levels 2 and 3, the meeting lines, this page and the switch are design only.
 
 **Reboot missile launch sequence** (`MissileLaunch.dc.html`, 1440 wide, fills, interactive)
 
@@ -1228,8 +1255,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: prepare for brother mad** (`PhoneMad.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it.
-- Try: the Level 3 and Level 4 switch (canvas only), the hold, Back out, Tweaks > motion off, dark, lang both.
+- Shows: Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line, five stamped lines, who loses what and two questions. At work the meeting words take over. Back out is the large button under the thumb; the slow hold is the small one above it.
+- Try: Level 4, At work and Hide words (canvas only, at the foot), the hold, Back out, Tweaks > motion off, dark, lang both.
 - Tweaks: accent, dark, motion, firmware, role, lang.
 - Dramatic motion: The title slams, the sirens sweep, the line snaps, the hold fills in 3 s.
 - Normal motion: None.
@@ -1238,8 +1265,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: Level 4** (`PhoneLevel4.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: Level 4 at phone width: the house in two rows of rooms, the bubbles, the ledger and the two ways on. Back out is the large button under the thumb, the four-second hold is above it.
-- Try: Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer.
+- Shows: Level 4 at phone width: the house in one row, the three questions, the stamped bubbles, the ledger and the two ways on. Back out is the large button under the thumb, the four-second hold is above it.
+- Try: At work and Hide words (canvas only); with both languages See the details; Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang.
 - Dramatic motion: The rooms go dark one by one, the bubbles slam in, the stamp hits, the hold fills in 4 s.
 - Normal motion: The rooms light again after Back out.
@@ -1343,7 +1370,9 @@ Everything else on the canvas is design only, as stated per board above. The lar
 - With both languages on, the seven tabs of Full history and the dates in the address table are shortened with an ellipsis, and a title that wraps can start its second line with the separator dot.
 - The hold on key 2 and on the Level 3 button is one click on the canvas because the runtime exposes click and input handlers only.
 - Saved routers, Lock IP and the router add-on page are taller than the phone frame and scroll inside it.
-- Level 4 covers its whole board like the two keys do. With both languages on, its phone form scrolls under fixed buttons and two invented lines partly cover each other.
+- Level 4 covers its whole board like the two keys do. On a phone with both languages the undo texts are one tap away, and while he is at work so are the kinds of device.
 - The Level 4 hold is one click on the canvas. Escape, the Space key and vibration are described, not drawn.
+- The canvas-only switches on the phone warnings sit over the status bar.
+- Focus is an attribute and a drawn ring; focus moving into the dialog was not observed in the canvas runtime.
 - The Level 4 demo counts (31 devices in five kinds, three permanent changes in eleven months) are made up; boards with other demo days show other permanent changes.
 - With both languages on, long labels in the top bar are shortened with an ellipsis.
