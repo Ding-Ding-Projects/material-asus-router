@@ -61,7 +61,7 @@
  "Main.dc.html": 1600,
  "Devices.dc.html": 1080,
  "WiFi.dc.html": 1350,
- "Modes.dc.html": 1050,
+ "Modes.dc.html": 1090,
  "Household.dc.html": 1130,
  "WifiDiag.dc.html": 1300,
  "Changes.dc.html": 1170,
@@ -73,7 +73,7 @@
  "TableStates.dc.html": 960,
  "MoreMenu.dc.html": 1010,
  "StatusTakeover.dc.html": 1010,
- "FeatureInventory.dc.html": 1790,
+ "FeatureInventory.dc.html": 1840,
  "DataFolders.dc.html": 1060,
  "ReleaseNotes.dc.html": 1160,
  "TopBar.dc.html": 560,
@@ -87,5 +87,6 @@
  "LiveNoRedraw.dc.html": 1180,
  "Level4.dc.html": 1150,
  "LevelScale.dc.html": 1510,
- "MadeUpWords.dc.html": 1160
+ "MadeUpWords.dc.html": 1550,
+ "SplitView.dc.html": 1200
 }

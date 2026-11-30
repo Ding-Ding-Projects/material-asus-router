@@ -2,6 +2,7 @@
 // questions that come before them, and the board that lists the whole pool.
 export const CSS7 = `
 /* ---------- the stamp, the bubbles, the questions ---------- */
+.qs7{display:contents}
 .mu{font-style:normal;display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:700;line-height:1.35;letter-spacing:0;white-space:nowrap;box-shadow:inset 0 0 0 2px currentColor;transform:rotate(-4deg);vertical-align:2px;margin-left:8px}
 .wh7{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:620}
 .wl7{display:flex;flex-wrap:wrap;gap:8px}
@@ -47,12 +48,12 @@ export const CSS7 = `
 /* ---------- phone ---------- */
 .l4.pho{gap:8px}
 .l4.pho .h4{grid-template-columns:repeat(6,minmax(0,1fr));height:58px;padding-top:12px}.l4.pho .h4roof{height:11px}.l4.pho .h4ssid{display:none}.l4.pho .h4r.rt{justify-content:center;padding:0}.l4.pho .h4n{width:23px;height:23px}.l4.pho .h4n svg{width:12px;height:12px}.l4.pho .h4d{gap:5px}.l4.pho .h4r{border-radius:0}
-.l4.pho .tf7{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding:7px 12px;font-size:13px;border-radius:13px}.l4.pho .tf7 b{grid-row:1/4;width:62px;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.2}.l4.pho .tf7 b{font-size:13px}.l4.pho .tfb7{font-size:22px;gap:8px;inset:0 0 auto;height:150px}
+.l4.pho .tf7{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding:5px 12px;font-size:13px;border-radius:13px}.l4.pho .tf7 b{grid-row:1/4;width:62px;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.2}.l4.pho .tf7 b{font-size:13px}.l4.pho .tfb7{font-size:22px;gap:8px;inset:0 0 auto;height:150px}
 .l4.pho .b4 .mu{font-size:12px;padding:0 5px;right:-8px;top:-10px;box-shadow:inset 0 0 0 1.5px currentColor}
 .l4.pho .b4{font-size:15px;padding:7px 12px;line-height:1.15}.l4.pho .b4.b{font-size:19px}.l4.pho .b4.l{font-size:25px;padding:10px 15px}
 .l4.pho .l4k:has(.aw7) .w7{display:none}.l4.pho .aw7{font-size:12px;padding:3px 8px;gap:5px}
 .l4.pho .st4{display:none}.l4.pho .b4.lie .mu{display:inline-block}.l4.pho .l4k{white-space:nowrap}.l4b{flex:none}.l4.pho .l4k .w7{margin-left:-4px}.l4.pho .wk7 .b4:nth-child(2){--x:41%!important;--y:34%!important}.lang-both .l4.pho .wk7 .b4.l{font-size:12px}.l4.pho .aw7{white-space:normal;line-height:1.2}.l4 .scbar>span{white-space:nowrap}
-.l4.pho .lg4>header{display:none}.l4.pho .lg4u b{font-size:12px;gap:4px;line-height:1.25}.l4.pho .lg4u b .i{width:13px;height:13px}.l4.pho .l4h h2{font-size:25px}.l4.pho .l4hold{min-height:46px}.l4.pho .l4out{min-height:56px}
+.l4.pho .lg4>header{display:none}.l4.pho .lg4u b{font-size:12px;gap:4px;line-height:1.25}.l4.pho .lg4u b .i{width:13px;height:13px}.l4.pho .l4h h2{font-size:25px}.l4.pho .l4hold{min-height:44px}.l4.pho .l4out{min-height:54px}
 .l4.pho .lg4u span{line-height:1.25}
 .l4.pho .hid7 p{font-size:20px}.l4.pho .hid7 span{font-size:13px}
 .bm3.pho .bm3i{width:100%;gap:8px}.bm3.pho{padding:34px 14px 34px}.bm3.pho .bm3t{font-size:33px}.bm3.pho .snap{max-width:250px}
@@ -63,10 +64,11 @@ export const CSS7 = `
 .bm3.pho .whol{padding:0 12px}
 .lvsw{top:auto;bottom:34px;right:50%;transform:translateX(50%);min-height:30px;font-size:12px!important}
 .sw7{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}.sw7 .t2{margin-left:8px}
-.cv7{position:absolute;left:62px;right:50px;top:2px;z-index:6;display:flex;gap:5px;justify-content:center}.cv7 button{min-height:28px;padding:0 9px!important;border-radius:9px;font-size:12px!important;font-weight:600!important;color:#fff!important;background:rgb(0 0 0 / .62)!important}.cv7 button[aria-pressed=true]{background:#fff!important;color:#222!important}
-.lang-both .cv7{left:4px;right:4px;gap:3px}.lang-both .cv7 button{padding:0 5px!important;white-space:nowrap;background:#1b0a16!important}.lang-both .cv7 button[aria-pressed=true]{background:#fff!important}
+.cv7{position:absolute;left:12px;right:12px;bottom:1px;z-index:6;display:flex;gap:5px;justify-content:center}.cv7 button{min-height:24px;padding:0 9px!important;border-radius:9px;font-size:12px!important;font-weight:600!important;color:#fff!important;background:rgb(0 0 0 / .62)!important}.cv7 button[aria-pressed=true]{background:#fff!important;color:#222!important}
+.l4.pho{padding-bottom:28px;gap:7px}.lang-both .cv7{left:4px;right:4px;gap:3px}.lang-both .cv7 button{padding:0 5px!important;white-space:nowrap;background:#1b0a16!important}.lang-both .cv7 button[aria-pressed=true]{background:#fff!important}
 
 /* ---------- the whole pool ---------- */
+.mwg7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;padding:2px 20px 10px}.mwg7 .mwr7{border-top:1px solid var(--line)}.mwt7{display:flex;align-items:center;gap:12px;padding:14px 20px 8px;font-size:15px;font-weight:640}.mwt7+.mwg7 .mwr7:nth-child(-n+2){border-top:0}.mwt7 .t2{margin-left:auto;font-weight:450}.mwt7 .disp{font-size:26px}.mwb7+.mwb7{border-top:1px solid var(--line)}
 .mw7{display:grid;grid-template-columns:104px repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}.mw7:first-of-type{border-top:0}
 .mw7>.lv7{padding:16px 0 16px 20px;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--sub)}.lv7 .disp{font-size:38px;line-height:1}.lv7.c2 .disp{color:var(--on-warn-c)}.lv7.c3 .disp{color:var(--bad)}.lv7.c4 .disp{color:var(--on-l4c)}
 .mwc7{padding:10px 18px 12px;border-left:1px solid var(--line);min-width:0}
@@ -75,7 +77,7 @@ export const CSS7 = `
 .mwh7{display:grid;grid-template-columns:104px repeat(2,minmax(0,1fr));font-size:13.5px;font-weight:600;color:var(--sub);min-height:44px;align-items:center;border-bottom:1px solid var(--line)}.mwh7 span+span{padding-left:18px;display:flex;gap:8px;align-items:center}
 .pv7 .bm2c{padding:14px 14px!important}.pv7 .acts{gap:6px}.pv7{position:relative;border-radius:16px;background:rgb(6 18 24 / .46);padding:12px;display:grid;place-items:center}.pv7 .bm2c{width:100%}.pv7 .bmr{display:none}.pv7 .bm2{position:static;background:none;display:contents}
 .pv7 .bm2c .acts .btn{padding:0 10px!important;font-size:13px}
-.cols.c74{grid-template-columns:minmax(0,1.5fr) minmax(380px,1fr)}.pv7 .whor .grow{flex-direction:column;gap:0}.mwr7{min-height:48px!important}
+.cols.c74{grid-template-columns:minmax(0,1.5fr) minmax(380px,1fr)}.pv7 .whor .grow{flex-direction:column;gap:0}.mwr7{min-height:41px!important}
 
 /* ---------- both languages ---------- */
 .lang-both .wb7{font-size:13px}.lang-both .fl7 .wb7{font-size:14px}.lang-both .faux.l2{height:640px}.lang-both .faux.l3{height:800px}.lang-both .bmst.four .faux.l2{height:640px}.lang-both .bmst.four .faux.l1{height:300px}.lang-both .bmst.four .faux.l3{height:389px}.lang-both .bm3t{font-size:38px}.lang-both .l4 .tf7{font-size:13.5px;gap:4px 20px}.lang-both .faux.l4x{height:950px}.lang-both .mini4{height:950px}.lang-both .bmst.four .faux.l4x{height:468px}.lang-both .tfb7{font-size:34px}.lang-both .b4 .mu{font-size:12px}.lang-both .tfb7 i{line-height:1.2}

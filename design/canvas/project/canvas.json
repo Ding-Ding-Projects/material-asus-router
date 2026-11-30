@@ -76,7 +76,7 @@
     },
     {
       "id": "navigation",
-      "name": "Navigation and the More menu"
+      "name": "Navigation, the More menu and split view"
     },
     {
       "id": "tables",
@@ -216,7 +216,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1050,
+      "h": 1090,
       "title": "One-click modes",
       "page": "modes",
       "is_interactive": true,
@@ -689,6 +689,16 @@
       "is_interactive": true,
       "expand": "fill"
     },
+    "SplitView.dc.html": {
+      "x": 4160,
+      "y": 0,
+      "w": 1440,
+      "h": 1200,
+      "title": "Split view",
+      "page": "navigation",
+      "is_interactive": true,
+      "expand": "fill"
+    },
     "TableStates.dc.html": {
       "x": 0,
       "y": 0,
@@ -703,7 +713,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1790,
+      "h": 1840,
       "title": "Feature inventory",
       "page": "inventory",
       "is_interactive": true,
@@ -903,7 +913,7 @@
       "x": 4160,
       "y": 3920,
       "w": 1440,
-      "h": 1160,
+      "h": 1550,
       "title": "Made-up words",
       "page": "danger",
       "is_interactive": true,
@@ -911,7 +921,7 @@
     },
     "MissileLaunch.dc.html": {
       "x": 0,
-      "y": 5630,
+      "y": 5670,
       "w": 1440,
       "h": 1470,
       "title": "Reboot missile launch sequence",
@@ -921,7 +931,7 @@
     },
     "RebootTimeline.dc.html": {
       "x": 2080,
-      "y": 5630,
+      "y": 5670,
       "w": 1440,
       "h": 1690,
       "title": "Live reboot timeline",
@@ -1115,9 +1125,18 @@
       "page": "phone",
       "is_interactive": true
     },
-    "PhoneDevices.dc.html": {
+    "PhoneSplitView.dc.html": {
       "x": 3090,
       "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: split view",
+      "page": "phone",
+      "is_interactive": true
+    },
+    "PhoneDevices.dc.html": {
+      "x": 0,
+      "y": 1300,
       "w": 390,
       "h": 844,
       "title": "Phone: devices",
@@ -1125,7 +1144,7 @@
       "is_interactive": true
     },
     "PhoneGuard.dc.html": {
-      "x": 0,
+      "x": 1030,
       "y": 1300,
       "w": 390,
       "h": 844,
@@ -1134,7 +1153,7 @@
       "is_interactive": true
     },
     "PhoneTools.dc.html": {
-      "x": 1030,
+      "x": 2060,
       "y": 1300,
       "w": 390,
       "h": 844,
@@ -1143,7 +1162,7 @@
       "is_interactive": true
     },
     "PhoneSetup.dc.html": {
-      "x": 2060,
+      "x": 3090,
       "y": 1300,
       "w": 390,
       "h": 844,
@@ -1152,8 +1171,8 @@
       "is_interactive": true
     },
     "PhoneSettings.dc.html": {
-      "x": 3090,
-      "y": 1300,
+      "x": 0,
+      "y": 2600,
       "w": 390,
       "h": 844,
       "title": "Phone: settings and notifications",
@@ -1161,7 +1180,7 @@
       "is_interactive": true
     },
     "PhoneSuper.dc.html": {
-      "x": 0,
+      "x": 1030,
       "y": 2600,
       "w": 390,
       "h": 844,
@@ -1170,7 +1189,7 @@
       "is_interactive": true
     },
     "PhoneMad.dc.html": {
-      "x": 1030,
+      "x": 2060,
       "y": 2600,
       "w": 390,
       "h": 844,
@@ -1179,7 +1198,7 @@
       "is_interactive": true
     },
     "PhoneLevel4.dc.html": {
-      "x": 2060,
+      "x": 3090,
       "y": 2600,
       "w": 390,
       "h": 844,
@@ -1188,8 +1207,8 @@
       "is_interactive": true
     },
     "PhoneHistory.dc.html": {
-      "x": 3090,
-      "y": 2600,
+      "x": 0,
+      "y": 3900,
       "w": 390,
       "h": 844,
       "title": "Phone: full history",
@@ -1197,7 +1216,7 @@
       "is_interactive": true
     },
     "PhoneWan.dc.html": {
-      "x": 0,
+      "x": 1030,
       "y": 3900,
       "w": 390,
       "h": 844,
@@ -1206,7 +1225,7 @@
       "is_interactive": true
     },
     "PhoneLogs.dc.html": {
-      "x": 1030,
+      "x": 2060,
       "y": 3900,
       "w": 390,
       "h": 844,
@@ -1287,6 +1306,7 @@
     "ReleaseNotes.dc.html",
     "Navigation.dc.html",
     "MoreMenu.dc.html",
+    "SplitView.dc.html",
     "TableStates.dc.html",
     "FeatureInventory.dc.html",
     "DataFolders.dc.html",
@@ -1330,6 +1350,7 @@
     "Phone.dc.html",
     "PhoneWifi.dc.html",
     "PhoneNav.dc.html",
+    "PhoneSplitView.dc.html",
     "PhoneDevices.dc.html",
     "PhoneGuard.dc.html",
     "PhoneTools.dc.html",
@@ -1805,7 +1826,7 @@
       "w": 440,
       "page": "app",
       "fill": "purple",
-      "text": "The New tab catalogue: every destination in the nine task groups with its icon, a filter with its regex button, and Open every tab. Beside the groups of open tabs with their colours, pins and close buttons, and the four places tabs can live, drawn as small plans. Try: the four positions, the group colours, pin and close, the filter, Open every tab, Tweaks > firmware stock, lang both, dark. Stands for: the tab strip and the new tab dialog. Unbuilt in the app: One navigation whose rows are the tabs, coloured groups and the drawn positions are design only."
+      "text": "The New tab catalogue: every destination in the nine task groups with its icon, a filter with its regex button, and Open every tab. Beside the groups of open tabs with their colours, pins and close buttons, and the four places tabs can live, drawn as small plans. Try: the four positions, the group colours, pin and close, the filter, Open every tab, Tweaks > firmware stock, lang both, dark. Stands for: the tab strip and the new tab dialog. Unbuilt in the app: One navigation whose rows are the tabs, coloured groups and the drawn positions were design only when this was drawn; several screens side by side are on Split view."
     },
     "s_appearance": {
       "x": 5660,
@@ -1913,14 +1934,22 @@
       "fill": "blue",
       "text": "Everything that used to be a second row of icons, in one menu: accessibility, appearance picker, floating traffic, locks, sounds, language, theme and the command palette, each with its present value. Beside it the command palette and the floating traffic window it opens. Try: the rows with a value (they change in place), the palette filter and its regex button, the floating window switch, More in the top bar (the same menu opens there), Tweaks > lang both, dark. Stands for: the top bar icons. Unbuilt in the app: The single More menu was design only when this was drawn."
     },
+    "s_splitview": {
+      "x": 5660,
+      "y": 0,
+      "w": 440,
+      "page": "navigation",
+      "fill": "blue",
+      "text": "Several screens of the app side by side. Each panel is one real screen without its side bar and top bar, hosted by dockview and drawn with the theme of the app. Over the panels: the tab search with its regular-expression button, the name of the layout with when it was saved and for whom, Add a screen and Reset layout. Tabs carry icon, name and a Close in words; a pin, a lock and a named coloured group show on the tab. Eleven states: the saved layout (Overview, devices, logs), a rearranged one with a floating group and a named group, a tab being dragged over a drop target, a maximised panel, the tab menu with its shortcuts, Add a screen, Reset layout, reset with Undo, a saved layout that could not be loaded, loading and empty. Try: the state buttons at the foot; the tab search (log, or ^(over|log) with the regex button); Add a screen, search in it and pick one; in the tab menu Pin, Lock and the colours; Maximise and Float on a group; Reset layout, then Undo; Tweaks > dark, accent, lang both, motion off, role viewer. Stands for: the Split view screen that is being built on dockview. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. Names of the shortcuts (Alt+Shift and a letter) are proposals. Dragging, the sashes and the context menu are drawn, not operated; a drag on the canvas is the state button."
+    },
     "t_navigation": {
       "kind": "title1",
       "x": 0,
       "y": -300,
       "w": 1900,
-      "maxW": 4020,
+      "maxW": 6100,
       "page": "navigation",
-      "text": "Navigation and the More menu"
+      "text": "Navigation, the More menu and split view"
     },
     "s_tablestates": {
       "x": 1500,
@@ -2144,7 +2173,7 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and one question, Level 3 five and two, Level 4 five and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
+      "text": "The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and two questions, Level 3 five and three, Level 4 eight (five drawn, three counted) and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
     },
     "s_level4": {
       "x": 1500,
@@ -2152,7 +2181,7 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark; meanwhile three honest questions stand large in the middle, and stay above the rest as a strip. Act two: speech bubbles with things he may make up land on each other, and every one is stamped Made up; under them is what the change history says. While he is at work the meeting words take their place, and the words can be hidden without hiding the warning. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Then Back out, large, and a four-second hold. Six states: playing, settled, holding, continued, backed out, calm still. Try: At work and Hide the words at the foot; Back out (the house lights up again), Show it again, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark. Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network. Unbuilt in the app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out."
+      "text": "The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark; meanwhile three honest questions stand large in the middle, and stay above the rest as a strip. Act two: speech bubbles with things he may make up land on each other, and five of the eight are drawn and the other three counted, every one is stamped Made up; under them is what the change history says. While he is at work the meeting words take their place, and the words can be hidden without hiding the warning. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Then Back out, large, and a four-second hold. Six states: playing, settled, holding, continued, backed out, calm still. Try: At work and Hide the words at the foot; Back out (the house lights up again), Show it again, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark. Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network. Unbuilt in the app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out."
     },
     "s_levelscale": {
       "x": 3580,
@@ -2168,11 +2197,11 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "Every line the warnings may put in his mouth, by level and by where he is, each with its Made up stamp. Nobody said any of them. At Level 2 three are shown, at Levels 3 and 4 five; while he is at work the meeting lines replace the others. The search works with plain text or a regular expression. One switch hides the words everywhere; the warning on the right shows that it stays, with its question, without them. Try: the search and the regex button; Any time, Home and At work (the warning on the right follows); the switch that hides the words; Tweaks > dark, lang yue and both, role viewer, motion off. Stands for: the list of invented lines the app already shows at its strongest warning. Unbuilt in the app: The lines for Levels 2 and 3, the meeting lines, this page and the switch are design only."
+      "text": "Every line the warnings may put in his mouth, read from the app so the wording is the same: the meeting lines, which lead at every level while he is at work, and the lines of Levels 2, 3 and 4, each with its Made up stamp. Nobody said any of them. The search works with plain text or a regular expression. One switch hides the words everywhere; the warning on the right shows that it stays, with its questions, without them. Try: the search and the regex button; All, At work and the levels; He is at work over the warning; the switch that hides the words; Tweaks > dark, lang yue and both, role viewer, motion off. Stands for: the words and the questions of the app warnings. Unbuilt in the app: This page, with its search, is design only; the switch is in the app."
     },
     "s_missilelaunch": {
       "x": 1500,
-      "y": 5630,
+      "y": 5670,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2180,7 +2209,7 @@
     },
     "s_reboottimeline": {
       "x": 3580,
-      "y": 5630,
+      "y": 5670,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2437,16 +2466,24 @@
       "fill": "pink",
       "text": "The menu as a full sheet: the filter with its regex button on top, the pinned screens, then the nine task groups. One group is open at a time; every row is a screen and 44 px or taller. Try: the groups (one opens, the other folds), any row, Tweaks > lang both, dark, accent. Stands for: the phone navigation. Unbuilt in the app: The sheet with nine groups was design only when this was drawn."
     },
-    "s_phonedevices": {
+    "s_phonesplitview": {
       "x": 3540,
       "y": 0,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "Below 600 px the workspace is one group: one panel at a time, every panel reachable from the row of tabs and from the list of panels. The list has the names, a Close in words, Add a screen and Reset layout. Nothing of the wide layout is lost; it comes back on a wide window. Try: the tabs; Panels (the list); Add a screen; Reset layout, then Undo; the state buttons in the list; Tweaks > lang both, dark, motion off. Stands for: the Split view screen at phone width. Unbuilt in the app: Drawn while the app work was going on; not evidence about it."
+    },
+    "s_phonedevices": {
+      "x": 450,
+      "y": 1300,
       "w": 440,
       "page": "phone",
       "fill": "pink",
       "text": "Devices at phone width: the table turned into stacked list items, so nothing is squeezed. Name and state on two lines, the live figure at the right, 58 px a row, five rows and the filter visible at once. Try: the filter chips, any row (its actions open under it), Tweaks > lang both, dark, role viewer. Stands for: the devices screen at phone width. Unbuilt in the app: The stacked rows with actions under the row are design only."
     },
     "s_phoneguard": {
-      "x": 450,
+      "x": 1480,
       "y": 1300,
       "w": 440,
       "page": "phone",
@@ -2454,7 +2491,7 @@
       "text": "The guard takeover on a phone: the whole screen is the question. A real countdown inside a rotating progress ring, one full-width confirm action in the thumb zone, a quieter roll-back action and what will be restored. Try: I am still connected (success), Roll back now (failure), Tweaks > stage, motion calm (the ring stills, the number stays), lang. Stands for: the connection-loss guard, at phone width. Unbuilt in the app: The progress ring; the guard logic exists."
     },
     "s_phonetools": {
-      "x": 1480,
+      "x": 2510,
       "y": 1300,
       "w": 440,
       "page": "phone",
@@ -2462,7 +2499,7 @@
       "text": "Phone tools: the tool picker as a segmented control, a result hero with the average and a latency line, target chips, and the live log as a short terminal. Try: the tool buttons, target chips, Run (success), Tweaks > stage failure. Stands for: ping, traceroute and lookup run on the router. Unbuilt in the app: The latency line and live log are design only."
     },
     "s_phonesetup": {
-      "x": 2510,
+      "x": 3540,
       "y": 1300,
       "w": 440,
       "page": "phone",
@@ -2470,15 +2507,15 @@
       "text": "First run on a phone: a radar finds the router, the five steps are a compact pipeline, the sign-in method is two thumb-size buttons, and the single Next action sits in the thumb zone. Try: the sign-in buttons, the reveal eye, Next (success), Tweaks > stage loading, empty and failure. Stands for: the first-run screens at phone width. Unbuilt in the app: The scan radar is design only."
     },
     "s_phonesettings": {
-      "x": 3540,
-      "y": 1300,
+      "x": 450,
+      "y": 2600,
       "w": 440,
       "page": "phone",
       "fill": "pink",
       "text": "Phone settings: the four notifications that need you as a stack, then look, language and motion as thumb-size segmented controls, and the app lock switch. Try: the language, theme and motion buttons (they mirror the Tweaks), the lock switch, Tweaks > lang, dark, motion. Stands for: the language and theme choices the app stores. Unbuilt in the app: The notification stack and motion choice are design only."
     },
     "s_phonesuper": {
-      "x": 450,
+      "x": 1480,
       "y": 2600,
       "w": 440,
       "page": "phone",
@@ -2486,15 +2523,15 @@
       "text": "The two keys at phone width: the same scene with the line turned upright. What will be written is at the top, the two cylinders and the bolt go down the line to the router, and the emergency exit stays at the foot under the thumb. Try: key 1, key 2, then the bolt or Slide it for me; Emergency exit; Tweaks > motion, dark, accent, lang both. Stands for: the two-key confirmation at phone width. Unbuilt in the app: Design only."
     },
     "s_phonemad": {
-      "x": 1480,
+      "x": 2510,
       "y": 2600,
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line, five stamped lines, who loses what and two questions. At work the meeting words take over. Back out is the large button under the thumb; the slow hold is the small one above it. Try: Level 4, At work and Hide words (canvas only, at the foot), the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
+      "text": "Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line, five stamped lines, who loses what and three questions. At work the meeting words take over. Back out is the large button under the thumb; the slow hold is the small one above it. Try: Level 4, At work and Hide words (canvas only, at the foot), the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
     },
     "s_phonelevel4": {
-      "x": 2510,
+      "x": 3540,
       "y": 2600,
       "w": 440,
       "page": "phone",
@@ -2502,15 +2539,15 @@
       "text": "Level 4 at phone width: the house in one row, the three questions, the stamped bubbles, the ledger and the two ways on. Back out is the large button under the thumb, the four-second hold is above it. Try: At work and Hide words (canvas only); with both languages See the details; Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer. Stands for: the Level 4 warning at phone width. Unbuilt in the app: Design only here. The phone also vibrates once for the stamp, unless vibration is off."
     },
     "s_phonehistory": {
-      "x": 3540,
-      "y": 2600,
+      "x": 450,
+      "y": 3900,
       "w": 440,
       "page": "phone",
       "fill": "pink",
       "text": "The full history at phone width: the day strip across the whole width, then one compact row per change. Compare and One setting use the same strip and lane. Try: Timeline, One setting and Compare; any tall mark; Tweaks > dark, lang both. Stands for: change history at phone width. Unbuilt in the app: Design only. Devices, logs and the recorder have their own phone rows in the menu."
     },
     "s_phonewan": {
-      "x": 450,
+      "x": 1480,
       "y": 3900,
       "w": 440,
       "page": "phone",
@@ -2518,7 +2555,7 @@
       "text": "The outside address at phone width: the address now, the provider notice, the 30 day bars and one row per address. Try: Copy, any row, Tweaks > dark, lang both. Stands for: the internet screen at phone width. Unbuilt in the app: Design only."
     },
     "s_phonelogs": {
-      "x": 1480,
+      "x": 2510,
       "y": 3900,
       "w": 440,
       "page": "phone",
