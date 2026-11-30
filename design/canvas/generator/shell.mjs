@@ -3,11 +3,12 @@
 import { ic, page, TWEAKS } from './kit.mjs';
 import { IC } from './icons.mjs';
 import { MINI } from './line.mjs';
+import { STRIPD } from './record.mjs';
 
 // group: [id, English, Cantonese, icon, tab colour hue, rows]
 // row: [id, English, Cantonese, file, icon, count, merlinOnly]
 export const GROUPS = [
-  ['home', 'Home', '屋企', 'home', 215, [['overview', 'Overview', '概覽', 'Main', 'home', 0], ['modes', 'One-click modes', '一㩒模式', 'Modes', 'bolt', 1], ['household', 'Household', '屋企人', 'Household', 'family', 0], ['leaderboard', "Who's using the most", '邊個用得最多', 'Leaderboard', 'crown', 0], ['kick', 'Kick and ban', '踢走同封鎖', 'KickBan', 'users', 0], ['live', 'Live mode', 'Live 模式', 'LiveMode', 'bolt', 0], ['history', 'Change history', '變更記錄', 'Changes', 'history', 0], ['historymgr', 'History manager', '記錄管理', 'HistoryManager', 'layers', 0], ['fullhist', 'Full history', '完整記錄', 'FullHistory', 'history', 0], ['recorder', 'Recorder', '記錄器', 'Recorder', 'timer', 0], ['notifications', 'Notifications', '通知', 'Notifications', 'bell', 4], ['splitview', 'Split view', '分割畫面', 'SplitView', 'quilt', 0]]],
+  ['home', 'Home', '屋企', 'home', 215, [['overview', 'Overview', '概覽', 'Main', 'home', 0], ['modes', 'One-click modes', '一㩒模式', 'Modes', 'bolt', 1], ['household', 'Household', '屋企人', 'Household', 'family', 0], ['leaderboard', "Who's using the most", '邊個用得最多', 'Leaderboard', 'crown', 0], ['kick', 'Kick and ban', '踢走同封鎖', 'KickBan', 'users', 0], ['live', 'Live mode', 'Live 模式', 'LiveMode', 'bolt', 0], ['history', 'Change history', '變更記錄', 'Changes', 'history', 0], ['brother-record', 'Permanent brother record', '兄弟永久記錄', 'BrotherRecord', 'book', 0], ['historymgr', 'History manager', '記錄管理', 'HistoryManager', 'layers', 0], ['fullhist', 'Full history', '完整記錄', 'FullHistory', 'history', 0], ['recorder', 'Recorder', '記錄器', 'Recorder', 'timer', 0], ['notifications', 'Notifications', '通知', 'Notifications', 'bell', 4], ['splitview', 'Split view', '分割畫面', 'SplitView', 'quilt', 0]]],
   ['devices', 'Devices', '裝置', 'laptop', 175, [['devices', 'All devices', '全部裝置', 'Devices', 'laptop', 5], ['lockip', 'Lock IP', '鎖定 IP', 'LockIp', 'lock', 0], ['parental', 'Parental controls', '家長控制', 'Parental', 'family', 0]]],
   ['wifi', 'Wi-Fi', 'Wi-Fi', 'wifi', 265, [['wifi', 'Networks and bands', '網絡同頻段', 'WiFi', 'wifi', 0], ['aimesh', 'AiMesh', 'AiMesh', 'Mesh', 'mesh', 0], ['wifidiag', 'Wi-Fi diagnostics', 'Wi-Fi 診斷', 'WifiDiag', 'pulse', 1], ['guestpro', 'Guest Pro', 'Guest Pro', 'GuestPro', 'users', 0], ['edspec', 'Channel spectrum', '頻道頻譜', 'Spectrum', 'pulse', 0], ['edsched', 'Paint schedules', '畫時間表', 'SchedulePaint', 'clock', 0]]],
   ['internet', 'Internet', '互聯網', 'globe', 145, [['internet', 'Connection', '連線', 'Network', 'globe', 0], ['wanhist', 'Outside addresses', '對外地址', 'WanHistory', 'history', 0], ['dsl', 'DSL line', 'DSL 線路', 'Dsl', 'link', 0], ['speedlab', 'Speed lab', '速度實驗室', 'SpeedLab', 'gauge', 0], ['cloud', 'Cloud', '雲端', 'Cloud', 'cloud', 0]]],
@@ -18,7 +19,7 @@ export const GROUPS = [
   ['app', 'App', '應用程式', 'gear', 320, [['settings', 'Settings', '設定', 'Settings', 'sliders', 0], ['appearance', 'Appearance', '外觀', 'Appearance', 'palette', 0], ['appupdate', 'App updates', '應用程式更新', 'AppUpdate', 'download', 0], ['datafolders', 'Data folders', '資料夾', 'DataFolders', 'folder', 0], ['features', 'Feature inventory', '功能清單', 'FeatureInventory', 'list', 0], ['applogs', 'Logs', '記錄檔', 'Logs', 'list', 0], ['records', 'Records', '記錄', 'Records', 'file', 0], ['toolbox', 'Toolbox', '工具箱', 'Toolbox', 'box', 0], ['help', 'Help and docs', '說明同文件', 'Help', 'help', 0]]]
 ];
 export const NAV = GROUPS.flatMap(g => g[5]);
-const PR = (w, h, extra) => Object.assign(extra, TWEAKS(w, h, null));
+const PR = (w, h, extra) => { const o = Object.assign(extra, TWEAKS(w, h, null)); if (extra.pending) delete o.record; return o; };
 const HEAD = `const p = this.props || {};
     const lang = p.lang ?? 'en', role = p.role ?? 'owner', firmware = p.firmware ?? 'merlin', motion = p.motion ?? 'expressive';
     const accent = p.accent || '#0b7285';
@@ -77,13 +78,14 @@ export function topbar() {
   const menu = MORE.map(m => `<a class="mi" role="menuitem" href="${m[4]}.dc.html">${ic(m[3], 19)}<span>{{m.${m[0]}}}</span>${m[0] === 'pal' ? '<kbd>Ctrl K</kbd>' : `<small style="display:inline">{{mv.${m[0]}}}</small>`}</a>`).join('');
   const markup = `<header class="mx topbar {{motionCls}}" style="--accent:{{accent}};--dark:{{darkNum}};background:transparent">
 <div class="tb1"><div class="srch" role="search">${ic('search', 18)}<span>{{search}}</span><button class="rx" aria-label="{{rxLabel}}" aria-pressed="{{rxOn}}" onClick="{{flipRx}}">.*</button></div><span class="gap"></span>
-<a class="alw" href="Household.dc.html" aria-label="{{alw}}"><span class="risk r1"></span><em>{{alw}}</em></a>
+<a class="alw" href="Household.dc.html" aria-label="{{alw}}"><span class="risk {{alwC}}"></span><em>{{alw}}</em></a>
 <div class="lr" role="group" aria-label="{{lrLabel}}" style="--idx:{{lri}}"><i></i><button aria-pressed="{{live}}" aria-label="Live" onClick="{{setLive}}">${ic('bolt', 15)}<span>Live</span></button><button aria-pressed="{{rev}}" aria-label="{{review}}" onClick="{{setRev}}">${ic('eye', 15)}<span>{{review}}</span></button></div>
 <button class="icb" aria-label="{{undo}}">${ic('undo', 20)}</button><button class="icb" aria-label="{{redo}}" aria-disabled="true" style="scale:-1 1">${ic('undo', 20)}</button>
 <a class="icb" href="Notifications.dc.html" aria-label="{{bell}}">${ic('bell', 20)}<span class="dotb">4</span></a>
 <button class="moreb" aria-expanded="{{moreOn}}" aria-label="{{more}}" onClick="{{flipMore}}">${ic('more', 20)}<span>{{more}}</span></button>
 <a class="avb" href="Settings.dc.html" aria-label="{{who}}">P</a></div>
 <sc-if value="{{moreOpen}}" hint-placeholder-val="{{ false }}"><div class="mmenu" role="menu">${menu}</div></sc-if>
+<a class="rs9 {{record}}" href="BrotherRecord.dc.html" aria-label="{{recW}}, {{recN}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{recD}}"/></svg><b>{{recW}}</b><span class="grow">{{recS}}</span><em>{{recN}}</em><u>{{recL}}</u></a>
 <div class="phead"><h1>{{title}}</h1><div class="mini"><svg viewBox="0 0 248 40" aria-hidden="true"><path class="l0" d="${MINI.P.all}"/><path class="l1" d="{{litD}}"/><path class="fl" d="{{litD}}"/><sc-for list="{{nodes}}" as="n" hint-placeholder-count="7"><circle class="{{n.c}}" cx="{{n.x}}" cy="{{n.y}}" r="{{n.r}}"/></sc-for></svg><span>{{affects}} <b>{{segName}}</b></span></div></div>
 <sc-if value="{{viewer}}" hint-placeholder-val="{{ false }}"><div class="ro robar" role="status">${ic('lock', 18)}<span><b>{{roT}}</b> {{roWhy}}</span></div></sc-if>
 <sc-if value="{{locked}}" hint-placeholder-val="{{ false }}"><div class="ro robar" role="status">${ic('lock', 18)}<span><b>{{polT}}</b> {{polWhy}}</span><button class="btn ton sm" onClick="{{unlock}}">{{polBtn}}</button></div></sc-if>
@@ -100,13 +102,15 @@ export function topbar() {
     const seg = M.P[p.seg] === undefined ? 'app' : p.seg;
     const nodes = M.N.map((n, i) => ({ x: n[0], y: n[1], r: n[2], c: M.ON[seg].includes(i) ? 'n1' : 'n0' }));
     const SN = { internet: ['Internet', '互聯網'], router: ['Router', '路由器'], radio: ['Radios', '無線電'], wired: ['Wired ports', '有線端口'], devices: ['Devices', '裝置'], all: ['The whole line', '成條線'], app: ['This app only', '淨係呢個應用程式'] }[seg];
+    const RA = ${JSON.stringify(STRIPD)}, record = RA[p.record] ? p.record : 'peace', RS = RA[record];
     const rev = s.rev ?? false, open = s.more ?? false, un = !!s.un;
     const pol = p.policy === true || p.policy === 'true' || p.policy === 1 || p.policy === '1';
     const m = {}, mv = {}; ${JSON.stringify(MORE)}.forEach(r => { m[r[0]] = T(r[1], r[2]); mv[r[0]] = ''; });
     mv.lang = lang === 'en' ? 'English' : lang === 'yue' ? '繁體中文（香港）' : 'English + 中文'; mv.theme = dark ? T('Dark', '深色') : T('Light', '淺色'); mv.sound = T('On', '開'); mv.flo = T('Off', '閂');
     return Object.assign(base, { title: p.title || 'Overview', tabs, nodes, litD: M.P[seg] || 'M0 0', segName: SN[lang === 'yue' ? 1 : 0], affects: T('Affects', '影響'), m, mv,
       search: T('Search settings and screens', '搜尋設定同畫面'), rxLabel: T('Regular expression', '正則表達式'), rxOn: s.rx ? 'true' : 'false', flipRx: () => this.setState({ rx: !s.rx }),
-      alw: T('Allowance: level 1', '容許：第 1 級'), lrLabel: T('When changes are written', '幾時寫入變更'), review: T('Review', '檢視'), lri: rev ? 1 : 0, live: rev ? 'false' : 'true', rev: rev ? 'true' : 'false', setLive: () => this.setState({ rev: false }), setRev: () => this.setState({ rev: true }),
+      record, recD: RS.d, recW: T(RS.w[0], RS.w[1]), recS: T(RS.s[0], RS.s[1]), recN: RS.n + ' ' + T('on record', '單記錄'), recL: T('Open the record', '睇記錄'), alwC: record === 'war' ? 'r3' : record === 'settling' ? 'r2' : 'r1',
+      alw: record === 'war' ? T('Allowance: level 0', '容許：第 0 級') : T('Allowance: level 1', '容許：第 1 級'), lrLabel: T('When changes are written', '幾時寫入變更'), review: T('Review', '檢視'), lri: rev ? 1 : 0, live: rev ? 'false' : 'true', rev: rev ? 'true' : 'false', setLive: () => this.setState({ rev: false }), setRev: () => this.setState({ rev: true }),
       undo: T('Undo', '還原'), redo: T('Redo', '重做'), bell: T('Notifications, 4 unread', '通知，4 則未讀'), more: T('More', '更多'), moreOpen: open, moreOn: open ? 'true' : 'false', flipMore: () => this.setState({ more: !open }),
       viewer: role === 'viewer', locked: pol && role !== 'viewer', roT: T('Read-only.', '唯讀。'), roWhy: T('Your role can look at everything and change nothing.', '你個角色樣樣睇得，但改唔到。'),
       polT: un ? T('Unlocked for 10 minutes.', '已解鎖 10 分鐘。') : T('Read-only.', '唯讀。'), polWhy: un ? T('9:58 left, then the policy locks again.', '剩返 9:58，之後政策再鎖返。') : T('Router settings are locked by policy.', '政策鎖咗路由器設定。'), polBtn: un ? T('Lock now', '即刻鎖返') : T('Unlock for 10 minutes', '解鎖 10 分鐘'), unlock: () => this.setState({ un: !un }),
