@@ -42,6 +42,10 @@ two-key super confirmation can release one change once. See
 | --- | --- |
 | ![Full history](docs/captures/full-history.png) | ![Two-key confirmation](docs/captures/super-confirmation.png) |
 
+| Level 4 warning | Five keys |
+| --- | --- |
+| ![The Level 4 warning](docs/captures/brother-warning-level-4.png) | ![The five keys](docs/captures/five-keys.png) |
+
 | Wi-Fi | Devices |
 | --- | --- |
 | ![Wi-Fi](docs/captures/wifi.png) | ![Devices](docs/captures/devices.png) |

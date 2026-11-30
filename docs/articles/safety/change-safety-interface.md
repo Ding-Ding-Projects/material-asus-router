@@ -35,7 +35,7 @@ redrawn at all.
 
 ## Impact levels on every control
 
-Every setting that has a level shows a small badge beside its name: Level 0 green, Level 1 blue, Level 2 amber and Level 3 red, each with its own icon. The review dialog lists the reasons behind the highest level and an estimate of how long the house is disturbed.
+Every setting that has a level shows a small badge beside its name: Level 0 green, Level 1 blue, Level 2 amber, Level 3 red and Level 4 plum, each with its own icon. The review dialog lists the reasons behind the highest level and an estimate of how long the house is disturbed.
 
 ## Four keys
 
@@ -53,6 +53,12 @@ If the household does not allow this much disturbance right now, the dialog says
 ## Level 3: Prepare for brother mad
 
 Before the keys, a Level 3 change fills the screen with a warning headed **Prepare for brother mad**. Cancel is always available and the Continue button waits a moment so the warning is read. With reduced motion the warning is a still page.
+
+## Level 4: he will make things up
+
+A Level 4 change stays changed until somebody changes it back. Its full-screen warning shows the devices going dark, then words your brother may invent about you, such as "Selfish!" and "You always do this.". Each one is stamped **made up**. Three lines say what is really true: every device is joined again by hand, waiting does not fix it, and an undo drops the devices a second time. The focus starts on **Back out, keep the peace**; going on takes a four-second hold, by pointer or with Space or Enter. With reduced motion the scene is a still page.
+
+After it come **five keys**: the four above, with a four-second hold, and **It stays changed**, a box to tick.
 
 ## Rebooting: the launch control
 

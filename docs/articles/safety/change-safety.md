@@ -15,16 +15,23 @@ This page describes what the server does to keep a change from surprising the pe
 
 ## Impact levels
 
-Every setting and every action has a level from 0 to 3, computed from the service it restarts and its risk, then adjusted by a hand-checked table.
+Every setting and every action has a level from 0 to 4, computed from the service it restarts and its risk, then adjusted by a hand-checked table.
 
 | Level | Meaning | Examples |
 | --- | --- | --- |
 | 0 | Nobody notices | A dynamic DNS name, the time zone |
 | 1 | A small blip | The guest network, the lights, a DNS or firewall reload |
-| 2 | Everyone's Wi-Fi drops for a few seconds | Wi-Fi channel, password, name or mode |
+| 2 | Everyone's Wi-Fi drops for a few seconds | Wi-Fi channel, width, power or radio |
 | 3 | The internet or the router is down, or devices reconnect by hand | The router address, the WAN type, a reboot |
+| 4 | It stays changed and somebody has to put it back by hand | A Wi-Fi name or password, Wi-Fi security, hiding the name, Smart Connect, the operating mode, the list of mesh nodes, a factory reset |
 
 `GET /api/safety/impact` returns the whole table. Every entry in `GET /api/catalog` carries `impact`, and every preview carries `impact`, `shortName` and, from level 1, `allowance`.
+
+A guest network's own name is Level 1. The app has no button that removes a mesh node; the list of nodes and any action named like a node removal or a reset are Level 4, so a control that reaches them is covered.
+
+## Level 4 and the fifth key
+
+The household can choose 0 to 3, so nothing allows a Level 4 change. Its keys are always asked when the four keys are in use, the hold is at least 4000 ms instead of 1500 ms, and a fifth key says that the change stays (`permanent: true` in the proof). Without it the answer is `CONFIRM_PERMANENT`. When a household is set up, a Level 4 change is refused with `ALLOWANCE` and only the owner can override it. Undo and restore of a Level 4 change are Level 4 too, because the devices drop a second time.
 
 ## Four-key confirmation
 

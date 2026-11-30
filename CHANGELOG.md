@@ -6,6 +6,8 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- Level 4, changes that stay changed: Wi-Fi names, passwords and security, the operating mode, the mesh node list and a factory reset. A full-screen warning shows words that may be made up, a fifth key and a four-second hold are checked by the server, and no household limit allows it. (d1838d28f95b712d24bbbf4ebef5384aa41ff680)
+- History statistics count Level 4 on its own line. (d1838d28f95b712d24bbbf4ebef5384aa41ff680)
 - A recorder: every router setting, the line, devices, internet addresses, the app's log and router log lines, committed to a local repository every five minutes. Secret values are kept only as fingerprints and nothing is sent anywhere. (0703f012a79e48d9dfb58d40f0d3dca8246d2be9)
 - Full history: a manager over the recorder with a timeline, one setting over time, comparing two points, internet addresses, devices, logs and the recorder itself. (0703f012a79e48d9dfb58d40f0d3dca8246d2be9)
 - The two-key confirmation is a scene that turns, charges and connects; a warning card for changes that drop Wi-Fi and a stronger full-screen warning for changes that take the router down. (0703f012a79e48d9dfb58d40f0d3dca8246d2be9)
