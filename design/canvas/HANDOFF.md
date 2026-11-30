@@ -249,7 +249,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Wi-Fi** (`WiFi.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word, the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network.
+- Shows: Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network.
 - Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None. The small line in the header shows the radios this screen affects.
@@ -260,7 +260,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 **AiMesh** (`Mesh.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: The mesh as a live map: router and two nodes with backhaul links, packets flowing along healthy links and a dashed amber link for the weak one; a tile per node with a backhaul quality gauge, uplink type as segmented buttons and its clients; roaming assistant threshold as a slider.
-- Try: the uplink buttons and switches on a node tile, the roaming slider, Restart node, Tweaks > stage empty and failure, firmware, role viewer.
+- Try: the uplink buttons and switches on a node tile, the roaming slider, Restart node, Remove node (it carries the Level 4 mark and opens the warning), Tweaks > stage empty and failure, firmware, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: Packets flow along backhaul links; link lines draw in and nodes pop in order; quality gauges draw; the weak link is a moving dashed line; failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
@@ -523,7 +523,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Change history** (`Changes.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Waiting changes first, as before and after rows with the guard named and one Apply button. Then the history as one vertical line by day, beside the chosen change with both values, who made it, how it was verified and the undo.
+- Shows: Waiting changes first, as before and after rows with the guard named and one Apply button. Then the history as one vertical line by day, beside the chosen change with both values, who made it, how it was verified and the undo. A permanent change carries the Level 4 mark and says what its undo does not bring back.
 - Try: click a change in the line, Undo, the waiting rows, Apply under guard, the filter, Tweaks > stage failure (an undo that would overwrite someone), dark, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None on this board; the guard countdown is on Connection guard.
@@ -855,7 +855,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **History manager** (`HistoryManager.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Everything the router has ever been told, as something you can work with: a timeline you can select from, a before-and-after diff of one change or of everything between two points, the life of one setting across months, restore to any point, statistics (who, what, when, how often undone) and a simulation panel that shows what a restore would do to the house before you run it.
+- Shows: Everything the router has ever been told, as something you can work with: a timeline you can select from, a before-and-after diff of one change or of everything between two points, the life of one setting across months, restore to any point, statistics (who, what, when, how often undone) and a simulation panel that shows what a restore would do to the house before you run it. Permanent changes carry the Level 4 mark, and the changes are counted by level.
 - Try: click a timeline entry (the diff follows), Compare with... then a second entry (the diff becomes everything between them), Clear, Restore to just before this (a banner confirms), the per-setting buttons (the value trail changes), Now and After restore in the simulation panel, Tweaks > role viewer, stage failure, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: Timeline entries cascade in and the selected one grows its marker; diff rows slide in one after another; bars and the undo gauge draw; the restore action is the one filled button; the restore banner bursts shapes and draws a tick.
@@ -863,7 +863,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the app change history with undo for single entries.
 - Still unbuilt in the real app: Compare between two points, per-setting history, restore to a point, statistics and the simulation panel are design only.
 
-### Two keys, four keys, the brother warnings, the reboot launch and its live timeline (page id `danger`)
+### Two keys, four keys, the brother warnings and their five levels, the reboot launch and its live timeline (page id `danger`)
 
 **Two-key confirmation** (`SuperConfirm.dc.html`, 1440 wide, fills, interactive)
 
@@ -877,8 +877,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Four-key confirmation** (`FourKey.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on.
-- Try: turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang.
+- Shows: The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. At Level 4 key 1 asks for five ticks, the fifth being that it stays changed until somebody changes it back, and key 4 is held for 4 seconds instead of 1.5.
+- Try: Level 4 in the header of the keys (key 1 becomes five ticks, key 4 a four-second hold), turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: Each key rotates a quarter turn in its lock and its card lifts and turns green; the next key to turn pulses; the arming bar grows through green, amber and red; the open launch pad action is the one filled button.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
@@ -887,13 +887,33 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The warning about the brother in its three strengths, each playing inside a small picture of the app. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same three as calm stills. Nothing blocks input for longer than the three-second hold, and Escape always backs out.
-- Try: Play again on each; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer.
+- Shows: The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up and one is stamped Made up, and a ledger says what stays changed. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Nothing blocks input for longer than the three-second hold, and Escape always backs out.
+- Try: Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang.
 - Dramatic motion: Level 3: the title slams in (520 ms), two sirens sweep every 1.6 s, the stripes run, the line stretches and snaps with eight sparks at 900 ms, the three devices go dark in turn, the hold fills in 3 s. Level 2: one shake of 600 ms and three rings. Level 1: one nudge of 420 ms.
 - Normal motion: Who is home arrives row by row.
 - Stands for: the warning the app shows when an action would disturb somebody.
-- Still unbuilt in the real app: The three strengths and the snapping line are design only; knowing what each person is doing needs the household screen.
+- Still unbuilt in the real app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen.
+
+**Level 4: permanent** (`Level4.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark. Act two: speech bubbles with things he may make up land on each other, and one of them is stamped Made up with what the change history says. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Then Back out, large, and a four-second hold. Six states: playing, settled, holding, continued, backed out, calm still.
+- Try: Back out (the house lights up again), Show it again, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: Eight devices go dark 300 ms apart from 0.6 s; five bubbles slam in 260 ms apart from 3.1 s and jitter for one second; the stamp hits at 5.3 s; the ledger is written from 5.9 s. While held, the bubbles jitter. Back out can be pressed at any moment.
+- Normal motion: The rooms light again one by one after Back out.
+- Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network.
+- Still unbuilt in the real app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out.
+
+**The five levels** (`LevelScale.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Every level beside the others: its number, icon and colour, what it means for the people at home, what the app asks before it goes on, and the settings and actions at that level. A line under the columns shows how far the household scale goes: it ends at 3, and Level 4 is outside it. The search filters all five lists at once.
+- Try: type in the search, the regex button, Clear; Tweaks > dark, lang yue and both, accent, motion off.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: The five heads grow from their feet in order; found rows rise 35 ms apart.
+- Stands for: the levels the app works out for each setting.
+- Still unbuilt in the real app: One page with all of them, and the search, are design only.
 
 **Reboot missile launch sequence** (`MissileLaunch.dc.html`, 1440 wide, fills, interactive)
 
@@ -919,8 +939,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Full history** (`FullHistory.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder.
-- Try: the seven tabs; any tall mark on the strip; Only with changes; Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer.
+- Shows: The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. A commit with a permanent change has the Level 4 colour and mark. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder.
+- Try: the seven tabs; any tall mark on the strip; Only with changes; Permanent (only the Level 4 commit); Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None.
 - Normal motion: The marks grow from the baseline in time order; the range between A and B fills; lane segments draw in order; rows arrive 35 ms apart.
@@ -983,7 +1003,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Household** (`Household.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most disturbance the household allows as four plain levels, and the first person with the devices that say he is home.
+- Shows: The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with Level 4 under them as a row that cannot be chosen, and the first person with the devices that say he is home.
 - Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None.
@@ -1189,13 +1209,23 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: prepare for brother mad** (`PhoneMad.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: Level 3 at phone width: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it.
-- Try: the hold, Back out, Tweaks > motion off, dark, lang both.
+- Shows: Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it.
+- Try: the Level 3 and Level 4 switch (canvas only), the hold, Back out, Tweaks > motion off, dark, lang both.
 - Tweaks: accent, dark, motion, firmware, role, lang.
 - Dramatic motion: The title slams, the sirens sweep, the line snaps, the hold fills in 3 s.
 - Normal motion: None.
 - Stands for: the warning at phone width.
 - Still unbuilt in the real app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off.
+
+**Phone: Level 4** (`PhoneLevel4.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: Level 4 at phone width: the house in two rows of rooms, the bubbles, the ledger and the two ways on. Back out is the large button under the thumb, the four-second hold is above it.
+- Try: Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: The rooms go dark one by one, the bubbles slam in, the stamp hits, the hold fills in 4 s.
+- Normal motion: The rooms light again after Back out.
+- Stands for: the Level 4 warning at phone width.
+- Still unbuilt in the real app: Design only here. The phone also vibrates once for the stamp, unless vibration is off.
 
 **Phone: full history** (`PhoneHistory.dc.html`, 390 by 844, fixed root, interactive)
 
