@@ -28,7 +28,7 @@ Generator files: `line.mjs` (the line and the small line), `shell.mjs`, `theme4.
 
 ## Stageshow pass
 
-Skill commit `299140f`. Read: SKILL.md, references/craft.md and the opening of references/rehearse.md and references/review.md; references/framing.md was consulted only through the skill's own summary. Applied: one thing leads per screen, real words where the eye lands, aligned columns, 8 to 12 px between a control and its neighbour, no near-tangents, sentence case, one icon set, the still frame reads alone. Not applicable: cropping, bleeds, satellites, filler bars, a scripted cursor and loops, the React kit and its film gate, because these are whole app screens and not product shots. Findings and fixes are in `REHEARSAL.md`; reviewed frames are in `frames/`.
+Skill commit `299140f`. Read: SKILL.md, the first 90 lines of references/craft.md and the opening of references/rehearse.md; references/review.md was not read; references/framing.md was not opened and was consulted only through the skill's own summary. Applied: one thing leads per screen, real words where the eye lands, aligned columns, 8 to 12 px between a control and its neighbour, no near-tangents, sentence case, one icon set, the still frame reads alone. Not applicable: cropping, bleeds, satellites, filler bars, a scripted cursor and loops, the React kit and its film gate, because these are whole app screens and not product shots. Findings and fixes are in `REHEARSAL.md`; reviewed frames are in `frames/`.
 
 ## Tweaks carried by every board
 
@@ -1144,3 +1144,5 @@ Everything else on the canvas is design only, as stated per board above. The lar
 - Boards that were not rebuilt keep their earlier content and structure under the new look; several still have dark number panels and tinted panels with spare room at the foot.
 - Saved routers, Lock IP and the router add-on page are taller than the phone frame and scroll inside it.
 - With both languages on, long labels in the top bar are shortened with an ellipsis.
+
+The frames were taken before the last contrast and alignment fix, so they differ slightly from the boards. The app was implemented beside these boards and differs in places: its Overview line ends in one count of devices instead of one branch for each device, its hero is dark in both themes, and the More panel is an icon button. The earlier hosted canvas could not be opened from the account used for this pass, so this pass is on a new private canvas.

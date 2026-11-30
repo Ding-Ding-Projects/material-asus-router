@@ -28,7 +28,7 @@ Generator files: `line.mjs` (the line and the small line), `shell.mjs`, `theme4.
 
 ## Stageshow pass
 
-Skill commit `299140f`. Read: SKILL.md, references/craft.md and the opening of references/rehearse.md and references/review.md; references/framing.md was consulted only through the skill's own summary. Applied: one thing leads per screen, real words where the eye lands, aligned columns, 8 to 12 px between a control and its neighbour, no near-tangents, sentence case, one icon set, the still frame reads alone. Not applicable: cropping, bleeds, satellites, filler bars, a scripted cursor and loops, the React kit and its film gate, because these are whole app screens and not product shots. Findings and fixes are in `REHEARSAL.md`; reviewed frames are in `frames/`.
+Skill commit `299140f`. Read: SKILL.md, the first 90 lines of references/craft.md and the opening of references/rehearse.md; references/review.md was not read; references/framing.md was not opened and was consulted only through the skill's own summary. Applied: one thing leads per screen, real words where the eye lands, aligned columns, 8 to 12 px between a control and its neighbour, no near-tangents, sentence case, one icon set, the still frame reads alone. Not applicable: cropping, bleeds, satellites, filler bars, a scripted cursor and loops, the React kit and its film gate, because these are whole app screens and not product shots. Findings and fixes are in `REHEARSAL.md`; reviewed frames are in `frames/`.
 
 ## Tweaks carried by every board
 
