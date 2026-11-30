@@ -6,6 +6,7 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- Words that may be made up on Level 2 and 3 warnings too: 42 phrases that take turns, meeting phrases first during somebody's working hours, real questions to think about first, and a switch to hide the words. (e8674b7eab51e8cf74ed7a5a6ecc6dc8d931d219)
 - Level 4, changes that stay changed: Wi-Fi names, passwords and security, the operating mode, the mesh node list and a factory reset. A full-screen warning shows words that may be made up, a fifth key and a four-second hold are checked by the server, and no household limit allows it. (d1838d28f95b712d24bbbf4ebef5384aa41ff680)
 - History statistics count Level 4 on its own line. (d1838d28f95b712d24bbbf4ebef5384aa41ff680)
 - A recorder: every router setting, the line, devices, internet addresses, the app's log and router log lines, committed to a local repository every five minutes. Secret values are kept only as fingerprints and nothing is sent anywhere. (0703f012a79e48d9dfb58d40f0d3dca8246d2be9)
@@ -42,6 +43,7 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Fixed
 
+- The warnings keep their title and their way back on screen on a phone and in both languages. (e8674b7eab51e8cf74ed7a5a6ecc6dc8d931d219)
 - Screens no longer flicker while they refresh. A screen that reads the router again, on a timer or after a live change, now changes only what is different instead of rebuilding itself, so entrance animations are not replayed, there is no loading flash, and typed text, focus, scroll position and opened sections stay. The top bar is redrawn only when it changes. (1f6ffeeacf137c798c0e2bfaff9f6fab7ab8944b)
 - Every router command answers about five times faster: the SSH connection no longer waits on delayed acknowledgements, which cost about 175 ms a command on Linux. A change of a dozen commands could outlast the test safety timer and be put back, which turned five tests red. (7e7fc31cc6a82a3bbf1891a5942846f0617d88a6)
 - The page no longer scrolls past the end of the app, which slid the side navigation away and left an empty band below it. (7a023210cf630eb904aa9d32aa03917b079c1f51)

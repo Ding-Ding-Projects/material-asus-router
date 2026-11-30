@@ -12,6 +12,7 @@ real browser. Unticked items say what is still missing.
 - [x] Data folders, Every feature, the update result screen, Markdown notes, documentation inside the published image
 - [x] Recorder: every setting and detailed logs in a local repository, one commit every five minutes, with the internet address history
 - [x] Full history manager
+- [x] Made-up words and questions on Level 2, 3 and 4, working hours first, a switch to hide the words
 - [x] Level 4 (stays changed): warning scene, fifth key and four-second hold checked by the server, badges, history
 - [ ] Level 4 on the real router (needs a person signed in; only driven in the demo)
 - [x] Two-key confirmation scene, Level 2 and Level 3 warnings, arrival motion, reduced motion respected

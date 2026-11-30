@@ -54,6 +54,12 @@ If the household does not allow this much disturbance right now, the dialog says
 
 Before the keys, a Level 3 change fills the screen with a warning headed **Prepare for brother mad**. Cancel is always available and the Continue button waits a moment so the warning is read. With reduced motion the warning is a still page.
 
+## The words he may make up
+
+Level 2, 3 and 4 warnings show words your brother may invent: three on Level 2, five on Level 3 and eight on Level 4, each stamped **made up**. They come from 42 phrases and move on each time. When somebody's weekly schedule says **at work** now, the meeting phrases lead ("You cut my meeting off.", "My boss saw me freeze.") and the warning names the working hours; it only reads the schedule and cannot know about a real meeting. Otherwise Level 2 and 3 carry one meeting phrase, since a call can be at any time.
+
+**Think first** lists questions that are real, such as "Could he be in a meeting right now?" and "Who puts it back if it goes wrong?". The words can be turned off with **Show the made-up words on warnings** on this screen's settings; the warnings, the questions and the keys stay.
+
 ## Level 4: he will make things up
 
 A Level 4 change stays changed until somebody changes it back. Its full-screen warning shows the devices going dark, then words your brother may invent about you, such as "Selfish!" and "You always do this.". Each one is stamped **made up**. Three lines say what is really true: every device is joined again by hand, waiting does not fix it, and an undo drops the devices a second time. The focus starts on **Back out, keep the peace**; going on takes a four-second hold, by pointer or with Space or Enter. With reduced motion the scene is a still page.

@@ -6,7 +6,7 @@ State of the project for whoever picks it up next. See `ROADMAP.md` for the full
 
 - `server/changes/impact.mjs` decides what is Level 4 (`PERMANENT`), `confirm.mjs` checks the fifth key
   and the four-second hold, `safety.mjs` and `household.mjs` keep the household limit at 3.
-- `public/js/features/change-safety/safety.js` `warnLevel4` is the scene; `INVENTED` in `model.js` are the words.
+- `public/js/features/change-safety/safety.js` `warnLevel4` is the scene; the words and questions are in `words.js`.
 - The app has no remove-node button. Raw node-list keys and future actions with such names are covered.
 - Not driven on a real router.
 

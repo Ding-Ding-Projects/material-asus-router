@@ -23,8 +23,9 @@ State on 2026-11-30:
 - Level 4 (d1838d2): Wi-Fi names, passwords and security, hiding a name, Smart Connect, the operating mode,
   the mesh node list and a factory reset. Server checks a fifth key and a four-second hold; no household
   limit allows it; the owner can override. Scene driven in the demo at 1440, 390 and 360 pixels.
-- Tests without the two long sweeps: 988 passed, 5 failed. entware, flash-backup and modes-browser pass
+- Tests without the two long sweeps: 992 passed, 3 failed. change-safety passes
   alone; merlin-pro and live-dock also fail on the earlier main on Windows.
+- Made-up words on Level 2, 3 and 4 (e8674b7): words.js, working hours from the weekly schedule, a switch, phone layouts fixed.
 
 Open:
 0. Level 4 on the real router. The app has no remove-node button. The "five levels" board lists hiding the
