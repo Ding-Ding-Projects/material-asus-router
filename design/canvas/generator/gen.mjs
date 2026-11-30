@@ -21,6 +21,8 @@ import { B12 } from './boards12.mjs';
 import { B13 } from './boards13.mjs';
 import { B14 } from './boards14.mjs';
 import { B15 } from './boards15.mjs';
+import { CSS7 } from './theme7.mjs';
+import { B16 } from './boards16.mjs';
 import { CSS6 } from './theme6.mjs';
 import { CSS4 } from './theme4.mjs';
 import { CSS5 } from './theme5.mjs';
@@ -31,10 +33,10 @@ import { LCSS } from './line.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PROJ = path.join(here, '..', 'project');
 const PREV = process.env.PREVIEW_DIR || '';
-const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15];
+const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16];
 const errors = [];
 
-fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6);
+fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7);
 fs.writeFileSync(path.join(PROJ, 'Rail.dc.html'), rail());
 fs.writeFileSync(path.join(PROJ, 'TopBar.dc.html'), topbar());
 const keep = new Set(['Rail.dc.html', 'TopBar.dc.html', ...SPECS.map(s => s.file)]);
@@ -133,7 +135,7 @@ const PAGES = [
   ['app', 'Settings, tabs, appearance, language, modes, locks, regex, updates', 'purple', ['Settings', 'Tabs', 'Appearance', 'Language', 'Focus', 'Locks', 'Regex', 'Updates']], ['updates', 'App updates, results and release notes', 'purple', ['AppUpdate', 'StatusTakeover', 'ReleaseNotes']], ['navigation', 'Navigation and the More menu', 'blue', ['Navigation', 'MoreMenu']], ['tables', 'Table states', 'teal', ['TableStates']], ['inventory', 'Feature inventory and data folders', 'gray', ['FeatureInventory', 'DataFolders']],
   ['toolbox', 'Toolbox and server manager', 'green', ['Toolbox', 'ServerManager']], ['deploy', 'Deploy assistant and instances', 'gray', ['Deploy']], ['docs', 'Documentation website and offline docs', 'gray', ['Docs', 'Help']],
   ['ssh', 'SSH action catalogue, owner terminal, Entware, flash backup', 'red', ['SshActions', 'Terminal', 'Entware', 'FlashBackup']], ['fwup', 'Firmware upload, the dim sum moment and the three-word screen', 'orange', ['FirmwareUpload', 'DimSumOnly']],
-  ['live', 'Live mode and the History manager', 'pink', ['LiveMode', 'HistoryManager']], ['danger', 'Two keys, four keys, the brother warnings and their five levels, the reboot launch and its live timeline', 'red', ['SuperConfirm', 'FourKey', 'BrotherMad', 'Level4', 'LevelScale', 'MissileLaunch', 'RebootTimeline']],
+  ['live', 'Live mode and the History manager', 'pink', ['LiveMode', 'HistoryManager']], ['danger', 'Two keys, four keys, the brother warnings and their five levels, the reboot launch and its live timeline', 'red', ['SuperConfirm', 'FourKey', 'BrotherMad', 'Level4', 'LevelScale', 'MadeUpWords', 'MissileLaunch', 'RebootTimeline']],
   ['history5', 'Full history and logs', 'pink', ['FullHistory', 'WanHistory', 'Logs', 'Recorder']], ['motion5', 'Motion', 'purple', ['MotionLanguage', 'LiveNoRedraw']],
   ['household', 'Household and who is using the most', 'teal', ['Household', 'Leaderboard']], ['wdiag', 'Wi-Fi diagnostics', 'teal', ['WifiDiag']], ['hardware', 'Ports and hardware', 'orange', ['PortsHardware']],
   ['services', 'Network services, web access and cloud', 'green', ['Services', 'Cloud']], ['fwint', 'Firewall internals', 'red', ['FirewallInternals']], ['guest', 'Guest Pro and captive portal', 'purple', ['GuestPro']], ['dsl', 'DSL', 'gray', ['Dsl']], ['addon', 'The router add-on page', 'orange', ['RouterAddon']],
