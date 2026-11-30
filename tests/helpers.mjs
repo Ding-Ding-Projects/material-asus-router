@@ -71,7 +71,7 @@ export async function startApp({ firmware = "merlin", profile = null, configure 
     async stop() {
       await app.close();
       await router.close();
-      await rm(dir, { recursive: true, force: true });
+      await rm(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 100 });
     },
   };
 }
