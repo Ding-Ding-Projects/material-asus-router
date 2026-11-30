@@ -6,6 +6,10 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- Permanent brother record: incidents that cannot be deleted, peace, notes and mistakes; one open incident lowers what the household allows to Level 0, and for a while after peace to Level 1. (455a5dc327dec583740185630c9895c05ec867a4)
+- Warnings everywhere: a line on every screen and under every rated setting, a look ahead before anything is applied, what really happened before, and "wait until nobody is on the Wi-Fi". (455a5dc327dec583740185630c9895c05ec867a4)
+- A nuclear warning at Level 2 and up: he puts up with 0.1 seconds. (455a5dc327dec583740185630c9895c05ec867a4)
+- Undo in the toast can be pressed again. (455a5dc327dec583740185630c9895c05ec867a4)
 - Split view: several screens side by side, dragged, split, pinned, locked and found by a tab search, with a layout kept per person; built with dockview 8.9.1 (MIT), served by the app. (7cffdc8e4cf345fe76f5795e27d241fb30ed0971)
 - Words that may be made up on Level 2 and 3 warnings too: 42 phrases that take turns, meeting phrases first during somebody's working hours, real questions to think about first, and a switch to hide the words. (e8674b7eab51e8cf74ed7a5a6ecc6dc8d931d219)
 - Level 4, changes that stay changed: Wi-Fi names, passwords and security, the operating mode, the mesh node list and a factory reset. A full-screen warning shows words that may be made up, a fifth key and a four-second hold are checked by the server, and no household limit allows it. (d1838d28f95b712d24bbbf4ebef5384aa41ff680)

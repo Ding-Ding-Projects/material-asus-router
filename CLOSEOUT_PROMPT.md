@@ -7,7 +7,7 @@ Continue Material Asus Router (public repository Ding-Ding-Projects/material-asu
 
 State on 2026-11-30:
 - On main: the Signal line interface, the recorder and Full history (0703f01, b5edeca), tighter masking
-  (a1b1b19) and the design boards (111 boards on 38 pages in design/canvas).
+  (a1b1b19) and the design boards (119 boards on 38 pages in design/canvas).
 - The recorder commits every router setting, readings, events, logs and internet addresses to
   history/recorder in the data folder every five minutes. It only reads the router, secrets are kept as
   fingerprints, nothing is sent anywhere. RECORD=0 turns it off.
@@ -28,6 +28,8 @@ State on 2026-11-30:
 - Made-up words on Level 2, 3 and 4 (e8674b7): words.js, working hours from the weekly schedule, a switch, phone layouts fixed.
 - Split view with dockview 8.9.1 (7cffdc8): hashes tested, framing only for panes. 994 tests pass, 3 fail (owner-terminal passes
   alone; merlin-pro and live-dock failed before).
+- Permanent brother record, warnings everywhere and the nuclear warning (455a5dc). Boards: 119. Tests without the two long sweeps: 1009 of 1017
+  passed in one run; the seven red were fixed and rerun green except merlin-pro, which fails on Windows and did before.
 
 Open:
 0. Level 4 on the real router. The app has no remove-node button. The boards show what stays changed in more detail than
