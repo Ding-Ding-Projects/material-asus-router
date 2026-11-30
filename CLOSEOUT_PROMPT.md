@@ -31,6 +31,10 @@ State on 2026-11-30:
 - In-control wording, busy settings hidden (930573b) and super high expectations (4d1b44d). 1015 of 1018 tests passed; merlin-pro was red before.
 - The two earliest recorder commits were deleted from the live data on the owner's word; a few of their old values remain in the third
   commit's message and 17 event rows.
+- Boards merged (b51059b) and release v0.1.0-108 for eca4ec6, normal, 11 assets. The owner wants a "Did you clean the mess yet?" reminder in
+  every app: at most one per 3 hours, never blocking, never a takeover, and it always says "Your brother's expectations are sky high. Even
+  an atom growing wrong will start a war!" It is not built in this app yet, and the design boards do not show it yet.
+- Waiting on the owner: wipe the old recorder values left in the first commit's message and the event rows (cannot be undone).
 
 Open:
 0. Level 4 on the real router. The app has no remove-node button. The boards show what stays changed in more detail than
