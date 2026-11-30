@@ -1,0 +1,101 @@
+/* "My brother is mad": the who-changed-what page. Layout only; colours, cards,
+   rows, tags and buttons come from the app's own stylesheet. */
+
+.bw .bw-badge-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.bw .bw-src {
+  font-weight: 600;
+}
+
+.bw .bw-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 8px 0;
+}
+
+.bw .bw-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.bw .bw-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bw .bw-tools .field,
+.bw .bw-tools .rx-wrap {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.bw .bw-list {
+  display: grid;
+  gap: 6px;
+}
+
+.bw .bw-row {
+  align-items: flex-start;
+}
+
+.bw .bw-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.bw .bw-values {
+  overflow-wrap: anywhere;
+}
+
+.bw .small {
+  font-size: 0.82rem;
+}
+
+.bw table td,
+.bw table th {
+  vertical-align: top;
+}
+
+/* Long setting paths and values wrap inside their own column instead of pushing
+   the After column out of the dialog. */
+dialog .bw-detail table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+dialog .bw-detail th:first-child,
+dialog .bw-detail td:first-child {
+  width: 54%;
+}
+
+dialog .bw-detail th:nth-child(2),
+dialog .bw-detail td:nth-child(2),
+dialog .bw-detail th:nth-child(3),
+dialog .bw-detail td:nth-child(3) {
+  width: 23%;
+}
+
+dialog .bw-detail td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .bw .bw-tools .field,
+  .bw .bw-tools .rx-wrap {
+    flex-basis: 100%;
+  }
+}

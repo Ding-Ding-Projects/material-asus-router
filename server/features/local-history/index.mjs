@@ -9,16 +9,19 @@
 // diffs, never restorable and never stored as secrets). The encrypted vault is
 // represented only by its fingerprint, so ciphertext stays ciphertext.
 import { createHash } from "node:crypto";
-import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { appendFile, mkdir, rename, writeFile } from "node:fs/promises";
+import { diffSnapshots, flattenSettings, historyDirOf, historyFileOf, maskSetting, readHistoryFile } from "../kit.mjs";
+
+// Re-exported so the version history test and anything else that already reads
+// the comparison helpers keeps working.
+export { diffSnapshots };
 
 const ID = "local-history";
-const SECRETISH = /secret|password|passwd|hash|salt|token|private|psk|\bkey\b/i;
 const MAX_LIST = 2000;
 const hooks = new WeakMap(); // app -> { raw, last, queue }
 
-const dirOf = (app) => path.join(app.store.dir, "history");
-const fileOf = (app) => path.join(dirOf(app), "revisions.jsonl");
+const dirOf = (app) => historyDirOf(app.store.dir);
+const fileOf = (app) => historyFileOf(app.store.dir);
 const sha = (text) => createHash("sha256").update(text).digest("hex").slice(0, 16);
 
 export function snapshotOf(state, vault) {
@@ -34,27 +37,6 @@ export function snapshotOf(state, vault) {
   };
 }
 
-function flatten(value, prefix = "", out = {}) {
-  if (value !== null && typeof value === "object") {
-    const entries = Object.entries(value);
-    if (!entries.length && prefix) out[prefix] = Array.isArray(value) ? "[]" : "{}";
-    for (const [k, v] of entries) flatten(v, prefix ? `${prefix}.${k}` : k, out);
-  } else out[prefix] = value;
-  return out;
-}
-const mask = (path, value) => (SECRETISH.test(path.split(".").at(-1)) && value !== "" && value !== null ? "(hidden)" : value);
-
-export function diffSnapshots(a, b) {
-  const x = flatten(a);
-  const y = flatten(b);
-  const out = [];
-  for (const key of new Set([...Object.keys(x), ...Object.keys(y)]).values()) {
-    if (JSON.stringify(x[key]) !== JSON.stringify(y[key])) out.push({ path: key, before: key in x ? mask(key, x[key]) : undefined, after: key in y ? mask(key, y[key]) : undefined });
-  }
-  // An empty container that gained or lost entries is already described by those entries.
-  return out.filter((d) => !out.some((o) => o.path.startsWith(`${d.path}.`))).sort((p, q) => p.path.localeCompare(q.path));
-}
-
 // Which kind of change happened, derived from what differs.
 function actionOf(diff) {
   const tops = new Set(diff.map((d) => d.path.split(".")[0]));
@@ -68,23 +50,7 @@ function actionOf(diff) {
 }
 
 async function readAll(app) {
-  let text = "";
-  try {
-    text = await readFile(fileOf(app), "utf8");
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-  }
-  const revisions = [];
-  let damaged = 0;
-  for (const line of text.split("\n")) {
-    if (!line.trim()) continue;
-    try {
-      revisions.push(JSON.parse(line));
-    } catch {
-      damaged++; // a half-written last line from an interrupted write is skipped
-    }
-  }
-  return { revisions, damaged, endsClean: text === "" || text.endsWith("\n") };
+  return readHistoryFile(app.store.dir);
 }
 
 // Everything that writes runs through one queue, so revisions stay in order.
@@ -180,7 +146,7 @@ export default {
       const r = revisions.find((x) => x.rev === Number(params.rev));
       if (!r) throw bad("That revision does not exist.", 404);
       const parent = revisions.find((x) => x.rev === r.parent);
-      return { ...strip(r), diff: parent ? diffSnapshots(parent.snapshot, r.snapshot) : [], snapshot: Object.fromEntries(Object.entries(flatten(r.snapshot)).map(([k, v]) => [k, mask(k, v)])) };
+      return { ...strip(r), diff: parent ? diffSnapshots(parent.snapshot, r.snapshot) : [], snapshot: Object.fromEntries(Object.entries(flattenSettings(r.snapshot)).map(([k, v]) => [k, maskSetting(k, v)])) };
     });
 
     api.get("/diff", async ({ app, query, bad }) => {
@@ -241,7 +207,7 @@ export default {
       const { revisions } = await readAll(app);
       const format = query.format ?? "json";
       if (!["json", "jsonl"].includes(format)) throw bad("Choose json or jsonl.");
-      const items = revisions.map((r) => ({ ...strip(r), snapshot: Object.fromEntries(Object.entries(flatten(r.snapshot)).map(([k, v]) => [k, mask(k, v)])) }));
+      const items = revisions.map((r) => ({ ...strip(r), snapshot: Object.fromEntries(Object.entries(flattenSettings(r.snapshot)).map(([k, v]) => [k, maskSetting(k, v)])) }));
       if (format === "jsonl") return { format, encoding: "UTF-8", lineEndings: "LF", text: items.map((i) => JSON.stringify(i)).join("\n") };
       return { format: "material-asus-router-history", version: 1, encoding: "UTF-8", secretsIncluded: false, revisions: items };
     });

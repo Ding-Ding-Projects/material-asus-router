@@ -12,3 +12,6 @@ export const ON_OFF = { on: "1", off: "0" };
 export const DAY = 86400;
 // App preferences: a feature's own settings, saved by the app and never written to the router.
 export { appPrefs, checkPref, samplePref } from "./app-prefs.mjs";
+
+// The recorded settings revisions, shared by Version history and the audit page.
+export { diffSnapshots, flattenSettings, maskSetting, readHistoryFile, historyDirOf, historyFileOf } from "./history-kit.mjs";

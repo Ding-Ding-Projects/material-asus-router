@@ -26,6 +26,9 @@ two-key super confirmation can release one change once. See
   always lift it from the Unkick page, without an account.
 - Lock IP in the device list, saved routers (Main and Testing), AiMesh nodes, modes, canvas
   editors, diagnostics, an SSH action catalogue and an owner-only terminal.
+- A read-only "Who changed what" page, whose screen is titled "My brother is mad": every recorded
+  router change with the account that applied it and the exact value before and after, search with
+  a regex builder, filters, a details dialog and a JSON export.
 
 | Kick and ban | Routers |
 | --- | --- |

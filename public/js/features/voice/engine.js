@@ -143,6 +143,7 @@ export function createEngine(ctx, { store = createStore(), doc = globalThis.docu
       store.append("vocab-applied", { count: parsed.count, source });
       dom?.refresh();
       events.emit("vocab");
+      ctx.bus?.emit?.("vocab");
       return { ok: true, name: parsed.name, count: parsed.count };
     } catch (error) {
       const code = error instanceof VocabError ? error.code : "BAD";
@@ -156,6 +157,7 @@ export function createEngine(ctx, { store = createStore(), doc = globalThis.docu
     store.append("vocab-cleared", {});
     dom?.refresh();
     events.emit("vocab");
+    ctx.bus?.emit?.("vocab");
   }
   const vocabState = () => ({ state: vocab.state, name: vocab.name ?? "", count: vocab.count ?? 0 });
 

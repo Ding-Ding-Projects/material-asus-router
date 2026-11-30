@@ -334,6 +334,19 @@
             "en": "Every change with its old and new values.",
             "zh": "每次改動連同舊值同新值。"
           }
+        },
+        {
+          "id": "brother-watch",
+          "article": "app/brother-watch",
+          "status": "ready",
+          "title": {
+            "en": "Who changed what",
+            "zh": "邊個改咗啲乜"
+          },
+          "summary": {
+            "en": "Name the account behind every recorded change, with the exact value before and after.",
+            "zh": "講明每個有記錄嘅改動係邊個帳戶做，連改之前同改之後嘅確實值。"
+          }
         }
       ]
     },
