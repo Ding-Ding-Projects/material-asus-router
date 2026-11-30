@@ -72,7 +72,19 @@
     },
     {
       "id": "updates",
-      "name": "App updates and the updater service"
+      "name": "App updates, results and release notes"
+    },
+    {
+      "id": "navigation",
+      "name": "Navigation and the More menu"
+    },
+    {
+      "id": "tables",
+      "name": "Table states"
+    },
+    {
+      "id": "inventory",
+      "name": "Feature inventory and data folders"
     },
     {
       "id": "toolbox",
@@ -148,8 +160,8 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1890,
-      "title": "First run",
+      "h": 970,
+      "title": "Set up",
       "page": "setup",
       "is_interactive": true,
       "expand": "fill"
@@ -176,7 +188,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1980,
+      "h": 1600,
       "title": "Overview",
       "page": "overview",
       "is_interactive": true,
@@ -186,7 +198,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1760,
+      "h": 1600,
       "title": "Notifications",
       "page": "overview",
       "is_interactive": true,
@@ -196,7 +208,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1450,
+      "h": 1030,
       "title": "One-click modes",
       "page": "modes",
       "is_interactive": true,
@@ -206,7 +218,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1740,
+      "h": 1500,
       "title": "Mode builder",
       "page": "modes",
       "is_interactive": true,
@@ -216,7 +228,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1580,
+      "h": 1080,
       "title": "Devices",
       "page": "devices",
       "is_interactive": true,
@@ -253,7 +265,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1830,
+      "h": 1350,
       "title": "Wi-Fi",
       "page": "wifi",
       "is_interactive": true,
@@ -263,7 +275,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1660,
+      "h": 1520,
       "title": "AiMesh",
       "page": "wifi",
       "is_interactive": true,
@@ -273,7 +285,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1970,
+      "h": 1760,
       "title": "Internet",
       "page": "network",
       "is_interactive": true,
@@ -283,7 +295,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1890,
+      "h": 1600,
       "title": "Local network",
       "page": "network",
       "is_interactive": true,
@@ -293,7 +305,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1580,
+      "h": 1380,
       "title": "Traffic priority",
       "page": "network",
       "is_interactive": true,
@@ -303,7 +315,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2010,
+      "h": 1550,
       "title": "Security overview",
       "page": "security",
       "is_interactive": true,
@@ -313,7 +325,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1410,
+      "h": 1220,
       "title": "Firewall",
       "page": "security",
       "is_interactive": true,
@@ -323,7 +335,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1850,
+      "h": 1720,
       "title": "Parental controls",
       "page": "security",
       "is_interactive": true,
@@ -331,9 +343,9 @@
     },
     "Vpn.dc.html": {
       "x": 0,
-      "y": 2210,
+      "y": 1920,
       "w": 1440,
-      "h": 1800,
+      "h": 1610,
       "title": "VPN",
       "page": "security",
       "is_interactive": true,
@@ -343,7 +355,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1840,
+      "h": 1680,
       "title": "Editor: drag-and-drop network map",
       "page": "editors",
       "is_interactive": true,
@@ -353,7 +365,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1770,
+      "h": 1510,
       "title": "Editor: firewall and port-forward rule canvas",
       "page": "editors",
       "is_interactive": true,
@@ -363,7 +375,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1620,
+      "h": 1430,
       "title": "Editor: paint-to-schedule grids",
       "page": "editors",
       "is_interactive": true,
@@ -371,9 +383,9 @@
     },
     "PriorityBoard.dc.html": {
       "x": 0,
-      "y": 2040,
+      "y": 1880,
       "w": 1440,
-      "h": 1820,
+      "h": 1610,
       "title": "Editor: drag-to-order traffic priority board",
       "page": "editors",
       "is_interactive": true,
@@ -381,9 +393,9 @@
     },
     "Spectrum.dc.html": {
       "x": 2080,
-      "y": 2040,
+      "y": 1880,
       "w": 1440,
-      "h": 1500,
+      "h": 1380,
       "title": "Editor: Wi-Fi channel spectrum",
       "page": "editors",
       "is_interactive": true,
@@ -391,9 +403,9 @@
     },
     "PortCanvas.dc.html": {
       "x": 4160,
-      "y": 2040,
+      "y": 1880,
       "w": 1440,
-      "h": 1550,
+      "h": 1370,
       "title": "Editor: VLAN and IPTV port canvas",
       "page": "editors",
       "is_interactive": true,
@@ -401,9 +413,9 @@
     },
     "VpnDirector.dc.html": {
       "x": 0,
-      "y": 4060,
+      "y": 3690,
       "w": 1440,
-      "h": 1710,
+      "h": 1550,
       "title": "Editor: VPN Director routing canvas",
       "page": "editors",
       "is_interactive": true,
@@ -411,9 +423,9 @@
     },
     "DhcpMap.dc.html": {
       "x": 2080,
-      "y": 4060,
+      "y": 3690,
       "w": 1440,
-      "h": 1490,
+      "h": 1350,
       "title": "Editor: DHCP address-space map",
       "page": "editors",
       "is_interactive": true,
@@ -423,7 +435,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1500,
+      "h": 1330,
       "title": "USB and storage",
       "page": "storage",
       "is_interactive": true,
@@ -433,7 +445,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1520,
+      "h": 1320,
       "title": "Logs and tools",
       "page": "tools",
       "is_interactive": true,
@@ -443,7 +455,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1820,
+      "h": 1480,
       "title": "Speed lab",
       "page": "tools",
       "is_interactive": true,
@@ -453,7 +465,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1460,
+      "h": 1310,
       "title": "Router utilities",
       "page": "tools",
       "is_interactive": true,
@@ -461,9 +473,9 @@
     },
     "Jobs.dc.html": {
       "x": 0,
-      "y": 2020,
+      "y": 1680,
       "w": 1440,
-      "h": 1870,
+      "h": 1670,
       "title": "Scheduled jobs",
       "page": "tools",
       "is_interactive": true,
@@ -473,7 +485,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1590,
+      "h": 1330,
       "title": "Firmware",
       "page": "router",
       "is_interactive": true,
@@ -483,7 +495,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1670,
+      "h": 1520,
       "title": "System",
       "page": "router",
       "is_interactive": true,
@@ -493,7 +505,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1640,
+      "h": 1520,
       "title": "Backup and restore",
       "page": "router",
       "is_interactive": true,
@@ -501,9 +513,9 @@
     },
     "Advanced.dc.html": {
       "x": 0,
-      "y": 1870,
+      "y": 1720,
       "w": 1440,
-      "h": 1620,
+      "h": 1400,
       "title": "Advanced",
       "page": "router",
       "is_interactive": true,
@@ -513,7 +525,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1520,
+      "h": 1110,
       "title": "Change history",
       "page": "changes",
       "is_interactive": true,
@@ -523,7 +535,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1620,
+      "h": 1280,
       "title": "Takeovers: connection-loss guard and two-key confirmation",
       "page": "changes",
       "is_interactive": true,
@@ -533,7 +545,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1730,
+      "h": 1490,
       "title": "Records and exports",
       "page": "changes",
       "is_interactive": true,
@@ -543,7 +555,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1460,
+      "h": 1360,
       "title": "Settings",
       "page": "app",
       "is_interactive": true,
@@ -553,7 +565,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1860,
+      "h": 2180,
       "title": "Tabs and new tab",
       "page": "app",
       "is_interactive": true,
@@ -563,7 +575,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 2030,
+      "h": 1830,
       "title": "Appearance",
       "page": "app",
       "is_interactive": true,
@@ -571,9 +583,9 @@
     },
     "Language.dc.html": {
       "x": 0,
-      "y": 2230,
+      "y": 2380,
       "w": 1440,
-      "h": 1730,
+      "h": 1560,
       "title": "Language and wording",
       "page": "app",
       "is_interactive": true,
@@ -581,9 +593,9 @@
     },
     "Focus.dc.html": {
       "x": 2080,
-      "y": 2230,
+      "y": 2380,
       "w": 1440,
-      "h": 1340,
+      "h": 1250,
       "title": "App modes",
       "page": "app",
       "is_interactive": true,
@@ -591,9 +603,9 @@
     },
     "Locks.dc.html": {
       "x": 4160,
-      "y": 2230,
+      "y": 2380,
       "w": 1440,
-      "h": 1620,
+      "h": 1340,
       "title": "Locks and permissions",
       "page": "app",
       "is_interactive": true,
@@ -601,9 +613,9 @@
     },
     "Regex.dc.html": {
       "x": 0,
-      "y": 4160,
+      "y": 4140,
       "w": 1440,
-      "h": 1460,
+      "h": 1210,
       "title": "Regex builder",
       "page": "app",
       "is_interactive": true,
@@ -611,9 +623,9 @@
     },
     "Updates.dc.html": {
       "x": 2080,
-      "y": 4160,
+      "y": 4140,
       "w": 1440,
-      "h": 1500,
+      "h": 1310,
       "title": "App updates",
       "page": "app",
       "is_interactive": true,
@@ -622,17 +634,88 @@
     "AppUpdate.dc.html": {
       "x": 0,
       "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "App updates (owner only, Docker-hosted app)",
+      "w": 1440,
+      "h": 1180,
+      "title": "App updates",
       "page": "updates",
-      "is_interactive": true
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "StatusTakeover.dc.html": {
+      "x": 2080,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Update takeover",
+      "page": "updates",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "ReleaseNotes.dc.html": {
+      "x": 4160,
+      "y": 0,
+      "w": 1440,
+      "h": 1160,
+      "title": "Release notes",
+      "page": "updates",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Navigation.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1440,
+      "title": "Navigation states",
+      "page": "navigation",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "MoreMenu.dc.html": {
+      "x": 2080,
+      "y": 0,
+      "w": 1440,
+      "h": 970,
+      "title": "More menu",
+      "page": "navigation",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "TableStates.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "Table states",
+      "page": "tables",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "FeatureInventory.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1790,
+      "title": "Feature inventory",
+      "page": "inventory",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "DataFolders.dc.html": {
+      "x": 2080,
+      "y": 0,
+      "w": 1440,
+      "h": 1060,
+      "title": "Data folders",
+      "page": "inventory",
+      "is_interactive": true,
+      "expand": "fill"
     },
     "Toolbox.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1450,
+      "h": 1220,
       "title": "Toolbox",
       "page": "toolbox",
       "is_interactive": true,
@@ -642,7 +725,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1700,
+      "h": 1500,
       "title": "Minecraft server manager",
       "page": "toolbox",
       "is_interactive": true,
@@ -652,7 +735,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1840,
+      "h": 1570,
       "title": "Deploy assistant",
       "page": "deploy",
       "is_interactive": true,
@@ -662,7 +745,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1800,
+      "h": 1560,
       "title": "Documentation website",
       "page": "docs",
       "is_interactive": true,
@@ -672,7 +755,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1560,
+      "h": 1300,
       "title": "Help and offline docs",
       "page": "docs",
       "is_interactive": true,
@@ -682,7 +765,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1710,
+      "h": 1470,
       "title": "SSH action catalogue",
       "page": "ssh",
       "is_interactive": true,
@@ -692,7 +775,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1720,
+      "h": 1540,
       "title": "Owner terminal",
       "page": "ssh",
       "is_interactive": true,
@@ -702,7 +785,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1810,
+      "h": 1580,
       "title": "Entware and add-ons",
       "page": "ssh",
       "is_interactive": true,
@@ -710,9 +793,9 @@
     },
     "FlashBackup.dc.html": {
       "x": 0,
-      "y": 2010,
+      "y": 1780,
       "w": 1440,
-      "h": 1720,
+      "h": 1450,
       "title": "Read-only flash backup",
       "page": "ssh",
       "is_interactive": true,
@@ -722,7 +805,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2600,
+      "h": 2200,
       "title": "Firmware upload",
       "page": "fwup",
       "is_interactive": true,
@@ -732,7 +815,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1260,
+      "h": 1250,
       "title": "Hong Kong Dim Sum only screen",
       "page": "fwup",
       "is_interactive": true,
@@ -742,7 +825,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1620,
+      "h": 1450,
       "title": "Live mode",
       "page": "live",
       "is_interactive": true,
@@ -752,7 +835,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 2870,
+      "h": 2530,
       "title": "History manager",
       "page": "live",
       "is_interactive": true,
@@ -762,7 +845,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1860,
+      "h": 1660,
       "title": "Four-key confirmation",
       "page": "danger",
       "is_interactive": true,
@@ -772,7 +855,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1420,
+      "h": 1260,
       "title": "Level 3: Prepare for brother mad",
       "page": "danger",
       "is_interactive": true,
@@ -782,7 +865,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1510,
+      "h": 1460,
       "title": "Reboot missile launch sequence",
       "page": "danger",
       "is_interactive": true,
@@ -790,9 +873,9 @@
     },
     "RebootTimeline.dc.html": {
       "x": 0,
-      "y": 2060,
+      "y": 1860,
       "w": 1440,
-      "h": 1850,
+      "h": 1690,
       "title": "Live reboot timeline",
       "page": "danger",
       "is_interactive": true,
@@ -802,7 +885,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2380,
+      "h": 1040,
       "title": "Household",
       "page": "household",
       "is_interactive": true,
@@ -812,7 +895,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1690,
+      "h": 1590,
       "title": "Who's using the most",
       "page": "household",
       "is_interactive": true,
@@ -822,7 +905,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2450,
+      "h": 1300,
       "title": "Wi-Fi diagnostics",
       "page": "wdiag",
       "is_interactive": true,
@@ -832,7 +915,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1910,
+      "h": 1820,
       "title": "Ports and hardware",
       "page": "hardware",
       "is_interactive": true,
@@ -842,7 +925,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2120,
+      "h": 1780,
       "title": "Network services and web access",
       "page": "services",
       "is_interactive": true,
@@ -852,7 +935,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1720,
+      "h": 1560,
       "title": "Cloud",
       "page": "services",
       "is_interactive": true,
@@ -862,7 +945,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2190,
+      "h": 1950,
       "title": "Firewall internals",
       "page": "fwint",
       "is_interactive": true,
@@ -872,7 +955,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2010,
+      "h": 1920,
       "title": "Guest Pro and captive portal",
       "page": "guest",
       "is_interactive": true,
@@ -882,7 +965,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2290,
+      "h": 2030,
       "title": "DSL line",
       "page": "dsl",
       "is_interactive": true,
@@ -902,7 +985,7 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "Phone: home",
+      "title": "Phone: overview",
       "page": "phone",
       "is_interactive": true
     },
@@ -911,7 +994,7 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "Phone: Wi-Fi with pending sheet",
+      "title": "Phone: Wi-Fi",
       "page": "phone",
       "is_interactive": true
     },
@@ -920,7 +1003,7 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "Phone: navigation and search",
+      "title": "Phone: menu",
       "page": "phone",
       "is_interactive": true
     },
@@ -929,7 +1012,7 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "Phone: devices and device sheet",
+      "title": "Phone: devices",
       "page": "phone",
       "is_interactive": true
     },
@@ -972,17 +1055,17 @@
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
-      "w": 272,
-      "h": 1110,
-      "title": "Navigation rail (shared component)",
+      "w": 264,
+      "h": 1180,
+      "title": "Navigation (shared component)",
       "page": "components",
       "is_interactive": true
     },
     "TopBar.dc.html": {
-      "x": 912,
+      "x": 904,
       "y": 0,
-      "w": 1168,
-      "h": 150,
+      "w": 1176,
+      "h": 560,
       "title": "Top bar (shared component)",
       "page": "components",
       "is_interactive": true
@@ -1038,6 +1121,13 @@
     "Regex.dc.html",
     "Updates.dc.html",
     "AppUpdate.dc.html",
+    "StatusTakeover.dc.html",
+    "ReleaseNotes.dc.html",
+    "Navigation.dc.html",
+    "MoreMenu.dc.html",
+    "TableStates.dc.html",
+    "FeatureInventory.dc.html",
+    "DataFolders.dc.html",
     "Toolbox.dc.html",
     "ServerManager.dc.html",
     "Deploy.dc.html",
@@ -1083,7 +1173,7 @@
       "w": 440,
       "page": "setup",
       "fill": "blue",
-      "text": "First-run wizard as one stage, not a form: a five-step pipeline, a radar that sweeps the network for the router, the found router as a glass card, sign-in method as segmented buttons with an app key (default) or the router password, the host key as a fingerprint grid to approve, firmware detection and the look step. Try: the step buttons (Back and Next move the pipeline), App key or Password, the reveal eye, Approve host key, Tweaks > stage success (burst and tick) and failure (shake and reason), firmware, lang. Stands for: the app first-run screens: owner account, connect, host key approval. Unbuilt in the app: Network scan radar, firmware detection summary and the look step are design only."
+      "text": "First run as eight steps down the left and one task at a time on the right. The small line at the top of the task lights as far as the app can reach: this computer, the router, the radios, the internet. The step shown is the connection test with its real checks, one line each. Try: the steps, Test again, the two sign-in choices, Back and Next, Skip this step, Tweaks > stage empty and failure, lang, dark. Stands for: the setup guide. Unbuilt in the app: The reach line and the step rail are design only."
     },
     "s_startup": {
       "x": 2530,
@@ -1125,7 +1215,7 @@
       "w": 440,
       "page": "overview",
       "fill": "blue",
-      "text": "The dashboard as a bento: a hero with the live download rate counting up over an aurora, a glass live-traffic chart that draws in, four tonal number tiles with sparklines, the home network map with packets moving along every link, band gauges, quick switches that queue into pending changes, busiest devices, an hourly heat map and recent changes with undo. Try: the quick switches (the dock rises with a count and Apply under guard), the chart range buttons, Tweaks > stage loading (skeleton shimmer) and empty, motion calm (everything stills on the designed frame), accent, dark, lang, role viewer. Stands for: the app overview screen: model, firmware, uptime, clients. Unbuilt in the app: Live traffic chart source, network map, heat map and quick switches are design only."
+      "text": "The overview as one live line: Internet, the router, then the three radios and the wired ports, each ending at the devices on it, with real figures on every part and dashes that run faster where more is moving. Under it: traffic over ten minutes, quick switches as a ruled list, who is using the most, recent changes with undo, and one strip of router health. Try: click any node on the line (its details replace the row under the line and the segment lights), the quick switches (the dock rises), Unlock for 10 minutes in the slim read-only bar, More in the top bar, Tweaks > motion off and calm (the line stays readable), dark, lang, role viewer. Stands for: the overview screen. Unbuilt in the app: The line hero, the per-segment figures and the node details were design only when this was drawn; the app lane is building the same thing."
     },
     "s_notifications": {
       "x": 3580,
@@ -1150,7 +1240,7 @@
       "w": 440,
       "page": "modes",
       "fill": "pink",
-      "text": "Seven large mode cards (Gaming, Bedtime, Guest party, Work from home, Privacy DNS, Lock it down, Away). Each one is a real bundle of router changes. Tapping a card opens a preview sheet listing every change with its old and new value; Apply runs the bundle through preview, guard and undo; an active card shows On now and a one-tap Undo. Try: tap any card (the sheet rises from the right with the exact changes), Apply under guard, then Undo on the card; open Guest party to see the QR card; Tweaks > role viewer (cards open, apply is off), stage success and failure, lang. Stands for: the write path that already exists (preview, connection-loss guard, change history with undo), applied to several settings at once. Unbuilt in the app: Modes do not exist in the app; the bundles, the access limit timer and the QR card are design only."
+      "text": "Modes as a list beside the chosen mode. The list says which are on; the right side says exactly which settings change, from what to what, how much the house notices, and when it turns itself off, before anything is written. Try: click a mode in the list, Turn on or Turn off (the before and after swap), the schedule switch and hours, Tweaks > lang, dark, role viewer, stage failure. Stands for: the modes screen. Unbuilt in the app: The list and detail layout and the schedule are design only."
     },
     "s_modebuilder": {
       "x": 3580,
@@ -1175,7 +1265,7 @@
       "w": 440,
       "page": "devices",
       "fill": "teal",
-      "text": "Everyone on the network as cards in a bento, not a table: a hero with the device count and a band split, each device with an icon tile, signal bars, live rate sparkline, status chip and inline switches for block and reserve; a focused device panel with priority, owner and address pickers. Try: the filter chips, block and reserve switches on any row (the dock counts them), the focused device picker, priority buttons and the last-octet address stepper, Tweaks > role viewer, stage empty and failure. Stands for: the app devices screen (name, address, MAC, band). Unbuilt in the app: Signal history, per-device live rate, owner assignment and bulk actions are design only."
+      "text": "Devices as one table that never breaks a word, beside the chosen device. The table has a filter with its own regex button, filter chips, selection boxes, connection with signal bars, address with its lock, the live rate and two row actions. The panel on the right has the name, the MAC address, the address lock and every device action. Try: click a device name (the panel follows), the selection boxes (the bar counts them), the filter chips, the address stepper and Lock this address, Tweaks > stage empty, dark, lang both, role viewer. Stands for: the devices screen. Unbuilt in the app: The side panel and the selection bar are design only."
     },
     "s_lockip": {
       "x": 2530,
@@ -1225,7 +1315,7 @@
       "w": 440,
       "page": "wifi",
       "fill": "teal",
-      "text": "Three band tiles in strong tonal colours, each with a radio switch, a channel gauge, width as segmented buttons, power as a slider and the client count; a radar that sweeps for neighbouring networks; the network name with a counter; security as segmented buttons; the password with strength; and the guest network with its QR card. Try: flip a radio, change width or power (the dock rises), security buttons, the reveal eye, guest switch, Tweaks > stage success and failure (both are guard outcomes), firmware, role viewer. Stands for: the Wi-Fi band settings in the catalogue: radio, name, hidden, security, password, channel, width, power, guest. Unbuilt in the app: The neighbour radar and the guest QR card are design only; the channel spectrum editor is its own board."
+      "text": "Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word, the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network. Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark. Stands for: the Wi-Fi screen. Unbuilt in the app: The band switcher and the join code panel are design only."
     },
     "s_mesh": {
       "x": 3580,
@@ -1299,11 +1389,11 @@
       "w": 440,
       "page": "security",
       "fill": "red",
-      "text": "Family time as people, not rules: a hero with today's remaining time as a big number and ring, one tonal card per person with their devices, a pause switch and a daily limit slider, the week painted on a grid, and content filters as chips. Try: Pause on a person card, the daily limit slider, paint the week (click one cell then another), the filter chips, Add 30 minutes, Tweaks > stage failure, role viewer. Stands for: parental controls in the catalogue: time scheduling per device (MULTIFILTER keys). Unbuilt in the app: People grouping, daily limits, bonus time and content filter chips are design only; the full paint editor is the Paint schedules board."
+      "text": "Family time as people, not rules: a hero with today's remaining time as a big number and ring, one card per person with their devices, a pause switch and a daily limit slider, the week painted on a grid, and content filters as chips. Try: Pause on a person card, the daily limit slider, paint the week (click one cell then another), the filter chips, Add 30 minutes, Tweaks > stage failure, role viewer. Stands for: parental controls in the catalogue: time scheduling per device (MULTIFILTER keys). Unbuilt in the app: People grouping, daily limits, bonus time and content filter chips are design only; the full paint editor is the Paint schedules board."
     },
     "s_vpn": {
       "x": 1500,
-      "y": 2210,
+      "y": 1920,
       "w": 440,
       "page": "security",
       "fill": "red",
@@ -1344,7 +1434,7 @@
     },
     "s_priorityboard": {
       "x": 1500,
-      "y": 2040,
+      "y": 1880,
       "w": 440,
       "page": "editors",
       "fill": "purple",
@@ -1352,7 +1442,7 @@
     },
     "s_spectrum": {
       "x": 3580,
-      "y": 2040,
+      "y": 1880,
       "w": 440,
       "page": "editors",
       "fill": "purple",
@@ -1360,7 +1450,7 @@
     },
     "s_portcanvas": {
       "x": 5660,
-      "y": 2040,
+      "y": 1880,
       "w": 440,
       "page": "editors",
       "fill": "purple",
@@ -1368,7 +1458,7 @@
     },
     "s_vpndirector": {
       "x": 1500,
-      "y": 4060,
+      "y": 3690,
       "w": 440,
       "page": "editors",
       "fill": "purple",
@@ -1376,7 +1466,7 @@
     },
     "s_dhcpmap": {
       "x": 3580,
-      "y": 4060,
+      "y": 3690,
       "w": 440,
       "page": "editors",
       "fill": "purple",
@@ -1434,7 +1524,7 @@
     },
     "s_jobs": {
       "x": 1500,
-      "y": 2020,
+      "y": 1680,
       "w": 440,
       "page": "tools",
       "fill": "purple",
@@ -1475,7 +1565,7 @@
     },
     "s_advanced": {
       "x": 1500,
-      "y": 1870,
+      "y": 1720,
       "w": 440,
       "page": "router",
       "fill": "orange",
@@ -1496,7 +1586,7 @@
       "w": 440,
       "page": "changes",
       "fill": "pink",
-      "text": "The write path in one place: a hero with the pending count, each pending change as a before-and-after card with its risk level, the four-step write pipeline (preview, write, guard, keep), history as a timeline with undo on every entry, and who changed what as bars. Try: Apply under guard (success burst), Discard, Undo on a history row, the risk filter chips, Tweaks > stage failure (guard rollback), role viewer (can read, cannot apply). Stands for: the app change history with undo and the write path (preview, connection-loss guard for network changes, two-key confirmation for destructive ones). Unbuilt in the app: Batching several pending changes into one guarded apply and the activity bars are design only."
+      "text": "Waiting changes first, as before and after rows with the guard named and one Apply button. Then the history as one vertical line by day, beside the chosen change with both values, who made it, how it was verified and the undo. Try: click a change in the line, Undo, the waiting rows, Apply under guard, the filter, Tweaks > stage failure (an undo that would overwrite someone), dark, lang. Stands for: the change history screen. Unbuilt in the app: The line layout and the side detail are design only."
     },
     "s_takeover": {
       "x": 3580,
@@ -1504,7 +1594,7 @@
       "w": 440,
       "page": "changes",
       "fill": "pink",
-      "text": "The moment a risky change is live: a full-width guard with a real countdown inside a rotating wavy ring, one large \"I am still connected\" action, what will be restored if time runs out, the live reconnect signal, and below it the two-key confirmation used for destructive actions (factory reset, firmware), where both keys must be turned. Try: I am still connected (success burst), Roll back now, Tweaks > stage failure (time ran out), the two key switches (the destructive button only arms when both are on), role operator (the second key is owner only). Stands for: the connection-loss guard for network changes and the two-key super confirmation for destructive actions; both exist in the app. Unbuilt in the app: The reconnect signal line and the wavy ring are design; the logic exists."
+      "text": "The moment a risky change is live: a full-width guard with a real countdown inside a rotating progress ring, one large \"I am still connected\" action, what will be restored if time runs out, the live reconnect signal, and below it the two-key confirmation used for destructive actions (factory reset, firmware), where both keys must be turned. Try: I am still connected (success burst), Roll back now, Tweaks > stage failure (time ran out), the two key switches (the destructive button only arms when both are on), role operator (the second key is owner only). Stands for: the connection-loss guard for network changes and the two-key super confirmation for destructive actions; both exist in the app. Unbuilt in the app: The reconnect signal line and the progress ring are design; the logic exists."
     },
     "s_records": {
       "x": 5660,
@@ -1529,7 +1619,7 @@
       "w": 440,
       "page": "app",
       "fill": "purple",
-      "text": "App settings as tiles of real controls grouped by task: a hero that searches settings through a button, quick links to the deeper boards (appearance, language, locks, tabs), people and their roles as rows with role buttons, sounds with a switch and volume, start-up behaviour and data. Try: role buttons per person, the sound switch and volume slider, start-up chips, Reset this group, Tweaks > role operator and viewer (accounts lock), lang, dark. Stands for: the owner account and the language and theme choices the app stores today. Unbuilt in the app: Roles for more people, action sounds, start-up options and settings search are design only."
+      "text": "App settings as one ruled list with an index. The index jumps; the filter has its own regex button. Every row is label and help on the left, control on the right in one column, details behind the info button. No cards. Try: the index, the filter and its regex button, every control, the info buttons, Tweaks > dark, lang both, role viewer. Stands for: the feature settings and settings screens. Unbuilt in the app: The single list is design only; the app spreads these over several panels."
     },
     "s_tabs": {
       "x": 3580,
@@ -1537,7 +1627,7 @@
       "w": 440,
       "page": "app",
       "fill": "purple",
-      "text": "How tabs work: one workspace tab per router, a row of open page tabs with a travelling indicator, and the New tab catalogue as a bento of every destination with its icon, grouped by area, with a search button beside the regex builder button and an Open every tab action. Try: the tab strip (the indicator springs across), the area chips, pin switches, tab position buttons, Open every tab, Tweaks > lang, dark, firmware stock (Merlin tabs show their lock). Stands for: the app navigation between screens. Unbuilt in the app: Tabs, the catalogue, pinning and tab layout are design only."
+      "text": "The New tab catalogue: every destination in the nine task groups with its icon, a filter with its regex button, and Open every tab. Beside the groups of open tabs with their colours, pins and close buttons, and the four places tabs can live, drawn as small plans. Try: the four positions, the group colours, pin and close, the filter, Open every tab, Tweaks > firmware stock, lang both, dark. Stands for: the tab strip and the new tab dialog. Unbuilt in the app: One navigation whose rows are the tabs, coloured groups and the drawn positions are design only."
     },
     "s_appearance": {
       "x": 5660,
@@ -1549,7 +1639,7 @@
     },
     "s_language": {
       "x": 1500,
-      "y": 2230,
+      "y": 2380,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -1557,7 +1647,7 @@
     },
     "s_focus": {
       "x": 3580,
-      "y": 2230,
+      "y": 2380,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -1565,7 +1655,7 @@
     },
     "s_locks": {
       "x": 5660,
-      "y": 2230,
+      "y": 2380,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -1573,7 +1663,7 @@
     },
     "s_regex": {
       "x": 1500,
-      "y": 4160,
+      "y": 4140,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -1581,7 +1671,7 @@
     },
     "s_updates": {
       "x": 3580,
-      "y": 4160,
+      "y": 4140,
       "w": 440,
       "page": "app",
       "fill": "purple",
@@ -1597,21 +1687,104 @@
       "text": "Settings, tabs, appearance, language, modes, locks, regex, updates"
     },
     "s_appupdate": {
-      "x": 450,
+      "x": 1500,
       "y": 0,
       "w": 440,
       "page": "updates",
       "fill": "purple",
-      "text": "App updates for the Docker-hosted app at phone width, for the owner only. A header card with the running version (\"0.1.0 · sha-8e0f4ba7cb53 · built 2026-11-25 20:10\"), the newest version (\"sha-1a2b3c4d5e6f (built 21:05)\") and an \"Update available\" tag, or \"You are up to date\". Two buttons, Check for updates and Update now. While updating, a list of four steps that tick off: Downloading the new version, Starting it, Waiting for it to answer (up to 90 seconds), Done: now running the new image; with the line that accounts, router settings and change history are kept. The rollback state marks the step that failed, says the previous version was put back and nothing else changed, and offers Try again. \"Update automatically every night\" with a time choice (02:00, 03:00, 04:00) and the health-check line. The \"Updater not set up\" card with the compose command for the updater service. A Recent updates list. Try: Check for updates; Update now, then \"Finish this step\" three times (each step turns green; the last one names the new image and the tag becomes \"You are up to date\"); turn off \"The new version answers\" in the dashed canvas box and update again (the waiting step turns red and shakes once, the previous version is named as still running, Try again appears); turn off \"Updater service installed\" (the set-up card with the command appears, Update now and the night switch are off); Copy the command; the night switch and the three times; Start again; Tweaks > stage empty (updater not set up), success (updated) and failure (rolled back), role operator or viewer (only the owner can update), motion standard and calm, lang, dark, accent. Stands for: an App updates screen in the app settings and the updater service started with compose.update.yaml. Unbuilt in the app: All of it when this board was drawn: the app has no self-update screen and compose.update.yaml is not in the repository yet. In the app the steps tick off as the updater reports them; on this board \"Finish this step\" stands in for each report. The dashed box is for the canvas only."
+      "text": "An update drawn as a line of four stops, Download, Start it, Wait for an answer, Switch over, with both versions named. The line fills as each stop finishes; a stop that fails turns red and says what was put back. Below: the release notes of the new build, night updates and recent updates. Try: Update now, then \"Canvas only: finish this stop\" four times, or \"Canvas only: no answer\" to see it put back; the night switch and hour; Tweaks > stage success, failure and empty, role operator (only the owner updates), dark. Stands for: the app updates screen and the updater service. Unbuilt in the app: The line of stops, the rendered notes and the night hour are design only."
+    },
+    "s_statustakeover": {
+      "x": 3580,
+      "y": 0,
+      "w": 440,
+      "page": "updates",
+      "fill": "purple",
+      "text": "The result of an update taking over the whole screen. Success: the line draws all the way through and the exact values stand under it, what, where, exit code, time taken. Failure: the line stops where it broke, with the failing command, the exit code, the last real lines and the ways out. Success closes by itself after a few seconds; failure stays until it is dismissed. Try: Close, then the two preview buttons behind it; Tweaks > stage failure, motion off (the still frame says it all), lang, dark. Stands for: the update and installation results. Unbuilt in the app: The takeover is design only for updates."
+    },
+    "s_releasenotes": {
+      "x": 5660,
+      "y": 0,
+      "w": 440,
+      "page": "updates",
+      "fill": "purple",
+      "text": "Release notes written in Markdown, rendered as a page to read: headings, lists, a table, code, a quote and a checklist in the app type scale, 72 characters wide. Source shows the same text unrendered, so nothing is hidden. Try: Rendered or Source, the versions on the left, Tweaks > lang both, dark. Stands for: the changelog and the update screen. Unbuilt in the app: Rendered Markdown is design only; the app shows plain text."
     },
     "t_updates": {
       "kind": "title1",
       "x": 0,
       "y": -300,
-      "w": 890,
-      "maxW": 890,
+      "w": 1900,
+      "maxW": 6100,
       "page": "updates",
-      "text": "App updates and the updater service"
+      "text": "App updates, results and release notes"
+    },
+    "s_navigation": {
+      "x": 1500,
+      "y": 0,
+      "w": 440,
+      "page": "navigation",
+      "fill": "blue",
+      "text": "The one navigation in its three states, side by side: expanded at 264 px with the current group open, collapsed to 72 px of icons, and the tabs docked on top while the left bar keeps the same nine groups. The rows are the workspace tabs. Try: in the expanded state type in the filter and flip the regex button, fold and open groups, the collapse button at the foot; the dock buttons under the third state; Tweaks > accent, dark (the bar stays dark), firmware stock, lang both. Stands for: the left navigation and the tab strip. Unbuilt in the app: One navigation for both was design only when this was drawn."
+    },
+    "s_moremenu": {
+      "x": 3580,
+      "y": 0,
+      "w": 440,
+      "page": "navigation",
+      "fill": "blue",
+      "text": "Everything that used to be a second row of icons, in one menu: accessibility, appearance picker, floating traffic, locks, sounds, language, theme and the command palette, each with its present value. Beside it the command palette and the floating traffic window it opens. Try: the rows with a value (they change in place), the palette filter and its regex button, the floating window switch, More in the top bar (the same menu opens there), Tweaks > lang both, dark. Stands for: the top bar icons. Unbuilt in the app: The single More menu was design only when this was drawn."
+    },
+    "t_navigation": {
+      "kind": "title1",
+      "x": 0,
+      "y": -300,
+      "w": 1900,
+      "maxW": 4020,
+      "page": "navigation",
+      "text": "Navigation and the More menu"
+    },
+    "s_tablestates": {
+      "x": 1500,
+      "y": 0,
+      "w": 440,
+      "page": "tables",
+      "fill": "teal",
+      "text": "One table in every state: ready, loading, nothing found, could not read, some rows chosen. And the same rows at 360 px, where each row becomes a stacked list item. No word is ever broken: a long name ends in an ellipsis and the full name is in the tooltip. Try: the state switch, the selection boxes, Tweaks > lang both (long labels), dark. Stands for: every table in the app. Unbuilt in the app: The stacked phone rows are design only."
+    },
+    "t_tables": {
+      "kind": "title1",
+      "x": 0,
+      "y": -300,
+      "w": 1900,
+      "maxW": 1940,
+      "page": "tables",
+      "text": "Table states"
+    },
+    "s_featureinventory": {
+      "x": 1500,
+      "y": 0,
+      "w": 440,
+      "page": "inventory",
+      "fill": "gray",
+      "text": "Every required feature on one screen with its true state, finished, partial or not built, and for anything short of finished, exactly what is missing. The total on top is the sum of the list, drawn as one bar. Try: the state filter chips, the filter and its regex button, Tweaks > lang both, dark. Stands for: the completeness inventory. The states on this board are sample data, not a report about the app. Unbuilt in the app: The screen is design only."
+    },
+    "s_datafolders": {
+      "x": 3580,
+      "y": 0,
+      "w": 440,
+      "page": "inventory",
+      "fill": "gray",
+      "text": "Where the app keeps its data and its saves, how big each is, and their history. The container paths are fixed, so the screen says plainly how to move them: in the deployment, with the exact lines to change. History is a line of recorded points with restore. Try: the history switch, Restore on a point, Copy on the lines to change, the keep-for stepper, Tweaks > stage failure (read-only mount), lang both, dark. Stands for: the data volume of the Docker-hosted app. Unbuilt in the app: All of it is design only: the app shows no data location and keeps no history of the folder."
+    },
+    "t_inventory": {
+      "kind": "title1",
+      "x": 0,
+      "y": -300,
+      "w": 1900,
+      "maxW": 4020,
+      "page": "inventory",
+      "text": "Feature inventory and data folders"
     },
     "s_toolbox": {
       "x": 1500,
@@ -1706,7 +1879,7 @@
     },
     "s_flashbackup": {
       "x": 1500,
-      "y": 2010,
+      "y": 1780,
       "w": 440,
       "page": "ssh",
       "fill": "red",
@@ -1797,7 +1970,7 @@
     },
     "s_reboottimeline": {
       "x": 1500,
-      "y": 2060,
+      "y": 1860,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -1818,7 +1991,7 @@
       "w": 440,
       "page": "household",
       "fill": "teal",
-      "text": "The people behind the devices. A hero card for \"Your brother\" with his presence chip and what he is doing right now, a tile for his name, devices and notices, \"Most brother madness allowed\" as a four-step control with a meter and a plain sentence for each step, protected hours painted on a week grid, the Home Assistant connection with entity pickers, the presence chip in its four states and everyone else in the house. Try: the four presence states (the chip, the sentence and the level meter follow), Most brother madness allowed 0 to 3 (the sentence changes and the change queues), paint protected hours (click one cell then another), the presets, the device chips, the Home Assistant entity picker and switches, Tweaks > role viewer, stage failure, lang. Stands for: the device list with names. Unbuilt in the app: People, the brother card, the allowed level, protected hours, the Home Assistant link and the presence chip are design only."
+      "text": "The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most disturbance the household allows as four plain levels, and the first person with the devices that say he is home. Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer. Stands for: the household screen. Unbuilt in the app: The day bars are design only; the app has the hours as fields."
     },
     "s_leaderboard": {
       "x": 3580,
@@ -1843,7 +2016,7 @@
       "w": 440,
       "page": "wdiag",
       "fill": "teal",
-      "text": "Why the Wi-Fi is slow, worked out for you: a health score with a radar of nearby networks, findings in order of how much they hurt with a one-tap fix on each, one device under the microscope (signal over the last hour with its roams), who is using the air on each band, retries by device, roaming and drop events as a timeline, a walk test that paints signal as you move, and how the test itself is run. Try: the device picker (one device at a time), the band buttons, the fix buttons (success), the walk-test switch, the probe slider, Tweaks > stage failure (radio off), role viewer, motion calm (the radar stills), lang. Stands for: the wireless domain: clients, signal and channel per band are already read. Unbuilt in the app: The health score, findings with fixes, per-device history, airtime split, the roaming timeline and the walk test are design only."
+      "text": "Signal first: every Wi-Fi device placed on one scale from weak to strong, a row per band, so the one device that needs help stands out without reading a number. Under it the same devices as a table with network, signal, link rate, live rate and time joined, and the health of each radio. Try: the devices on the scale, sort order, Disconnect in a row, Live on and off, Tweaks > dark, lang both, role viewer. Stands for: the Wi-Fi diagnostics screen. Unbuilt in the app: The signal scale is design only."
     },
     "t_wdiag": {
       "kind": "title1",
@@ -1970,7 +2143,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Phone home: the same dashboard folded to one column. A hero with the live rate and a traffic line, two half-width number tiles, quick switches as large rows, and the bottom navigation with a sliding pill. Try: the quick switches, Tweaks > stage (loading skeleton, empty, failure), lang, dark, role viewer. Stands for: the overview screen at phone width. Unbuilt in the app: Live rate, quick switches and the bottom navigation are design only."
+      "text": "The line turned upright: internet, router, then each band and the wired ports with the devices on it and the live figure at the right. One bar on top with the menu, title, search, bell and account; five items at the bottom. Try: the quick switches, Tweaks > motion off (the line stays readable), stage, lang both, dark, role viewer. Stands for: the overview at phone width. Unbuilt in the app: The upright line was design only when this was drawn."
     },
     "s_phonewifi": {
       "x": 1480,
@@ -1978,7 +2151,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Phone Wi-Fi: the band tiles become a swipe-free stack, each with its radio switch and a gauge; width and power are thumb-size controls; pending changes collect in a bottom sheet that rises over the page with Preview and Apply. Try: flip a radio or change the width: the bottom sheet rises with the count; Discard; Tweaks > stage success and failure, role viewer. Stands for: the Wi-Fi band settings at phone width. Unbuilt in the app: The bottom sheet and gauges are design only."
+      "text": "Wi-Fi at phone width: the band switcher, then one ruled list for the chosen band, 58 px a row, with the control or the value at the right and the risk as one dot and word. Try: the bands, the switches, Tweaks > lang both, dark, role viewer. Stands for: the Wi-Fi screen at phone width. Unbuilt in the app: The band switcher and the single list are design only."
     },
     "s_phonenav": {
       "x": 2510,
@@ -1986,7 +2159,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Where every desktop destination lands on a phone: a search button with the regex button beside it, area chips, and all areas as a two-column grid of shaped icon tiles, so nothing from the desktop rail is lost. Try: the area chips, Tweaks > firmware stock (VPN Director shows its lock), lang, dark, stage empty. Stands for: the app navigation list. Unbuilt in the app: Search, pinning and the grid are design only."
+      "text": "The menu as a full sheet: the filter with its regex button on top, the pinned screens, then the nine task groups. One group is open at a time; every row is a screen and 44 px or taller. Try: the groups (one opens, the other folds), any row, Tweaks > lang both, dark, accent. Stands for: the phone navigation. Unbuilt in the app: The sheet with nine groups was design only when this was drawn."
     },
     "s_phonedevices": {
       "x": 3540,
@@ -1994,7 +2167,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Phone devices: device rows with icon tiles and status chips, and the device sheet that rises from the bottom with the same actions as the desktop panel (block, reserve, priority) as thumb-size controls. Try: the sheet switch in the app bar area (Device sheet), block and reserve switches, priority buttons, Tweaks > role viewer, stage. Stands for: the devices screen at phone width. Unbuilt in the app: The device sheet is design only."
+      "text": "Devices at phone width: the table turned into stacked list items, so nothing is squeezed. Name and state on two lines, the live figure at the right, 58 px a row, five rows and the filter visible at once. Try: the filter chips, any row (its actions open under it), Tweaks > lang both, dark, role viewer. Stands for: the devices screen at phone width. Unbuilt in the app: The stacked rows with actions under the row are design only."
     },
     "s_phoneguard": {
       "x": 450,
@@ -2002,7 +2175,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "The guard takeover on a phone: the whole screen is the question. A real countdown inside a rotating wavy ring, one full-width confirm action in the thumb zone, a quieter roll-back action and what will be restored. Try: I am still connected (success), Roll back now (failure), Tweaks > stage, motion calm (the ring stills, the number stays), lang. Stands for: the connection-loss guard, at phone width. Unbuilt in the app: The wavy ring; the guard logic exists."
+      "text": "The guard takeover on a phone: the whole screen is the question. A real countdown inside a rotating progress ring, one full-width confirm action in the thumb zone, a quieter roll-back action and what will be restored. Try: I am still connected (success), Roll back now (failure), Tweaks > stage, motion calm (the ring stills, the number stays), lang. Stands for: the connection-loss guard, at phone width. Unbuilt in the app: The progress ring; the guard logic exists."
     },
     "s_phonetools": {
       "x": 1480,
@@ -2038,12 +2211,12 @@
       "text": "Phone boards: where every desktop feature lands"
     },
     "s_rail": {
-      "x": 332,
+      "x": 324,
       "y": 0,
       "w": 440,
       "page": "components",
       "fill": "gray",
-      "text": "The frosted navigation rail every desktop board imports: brand mark in a cookie shape, the Review changes action with its pending count, and every area grouped as Network, Visual editors, Router and App. Try: Tweaks > page (any id such as wifi, edmap, history) to move the active pill, pending (0 hides the badge and stops the rotating border), firmware stock (VPN Director shows Merlin only), lang, dark, accent, motion. Stands for: the app navigation list in the left column. Unbuilt in the app: The Visual editors group and One-click modes entries do not exist in the app yet."
+      "text": "The one dark navigation every desktop board imports: router name, a filter with its regex button, the pinned screens, then nine task groups. Each row is the workspace tab for that screen, with its icon, name and a close button on hover or focus. Only the group of the current screen is open. Try: type in the filter, flip the regex button, fold and open groups, the collapse button at the foot; Tweaks > page (any id such as wifi, edmap, history), mode collapsed, pending, firmware stock, lang, dark, accent, motion. Stands for: the left navigation and the tab strip, which were two columns. Unbuilt in the app: One navigation for both was design only when this was drawn. Drag to reorder is not shown on the canvas."
     },
     "s_topbar": {
       "x": 2140,
@@ -2051,7 +2224,7 @@
       "w": 440,
       "page": "components",
       "fill": "gray",
-      "text": "The top bar every desktop board imports: a large condensed page title, the search-everything button (a button that opens the palette, not a text box), firmware chip, language, notifications with an unread badge, the signed-in person, and the page tabs. Try: click the tabs (the indicator springs across), Tweaks > title, tabs (comma separated), active, role, firmware, lang, dark. Stands for: the app header. Unbuilt in the app: The search palette and per-page tabs are design only."
+      "text": "The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; then the page title with the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen. Try: More (the menu opens), Live and Review, the regex button, Unlock for 10 minutes with Tweaks > policy on, the sections; Tweaks > seg (which part of the line is lit), title, tabs, active, role, lang, dark. Stands for: the app header, which was two rows of icons. Unbuilt in the app: The small line and the More menu were design only when this was drawn."
     },
     "t_components": {
       "kind": "title1",

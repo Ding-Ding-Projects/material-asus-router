@@ -2,52 +2,33 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 85 boards (83 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 93 boards (91 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass
+## What changed in this pass: the Signal line
 
-Every board was rebuilt from nothing; no markup from the earlier canvas was kept. Ten boards are new: One-click modes, Mode builder and the eight visual editors.
+Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
-The owner's verdict on the earlier canvas was "too plain", "looks like a document", "never just text boxes", "missing animations and dramatic animations". The rebuild answers each point:
+The owner's complaints were generic elements, layout defects, two navigation bars on the left and missing features. The answers:
 
-- **Layout.** Every desktop board is a hero zone over a bento grid of mixed-size tiles, not a column of fields. Phone boards fold the same hero and tiles into two columns.
-- **Depth.** Hero zones are vivid tonal colour fields with an animated aurora behind frosted glass panels (`backdrop-filter`), soft multi-layer shadows and inner highlights. The rail and the search pill are glass as well.
-- **Shape.** Material 3 expressive shapes (cookie, clover, flower, soft burst, blob, pill) are generated as polygons in `theme.mjs` and used as live containers: avatars, badges, the brand mark, mode card ornaments, the current pipeline step, the router cell on the address map.
-- **Data visuals.** Gradient area charts, radial gauges, sparklines, heat maps, bar strips, a radar, wavy rings, a QR pattern and live network maps replace label and value rows.
-- **Real controls.** There is no bare text box. Settings are switches, segmented buttons with a sliding indicator, sliders with units, steppers, a four-part IPv4 picker, a prefix stepper with a network-and-host bar, port pickers with presets, device pickers with MAC addresses, paintable grids, toggle chips and a password control with reveal and strength. The only typed fields are genuine free text (a network name, a host name, a mode name), each with a counter and, where it matters, a validation hint. The generator fails the build if any other kind of input appears.
-- **Motion.** Described in the next section and listed per board below.
+- **The idea.** The home network is one line: Internet, router, the three radios and the wired ports, devices. The overview hero is that live line with real figures on every part and dashes whose speed follows the traffic. Every other screen carries the small line in its header with the part it affects lit. Nothing else is decorative.
+- **One navigation.** 264 px, dark in both themes, router name, filter with a regex button, pinned screens, nine task groups. Each row is the workspace tab for that screen. Collapsed it is 72 px of icons. Docked on top, right or bottom, the tabs move and the bar keeps the same groups. See Navigation states.
+- **One top bar row.** 64 px, never two rows at 1024 px or wider: search with a regex button, allowance, Live or Review, undo, redo, notifications, More, account. Phone: 56 px bar and five items at the bottom.
+- **Colour.** Accent `#0b7285`; download is the accent, upload is coral from hue plus 150. Cool neutral ground, panels one step lighter with a 1 px hairline, no panel shadows, no tinted washes. The dark theme comes from the same roles.
+- **Type.** Roboto Flex. Titles 30 px at weight 650 (24 on a phone), numbers at width 78 and weight 600, labels 13 px or larger in sentence case.
+- **Layout.** Panels of different sizes; rows of number tiles become one ruled strip; settings are ruled lists with the control in one right-aligned column, the risk as one dot with its word, and the details behind the info button; tables keep one line per cell and become list items on a phone; the toy lock sits in the panel header.
+- **Read-only** is one slim bar under the title with the reason and Unlock at the right.
 
-## Added in the second pass
+Rebuilt from nothing: Overview, Devices, Wi-Fi, One-click modes, Household, Wi-Fi diagnostics, Change history, Settings, Tabs, App updates, First run, and the phone overview, menu, devices and Wi-Fi boards. New: Navigation states, More menu, Table states, Update takeover (success and failure), Feature inventory (sample states), Data folders, Release notes. Every other board takes the new look through the shared theme, kit and shell.
 
-Twenty-one boards on eleven new pages, written by three new generator files (`boards6.mjs`, `boards7.mjs`, `boards8.mjs`) and a second theme part (`theme2.mjs`). Every one carries the same six Tweaks plus `stage`, has its sticky note, and sits on a category page with a title note.
+Generator files: `line.mjs` (the line and the small line), `shell.mjs`, `theme4.mjs`, `boards11.mjs`, `boards12.mjs`.
 
-- **SSH** (page `ssh`): the SSH action catalogue, the owner terminal, Entware and add-ons, the read-only flash backup.
-- **Firmware upload** (page `fwup`): the upload with the dim sum moment, and the screen that shows only the words "Hong Kong Dim Sum".
-- **Live and history** (page `live`): Live mode with the undo toast, and the History manager (timeline, diff, compare, per-setting history, restore, statistics, a before-and-after simulation panel).
-- **Dangerous actions** (page `danger`): the four-key confirmation, the Level 3 "Prepare for brother mad" full-screen warning, the reboot launch sequence and the live reboot timeline.
-- **Household** (page `household`): the household screen (Your brother, painted protected hours, Home Assistant, the presence chip, Most brother madness allowed) and the "Who's using the most" leaderboard. The leaderboard has a second tab, "Who's uploading or downloading the most", which ranks the two directions separately.
-- **Diagnostics and services** (pages `wdiag`, `hardware`, `services`, `fwint`, `guest`, `dsl`): Wi-Fi diagnostics, ports and hardware, network services and web access, cloud, firewall internals, Guest Pro with the captive portal, and DSL.
+## Stageshow pass
 
-The rail gained three groups (Owner tools, Household, Diagnostics and services) and two App entries (Live mode, History manager). New shared parts in `theme2.mjs`: full-board takeovers, the launch scene, key locks, vertical and horizontal timelines, the bamboo steamer, undo toasts with a draining bar, the podium and ranked rows, in-board tabs, the back panel, chain boxes, the phone preview and tone bars. It also fixes the pipeline connector, which an unrelated phone rule was padding.
-
-The idea of a "brother level" runs through these boards: every action gets a level from 0 to 3, worked out from who is online and what they are doing. The Cantonese strings call the person 阿哥; the household screen lets the owner rename him.
-
-## Added in the fourth round
-
-Six boards for screens the app already has, written by one new generator file (`boards9.mjs`) and a third theme part (`theme3.mjs`). All six are drawn at phone width (390 by 844) because that is where these screens are hardest to get right, and every one also reads at 360 px wide with nothing sticking out: buttons and tags wrap, rows fold their actions onto a second line, and long content scrolls inside the frame.
-
-- **Kick and ban** (page `kick`): the card for the person who was paused, the Paused now list, the device list with its Kick buttons, the Kick sheet (impact, three ways to pause, the pointer to the speed limiter, durations up to a ban, a note) and the Recent log.
-- **The Unkick page** (page `kick`): the public page with no sign-in, with its paused, banned, not paused, unknown device and lifted states.
-- **Lock IP** (page `devices`): one-tap Lock IP and Unlock IP on the device list, the "IP locked" tag in words, lock to a different address, the selection bar, and the changes panel with the four-key confirmation. Key 4 has its touch form: "No keyboard? Tap in order:" with the buttons 3, 1, 2.
-- **Saved routers** (page `routers`): the router in use, the Main or Testing choice, the saved list, the "Testing router" badge that sits on the top bar, and the key choices on the connect screen with the passphrase refusal.
-- **Start-up** (page `setup`): the loading card with its feature count and the start-up error card.
-- **Router add-on page** (page `addon`): the page the add-on adds to the router's own web interface, drawn in the router's style and not in the app's.
-
-Three of them are not screens of the signed-in app (the Unkick page, Start-up and the router add-on page), so they carry no app bar and no bottom bar (`bare` in the board specification) and they preview their states with their own switcher instead of the `stage` Tweak.
+Skill commit `299140f`. Read: SKILL.md, the first 90 lines of references/craft.md and the opening of references/rehearse.md; references/review.md was not read; references/framing.md was not opened and was consulted only through the skill's own summary. Applied: one thing leads per screen, real words where the eye lands, aligned columns, 8 to 12 px between a control and its neighbour, no near-tangents, sentence case, one icon set, the still frame reads alone. Not applicable: cropping, bleeds, satellites, filler bars, a scripted cursor and loops, the React kit and its film gate, because these are whole app screens and not product shots. Findings and fixes are in `REHEARSAL.md`; reviewed frames are in `frames/`.
 
 ## Tweaks carried by every board
 
@@ -55,59 +36,33 @@ Every board, including the two shell components, declares the same Tweaks with t
 
 | Tweak | Editor | Default | Options |
 | --- | --- | --- | --- |
-| `accent` | colour | `#4f5bd5` | `#4f5bd5`, `#00897b`, `#d81b60`, `#f4511e`, `#7c4dff` |
+| `accent` | colour | `#0b7285` | `#0b7285`, `#1864ab`, `#2b7a3e`, `#a61e4d`, `#b35309` |
 | `dark` | boolean | `false` | |
-| `motion` | enum | `expressive` | `calm`, `standard`, `expressive` |
+| `motion` | enum | `expressive` | `off`, `calm`, `standard`, `expressive` |
 | `firmware` | enum | `merlin` | `merlin`, `stock` |
 | `role` | enum | `owner` | `owner`, `operator`, `viewer` |
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 80 of the 83 screen boards. It is not on the two shell components, which have no stages, nor on the Unkick page, Start-up and the router add-on page, which preview their own states with a switcher on the board. The shell components add their own content props: `page` and `pending` on the rail; `title`, `tabs` and `active` on the top bar.
+`stage` is on 82 of the 91 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory and Release notes. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 
-- **accent** re-tones every colour role; all roles, the hero fields and the aurora are derived from the one accent in `theme.css`.
+- **accent** re-tones every colour role; all roles are derived from the one accent in `theme.css`.
 - **dark** flips every surface and text role.
-- **motion** `calm` stills every animation and transition; `standard` keeps normal motion and removes the dramatic set; `expressive` plays everything. The operating system reduced-motion setting also stills everything. The resting frame is the designed frame: numbers show their final value, charts are fully drawn, tiles are in place.
+- **motion** `off` and `calm` still every animation and transition; `standard` keeps normal motion and removes the dramatic set; `expressive` plays everything. The operating system reduced-motion setting also stills everything. The resting frame is the designed frame: numbers show their final value, charts are fully drawn, tiles are in place.
 - **firmware** changes the firmware name in the rail, top bar and heroes; Merlin-only tiles show locked with the reason on stock instead of disappearing.
 - **role** `viewer` dims and disables every control that would change the router and shows a read-only strip. View-only controls (filters, the stage preview, tool pickers) stay usable.
 - **lang** switches every string between English, Hong Kong Cantonese and both side by side.
-- **stage** `loading` shows a shimmering skeleton of the bento; `empty` shows a morphing shape with one action; `success` adds a banner with a burst of shapes and a drawn tick; `failure` adds a banner that shakes, pulses red and slides the reason in. Each board has its own empty, success and failure wording. A small stage switch at the top of every board does the same from inside the board.
+- **stage** `loading` shows a shimmering skeleton; `empty` shows a broken piece of the line with one action; `success` adds a banner with a burst of shapes and a drawn tick; `failure` adds a banner that shakes, pulses red and slides the reason in. Each board has its own empty, success and failure wording. A small stage switch at the foot of every desktop board, marked canvas only, does the same from inside the board.
 
 ## Motion system
 
 Motion lives in `theme.css` as keyframes and transitions. State computed in `renderVals` sets classes and inline custom properties (`--idx`, `--p`, `left`, `top`, path data), so interacting on the canvas replays the motion.
 
-**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm`):
+**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the Level 3 warning; the reboot launch; the dim sum moment; start-up.
 
-- an aurora of three morphing, drifting colour fields behind every hero;
-- shapes that morph between cookie, clover and flower (hero ornament, empty-state shape, active mode card);
-- numbers that count up (an integer `@property`), and real countdowns on the guard, jobs and locks boards;
-- chart lines that draw in with a gradient sweep across the filled area;
-- a radar sweep with blips while scanning (setup, Wi-Fi, spectrum, phone setup);
-- packets flowing along network-map links (`offset-path`), on the overview, mesh, internet, tools, map editor and VPN Director boards;
-- a rotating wavy ring round countdowns and tunnel health;
-- a conic-gradient border that rotates round the one focused action of each hero and the Apply action of the pending dock;
-- success: a burst of shapes and a tick that draws itself; failure: a shake, a red pulse and the reason sliding in;
-- the current pipeline step as a rotating cookie with a shimmering connector;
-- skeleton shimmer while loading;
-- the Level 3 warning: the headline slams in, the screen shakes, hazard stripes scroll, a yellow frame breathes and an angry face shakes with steam;
-- the reboot launch: stars twinkle, the engine flickers, smoke billows, the count runs down from ten, and at lift-off the rocket climbs while the tower swings away and the scene shakes;
-- the dim sum moment: the steamer lid lifts and settles, steam drifts up, buns pop in and bob as stages finish;
-- keys that rotate a quarter turn in their locks, a timeline head that travels, a podium that grows from the floor, undo toasts whose bar drains.
-
-**Normal motion, everywhere:**
-
-- staggered spring entrances for every tile (`--i`) and every list row (`--j`);
-- hover lift and tilt on tiles, hover shift on rows, shape change on avatars;
-- press scale and ripple on buttons; icon buttons morph from circle to squircle;
-- switch thumbs that spring and grow a tick; segmented indicators and the tab indicator that slide with a spring;
-- chips that expand to show their tick; focus rings that animate out;
-- sheets, dialogs and the pending dock that rise with a scrim fade;
-- bars, gauges and progress that grow from zero.
-
-Nothing loops without a reason: the loops are the ambient hero aurora, live indicators, packets on live links, scanning, waiting rings and the focused-action border.
+**Normal motion, everywhere:** short staggered entrances, switch and segment springs, groups that unfold, details that rise under their row, charts that wipe in, menus that grow from their button, press feedback, focus rings. The resting frame is the designed frame.
 
 ## Interactive boards
 
@@ -151,15 +106,15 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 ### Setup, onboarding and start-up (page id `setup`)
 
-**First run** (`Setup.dc.html`, 1440 wide, fills, interactive)
+**Set up** (`Setup.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: First-run wizard as one stage, not a form: a five-step pipeline, a radar that sweeps the network for the router, the found router as a glass card, sign-in method as segmented buttons with an app key (default) or the router password, the host key as a fingerprint grid to approve, firmware detection and the look step.
-- Try: the step buttons (Back and Next move the pipeline), App key or Password, the reveal eye, Approve host key, Tweaks > stage success (burst and tick) and failure (shake and reason), firmware, lang.
+- Shows: First run as eight steps down the left and one task at a time on the right. The small line at the top of the task lights as far as the app can reach: this computer, the router, the radios, the internet. The step shown is the connection test with its real checks, one line each.
+- Try: the steps, Test again, the two sign-in choices, Back and Next, Skip this step, Tweaks > stage empty and failure, lang, dark.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Aurora behind the hero; a radar sweep with blips while the network is scanned; the current step badge is a rotating cookie; success bursts shapes and draws a tick; failure shakes with a red pulse and the reason slides in; the Next action has a rotating conic border.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the app first-run screens: owner account, connect, host key approval.
-- Still unbuilt in the real app: Network scan radar, firmware detection summary and the look step are design only.
+- Dramatic motion: The line reaches one stop further with every check that passes.
+- Normal motion: The current step marker moves; checks arrive one after another.
+- Stands for: the setup guide.
+- Still unbuilt in the real app: The reach line and the step rail are design only.
 
 **Start-up: loading and the start-up error** (`Startup.dc.html`, 390 by 844, fixed root, interactive)
 
@@ -187,13 +142,13 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Overview** (`Main.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The dashboard as a bento: a hero with the live download rate counting up over an aurora, a glass live-traffic chart that draws in, four tonal number tiles with sparklines, the home network map with packets moving along every link, band gauges, quick switches that queue into pending changes, busiest devices, an hourly heat map and recent changes with undo.
-- Try: the quick switches (the dock rises with a count and Apply under guard), the chart range buttons, Tweaks > stage loading (skeleton shimmer) and empty, motion calm (everything stills on the designed frame), accent, dark, lang, role viewer.
+- Shows: The overview as one live line: Internet, the router, then the three radios and the wired ports, each ending at the devices on it, with real figures on every part and dashes that run faster where more is moving. Under it: traffic over ten minutes, quick switches as a ruled list, who is using the most, recent changes with undo, and one strip of router health.
+- Try: click any node on the line (its details replace the row under the line and the segment lights), the quick switches (the dock rises), Unlock for 10 minutes in the slim read-only bar, More in the top bar, Tweaks > motion off and calm (the line stays readable), dark, lang, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Tiles arrive in a staged sequence; the hero number counts up; the traffic line draws in with a gradient sweep; packets flow along the map links; the speed-test action has a rotating conic border; the hero shape morphs between cookie, clover and flower.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the app overview screen: model, firmware, uptime, clients.
-- Still unbuilt in the real app: Live traffic chart source, network map, heat map and quick switches are design only.
+- Dramatic motion: The line itself: traffic runs along every segment at a speed that follows the real figure, download in teal one way and upload in coral the other.
+- Normal motion: Node details fade in; list rows arrive one after another; the chart draws in.
+- Stands for: the overview screen.
+- Still unbuilt in the real app: The line hero, the per-segment figures and the node details were design only when this was drawn; the app lane is building the same thing.
 
 **Notifications** (`Notifications.dc.html`, 1440 wide, fills, interactive)
 
@@ -209,20 +164,20 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **One-click modes** (`Modes.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Seven large mode cards (Gaming, Bedtime, Guest party, Work from home, Privacy DNS, Lock it down, Away). Each one is a real bundle of router changes. Tapping a card opens a preview sheet listing every change with its old and new value; Apply runs the bundle through preview, guard and undo; an active card shows On now and a one-tap Undo.
-- Try: tap any card (the sheet rises from the right with the exact changes), Apply under guard, then Undo on the card; open Guest party to see the QR card; Tweaks > role viewer (cards open, apply is off), stage success and failure, lang.
+- Shows: Modes as a list beside the chosen mode. The list says which are on; the right side says exactly which settings change, from what to what, how much the house notices, and when it turns itself off, before anything is written.
+- Try: click a mode in the list, Turn on or Turn off (the before and after swap), the schedule switch and hours, Tweaks > lang, dark, role viewer, stage failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Mode cards arrive staggered and tilt and round on hover; the active card has a morphing shape and a coloured ring; the sheet rises with a scrim fade and its change rows cascade in; the hero Apply action has a rotating conic border; success bursts; failure shakes.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the write path that already exists (preview, connection-loss guard, change history with undo), applied to several settings at once.
-- Still unbuilt in the real app: Modes do not exist in the app; the bundles, the access limit timer and the QR card are design only.
+- Dramatic motion: None. A mode that takes hold uses the guard and the success banner.
+- Normal motion: The chosen row marker moves; before and after rows arrive in turn.
+- Stands for: the modes screen.
+- Still unbuilt in the real app: The list and detail layout and the schedule are design only.
 
 **Mode builder** (`ModeBuilder.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: A builder canvas for your own mode: a palette of real router settings grouped by area on the left, a dotted canvas on the right that holds the settings in the mode as cards, each with a real switch for the value the mode will set and a remove button, plus the mode name (with a counter), icon, colour and when it turns itself off.
 - Try: click a palette card (it lifts and the canvas shows a dashed drop outline), then click the canvas to drop it; flip the switch on a card; remove a card; the icon and colour buttons; Tweaks > stage failure for the conflict message.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The picked card lifts and tilts while the canvas outline breathes; dropped cards spring in; the save action has a rotating conic border; a conflicting pair shakes.
+- Dramatic motion: The picked card lifts and tilts while the canvas outline breathes; dropped cards spring in; the save action is the one filled button; a conflicting pair shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the settings catalogue (each palette card is one catalogue entry).
 - Still unbuilt in the real app: The builder does not exist in the app. On the canvas a drag is two clicks (pick, then drop); the app would use pointer drag with the same keyboard route.
@@ -231,20 +186,20 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Devices** (`Devices.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Everyone on the network as cards in a bento, not a table: a hero with the device count and a band split, each device with an icon tile, signal bars, live rate sparkline, status chip and inline switches for block and reserve; a focused device panel with priority, owner and address pickers.
-- Try: the filter chips, block and reserve switches on any row (the dock counts them), the focused device picker, priority buttons and the last-octet address stepper, Tweaks > role viewer, stage empty and failure.
+- Shows: Devices as one table that never breaks a word, beside the chosen device. The table has a filter with its own regex button, filter chips, selection boxes, connection with signal bars, address with its lock, the live rate and two row actions. The panel on the right has the name, the MAC address, the address lock and every device action.
+- Try: click a device name (the panel follows), the selection boxes (the bar counts them), the filter chips, the address stepper and Lock this address, Tweaks > stage empty, dark, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The device count counts up over an aurora; the newest device has a pulsing ring; sparklines draw in; failure shakes and names the clashing reservation.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the app devices screen (name, address, MAC, band).
-- Still unbuilt in the real app: Signal history, per-device live rate, owner assignment and bulk actions are design only.
+- Dramatic motion: None. This screen carries normal motion.
+- Normal motion: Rows arrive one after another; the chosen row tints; the panel content fades to the new device.
+- Stands for: the devices screen.
+- Still unbuilt in the real app: The side panel and the selection bar are design only.
 
 **Lock IP on the device list** (`LockIp.dc.html`, 390 by 844, fixed root, interactive)
 
 - Shows: Lock IP on the device list at phone width. Each row has a one-tap Lock IP or Unlock IP button, the words "IP locked" as a tag beside the address (not a colour alone), an icon button to lock the device to a different address, and a Kick shortcut. Ticking rows brings up the selection bar with Lock IPs and Unlock IPs. Docked at the bottom of the list is the waiting change, written out ("Lock IP 198.51.100.103 → kitchen-speaker"), with Review. Review opens the Changes waiting section: the changes panel and the four-key confirmation. Key 4 offers "No keyboard? Tap in order:" with the buttons 3, 1, 2, which is the touch form of the key combination.
 - Try: Lock IP on Living-TV (the docked line counts a second change); Unlock IP on Pat-Laptop; the pencil on a row (an address stepper opens; Lock to this address queues it); tick and untick rows, then Lock IPs or Unlock IPs in the selection bar; Review, or the Changes waiting section button; in the panel turn key 1, type kitchen-speaker for key 2, tap Press and hold for key 3, then tap 1, 2, 3 in order for key 4 (the buttons are laid out 3, 1, 2, and a wrong tap starts again); Turn all four keys; Discard; Tweaks > role viewer, stage success and failure, lang, dark.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: When all four keys are on, the Turn all four keys button gets a rotating conic border.
+- Dramatic motion: When all four keys are on, the Turn all four keys button gets one filled button.
 - Normal motion: Rows cascade in; the selection bar and the address editor pop in; each key card turns green and its mark spins once when the key is on; tapped numbers turn green.
 - Stands for: the device list with Lock IP, the pending changes panel and the four-key confirmation, as the app shows them on a phone.
 - Still unbuilt in the real app: Nothing on this board is missing from the app. In the app key 3 is a real press and hold; on this board one tap stands in for it.
@@ -275,13 +230,13 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Wi-Fi** (`WiFi.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Three band tiles in strong tonal colours, each with a radio switch, a channel gauge, width as segmented buttons, power as a slider and the client count; a radar that sweeps for neighbouring networks; the network name with a counter; security as segmented buttons; the password with strength; and the guest network with its QR card.
-- Try: flip a radio, change width or power (the dock rises), security buttons, the reveal eye, guest switch, Tweaks > stage success and failure (both are guard outcomes), firmware, role viewer.
+- Shows: Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word, the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network.
+- Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: A radar sweeps while neighbours are scanned; band gauges draw; the hero number counts up; success bursts when the guard keeps a change; failure shakes when it rolls back.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the Wi-Fi band settings in the catalogue: radio, name, hidden, security, password, channel, width, power, guest.
-- Still unbuilt in the real app: The neighbour radar and the guest QR card are design only; the channel spectrum editor is its own board.
+- Dramatic motion: None. The small line in the header shows the radios this screen affects.
+- Normal motion: The band underline moves, details rise under their row, switches spring.
+- Stands for: the Wi-Fi screen.
+- Still unbuilt in the real app: The band switcher and the join code panel are design only.
 
 **AiMesh** (`Mesh.dc.html`, 1440 wide, fills, interactive)
 
@@ -300,7 +255,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: The internet side: a hero with the public address and a live latency line, connection type as large segmented buttons, DNS as resolver cards with a privacy switch, a world path from router to provider to the internet with moving packets, dynamic DNS and the WAN details as real controls.
 - Try: the connection type buttons, the DNS privacy switch and resolver picker, MTU slider, dynamic DNS switch (the dock counts the changes and Apply runs under the guard), Tweaks > stage success and failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Aurora hero; the latency line draws in with a sweep; packets travel the path from router to the internet; the public address chip pulses while live; guard success bursts and failure shakes.
+- Dramatic motion: The latency line draws in with a sweep; packets travel the path from router to the internet; the public address chip pulses while live; guard success bursts and failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the internet domain in the catalogue: connection type, DNS servers, DNS privacy, MTU, dynamic DNS.
 - Still unbuilt in the real app: Latency history, the path picture and resolver speed comparison are design only.
@@ -310,7 +265,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: The local network without a single typed address: the router address as a four-part picker with a stepper, the prefix as a stepper beside a network-and-host bar, the DHCP pool as a miniature address map, reservations as device rows with address steppers, and port forwards as rows with port chips and switches.
 - Try: the last-octet stepper and prefix stepper (the bar moves), lease slider, reservation switches, port presets, forward switches, Tweaks > stage success and failure (changing the router address runs under the guard).
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Hero number counts up over the aurora; the mini address map cells pop in as a wave; the network bar slides with a spring; guard outcomes burst or shake.
+- Dramatic motion: Hero number counts up over the lead panel; the mini address map cells pop in as a wave; the network bar slides with a spring; guard outcomes burst or shake.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the local network and port forwarding domains: router address, mask, DHCP start and end, lease time, reservations, forwards.
 - Still unbuilt in the real app: The pickers and mini map are design; the app has a plain IPv4 field. The full editors are the Address map and Rule canvas boards.
@@ -332,7 +287,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: One security picture: a score ring in the hero, the three open findings as large cards with a one-switch fix each, blocked knocks on a world-hours heat map, and summaries of firewall, parental controls and VPN that link to their own boards.
 - Try: flip the fix switches on the finding cards (each joins the dock), Fix all three, Tweaks > stage success and failure, firmware, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The score ring draws and its number counts up; finding cards arrive staggered; the worst finding has a pulsing chip; Fix all has a rotating conic border; success bursts.
+- Dramatic motion: The score ring draws and its number counts up; finding cards arrive staggered; the worst finding has a pulsing chip; Fix all is the one filled button; success bursts.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: firewall, WPS, remote access and VPN server switches in the catalogue, read together.
 - Still unbuilt in the real app: The score, findings and blocked-knock heat map are design only.
@@ -342,17 +297,17 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: The firewall as a shield, not a settings list: a hero with knocks blocked today and a live strike chart, big switch tiles for the four protections, the open doors as port chips with switches, and a blocked-address list with a block-range picker.
 - Try: the protection switches, the door switches, the block length buttons and prefix stepper, Tweaks > stage empty (firewall off) and failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The blocked count counts up; a strike chart draws in; the shield shape morphs behind the hero; failure shakes with the bad address as the reason.
+- Dramatic motion: The blocked count counts up; a strike chart draws in; the shield shape changes behind the hero; failure shakes with the bad address as the reason.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the firewall domain: firewall on/off, DoS protection, respond to ping, logged packets.
 - Still unbuilt in the real app: Live blocked chart, the address block list with ranges and the outside port test are design only. The lane editor is the Rule canvas board.
 
 **Parental controls** (`Parental.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Family time as people, not rules: a hero with today's remaining time as a big number and ring, one tonal card per person with their devices, a pause switch and a daily limit slider, the week painted on a grid, and content filters as chips.
+- Shows: Family time as people, not rules: a hero with today's remaining time as a big number and ring, one card per person with their devices, a pause switch and a daily limit slider, the week painted on a grid, and content filters as chips.
 - Try: Pause on a person card, the daily limit slider, paint the week (click one cell then another), the filter chips, Add 30 minutes, Tweaks > stage failure, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The remaining-minutes number counts up inside a rotating wavy ring; person cards arrive staggered; painted cells pop; failure shakes.
+- Dramatic motion: The remaining-minutes number counts up inside a rotating progress ring; person cards arrive staggered; painted cells pop; failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: parental controls in the catalogue: time scheduling per device (MULTIFILTER keys).
 - Still unbuilt in the real app: People grouping, daily limits, bonus time and content filter chips are design only; the full paint editor is the Paint schedules board.
@@ -362,7 +317,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: VPN both ways: a hero with connected peers and a tunnel throughput line inside a rotating ring, the WireGuard and OpenVPN servers as tiles with switches and port pickers, peers as rows with a QR card, and client tunnels with health gauges.
 - Try: server switches, the port presets and stepper, peer switches, the kill switch; on stock firmware WireGuard shows the reason it is unavailable on this model instead of disappearing.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: A wavy ring rotates around the peer count; the tunnel line draws in; the QR pattern assembles cell by cell; success bursts when a peer is added.
+- Dramatic motion: A progress ring rotates around the peer count; the tunnel line draws in; the QR pattern assembles cell by cell; success bursts when a peer is added.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the VPN domain: OpenVPN and WireGuard server switches and ports.
 - Still unbuilt in the real app: Peer management with QR, client tunnel health and throughput are design only. Per-device routing is the VPN Director board.
@@ -404,7 +359,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: A drag-to-order board: seven kinds of traffic as ranked cards, each showing the share of the line it is guaranteed, with up and down buttons; below it, four priority lanes that hold the devices; and line speed limits as sliders.
 - Try: the up and down arrows on a card (cards trade places, shares re-flow); click a card grip then another card to move it there; click a device, then a lane, to change its level; the upload and download sliders.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Share bars grow from the left and re-flow when the order changes; the picked card lifts and tilts; the first-place badge is a rotating cookie; drop targets breathe.
+- Dramatic motion: Share bars grow from the left and re-flow when the order changes; the picked card lifts and tilts; the first-place badge is the marked step; drop targets breathe.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: traffic priority (QoS) settings in the catalogue: mode, order, bandwidth.
 - Still unbuilt in the real app: The ordered board and per-device lanes are design only; the app shows these as selects.
@@ -444,7 +399,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: The whole 198.51.100.0/24 subnet as a grid of 256 cells, coloured by what each address is: the router, reserved, leased now, free inside the pool, free outside it. The pool is the tinted band; its two ends are the ringed cells.
 - Try: click any cell: the nearer end of the pool jumps there, the band, the free count and the fill gauge follow; the start and end steppers; the three presets; shrink the pool until a reservation falls outside and the warning chip appears.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: All 256 cells pop in as a wave; pool edges are pulsing rings; the fill gauge redraws and the free number counts; the router cell is a cookie shape.
+- Dramatic motion: All 256 cells pop in as a wave; pool edges are pulsing rings; the fill gauge redraws and the free number counts; the router cell is a round.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: DHCP start, DHCP end, lease time and the reservation list (dhcp_start, dhcp_end, dhcp_staticlist).
 - Still unbuilt in the real app: The address map is design only. Dragging a pool edge becomes clicking a cell.
@@ -478,7 +433,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: A speed test that feels like an instrument: a huge dial with a counting number in the hero, phases as a pipeline (latency, download, upload), the run drawn live, history as bars against the plan you pay for, and a schedule with a painted strip for when tests may run.
 - Try: Start (success), the server picker, the plan slider (the "of plan" figure is against it), the schedule cells, Tweaks > stage loading, success and failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The dial sweeps up as the number counts; the current phase badge is a rotating cookie with a shimmering connector; the run line draws with a gradient sweep; Start has a rotating conic border; success bursts.
+- Dramatic motion: The dial sweeps up as the number counts; the current phase badge is the marked step with a shimmering connector; the run line draws with a sweep; Start is the one filled button; success bursts.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: nothing yet in the app; the router has a built-in speed test command this would call.
 - Still unbuilt in the real app: The whole board is design only.
@@ -498,7 +453,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Scheduled jobs on a 24-hour ring and a week grid instead of a table of timer expressions: a hero with the next job counting down, each job as a row with a real switch and a run-now button, the week as a painted grid, and the last runs as a bar strip.
 - Try: job switches, Run now, paint the weekly restart window, the hour stepper, Tweaks > firmware stock (custom scripts lock with the reason), stage failure for a collision.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: A wavy ring rotates round the countdown, which really counts down; run bars grow in order; a colliding pair shakes.
+- Dramatic motion: A progress ring rotates round the countdown, which really counts down; run bars grow in order; a colliding pair shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the read-only scheduled jobs table the app shows from the router.
 - Still unbuilt in the real app: Creating and editing jobs, the ring and run history are design only.
@@ -510,7 +465,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: A firmware update you can watch: a hero with the installed and the offered build, the update as a six-step pipeline with a progress bar and a countdown ring, what changes as chips, the safety net (automatic backup, checksum, what happens if power fails) and build history as a timeline.
 - Try: Update now (success burst) and Tweaks > stage failure (checksum refusal), the update channel buttons, the automatic backup switch, firmware stock (the offered build and channel names change).
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The current pipeline step is a rotating cookie with a shimmering connector; the progress bar shimmers; a wavy ring rotates round the minutes remaining; Update now has a rotating conic border; success bursts and failure shakes.
+- Dramatic motion: The current pipeline step is the marked step with a shimmering connector; the progress bar shimmers; a progress ring marks the minutes remaining; Update now is the one filled button; success bursts and failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the firmware domain: installed version and the check-for-update command.
 - Still unbuilt in the real app: In-app flashing, checksum verification, the pipeline and release notes are design only.
@@ -530,7 +485,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Backups as a timeline of snapshots: a hero with how fresh the newest one is, each backup as a card with size, setting count and a restore button, a compare view listing exactly which settings differ from now, the nightly schedule, where copies go and the password that encrypts them.
 - Try: Back up now (success), Restore on an older snapshot (opens the diff), the destination switches, the keep-count slider, Tweaks > stage failure (wrong model refused), role operator (restore is owner only).
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The age number counts up over the aurora; snapshot cards cascade in; diff rows slide in one after another; Back up now has a rotating conic border; success bursts; failure shakes.
+- Dramatic motion: The age number counts up over the lead panel; snapshot cards cascade in; diff rows slide in one after another; Back up now is the one filled button; success bursts; failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the backup domain: save and restore the router settings file.
 - Still unbuilt in the real app: Encrypted archive, snapshots timeline, compare view and off-router destinations are design only.
@@ -549,30 +504,30 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Change history** (`Changes.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The write path in one place: a hero with the pending count, each pending change as a before-and-after card with its risk level, the four-step write pipeline (preview, write, guard, keep), history as a timeline with undo on every entry, and who changed what as bars.
-- Try: Apply under guard (success burst), Discard, Undo on a history row, the risk filter chips, Tweaks > stage failure (guard rollback), role viewer (can read, cannot apply).
+- Shows: Waiting changes first, as before and after rows with the guard named and one Apply button. Then the history as one vertical line by day, beside the chosen change with both values, who made it, how it was verified and the undo.
+- Try: click a change in the line, Undo, the waiting rows, Apply under guard, the filter, Tweaks > stage failure (an undo that would overwrite someone), dark, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Before-and-after rows slide in one after another; the pending number counts up; the current pipeline step rotates; Apply has a rotating conic border; success bursts shapes with a drawn tick; failure shakes with a red pulse while the reason slides in.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the app change history with undo and the write path (preview, connection-loss guard for network changes, two-key confirmation for destructive ones).
-- Still unbuilt in the real app: Batching several pending changes into one guarded apply and the activity bars are design only.
+- Dramatic motion: None on this board; the guard countdown is on Connection guard.
+- Normal motion: The chosen marker moves along the line; details fade.
+- Stands for: the change history screen.
+- Still unbuilt in the real app: The line layout and the side detail are design only.
 
 **Takeovers: connection-loss guard and two-key confirmation** (`Takeover.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The moment a risky change is live: a full-width guard with a real countdown inside a rotating wavy ring, one large "I am still connected" action, what will be restored if time runs out, the live reconnect signal, and below it the two-key confirmation used for destructive actions (factory reset, firmware), where both keys must be turned.
+- Shows: The moment a risky change is live: a full-width guard with a real countdown inside a rotating progress ring, one large "I am still connected" action, what will be restored if time runs out, the live reconnect signal, and below it the two-key confirmation used for destructive actions (factory reset, firmware), where both keys must be turned.
 - Try: I am still connected (success burst), Roll back now, Tweaks > stage failure (time ran out), the two key switches (the destructive button only arms when both are on), role operator (the second key is owner only).
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: A wavy ring rotates round a number that really counts down from 60; the confirm action has a rotating conic border; the reconnect line draws; success bursts shapes with a tick; failure shakes with a red pulse and the reason slides in.
+- Dramatic motion: A progress ring rotates round a number that really counts down from 60; the confirm action is the one filled button; the reconnect line draws; success bursts shapes with a tick; failure shakes with a red pulse and the reason slides in.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the connection-loss guard for network changes and the two-key super confirmation for destructive actions; both exist in the app.
-- Still unbuilt in the real app: The reconnect signal line and the wavy ring are design; the logic exists.
+- Still unbuilt in the real app: The reconnect signal line and the progress ring are design; the logic exists.
 
 **Records and exports** (`Records.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: Exports as something you assemble: pick what goes in (toggle chips), the format (large segmented tiles), the date range on a painted month strip, see a live page preview with the size, and below it the audit trail of who exported what.
 - Try: the content chips and format buttons, paint the day range, Include secrets (owner only, off by default), Build export (success), Tweaks > stage failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The page preview sheets fan in; the size number counts up; Build has a rotating conic border; success bursts.
+- Dramatic motion: The page preview sheets fan in; the size number counts up; Build is the one filled button; success bursts.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: change history and the device list, which the app can already show; export formats are the app-wide requirement.
 - Still unbuilt in the real app: All exports (PDF, CSV, JSON, Markdown), the preview and the audit trail are design only.
@@ -581,30 +536,30 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Settings** (`Settings.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: App settings as tiles of real controls grouped by task: a hero that searches settings through a button, quick links to the deeper boards (appearance, language, locks, tabs), people and their roles as rows with role buttons, sounds with a switch and volume, start-up behaviour and data.
-- Try: role buttons per person, the sound switch and volume slider, start-up chips, Reset this group, Tweaks > role operator and viewer (accounts lock), lang, dark.
+- Shows: App settings as one ruled list with an index. The index jumps; the filter has its own regex button. Every row is label and help on the left, control on the right in one column, details behind the info button. No cards.
+- Try: the index, the filter and its regex button, every control, the info buttons, Tweaks > dark, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Tiles arrive staggered; quick-link shapes morph on hover; the hero search action has a rotating conic border.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the owner account and the language and theme choices the app stores today.
-- Still unbuilt in the real app: Roles for more people, action sounds, start-up options and settings search are design only.
+- Dramatic motion: None.
+- Normal motion: Details rise under their row; the index marker moves.
+- Stands for: the feature settings and settings screens.
+- Still unbuilt in the real app: The single list is design only; the app spreads these over several panels.
 
 **Tabs and new tab** (`Tabs.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: How tabs work: one workspace tab per router, a row of open page tabs with a travelling indicator, and the New tab catalogue as a bento of every destination with its icon, grouped by area, with a search button beside the regex builder button and an Open every tab action.
-- Try: the tab strip (the indicator springs across), the area chips, pin switches, tab position buttons, Open every tab, Tweaks > lang, dark, firmware stock (Merlin tabs show their lock).
+- Shows: The New tab catalogue: every destination in the nine task groups with its icon, a filter with its regex button, and Open every tab. Beside the groups of open tabs with their colours, pins and close buttons, and the four places tabs can live, drawn as small plans.
+- Try: the four positions, the group colours, pin and close, the filter, Open every tab, Tweaks > firmware stock, lang both, dark.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Catalogue tiles cascade in and tilt on hover; the tab indicator travels with a spring; the Open every tab action has a rotating conic border.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the app navigation between screens.
-- Still unbuilt in the real app: Tabs, the catalogue, pinning and tab layout are design only.
+- Dramatic motion: None.
+- Normal motion: The position outline moves; rows tint on hover.
+- Stands for: the tab strip and the new tab dialog.
+- Still unbuilt in the real app: One navigation whose rows are the tabs, coloured groups and the drawn positions are design only.
 
 **Appearance** (`Appearance.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: The look, edited live: accent as large swatches, light or dark, corner shape and density as segmented buttons, type size as a slider, a preview that uses the same components as the app, and the motion editor with a profile, a global speed and a duration, delay and distance slider per kind of motion.
 - Try: accent swatches here mirror Tweaks > accent (change the Tweak to re-tone the whole board), the profile buttons, the per-kind switches and sliders, the speed slider; set Tweaks > motion to calm to see the editor say that reduced motion wins.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Every preview shape morphs; the sample card replays its entrance; the hero shape cycles cookie, clover, flower; a conic border rotates on the Apply profile action. With motion calm all of it stills and a notice explains why.
+- Dramatic motion: Every preview shape changes; the sample card replays its entrance; the hero shape cycles round, round, round; a border rotates on the Apply profile action. With motion calm all of it stills and a notice explains why.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the light and dark theme choice in the app.
 - Still unbuilt in the real app: Accent choice, shape, density, type size and the whole motion editor are design only.
@@ -614,7 +569,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Language as a live comparison: three large cards (English, Cantonese, both side by side) with the same sample screen in each, a tone slider from plain to playful with a live sample sentence, number and time formats as segmented buttons, and a drop zone for a personal wording file that stays on this computer.
 - Try: the three language cards (they mirror Tweaks > lang: change the Tweak to translate the whole board), the tone slider, format buttons, the wording file switches, Tweaks > stage success and failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Language cards arrive staggered and tilt on hover; the picked card has a rotating conic ring; the drop zone outline breathes; success bursts when a wording file loads.
+- Dramatic motion: Language cards arrive staggered and tilt on hover; the picked card has a rotating ring; the drop zone outline breathes; success bursts when a wording file loads.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the English and Cantonese labels every catalogue entry already carries.
 - Still unbuilt in the real app: Both-at-once mode, tone levels and the personal wording file are design only.
@@ -624,7 +579,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Ways to run the app itself (not the router): Simple, Expert, Low stimulation, School and Presentation as large mode cards with what each one hides or shows, a before-and-after strip of the same screen in two modes, and switches for what a mode does.
 - Try: pick a mode card, the detail switches per mode, the timer stepper for School mode, Tweaks > motion calm (Low stimulation implies it), role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Mode cards arrive staggered, tilt and round on hover and the picked one grows a coloured ring with a morphing shape; with Low stimulation picked the board says motion is off.
+- Dramatic motion: Mode cards arrive staggered, tilt and round on hover and the picked one grows a coloured ring with a dashed line; with Low stimulation picked the board says motion is off.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: nothing yet; the app has one layout.
 - Still unbuilt in the real app: All five app modes are design only. Router bundles are the separate One-click modes board.
@@ -634,7 +589,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Who can do what, as a picture: a hero with the lock state and idle timer in a ring, the three roles against every area as a paintable permission grid, per-area locks as switch tiles, signed-in sessions as rows with a sign-out button, and what always needs two keys.
 - Try: paint the permission grid (click a cell, then another), the idle slider, area lock switches, Sign out on a session, Lock now (success), Tweaks > role operator and viewer, stage failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: A wavy ring rotates round the idle countdown; permission cells pop as they are painted; failure shakes the banner with the tries left.
+- Dramatic motion: A progress ring rotates round the idle countdown; permission cells pop as they are painted; failure shakes the banner with the tries left.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the owner account, encrypted secrets and two-key confirmation that exist today.
 - Still unbuilt in the real app: App lock, operator and viewer roles, the permission grid, per-area locks and sessions are design only.
@@ -654,22 +609,98 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: App updates you can see coming: a hero for a build that is being made right now (Update coming soon) with its number, a pipeline of build stages each with its own state, start time and elapsed time, a labelled estimate, what the build will contain, and when it becomes an ordinary offer.
 - Try: Tweaks > stage (loading, empty = up to date, success = updated, failure = checksum), the channel buttons, the install-when buttons, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The current build stage is a rotating cookie with a shimmering connector; the progress bar shimmers; a wavy ring rotates round the estimate; success bursts; failure shakes.
+- Dramatic motion: The current build stage is the marked step with a shimmering connector; the progress bar shimmers; a progress ring marks the estimate; success bursts; failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the app version shown in settings.
 - Still unbuilt in the real app: Self-update, Update coming soon with live build stages and update history are design only.
 
-### App updates and the updater service (page id `updates`)
+### App updates, results and release notes (page id `updates`)
 
-**App updates (owner only, Docker-hosted app)** (`AppUpdate.dc.html`, 390 by 844, fixed root, interactive)
+**App updates** (`AppUpdate.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: App updates for the Docker-hosted app at phone width, for the owner only. A header card with the running version ("0.1.0 · sha-8e0f4ba7cb53 · built 2026-11-25 20:10"), the newest version ("sha-1a2b3c4d5e6f (built 21:05)") and an "Update available" tag, or "You are up to date". Two buttons, Check for updates and Update now. While updating, a list of four steps that tick off: Downloading the new version, Starting it, Waiting for it to answer (up to 90 seconds), Done: now running the new image; with the line that accounts, router settings and change history are kept. The rollback state marks the step that failed, says the previous version was put back and nothing else changed, and offers Try again. "Update automatically every night" with a time choice (02:00, 03:00, 04:00) and the health-check line. The "Updater not set up" card with the compose command for the updater service. A Recent updates list.
-- Try: Check for updates; Update now, then "Finish this step" three times (each step turns green; the last one names the new image and the tag becomes "You are up to date"); turn off "The new version answers" in the dashed canvas box and update again (the waiting step turns red and shakes once, the previous version is named as still running, Try again appears); turn off "Updater service installed" (the set-up card with the command appears, Update now and the night switch are off); Copy the command; the night switch and the three times; Start again; Tweaks > stage empty (updater not set up), success (updated) and failure (rolled back), role operator or viewer (only the owner can update), motion standard and calm, lang, dark, accent.
+- Shows: An update drawn as a line of four stops, Download, Start it, Wait for an answer, Switch over, with both versions named. The line fills as each stop finishes; a stop that fails turns red and says what was put back. Below: the release notes of the new build, night updates and recent updates.
+- Try: Update now, then "Canvas only: finish this stop" four times, or "Canvas only: no answer" to see it put back; the night switch and hour; Tweaks > stage success, failure and empty, role operator (only the owner updates), dark.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The failed step shakes once when the new version does not answer; the Update now button has a rotating border while an update is available.
-- Normal motion: Step marks pop to a green tick one after another and the current step shows a small spinner; the tag, the checked line and the set-up card pop in; the time indicator slides; rows cascade in. With motion calm or reduced motion the spinner stops and the state words (Done, In progress, Waiting) still say where it is.
-- Stands for: an App updates screen in the app settings and the updater service started with compose.update.yaml.
-- Still unbuilt in the real app: All of it when this board was drawn: the app has no self-update screen and compose.update.yaml is not in the repository yet. In the app the steps tick off as the updater reports them; on this board "Finish this step" stands in for each report. The dashed box is for the canvas only.
+- Dramatic motion: The line fills stop by stop; the failing stop shakes once. The full-screen result is on Update takeover.
+- Normal motion: Stop marks fill; rows arrive in turn.
+- Stands for: the app updates screen and the updater service.
+- Still unbuilt in the real app: The line of stops, the rendered notes and the night hour are design only.
+
+**Update takeover** (`StatusTakeover.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The result of an update taking over the whole screen. Success: the line draws all the way through and the exact values stand under it, what, where, exit code, time taken. Failure: the line stops where it broke, with the failing command, the exit code, the last real lines and the ways out. Success closes by itself after a few seconds; failure stays until it is dismissed.
+- Try: Close, then the two preview buttons behind it; Tweaks > stage failure, motion off (the still frame says it all), lang, dark.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default success).
+- Dramatic motion: Success draws the line through; failure stops it, shakes the headline once and turns the ground red.
+- Normal motion: Facts arrive in turn.
+- Stands for: the update and installation results.
+- Still unbuilt in the real app: The takeover is design only for updates.
+
+**Release notes** (`ReleaseNotes.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Release notes written in Markdown, rendered as a page to read: headings, lists, a table, code, a quote and a checklist in the app type scale, 72 characters wide. Source shows the same text unrendered, so nothing is hidden.
+- Try: Rendered or Source, the versions on the left, Tweaks > lang both, dark.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: The chosen version marker moves.
+- Stands for: the changelog and the update screen.
+- Still unbuilt in the real app: Rendered Markdown is design only; the app shows plain text.
+
+### Navigation and the More menu (page id `navigation`)
+
+**Navigation states** (`Navigation.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The one navigation in its three states, side by side: expanded at 264 px with the current group open, collapsed to 72 px of icons, and the tabs docked on top while the left bar keeps the same nine groups. The rows are the workspace tabs.
+- Try: in the expanded state type in the filter and flip the regex button, fold and open groups, the collapse button at the foot; the dock buttons under the third state; Tweaks > accent, dark (the bar stays dark), firmware stock, lang both.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: Groups unfold; the current marker grows; the dock switches place.
+- Stands for: the left navigation and the tab strip.
+- Still unbuilt in the real app: One navigation for both was design only when this was drawn.
+
+**More menu** (`MoreMenu.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Everything that used to be a second row of icons, in one menu: accessibility, appearance picker, floating traffic, locks, sounds, language, theme and the command palette, each with its present value. Beside it the command palette and the floating traffic window it opens.
+- Try: the rows with a value (they change in place), the palette filter and its regex button, the floating window switch, More in the top bar (the same menu opens there), Tweaks > lang both, dark.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: The menu grows from its button; rows tint.
+- Stands for: the top bar icons.
+- Still unbuilt in the real app: The single More menu was design only when this was drawn.
+
+### Table states (page id `tables`)
+
+**Table states** (`TableStates.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: One table in every state: ready, loading, nothing found, could not read, some rows chosen. And the same rows at 360 px, where each row becomes a stacked list item. No word is ever broken: a long name ends in an ellipsis and the full name is in the tooltip.
+- Try: the state switch, the selection boxes, Tweaks > lang both (long labels), dark.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: Loading rows shimmer; the selection bar rises.
+- Stands for: every table in the app.
+- Still unbuilt in the real app: The stacked phone rows are design only.
+
+### Feature inventory and data folders (page id `inventory`)
+
+**Feature inventory** (`FeatureInventory.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Every required feature on one screen with its true state, finished, partial or not built, and for anything short of finished, exactly what is missing. The total on top is the sum of the list, drawn as one bar.
+- Try: the state filter chips, the filter and its regex button, Tweaks > lang both, dark.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: The bar grows; rows arrive in turn.
+- Stands for: the completeness inventory. The states on this board are sample data, not a report about the app.
+- Still unbuilt in the real app: The screen is design only.
+
+**Data folders** (`DataFolders.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Where the app keeps its data and its saves, how big each is, and their history. The container paths are fixed, so the screen says plainly how to move them: in the deployment, with the exact lines to change. History is a line of recorded points with restore.
+- Try: the history switch, Restore on a point, Copy on the lines to change, the keep-for stepper, Tweaks > stage failure (read-only mount), lang both, dark.
+- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
+- Dramatic motion: None.
+- Normal motion: Points appear along the line.
+- Stands for: the data volume of the Docker-hosted app.
+- Still unbuilt in the real app: All of it is design only: the app shows no data location and keeps no history of the folder.
 
 ### Toolbox and server manager (page id `toolbox`)
 
@@ -688,7 +719,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: A Minecraft server creator and manager that sits naturally in a router app, because a server needs a reserved address and a port forward: server cards with players and memory gauges, a create flow as pickers (edition, version, flavour, target), the four run targets as large cards, a live console and the router wiring it needs.
 - Try: the edition and flavour buttons, version stepper, target cards, memory slider, Start (success), Tweaks > stage failure (out of memory), role operator.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Player and memory gauges draw; console lines arrive one by one with a blinking cursor; the start action has a rotating conic border; success bursts; failure shakes with the reason.
+- Dramatic motion: Player and memory gauges draw; console lines arrive one by one with a blinking cursor; the start action is the one filled button; success bursts; failure shakes with the reason.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: nothing yet. The router side (reserve an address, forward a port) already exists in the write path.
 - Still unbuilt in the real app: The whole server manager is design only: version discovery, plugin install and the four targets (local process, local Docker, SSH process, SSH Docker).
@@ -700,7 +731,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: One-click deployment of the web app form of this app: five targets as large cards (Docker, VirtualBox, VMware, USB stick for a spare PC, Raspberry Pi card), a deployment pipeline with live progress, the instance manager with health and actions per instance, and the working link as a QR after each deploy.
 - Try: pick a target card, the port presets, Deploy (success with the link), Tweaks > stage failure (port clash), instance switches and actions, role operator (flashing a disk is owner only).
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Target cards arrive staggered and tilt; the current pipeline step rotates with a shimmering connector; the link QR assembles; Deploy has a rotating conic border; success bursts; failure shakes.
+- Dramatic motion: Target cards arrive staggered and tilt; the current pipeline step rotates with a shimmering connector; the link QR assembles; Deploy is the one filled button; success bursts; failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the app already runs as a self-hosted web app and as a Windows desktop app.
 - Still unbuilt in the real app: The deploy assistant, appliance images, virtual machine import, disk flashing and the instance manager are design only.
@@ -712,7 +743,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: The public documentation website: a hero that leads with tasks instead of a file list, task cards with icons and reading time, an interactive "what happens when you apply a change" walkthrough with step buttons, an article reader preview with contents, and the delivery forms (website, offline app, phone PDF).
 - Try: the walkthrough step buttons (the pipeline and the explanation move), the task filter chips, the reading-size slider, the edition buttons, Tweaks > lang, dark.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Task cards cascade in and tilt; the walkthrough pipeline step rotates and its connector shimmers; the hero search action has a rotating conic border.
+- Dramatic motion: Task cards cascade in and tilt; the walkthrough pipeline step rotates and its connector shimmers; the hero search action is the one filled button.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the documentation website published with the project (99 articles, a wiki and a phone PDF edition).
 - Still unbuilt in the real app: This board is the design the website should move toward; screenshots in it are placeholders until captures of a built release exist.
@@ -722,7 +753,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Help inside the app: a hero offering a guided tour of the current page, tours as cards with progress rings that remember where you stopped, keyboard shortcuts as key caps, the offline documentation with its freshness, and a what-changed strip for the installed version.
 - Try: Start a tour, the tour progress cards, the shortcut scheme buttons, Read aloud switch, Tweaks > lang, dark, motion calm.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Tour rings draw; cards cascade in; the Start action has a rotating conic border; a wavy ring rotates round the tour progress.
+- Dramatic motion: Tour rings draw; cards cascade in; the Start action is the one filled button; a progress ring marks the tour progress.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the help text every catalogue entry carries (shown beside each control).
 - Still unbuilt in the real app: Guided tours, shortcuts sheet and bundled offline docs are design only.
@@ -734,7 +765,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Every action the app can run on the router over SSH, as cards sorted into four lanes by how much confirmation each one needs: runs at once, preview first, preview and guard, four keys. A filter by kind, the exact command on every card, and a sheet that states what the command does, how it is confirmed, the brother level it carries and whether it can be undone.
 - Try: the kind filter chips (lanes refill), click any card (the sheet rises with the exact command), Run it (a toast confirms), open Restart the router (it sends you to the four keys instead of running), Tweaks > role viewer and operator, stage failure, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Cards cascade into their lanes; the sheet rises with a scrim fade; the four-key lane has a rotating conic border on its action; the run toast bursts shapes and draws a tick; failure shakes.
+- Dramatic motion: Cards cascade into their lanes; the sheet rises with a scrim fade; the four-key lane is the one filled button on its action; the run toast bursts shapes and draws a tick; failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the SSH command runner and the write path that already exist; the app already runs nvram, service and log commands.
 - Still unbuilt in the real app: The catalogue as one browsable list, the four lanes, the per-action sheet and the brother level per action are design only.
@@ -744,7 +775,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: A real shell on the router, for the owner role only: a large terminal with the session so far, one-tap commands that type and run themselves, a stop that catches dangerous commands and hands them to the four keys, session recording, an idle lock and a paste guard. Operators and viewers see a locked card with the reason.
 - Try: the one-tap commands (output is appended with a live cursor), Try to reboot (the app stops it), Clear, the recording switch, the idle slider, Tweaks > role operator (the terminal locks), firmware, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Output lines arrive one by one with a blinking cursor; the stopped-command strip shakes with a red pulse; the hero action has a rotating conic border.
+- Dramatic motion: Output lines arrive one by one with a blinking cursor; the stopped-command strip shakes with a red pulse; the hero action is the one filled button.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the SSH connection the app already holds; today it only runs catalogue commands.
 - Still unbuilt in the real app: The free terminal, the dangerous-command stop, recording, the idle lock and the paste guard are design only.
@@ -754,7 +785,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Extra software for Asuswrt-Merlin, kept on a USB drive: Entware health and space, a package shelf with install toggles, the well-known Merlin add-ons as cards with switches, updates waiting, the custom-script switches and the live package log. On stock firmware every tile shows locked with the reason.
 - Try: the package chips (each queues an install into pending changes), the add-on switches, Update all (success), Tweaks > firmware stock (tiles lock with the reason), stage empty and failure, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Package tiles arrive staggered; the space gauge draws; log lines arrive one by one with a blinking cursor; Update all has a rotating conic border; success bursts and failure shakes.
+- Dramatic motion: Package tiles arrive staggered; the space gauge draws; log lines arrive one by one with a blinking cursor; Update all is the one filled button; success bursts and failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: nothing yet. The router side is plain SSH: opkg and the add-on installer scripts.
 - Still unbuilt in the real app: The whole area is design only: Entware setup, the package shelf, add-on cards and script switches.
@@ -776,7 +807,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Uploading a firmware file by hand, as five steps you can see: choose the file (a drop zone that is also a button), five checks that all must pass, the four keys, then the dim sum moment: while the router writes the image and restarts there is nothing useful to press, so the screen says so with a bamboo steamer, rising steam and five buns that fill in as the stages finish. Then the router is back.
 - Try: Start over, Choose the file, Run the five checks, Write it (the dim sum moment appears), The router is back; Try a file for another model (it opens the screen that shows three words); Tweaks > motion calm (steam stops, buns rest in place), stage success and failure, role viewer, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The dim sum moment: the steamer lid lifts and settles, steam drifts up, buns pop in and bob as each stage completes, a wavy ring rotates round the minutes left. The current step is a rotating cookie; the hero action has a rotating conic border; success bursts and failure shakes.
+- Dramatic motion: The dim sum moment: the steamer lid lifts and settles, steam drifts up, buns pop in and bob as each stage completes, a progress ring marks the minutes left. The current step is the marked step; the hero action is the one filled button; success bursts and failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the firmware domain: installed version and check-for-update.
 - Still unbuilt in the real app: Manual upload, the five checks, the dim sum moment and the back-online check are design only.
@@ -798,7 +829,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Live mode: an app-wide switch that writes each small change the moment you make it instead of collecting it for Apply. A hero with the big Live switch, six everyday switches to try it on, the undo toast with its eight-second bar, what is never live (anything that can cut the connection, anything with keys), a live feed and how long Live mode stays on.
 - Try: flip any of the six switches (a toast slides in with Undo and a draining bar; the row gets a live mark), Undo on the toast, Keep, turn Live mode off and flip again (the change waits in the pending dock instead), Tweaks > role viewer, motion calm, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Toasts fly in from the right and their bar drains over eight seconds; the Live dot pulses; the hero number counts up; the Live switch has a rotating conic border while on.
+- Dramatic motion: Toasts fly in from the right and their bar drains over eight seconds; the Live dot pulses; the hero number counts up; the Live switch is the one filled button while on.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the write path: today every change is previewed and applied on request.
 - Still unbuilt in the real app: Live mode, the undo toast and the never-live list are design only.
@@ -808,7 +839,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Everything the router has ever been told, as something you can work with: a timeline you can select from, a before-and-after diff of one change or of everything between two points, the life of one setting across months, restore to any point, statistics (who, what, when, how often undone) and a simulation panel that shows what a restore would do to the house before you run it.
 - Try: click a timeline entry (the diff follows), Compare with... then a second entry (the diff becomes everything between them), Clear, Restore to just before this (a banner confirms), the per-setting buttons (the value trail changes), Now and After restore in the simulation panel, Tweaks > role viewer, stage failure, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Timeline entries cascade in and the selected one grows its marker; diff rows slide in one after another; bars and the undo gauge draw; the restore action has a rotating conic border; the restore banner bursts shapes and draws a tick.
+- Dramatic motion: Timeline entries cascade in and the selected one grows its marker; diff rows slide in one after another; bars and the undo gauge draw; the restore action is the one filled button; the restore banner bursts shapes and draws a tick.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the app change history with undo for single entries.
 - Still unbuilt in the real app: Compare between two points, per-setting history, restore to a point, statistics and the simulation panel are design only.
@@ -820,7 +851,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on.
 - Try: turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Each key rotates a quarter turn in its lock and its card lifts and turns green; the next key to turn pulses; the arming bar grows through green, amber and red; the open launch pad action has a rotating conic border.
+- Dramatic motion: Each key rotates a quarter turn in its lock and its card lifts and turns green; the next key to turn pulses; the arming bar grows through green, amber and red; the open launch pad action is the one filled button.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the two-key confirmation for destructive actions that the app already has.
 - Still unbuilt in the real app: Four keys, the three different key controls, the arming bar and the expiry are design only.
@@ -840,7 +871,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Restarting the router, staged as a launch so that it is impossible to do absent-mindedly: a night-sky launch pad with the rocket on it, a go or hold checklist, a ten-second count with Abort in reach the whole time, lift-off when the command is really sent, and then a hand-over to the live reboot timeline. Below: the sequence, what is actually sent, abort rules and how to switch the show off.
 - Try: Abort (the pad says nothing was sent), Reset, Start the count (flames and smoke start, the count runs), Launch now (lift-off: the rocket climbs, the tower falls away, the scene shakes), Watch the reboot live; Tweaks > motion calm (a still pad with a plain 10), role operator (owner only), stage success and failure, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Stars twinkle; during the count the engine flickers, smoke billows and the rocket trembles while the number counts down from ten; at lift-off the flame triples, the rocket climbs, the tower swings away and the whole scene shakes; the launch action has a rotating conic border.
+- Dramatic motion: Stars twinkle; during the count the engine flickers, smoke billows and the rocket trembles while the number counts down from ten; at lift-off the flame triples, the rocket climbs, the tower swings away and the whole scene shakes; the launch action is the one filled button.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the reboot command behind the two-key confirmation.
 - Still unbuilt in the real app: The launch pad, the checklist, the count with abort and the hand-over to the timeline are design only.
@@ -859,13 +890,13 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Household** (`Household.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The people behind the devices. A hero card for "Your brother" with his presence chip and what he is doing right now, a tile for his name, devices and notices, "Most brother madness allowed" as a four-step control with a meter and a plain sentence for each step, protected hours painted on a week grid, the Home Assistant connection with entity pickers, the presence chip in its four states and everyone else in the house.
-- Try: the four presence states (the chip, the sentence and the level meter follow), Most brother madness allowed 0 to 3 (the sentence changes and the change queues), paint protected hours (click one cell then another), the presets, the device chips, the Home Assistant entity picker and switches, Tweaks > role viewer, stage failure, lang.
+- Shows: The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most disturbance the household allows as four plain levels, and the first person with the devices that say he is home.
+- Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The brother avatar is a morphing shape; the presence chip pulses while live; the meter bars grow and the top one flickers like a flame at Level 3; grid cells pop as they are painted; tiles arrive staggered.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the device list with names.
-- Still unbuilt in the real app: People, the brother card, the allowed level, protected hours, the Home Assistant link and the presence chip are design only.
+- Dramatic motion: None.
+- Normal motion: The bars grow from midnight; the chosen level tints.
+- Stands for: the household screen.
+- Still unbuilt in the real app: The day bars are design only; the app has the hours as fields.
 
 **Who's using the most** (`Leaderboard.dc.html`, 1440 wide, fills, interactive)
 
@@ -881,13 +912,13 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Wi-Fi diagnostics** (`WifiDiag.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Why the Wi-Fi is slow, worked out for you: a health score with a radar of nearby networks, findings in order of how much they hurt with a one-tap fix on each, one device under the microscope (signal over the last hour with its roams), who is using the air on each band, retries by device, roaming and drop events as a timeline, a walk test that paints signal as you move, and how the test itself is run.
-- Try: the device picker (one device at a time), the band buttons, the fix buttons (success), the walk-test switch, the probe slider, Tweaks > stage failure (radio off), role viewer, motion calm (the radar stills), lang.
+- Shows: Signal first: every Wi-Fi device placed on one scale from weak to strong, a row per band, so the one device that needs help stands out without reading a number. Under it the same devices as a table with network, signal, link rate, live rate and time joined, and the health of each radio.
+- Try: the devices on the scale, sort order, Disconnect in a row, Live on and off, Tweaks > dark, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: A radar sweeps with blips while the radios are listened to; the health number counts up; the signal line draws in with a gradient sweep; airtime bars grow; timeline rows cascade; the first fix has a rotating conic border.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the wireless domain: clients, signal and channel per band are already read.
-- Still unbuilt in the real app: The health score, findings with fixes, per-device history, airtime split, the roaming timeline and the walk test are design only.
+- Dramatic motion: None.
+- Normal motion: Dots pop in from weak to strong; rows arrive one after another; readings tick while Live is on.
+- Stands for: the Wi-Fi diagnostics screen.
+- Still unbuilt in the real app: The signal scale is design only.
 
 ### Ports and hardware (page id `hardware`)
 
@@ -896,7 +927,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: The box itself: the back panel drawn as real sockets you can click, with link lights and speeds; the selected port with its speed, what is plugged in and its settings; temperatures as gauges, the processor and memory over the last hour, the lights with a night schedule, what the buttons on the case do, the USB ports and power draw.
 - Try: click each socket on the back panel (the port card follows; LAN 3 shows the slow link, LAN 4 shows empty), the speed buttons, the lights switch and brightness, the WPS button role, Tweaks > firmware stock (the lights tile locks), stage failure, role viewer, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Link lights blink at different rates; the selected socket lifts; temperature gauges draw; the processor line draws in with a gradient sweep; the fan icon spins at its real rate; tiles arrive staggered.
+- Dramatic motion: Link lights blink at different rates; the selected socket lifts; temperature gauges draw; the processor line draws in with a sweep; the fan icon spins at its real rate; tiles arrive staggered.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the system domain: model, uptime, load and memory.
 - Still unbuilt in the real app: The back panel, per-port speeds and settings, temperatures, lights, button roles and power draw are design only.
@@ -908,7 +939,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Everything the router itself runs and who can reach it: each service as a card with a switch and its port, the question "who can open the router page" answered with three large choices, the certificate with its days left as a gauge, sign-in protection, the addresses allowed in from outside, and an outside check that lists what the internet can actually see.
 - Try: the service switches (each queues a change), the three web access choices, the port pickers with presets, the lock-out stepper, the allowed address picker, Check from outside (success), Tweaks > stage failure, role viewer, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Service cards arrive staggered; the days-left gauge draws; the outside check has a rotating conic border and a radar sweep; success bursts and failure shakes.
+- Dramatic motion: Service cards arrive staggered; the days-left gauge draws; the outside check is the one filled button and a radar sweep; success bursts and failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the settings catalogue already covers SSH, web access and UPnP as plain fields.
 - Still unbuilt in the real app: The service cards, the outside check, the certificate gauge and sign-in protection are design only.
@@ -918,7 +949,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Every way the router talks to somebody else's servers, in one place: a live map of the links that are on, each cloud feature as a card with a switch and a plain sentence about what it sends, a tile that lists what leaves the house and what never does, the linked account, and one switch that cuts all of them at once.
 - Try: the feature switches, Cut every cloud link (success), the data-sharing switches, Unlink the account (failure), Tweaks > firmware stock (the names change), role viewer, motion calm (packets stop), lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Packets travel along each link that is on; nodes pop in; feature cards arrive staggered; the cut-all action has a rotating conic border; success bursts and failure shakes.
+- Dramatic motion: Packets travel along each link that is on; nodes pop in; feature cards arrive staggered; the cut-all action is the one filled button; success bursts and failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: nothing yet.
 - Still unbuilt in the real app: The whole cloud page is design only: the link map, feature cards, the data list and the cut-all switch.
@@ -942,7 +973,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: Guest networks done properly: the five Guest Pro profiles as cards with switches (party, shop, kids, smart home, VPN), a designer for the page guests see before they get online with a live phone preview that follows every choice, three ways in (one tap, a passcode, printed vouchers), time and speed limits, vouchers with a QR code, and the guests online now with a way to end a visit.
 - Try: the portal style buttons (the phone preview changes title and colour), the three ways in (the preview button and field change), the terms switch, the limit sliders, Make vouchers, Publish (success), End visit on a guest, Tweaks > stage failure, role viewer, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The phone preview rises in and its background shifts between styles; profile cards arrive staggered; the QR assembles; the hero number counts up; Publish has a rotating conic border; success bursts and failure shakes.
+- Dramatic motion: The phone preview rises in and its background shifts between styles; profile cards arrive staggered; the QR assembles; the hero number counts up; Publish is the one filled button; success bursts and failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the guest Wi-Fi on or off setting per band.
 - Still unbuilt in the real app: Profiles, the captive portal and its designer, vouchers, limits and the live guest list are design only.
@@ -954,7 +985,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: The phone-line side of a DSL router (the example is a DSL-AX82U; the RT-AX86U used elsewhere on the canvas has no DSL port, and its empty stage says so): sync speeds and margin as a hero, the tones that carry the data drawn one bar each with download and upload bands and a notch, margin over a day, error counters, the stability slider and line switches, what a resync costs, and line events as a timeline.
 - Try: the stability slider, the mode buttons, the line switches, Resync the line (success; the hero warns it costs a minute and asks at brother Level 2), Tweaks > stage empty (no DSL port on this model) and failure, role viewer, motion calm, lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: A hundred and fifty tone bars rise one after another; the margin line draws in with a gradient sweep; gauges draw; the hero number counts up; Resync has a rotating conic border; success bursts and failure shakes.
+- Dramatic motion: A hundred and fifty tone bars rise one after another; the margin line draws in with a sweep; gauges draw; the hero number counts up; Resync is the one filled button; success bursts and failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: nothing yet: the app has only been used with Ethernet-WAN models.
 - Still unbuilt in the real app: The whole DSL page is design only.
@@ -973,62 +1004,62 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 ### Phone boards: where every desktop feature lands (page id `phone`)
 
-**Phone: home** (`Phone.dc.html`, 390 by 844, fixed root, interactive)
+**Phone: overview** (`Phone.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: Phone home: the same dashboard folded to one column. A hero with the live rate and a traffic line, two half-width number tiles, quick switches as large rows, and the bottom navigation with a sliding pill.
-- Try: the quick switches, Tweaks > stage (loading skeleton, empty, failure), lang, dark, role viewer.
+- Shows: The line turned upright: internet, router, then each band and the wired ports with the devices on it and the live figure at the right. One bar on top with the menu, title, search, bell and account; five items at the bottom.
+- Try: the quick switches, Tweaks > motion off (the line stays readable), stage, lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The rate counts up over an aurora; the traffic line draws with a sweep; tiles arrive in sequence; the navigation pill springs in.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the overview screen at phone width.
-- Still unbuilt in the real app: Live rate, quick switches and the bottom navigation are design only.
+- Dramatic motion: Traffic runs down the line at a speed that follows the figure.
+- Normal motion: Rows arrive in turn; the bottom marker grows.
+- Stands for: the overview at phone width.
+- Still unbuilt in the real app: The upright line was design only when this was drawn.
 
-**Phone: Wi-Fi with pending sheet** (`PhoneWifi.dc.html`, 390 by 844, fixed root, interactive)
+**Phone: Wi-Fi** (`PhoneWifi.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: Phone Wi-Fi: the band tiles become a swipe-free stack, each with its radio switch and a gauge; width and power are thumb-size controls; pending changes collect in a bottom sheet that rises over the page with Preview and Apply.
-- Try: flip a radio or change the width: the bottom sheet rises with the count; Discard; Tweaks > stage success and failure, role viewer.
+- Shows: Wi-Fi at phone width: the band switcher, then one ruled list for the chosen band, 58 px a row, with the control or the value at the right and the risk as one dot and word.
+- Try: the bands, the switches, Tweaks > lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The sheet springs up from the bottom edge; gauges draw; the Apply action has a rotating conic border.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the Wi-Fi band settings at phone width.
-- Still unbuilt in the real app: The bottom sheet and gauges are design only.
+- Dramatic motion: None.
+- Normal motion: The band marker slides.
+- Stands for: the Wi-Fi screen at phone width.
+- Still unbuilt in the real app: The band switcher and the single list are design only.
 
-**Phone: navigation and search** (`PhoneNav.dc.html`, 390 by 844, fixed root, interactive)
+**Phone: menu** (`PhoneNav.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: Where every desktop destination lands on a phone: a search button with the regex button beside it, area chips, and all areas as a two-column grid of shaped icon tiles, so nothing from the desktop rail is lost.
-- Try: the area chips, Tweaks > firmware stock (VPN Director shows its lock), lang, dark, stage empty.
+- Shows: The menu as a full sheet: the filter with its regex button on top, the pinned screens, then the nine task groups. One group is open at a time; every row is a screen and 44 px or taller.
+- Try: the groups (one opens, the other folds), any row, Tweaks > lang both, dark, accent.
+- Tweaks: accent, dark, motion, firmware, role, lang.
+- Dramatic motion: None.
+- Normal motion: The sheet rises; a group unfolds.
+- Stands for: the phone navigation.
+- Still unbuilt in the real app: The sheet with nine groups was design only when this was drawn.
+
+**Phone: devices** (`PhoneDevices.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: Devices at phone width: the table turned into stacked list items, so nothing is squeezed. Name and state on two lines, the live figure at the right, 58 px a row, five rows and the filter visible at once.
+- Try: the filter chips, any row (its actions open under it), Tweaks > lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Icon tiles cascade in and their shapes turn on hover; the navigation pill springs.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the app navigation list.
-- Still unbuilt in the real app: Search, pinning and the grid are design only.
-
-**Phone: devices and device sheet** (`PhoneDevices.dc.html`, 390 by 844, fixed root, interactive)
-
-- Shows: Phone devices: device rows with icon tiles and status chips, and the device sheet that rises from the bottom with the same actions as the desktop panel (block, reserve, priority) as thumb-size controls.
-- Try: the sheet switch in the app bar area (Device sheet), block and reserve switches, priority buttons, Tweaks > role viewer, stage.
-- Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The sheet springs up with a scrim fade; the newest device has a pulsing chip; rows cascade.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
+- Dramatic motion: None.
+- Normal motion: Rows arrive in turn; the action row unfolds.
 - Stands for: the devices screen at phone width.
-- Still unbuilt in the real app: The device sheet is design only.
+- Still unbuilt in the real app: The stacked rows with actions under the row are design only.
 
 **Phone: connection guard** (`PhoneGuard.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: The guard takeover on a phone: the whole screen is the question. A real countdown inside a rotating wavy ring, one full-width confirm action in the thumb zone, a quieter roll-back action and what will be restored.
+- Shows: The guard takeover on a phone: the whole screen is the question. A real countdown inside a rotating progress ring, one full-width confirm action in the thumb zone, a quieter roll-back action and what will be restored.
 - Try: I am still connected (success), Roll back now (failure), Tweaks > stage, motion calm (the ring stills, the number stays), lang.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: A wavy ring rotates round a number that counts down; aurora behind it; the confirm action has a rotating conic border; success bursts with a drawn tick; failure shakes with a red pulse.
+- Dramatic motion: A progress ring rotates round a number that counts down; lead panel behind it; the confirm action is the one filled button; success bursts with a drawn tick; failure shakes with a red pulse.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the connection-loss guard, at phone width.
-- Still unbuilt in the real app: The wavy ring; the guard logic exists.
+- Still unbuilt in the real app: The progress ring; the guard logic exists.
 
 **Phone: tools** (`PhoneTools.dc.html`, 390 by 844, fixed root, interactive)
 
 - Shows: Phone tools: the tool picker as a segmented control, a result hero with the average and a latency line, target chips, and the live log as a short terminal.
 - Try: the tool buttons, target chips, Run (success), Tweaks > stage failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: The latency line draws in; log lines arrive one by one; the Run action has a rotating conic border.
+- Dramatic motion: The latency line draws in; log lines arrive one by one; the Run action is the one filled button.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: ping, traceroute and lookup run on the router.
 - Still unbuilt in the real app: The latency line and live log are design only.
@@ -1038,7 +1069,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Shows: First run on a phone: a radar finds the router, the five steps are a compact pipeline, the sign-in method is two thumb-size buttons, and the single Next action sits in the thumb zone.
 - Try: the sign-in buttons, the reveal eye, Next (success), Tweaks > stage loading, empty and failure.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: A radar sweeps with blips; the current step rotates; Next has a rotating conic border; success bursts; failure shakes.
+- Dramatic motion: A radar sweeps with blips; the current step rotates; Next is the one filled button; success bursts; failure shakes.
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the first-run screens at phone width.
 - Still unbuilt in the real app: The scan radar is design only.
@@ -1055,25 +1086,25 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 ### Shared shell components (page id `components`)
 
-**Navigation rail (shared component)** (`Rail.dc.html`, 272 px wide component, interactive)
+**Navigation (shared component)** (`Rail.dc.html`, 264 px wide component, interactive)
 
-- Shows: The frosted navigation rail every desktop board imports: brand mark in a cookie shape, the Review changes action with its pending count, and every area grouped as Network, Visual editors, Router and App.
-- Try: Tweaks > page (any id such as wifi, edmap, history) to move the active pill, pending (0 hides the badge and stops the rotating border), firmware stock (VPN Director shows Merlin only), lang, dark, accent, motion.
+- Shows: The one dark navigation every desktop board imports: router name, a filter with its regex button, the pinned screens, then nine task groups. Each row is the workspace tab for that screen, with its icon, name and a close button on hover or focus. Only the group of the current screen is open.
+- Try: type in the filter, flip the regex button, fold and open groups, the collapse button at the foot; Tweaks > page (any id such as wifi, edmap, history), mode collapsed, pending, firmware stock, lang, dark, accent, motion.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus its content props.
-- Dramatic motion: A conic-gradient border rotates round Review changes while changes are pending.
-- Normal motion: Items shift and tint on hover; the active marker grows in.
-- Stands for: the app navigation list in the left column.
-- Still unbuilt in the real app: The Visual editors group and One-click modes entries do not exist in the app yet.
+- Dramatic motion: None.
+- Normal motion: Groups unfold, the current marker grows, close buttons fade in.
+- Stands for: the left navigation and the tab strip, which were two columns.
+- Still unbuilt in the real app: One navigation for both was design only when this was drawn. Drag to reorder is not shown on the canvas.
 
-**Top bar (shared component)** (`TopBar.dc.html`, 1168 px wide component, interactive)
+**Top bar (shared component)** (`TopBar.dc.html`, 1176 px wide component, interactive)
 
-- Shows: The top bar every desktop board imports: a large condensed page title, the search-everything button (a button that opens the palette, not a text box), firmware chip, language, notifications with an unread badge, the signed-in person, and the page tabs.
-- Try: click the tabs (the indicator springs across), Tweaks > title, tabs (comma separated), active, role, firmware, lang, dark.
+- Shows: The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; then the page title with the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen.
+- Try: More (the menu opens), Live and Review, the regex button, Unlock for 10 minutes with Tweaks > policy on, the sections; Tweaks > seg (which part of the line is lit), title, tabs, active, role, lang, dark.
 - Tweaks: accent, dark, motion, firmware, role, lang, plus its content props.
-- Dramatic motion: None; this component only carries normal motion.
-- Normal motion: The tab indicator travels with a spring; icon buttons morph from circle to squircle on hover.
-- Stands for: the app header.
-- Still unbuilt in the real app: The search palette and per-page tabs are design only.
+- Dramatic motion: None; traffic runs along the lit part of the small line.
+- Normal motion: The menu grows from its button; the Live marker slides.
+- Stands for: the app header, which was two rows of icons.
+- Still unbuilt in the real app: The small line and the More menu were design only when this was drawn.
 
 ## What the real app has today
 
@@ -1081,7 +1112,7 @@ The app in `public/` and `server/` has: first-run owner account, connect and hos
 
 Everything else on the canvas is design only, as stated per board above. The largest unbuilt pieces, in the order they would unlock the most:
 
-1. The bento and hero layout system, glass, shapes and the motion set in `theme.css` (the app has its own simpler stylesheet).
+1. The Signal line shell, the ruled settings and the tables in `theme.css` and `theme4.mjs`; another lane is building them in the app.
 2. The richer controls: IPv4 picker with stepper, prefix bar, port picker with presets, device picker, paintable grid, segmented indicator.
 3. One-click modes and the mode builder (they reuse the existing write path for several settings at once).
 4. The eight visual editors.
@@ -1102,10 +1133,16 @@ Everything else on the canvas is design only, as stated per board above. The lar
 - The leaderboard's second tab, and every other state that is reached by a click, was checked by rendering the board with that state set; the default captures show the first tab.
 - The DSL board uses a DSL-AX82U as its example because the RT-AX86U has no DSL port; its empty stage says so.
 - The Level 3 warning and the three-word screen cover the whole board, including the rail. In the canvas they cover the board frame, not the canvas.
-- The rail is long (eight groups). It collapses the Visual editors group to one entry outside the editors, and the Router group to one entry inside them, so that no board is much shorter than its rail.
+- The navigation opens only the group of the current screen; the Router group is the longest at fifteen rows.
 - A drag is pick-then-place (two clicks) on every editor.
 - Paint-grid cells are 30 px tall and the address-map cells are smaller still, below the 44 px target size. Both have full-size routes beside them: presets and steppers.
 - Count-up numbers are drawn with a CSS counter. Each carries an `aria-label` with the value, but the figure is not selectable text.
 - The regex builder is far from parity with a dedicated regex tool; the board lists what is missing.
 - Captures on the documentation website board are placeholders until real captures of a built release exist.
-- Glass panels rely on `backdrop-filter`, colour roles on relative `oklch()` colours, counters on `@property`, and packets on `offset-path`. All four need a current Chromium, which both delivery forms of the app use.
+- Colour roles on relative `oklch()` colours, counters on `@property`, packets on `offset-path` and tables on `subgrid` need a current Chromium, which both delivery forms of the app use.
+
+- Boards that were not rebuilt keep their earlier content and structure under the new look; several still have dark number panels and tinted panels with spare room at the foot.
+- Saved routers, Lock IP and the router add-on page are taller than the phone frame and scroll inside it.
+- With both languages on, long labels in the top bar are shortened with an ellipsis.
+
+The frames were taken before the last contrast and alignment fix, so they differ slightly from the boards. The app was implemented beside these boards and differs in places: its Overview line ends in one count of devices instead of one branch for each device, its hero is dark in both themes, and the More panel is an icon button. The earlier hosted canvas could not be opened from the account used for this pass, so this pass is on a new private canvas.

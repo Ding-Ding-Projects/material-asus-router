@@ -4,7 +4,7 @@ The app in `public/` and `server/` has: first-run owner account, connect and hos
 
 Everything else on the canvas is design only, as stated per board above. The largest unbuilt pieces, in the order they would unlock the most:
 
-1. The bento and hero layout system, glass, shapes and the motion set in `theme.css` (the app has its own simpler stylesheet).
+1. The Signal line shell, the ruled settings and the tables in `theme.css` and `theme4.mjs`; another lane is building them in the app.
 2. The richer controls: IPv4 picker with stepper, prefix bar, port picker with presets, device picker, paintable grid, segmented indicator.
 3. One-click modes and the mode builder (they reuse the existing write path for several settings at once).
 4. The eight visual editors.
@@ -25,10 +25,14 @@ Everything else on the canvas is design only, as stated per board above. The lar
 - The leaderboard's second tab, and every other state that is reached by a click, was checked by rendering the board with that state set; the default captures show the first tab.
 - The DSL board uses a DSL-AX82U as its example because the RT-AX86U has no DSL port; its empty stage says so.
 - The Level 3 warning and the three-word screen cover the whole board, including the rail. In the canvas they cover the board frame, not the canvas.
-- The rail is long (eight groups). It collapses the Visual editors group to one entry outside the editors, and the Router group to one entry inside them, so that no board is much shorter than its rail.
+- The navigation opens only the group of the current screen; the Router group is the longest at fifteen rows.
 - A drag is pick-then-place (two clicks) on every editor.
 - Paint-grid cells are 30 px tall and the address-map cells are smaller still, below the 44 px target size. Both have full-size routes beside them: presets and steppers.
 - Count-up numbers are drawn with a CSS counter. Each carries an `aria-label` with the value, but the figure is not selectable text.
 - The regex builder is far from parity with a dedicated regex tool; the board lists what is missing.
 - Captures on the documentation website board are placeholders until real captures of a built release exist.
-- Glass panels rely on `backdrop-filter`, colour roles on relative `oklch()` colours, counters on `@property`, and packets on `offset-path`. All four need a current Chromium, which both delivery forms of the app use.
+- Colour roles on relative `oklch()` colours, counters on `@property`, packets on `offset-path` and tables on `subgrid` need a current Chromium, which both delivery forms of the app use.
+
+- Boards that were not rebuilt keep their earlier content and structure under the new look; several still have dark number panels and tinted panels with spare room at the foot.
+- Saved routers, Lock IP and the router add-on page are taller than the phone frame and scroll inside it.
+- With both languages on, long labels in the top bar are shortened with an ellipsis.
