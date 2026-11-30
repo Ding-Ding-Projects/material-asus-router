@@ -112,7 +112,7 @@
     },
     {
       "id": "danger",
-      "name": "Two keys, four keys, the brother warnings, the reboot launch and its live timeline"
+      "name": "Two keys, four keys, the brother warnings and their five levels, the reboot launch and its live timeline"
     },
     {
       "id": "history5",
@@ -283,7 +283,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1520,
+      "h": 1570,
       "title": "AiMesh",
       "page": "wifi",
       "is_interactive": true,
@@ -533,7 +533,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1110,
+      "h": 1170,
       "title": "Change history",
       "page": "changes",
       "is_interactive": true,
@@ -653,7 +653,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1000,
+      "h": 1010,
       "title": "Update takeover",
       "page": "updates",
       "is_interactive": true,
@@ -773,7 +773,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1470,
+      "h": 1510,
       "title": "SSH action catalogue",
       "page": "ssh",
       "is_interactive": true,
@@ -843,7 +843,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 2530,
+      "h": 2850,
       "title": "History manager",
       "page": "live",
       "is_interactive": true,
@@ -863,7 +863,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1660,
+      "h": 1730,
       "title": "Four-key confirmation",
       "page": "danger",
       "is_interactive": true,
@@ -873,15 +873,35 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1730,
+      "h": 3000,
       "title": "Prepare for brother mad",
       "page": "danger",
       "is_interactive": true,
       "expand": "fill"
     },
-    "MissileLaunch.dc.html": {
+    "Level4.dc.html": {
       "x": 0,
-      "y": 1930,
+      "y": 3200,
+      "w": 1440,
+      "h": 1060,
+      "title": "Level 4: permanent",
+      "page": "danger",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "LevelScale.dc.html": {
+      "x": 2080,
+      "y": 3200,
+      "w": 1440,
+      "h": 1440,
+      "title": "The five levels",
+      "page": "danger",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "MissileLaunch.dc.html": {
+      "x": 4160,
+      "y": 3200,
       "w": 1440,
       "h": 1470,
       "title": "Reboot missile launch sequence",
@@ -890,8 +910,8 @@
       "expand": "fill"
     },
     "RebootTimeline.dc.html": {
-      "x": 2080,
-      "y": 1930,
+      "x": 0,
+      "y": 4870,
       "w": 1440,
       "h": 1690,
       "title": "Live reboot timeline",
@@ -903,7 +923,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1480,
+      "h": 1540,
       "title": "Full history",
       "page": "history5",
       "is_interactive": true,
@@ -931,7 +951,7 @@
     },
     "Recorder.dc.html": {
       "x": 0,
-      "y": 1680,
+      "y": 1740,
       "w": 1440,
       "h": 1300,
       "title": "Recorder",
@@ -963,7 +983,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1050,
+      "h": 1130,
       "title": "Household",
       "page": "household",
       "is_interactive": true,
@@ -1148,8 +1168,17 @@
       "page": "phone",
       "is_interactive": true
     },
-    "PhoneHistory.dc.html": {
+    "PhoneLevel4.dc.html": {
       "x": 2060,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: Level 4",
+      "page": "phone",
+      "is_interactive": true
+    },
+    "PhoneHistory.dc.html": {
+      "x": 3090,
       "y": 2600,
       "w": 390,
       "h": 844,
@@ -1158,8 +1187,8 @@
       "is_interactive": true
     },
     "PhoneWan.dc.html": {
-      "x": 3090,
-      "y": 2600,
+      "x": 0,
+      "y": 3900,
       "w": 390,
       "h": 844,
       "title": "Phone: outside address history",
@@ -1167,7 +1196,7 @@
       "is_interactive": true
     },
     "PhoneLogs.dc.html": {
-      "x": 0,
+      "x": 1030,
       "y": 3900,
       "w": 390,
       "h": 844,
@@ -1267,6 +1296,8 @@
     "SuperConfirm.dc.html",
     "FourKey.dc.html",
     "BrotherMad.dc.html",
+    "Level4.dc.html",
+    "LevelScale.dc.html",
     "MissileLaunch.dc.html",
     "RebootTimeline.dc.html",
     "FullHistory.dc.html",
@@ -1295,6 +1326,7 @@
     "PhoneSettings.dc.html",
     "PhoneSuper.dc.html",
     "PhoneMad.dc.html",
+    "PhoneLevel4.dc.html",
     "PhoneHistory.dc.html",
     "PhoneWan.dc.html",
     "PhoneLogs.dc.html",
@@ -1450,7 +1482,7 @@
       "w": 440,
       "page": "wifi",
       "fill": "teal",
-      "text": "Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word, the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network. Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark. Stands for: the Wi-Fi screen. Unbuilt in the app: The band switcher and the join code panel are design only."
+      "text": "Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network. Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark. Stands for: the Wi-Fi screen. Unbuilt in the app: The band switcher and the join code panel are design only."
     },
     "s_mesh": {
       "x": 3580,
@@ -1458,7 +1490,7 @@
       "w": 440,
       "page": "wifi",
       "fill": "teal",
-      "text": "The mesh as a live map: router and two nodes with backhaul links, packets flowing along healthy links and a dashed amber link for the weak one; a tile per node with a backhaul quality gauge, uplink type as segmented buttons and its clients; roaming assistant threshold as a slider. Try: the uplink buttons and switches on a node tile, the roaming slider, Restart node, Tweaks > stage empty and failure, firmware, role viewer. Stands for: the AiMesh domain in the catalogue (node list is read from the router). Unbuilt in the app: Topology map, backhaul quality, per-node clients and node actions are design only."
+      "text": "The mesh as a live map: router and two nodes with backhaul links, packets flowing along healthy links and a dashed amber link for the weak one; a tile per node with a backhaul quality gauge, uplink type as segmented buttons and its clients; roaming assistant threshold as a slider. Try: the uplink buttons and switches on a node tile, the roaming slider, Restart node, Remove node (it carries the Level 4 mark and opens the warning), Tweaks > stage empty and failure, firmware, role viewer. Stands for: the AiMesh domain in the catalogue (node list is read from the router). Unbuilt in the app: Topology map, backhaul quality, per-node clients and node actions are design only."
     },
     "t_wifi": {
       "kind": "title1",
@@ -1721,7 +1753,7 @@
       "w": 440,
       "page": "changes",
       "fill": "pink",
-      "text": "Waiting changes first, as before and after rows with the guard named and one Apply button. Then the history as one vertical line by day, beside the chosen change with both values, who made it, how it was verified and the undo. Try: click a change in the line, Undo, the waiting rows, Apply under guard, the filter, Tweaks > stage failure (an undo that would overwrite someone), dark, lang. Stands for: the change history screen. Unbuilt in the app: The line layout and the side detail are design only."
+      "text": "Waiting changes first, as before and after rows with the guard named and one Apply button. Then the history as one vertical line by day, beside the chosen change with both values, who made it, how it was verified and the undo. A permanent change carries the Level 4 mark and says what its undo does not bring back. Try: click a change in the line, Undo, the waiting rows, Apply under guard, the filter, Tweaks > stage failure (an undo that would overwrite someone), dark, lang. Stands for: the change history screen. Unbuilt in the app: The line layout and the side detail are design only."
     },
     "s_takeover": {
       "x": 3580,
@@ -2068,7 +2100,7 @@
       "w": 440,
       "page": "live",
       "fill": "pink",
-      "text": "Everything the router has ever been told, as something you can work with: a timeline you can select from, a before-and-after diff of one change or of everything between two points, the life of one setting across months, restore to any point, statistics (who, what, when, how often undone) and a simulation panel that shows what a restore would do to the house before you run it. Try: click a timeline entry (the diff follows), Compare with... then a second entry (the diff becomes everything between them), Clear, Restore to just before this (a banner confirms), the per-setting buttons (the value trail changes), Now and After restore in the simulation panel, Tweaks > role viewer, stage failure, lang. Stands for: the app change history with undo for single entries. Unbuilt in the app: Compare between two points, per-setting history, restore to a point, statistics and the simulation panel are design only."
+      "text": "Everything the router has ever been told, as something you can work with: a timeline you can select from, a before-and-after diff of one change or of everything between two points, the life of one setting across months, restore to any point, statistics (who, what, when, how often undone) and a simulation panel that shows what a restore would do to the house before you run it. Permanent changes carry the Level 4 mark, and the changes are counted by level. Try: click a timeline entry (the diff follows), Compare with... then a second entry (the diff becomes everything between them), Clear, Restore to just before this (a banner confirms), the per-setting buttons (the value trail changes), Now and After restore in the simulation panel, Tweaks > role viewer, stage failure, lang. Stands for: the app change history with undo for single entries. Unbuilt in the app: Compare between two points, per-setting history, restore to a point, statistics and the simulation panel are design only."
     },
     "t_live": {
       "kind": "title1",
@@ -2093,7 +2125,7 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. Try: turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang. Stands for: the two-key confirmation for destructive actions that the app already has. Unbuilt in the app: Four keys, the three different key controls, the arming bar and the expiry are design only."
+      "text": "The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. At Level 4 key 1 asks for five ticks, the fifth being that it stays changed until somebody changes it back, and key 4 is held for 4 seconds instead of 1.5. Try: Level 4 in the header of the keys (key 1 becomes five ticks, key 4 a four-second hold), turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang. Stands for: the two-key confirmation for destructive actions that the app already has. Unbuilt in the app: Four keys, the three different key controls, the arming bar and the expiry are design only."
     },
     "s_brothermad": {
       "x": 5660,
@@ -2101,19 +2133,35 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The warning about the brother in its three strengths, each playing inside a small picture of the app. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same three as calm stills. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: Play again on each; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The three strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
+      "text": "The warning about the brother in its four strengths, each playing inside a small picture of the app. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up and one is stamped Made up, and a ledger says what stays changed. Level 1 is a nudge in the corner. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
+    },
+    "s_level4": {
+      "x": 1500,
+      "y": 3200,
+      "w": 440,
+      "page": "danger",
+      "fill": "red",
+      "text": "The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark. Act two: speech bubbles with things he may make up land on each other, and one of them is stamped Made up with what the change history says. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Then Back out, large, and a four-second hold. Six states: playing, settled, holding, continued, backed out, calm still. Try: Back out (the house lights up again), Show it again, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark. Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network. Unbuilt in the app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out."
+    },
+    "s_levelscale": {
+      "x": 3580,
+      "y": 3200,
+      "w": 440,
+      "page": "danger",
+      "fill": "red",
+      "text": "Every level beside the others: its number, icon and colour, what it means for the people at home, what the app asks before it goes on, and the settings and actions at that level. A line under the columns shows how far the household scale goes: it ends at 3, and Level 4 is outside it. The search filters all five lists at once. Try: type in the search, the regex button, Clear; Tweaks > dark, lang yue and both, accent, motion off. Stands for: the levels the app works out for each setting. Unbuilt in the app: One page with all of them, and the search, are design only."
     },
     "s_missilelaunch": {
-      "x": 1500,
-      "y": 1930,
+      "x": 5660,
+      "y": 3200,
       "w": 440,
       "page": "danger",
       "fill": "red",
       "text": "Restarting the router, staged as a launch so that it is impossible to do absent-mindedly: a night-sky launch pad with the rocket on it, a go or hold checklist, a ten-second count with Abort in reach the whole time, lift-off when the command is really sent, and then a hand-over to the live reboot timeline. Below: the sequence, what is actually sent, abort rules and how to switch the show off. Try: Abort (the pad says nothing was sent), Reset, Start the count (flames and smoke start, the count runs), Launch now (lift-off: the rocket climbs, the tower falls away, the scene shakes), Watch the reboot live; Tweaks > motion calm (a still pad with a plain 10), role operator (owner only), stage success and failure, lang. Stands for: the reboot command behind the two-key confirmation. Unbuilt in the app: The launch pad, the checklist, the count with abort and the hand-over to the timeline are design only."
     },
     "s_reboottimeline": {
-      "x": 3580,
-      "y": 1930,
+      "x": 1500,
+      "y": 4870,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2126,7 +2174,7 @@
       "w": 1900,
       "maxW": 6100,
       "page": "danger",
-      "text": "Two keys, four keys, the brother warnings, the reboot launch and its live timeline"
+      "text": "Two keys, four keys, the brother warnings and their five levels, the reboot launch and its live timeline"
     },
     "s_fullhistory": {
       "x": 1500,
@@ -2134,7 +2182,7 @@
       "w": 440,
       "page": "history5",
       "fill": "pink",
-      "text": "The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder. Try: the seven tabs; any tall mark on the strip; Only with changes; Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer. Stands for: change history and the History manager, which only know what this app wrote. Unbuilt in the app: The five-minute repository, the strip and every tab here are design only."
+      "text": "The full history manager over the local repository that commits every router setting every five minutes. One mark per commit on the day strip, its height by the number of changes, a hatched gap where the router could not be reached, and a marker for now. A commit with a permanent change has the Level 4 colour and mark. Seven tabs: Timeline (what changed, old and new, and whether this app, somebody else, a schedule or the router itself did it), One setting (its value over the week, each value with Put this value back), Compare (two points on the strip, the differences grouped by area, secret values shown only as changed), WAN addresses, Devices seen, Logs and Recorder. Try: the seven tabs; any tall mark on the strip; Only with changes; Permanent (only the Level 4 commit); Who did it; in One setting pick a setting then Put this value back and confirm; in Compare click two marks and watch A and B move; Tweaks > stage, dark, lang both, motion off, role viewer. Stands for: change history and the History manager, which only know what this app wrote. Unbuilt in the app: The five-minute repository, the strip and every tab here are design only."
     },
     "s_wanhistory": {
       "x": 3580,
@@ -2154,7 +2202,7 @@
     },
     "s_recorder": {
       "x": 1500,
-      "y": 1680,
+      "y": 1740,
       "w": 440,
       "page": "history5",
       "fill": "pink",
@@ -2200,7 +2248,7 @@
       "w": 440,
       "page": "household",
       "fill": "teal",
-      "text": "The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most disturbance the household allows as four plain levels, and the first person with the devices that say he is home. Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer. Stands for: the household screen. Unbuilt in the app: The day bars are design only; the app has the hours as fields."
+      "text": "The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with Level 4 under them as a row that cannot be chosen, and the first person with the devices that say he is home. Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer. Stands for: the household screen. Unbuilt in the app: The day bars are design only; the app has the hours as fields."
     },
     "s_leaderboard": {
       "x": 3580,
@@ -2424,10 +2472,18 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Level 3 at phone width: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it. Try: the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
+      "text": "Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line above the list of who loses what. Back out is the large button under the thumb; the slow hold is the small one above it. Try: the Level 3 and Level 4 switch (canvas only), the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
+    },
+    "s_phonelevel4": {
+      "x": 2510,
+      "y": 2600,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "Level 4 at phone width: the house in two rows of rooms, the bubbles, the ledger and the two ways on. Back out is the large button under the thumb, the four-second hold is above it. Try: Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer. Stands for: the Level 4 warning at phone width. Unbuilt in the app: Design only here. The phone also vibrates once for the stamp, unless vibration is off."
     },
     "s_phonehistory": {
-      "x": 2510,
+      "x": 3540,
       "y": 2600,
       "w": 440,
       "page": "phone",
@@ -2435,15 +2491,15 @@
       "text": "The full history at phone width: the day strip across the whole width, then one compact row per change. Compare and One setting use the same strip and lane. Try: Timeline, One setting and Compare; any tall mark; Tweaks > dark, lang both. Stands for: change history at phone width. Unbuilt in the app: Design only. Devices, logs and the recorder have their own phone rows in the menu."
     },
     "s_phonewan": {
-      "x": 3540,
-      "y": 2600,
+      "x": 450,
+      "y": 3900,
       "w": 440,
       "page": "phone",
       "fill": "pink",
       "text": "The outside address at phone width: the address now, the provider notice, the 30 day bars and one row per address. Try: Copy, any row, Tweaks > dark, lang both. Stands for: the internet screen at phone width. Unbuilt in the app: Design only."
     },
     "s_phonelogs": {
-      "x": 450,
+      "x": 1480,
       "y": 3900,
       "w": 440,
       "page": "phone",

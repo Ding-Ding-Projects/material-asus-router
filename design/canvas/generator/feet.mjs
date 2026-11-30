@@ -55,6 +55,20 @@ export const FEET = {
   'SpeedLab|Test server': C => r(C, [['check', 'Used for the last 14 tests|最近 14 次都用佢', 'Same server, so days compare fairly|同一個，日日先比得公平']]),
   'RuleCanvas|Where the new rule goes': C => r(C, [['check', 'No conflict|冇衝突', 'Port 8080 is free on this device|呢部裝置 8080 未用', ['Ready|準備好', 'good']]]),
   'Regex|Test against the router log': C => t2(C, '2 of 5 lines match. The slowest took 0.3 ms, so this pattern is safe to run live.|5 行中 2 行。最慢 0.3 ms，可以即時行。'),
+  'Entware|Merlin add-ons': C => t2(C, 'Checked against the add-on list last night. Nothing is out of date.|尋晚同附加程式清單對過，冇嘢過時。'),
+  'DimSumOnly|When the screen appears': C => t2(C, 'Last shown on 14 August, for 3 minutes 12 seconds.|上次 8 月 14 日出現，維持咗 3 分 12 秒。'),
+  'Lan|Router address and size': C => t2(C, '254 addresses in this network, 31 in use right now.|呢個網絡有 254 個地址，而家用緊 31 個。'),
+  'PortCanvas|Networks to carry': C => t2(C, 'A network that no port carries still works over Wi-Fi.|冇端口帶嘅網絡，Wi-Fi 一樣用到。'),
+  'Toolbox|Units': C => t2(C, 'Used on every screen and in every export.|每個畫面同每份匯出都跟呢個單位。'),
+  'FirmwareUpload|If a check fails': C => t2(C, 'The file is deleted from the router and nothing is written.|檔案會由路由器刪走，乜都唔會寫入。'),
+  'GuestPro|Portal page': C => t2(C, 'Opened 14 times this week; 12 people went on.|今個星期開過 14 次，12 個人繼續咗。'),
+  'System|Name on the network': C => t2(C, 'Devices see the new name after their next reconnect.|裝置下次重連之後就會見到新名。'),
+  'Utilities|Password generator': C => t2(C, 'Made on this computer. It is not sent anywhere.|喺呢部電腦產生，唔會傳去任何地方。'),
+  'Services|Certificate': C => t2(C, 'Renews by itself 30 days before it ends.|到期前 30 日會自己續。'),
+  'VpnDirector|Leak test': C => t2(C, 'Last run at 19:40, all three checks passed.|19:40 行過，三項都通過。'),
+  'HistoryManager|Who changed things': C => t2(C, 'Pat made all three permanent changes.|三項永久改動都係 Pat 做。'),
+  'HistoryManager|Most changed settings': C => t2(C, 'The 5 GHz channel changes about twice a month.|5 GHz 頻道每個月轉大約兩次。'),
+  'FourKey|Rules': C => t2(C, 'At Level 4 the last key is held for 4 seconds.|第 4 級嘅最後一條鎖匙要撳 4 秒。'),
   'FourKey|What each key proves': C => r(C, [['timer', 'All four inside 2 minutes|四條要喺 2 分鐘內', 'Then they all turn back|之後全部彈返']])
 };
 export const foot = (C, file, title) => { const f = FEET[file.replace('.dc.html', '') + '|' + String(title || '').split('|')[0]]; return f ? `<div class="foot5">${f(C)}</div>` : ''; };

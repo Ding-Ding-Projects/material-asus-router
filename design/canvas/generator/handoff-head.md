@@ -2,18 +2,35 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 105 boards (103 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 108 boards (106 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: drama, history and live pages
+## What changed in this pass: Level 4
+
+Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
+
+Level 4 is for a change that does not heal by itself: the main Wi-Fi name, password or security mode, Smart Connect, the operation mode, removing an AiMesh node, erasing or resetting. Every device is rejoined by hand and the house stays changed. The brother is drawn as inventing accusations; they are always under the heading Things he may make up, one is stamped Made up, and the wording is about the situation, not about a real person. Rules shown on the boards: the household scale ends at 3, so with a household set up only the owner can go on; the four keys are always asked; the hold is 4 seconds instead of 1.5; a fifth tick says that it stays changed until somebody changes it back; guest network names stay Level 1.
+
+- **Level 4: permanent** (page `danger`): full screen, three acts, six states.
+- **The five levels** (page `danger`): all levels side by side with a search.
+- **Prepare for brother mad**: Level 4 beside the other three, playing and as a calm still.
+- **Four-key confirmation**: a Level 3 and Level 4 switch; five ticks and the 4-second hold.
+- **Household**: renamed to Most brother madness allowed; Level 4 is a row that cannot be chosen.
+- **Wi-Fi, AiMesh, Change history, History manager, Full history, SSH action catalogue, Two-key confirmation**: the Level 4 mark, filters and counts.
+- **Phone: Level 4** (page `phone`), and a Level 4 state on Phone: prepare for brother mad.
+- **Short panels**: fourteen more panels got content at their foot.
+
+Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
+
+## What changed in the pass before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
 - **Two-key confirmation** (page `danger`): two key cylinders on the signal line, a line that charges cell by cell, a bolt that is pushed to the router, what will be written always on screen, and an emergency exit that drains the line. Eight states.
-- **Prepare for brother mad**: rebuilt in three strengths, with the calm still of each on the same board. Level 3 snaps the line between the router and the devices.
+- **Prepare for brother mad**: rebuilt in three strengths (four since Level 4), with the calm still of each on the same board. Level 3 snaps the line between the router and the devices.
 - **Full history, Outside address history, Logs, Recorder** (new page `history5`): one mark per five-minute commit of every router setting, one setting over time, comparison with secret values shown only as changed, the outside addresses, grouped logs with a masked copy, and the recorder itself.
 - **Motion language and Live without redrawing** (new page `motion5`): every motion with its duration and easing, and the rule that a live page moves only the cell that changed.
 - **Phone boards** for the two keys, the warning, the full history, the outside address and the logs.
@@ -23,7 +40,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## What changed in the pass before: the Signal line
+## Two passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -59,7 +76,7 @@ Every board, including the two shell components, declares the same Tweaks with t
 | `lang` | enum | `en` | `en`, `yue`, `both` |
 | `stage` | enum | `ready` | `loading`, `empty`, `ready`, `success`, `failure` |
 
-`stage` is on 85 of the 103 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Motion language, Live without redrawing and the five new phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
+`stage` is on 85 of the 106 screen boards. It is not on the two shell components, nor on boards that preview their own states: the Unkick page, Start-up, the router add-on page, the phone menu, Navigation states, More menu, Table states, Feature inventory, Release notes, the two-key confirmation, the brother warnings, Level 4, The five levels, Motion language, Live without redrawing and the six newer phone boards. The shell components add their own content props: `page`, `pending` and `mode` on the navigation; `title`, `tabs`, `active`, `seg` and `policy` on the top bar.
 
 What each Tweak does on every board:
 
@@ -75,13 +92,13 @@ What each Tweak does on every board:
 
 Motion lives in `theme.css` as keyframes and transitions. State computed in `renderVals` sets classes and inline custom properties (`--idx`, `--p`, `left`, `top`, path data), so interacting on the canvas replays the motion.
 
-**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the two keys and the bolt; the three brother warnings; the reboot launch; the dim sum moment; start-up.
+**Dramatic motion, only where it carries meaning** (removed by `standard`, stilled by `calm` and `off`): traffic on the line; the full-screen update result, success drawn through and failure stopped; the guard and job countdowns; scanning; the two keys and the bolt; the four brother warnings; the reboot launch; the dim sum moment; start-up.
 
 **Normal motion, everywhere:** short staggered entrances, switch and segment springs, groups that unfold, details that rise under their row, charts that wipe in, menus that grow from their button, press feedback, focus rings. The resting frame is the designed frame.
 
 ## Interactive boards
 
-Every board is interactive: all 2 779 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
+Every board is interactive: all 2 858 handlers are wired to board state, and the generator operates each one and re-renders the board as a check. The boards with their own logic beyond the shared controls:
 
 - **One-click modes**: opening a mode, the preview sheet with old and new values, apply, undo.
 - **Mode builder**: pick a palette card, drop it on the canvas, flip its value, remove it.
@@ -104,6 +121,8 @@ Every board is interactive: all 2 779 handlers are wired to board state, and the
 - **History manager**: select, compare two points, restore, per-setting trail, simulation side.
 - **Four-key confirmation**: a switch, a pick, a dial and a final turn, with wrong answers handled.
 - **Two-key confirmation**: key 1, hold key 2, the bolt, the exit, and a switch for the eight states.
+- **Level 4**: play again, back out, the four-second hold, six states.
+- **The five levels**: search, with or without a regular expression.
 - **Prepare for brother mad**: play each strength again, hold to continue, back out, fill the board.
 - **Full history**: seven tabs, marks that can be picked, two-point comparison, put a value back.
 - **Outside address history**, **Logs**, **Recorder**: linked bars and rows, filters, masked copy, pause behind the keys.
