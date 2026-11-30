@@ -339,7 +339,8 @@ export const CSS = `/* Material Asus Router: shared Signal line theme for every 
 
 /* ---------- visuals ---------- */
 .ch{display:block;width:100%;overflow:hidden}
-.ch .ln{fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.8s var(--ease) both .2s}
+.ch .ln{fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+.ch,.spark{animation:wipe 1.1s var(--ease) both .15s}
 .ch .ar{animation:fade 1.2s ease both .7s}
 .ch .swp{animation:sweep 2.4s var(--ease) both .3s}
 .ch .dt{stroke-width:8;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:pulse 1.8s infinite}
@@ -367,7 +368,7 @@ export const CSS = `/* Material Asus Router: shared Signal line theme for every 
 .heat i{aspect-ratio:1;border-radius:4px;background:var(--primary);opacity:var(--o);animation:pop .5s var(--spring) both;animation-delay:calc(var(--k) * 9ms + 200ms)}
 .ink .heat i,.ink2 .heat i{background:var(--ink-p)}
 .spark{display:block;width:100%;height:32px}
-.spark path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:draw 1.5s var(--ease) both .4s}
+.spark path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .radar{position:relative;width:var(--s,230px);aspect-ratio:1;border-radius:50%;flex:none;background:repeating-radial-gradient(circle,transparent 0 19%,var(--line) 19% 19.6%);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line2)}
 .radar::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--ang),color-mix(in oklab,var(--primary) 40%,transparent),transparent 26%);animation:spinang 2.6s linear infinite}
 .radar b{position:absolute;width:10px;height:10px;border-radius:5px;background:var(--primary);left:var(--x);top:var(--y);color:var(--primary);animation:blip 2.6s infinite;animation-delay:var(--d)}
@@ -406,7 +407,8 @@ export const CSS = `/* Material Asus Router: shared Signal line theme for every 
 .term .cur::after{content:'';display:inline-block;width:8px;height:15px;background:var(--ink-t);vertical-align:-2px;margin-left:3px;animation:blink 1s steps(2) infinite}
 
 /* ---------- stages ---------- */
-.stagebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--sub)}
+.stagebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:auto;padding:10px 0 0;border-top:1px dashed var(--line2)}
+.stagebar .seg{min-height:36px}.stagebar .seg button{min-height:30px}
 .sk{border-radius:18px;min-height:var(--h,180px);background:linear-gradient(100deg,var(--surf-high) 30%,var(--surf) 50%,var(--surf-high) 70%);background-size:300% 100%;animation:shim 1.5s linear infinite,rise .6s var(--spring) both;animation-delay:0s,calc(var(--i,0) * 70ms)}
 .empty{position:relative;border-radius:18px;padding:64px 36px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:var(--surf);box-shadow:var(--e1)}
 .empty .eline{width:min(420px,90%);height:72px;margin-bottom:8px;color:var(--sub)}
@@ -546,6 +548,7 @@ export const CSS = `/* Material Asus Router: shared Signal line theme for every 
 
 /* ---------- keyframes ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-8px -8px -8px 0)}}
 @keyframes pop2{from{opacity:0;transform:scale(.94) translateY(-6px)}}
 @keyframes run{to{stroke-dashoffset:-12}}
 @keyframes fade{from{opacity:0}}

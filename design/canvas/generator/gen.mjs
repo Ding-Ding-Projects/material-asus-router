@@ -16,7 +16,9 @@ import { B6 } from './boards6.mjs';
 import { B7 } from './boards7.mjs';
 import { B8 } from './boards8.mjs';
 import { B9 } from './boards9.mjs';
-import { B10 } from './boards10.mjs';
+import { B11 } from './boards11.mjs';
+import { B12 } from './boards12.mjs';
+import { CSS4 } from './theme4.mjs';
 import { CSS2 } from './theme2.mjs';
 import { CSS3 } from './theme3.mjs';
 import { LCSS } from './line.mjs';
@@ -24,10 +26,10 @@ import { LCSS } from './line.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PROJ = path.join(here, '..', 'project');
 const PREV = process.env.PREVIEW_DIR || '';
-const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B10];
+const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12];
 const errors = [];
 
-fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3);
+fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4);
 fs.writeFileSync(path.join(PROJ, 'Rail.dc.html'), rail());
 fs.writeFileSync(path.join(PROJ, 'TopBar.dc.html'), topbar());
 const keep = new Set(['Rail.dc.html', 'TopBar.dc.html', ...SPECS.map(s => s.file)]);
@@ -122,7 +124,7 @@ const PAGES = [
   ['editors', 'Visual editors', 'purple', ['MapEditor', 'RuleCanvas', 'SchedulePaint', 'PriorityBoard', 'Spectrum', 'PortCanvas', 'VpnDirector', 'DhcpMap']],
   ['storage', 'USB and storage', 'orange', ['Storage']], ['tools', 'Logs, network tools, router tools, scheduled jobs', 'purple', ['Tools', 'SpeedLab', 'Utilities', 'Jobs']],
   ['router', 'Firmware, system, maintenance, backup, advanced, Merlin', 'orange', ['Firmware', 'System', 'Backup', 'Advanced']], ['changes', 'Change history, write stages, takeovers, exports', 'pink', ['Changes', 'Takeover', 'Records']],
-  ['app', 'Settings, tabs, appearance, language, modes, locks, regex, updates', 'purple', ['Settings', 'Tabs', 'Appearance', 'Language', 'Focus', 'Locks', 'Regex', 'Updates']], ['updates', 'App updates and the updater service', 'purple', ['AppUpdate']],
+  ['app', 'Settings, tabs, appearance, language, modes, locks, regex, updates', 'purple', ['Settings', 'Tabs', 'Appearance', 'Language', 'Focus', 'Locks', 'Regex', 'Updates']], ['updates', 'App updates, results and release notes', 'purple', ['AppUpdate', 'StatusTakeover', 'ReleaseNotes']], ['navigation', 'Navigation and the More menu', 'blue', ['Navigation', 'MoreMenu']], ['tables', 'Table states', 'teal', ['TableStates']], ['inventory', 'Feature inventory and data folders', 'gray', ['FeatureInventory', 'DataFolders']],
   ['toolbox', 'Toolbox and server manager', 'green', ['Toolbox', 'ServerManager']], ['deploy', 'Deploy assistant and instances', 'gray', ['Deploy']], ['docs', 'Documentation website and offline docs', 'gray', ['Docs', 'Help']],
   ['ssh', 'SSH action catalogue, owner terminal, Entware, flash backup', 'red', ['SshActions', 'Terminal', 'Entware', 'FlashBackup']], ['fwup', 'Firmware upload, the dim sum moment and the three-word screen', 'orange', ['FirmwareUpload', 'DimSumOnly']],
   ['live', 'Live mode and the History manager', 'pink', ['LiveMode', 'HistoryManager']], ['danger', 'Four keys, the Level 3 warning, the reboot launch and its live timeline', 'red', ['FourKey', 'BrotherMad', 'MissileLaunch', 'RebootTimeline']],
@@ -132,8 +134,8 @@ const PAGES = [
 ];
 const heights = fs.existsSync(path.join(here, 'heights.json')) ? JSON.parse(fs.readFileSync(path.join(here, 'heights.json'), 'utf8')) : {};
 const meta = {
-  Rail: { file: 'Rail.dc.html', name: 'Navigation rail (shared component)', comp: 264, h: 1180, shows: 'The frosted navigation rail every desktop board imports: brand mark in a cookie shape, the Review changes action with its pending count, and every area grouped as Network, Visual editors, Router and App.', tryIt: 'Tweaks > page (any id such as wifi, edmap, history) to move the active pill, pending (0 hides the badge and stops the rotating border), firmware stock (VPN Director shows Merlin only), lang, dark, accent, motion.', real: 'the app navigation list in the left column.', unbuilt: 'The Visual editors group and One-click modes entries do not exist in the app yet.', dram: 'A conic-gradient border rotates round Review changes while changes are pending.', norm: 'Items shift and tint on hover; the active marker grows in.' },
-  TopBar: { file: 'TopBar.dc.html', name: 'Top bar (shared component)', comp: 1176, h: 220, shows: 'The top bar every desktop board imports: a large condensed page title, the search-everything button (a button that opens the palette, not a text box), firmware chip, language, notifications with an unread badge, the signed-in person, and the page tabs.', tryIt: 'click the tabs (the indicator springs across), Tweaks > title, tabs (comma separated), active, role, firmware, lang, dark.', real: 'the app header.', unbuilt: 'The search palette and per-page tabs are design only.', dram: 'None; this component only carries normal motion.', norm: 'The tab indicator travels with a spring; icon buttons morph from circle to squircle on hover.' }
+  Rail: { file: 'Rail.dc.html', name: 'Navigation (shared component)', comp: 264, h: 1180, shows: 'The one dark navigation every desktop board imports: router name, a filter with its regex button, the pinned screens, then nine task groups. Each row is the workspace tab for that screen, with its icon, name and a close button on hover or focus. Only the group of the current screen is open.', tryIt: 'type in the filter, flip the regex button, fold and open groups, the collapse button at the foot; Tweaks > page (any id such as wifi, edmap, history), mode collapsed, pending, firmware stock, lang, dark, accent, motion.', real: 'the left navigation and the tab strip, which were two columns.', unbuilt: 'One navigation for both was design only when this was drawn. Drag to reorder is not shown on the canvas.', dram: 'None.', norm: 'Groups unfold, the current marker grows, close buttons fade in.' },
+  TopBar: { file: 'TopBar.dc.html', name: 'Top bar (shared component)', comp: 1176, h: 220, shows: 'The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; then the page title with the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen.', tryIt: 'More (the menu opens), Live and Review, the regex button, Unlock for 10 minutes with Tweaks > policy on, the sections; Tweaks > seg (which part of the line is lit), title, tabs, active, role, lang, dark.', real: 'the app header, which was two rows of icons.', unbuilt: 'The small line and the More menu were design only when this was drawn.', dram: 'None; traffic runs along the lit part of the small line.', norm: 'The menu grows from its button; the Live marker slides.' }
 };
 for (const s of SPECS) meta[s.file.replace('.dc.html', '')] = s;
 const prev = fs.existsSync(path.join(PROJ, 'canvas.json')) ? JSON.parse(fs.readFileSync(path.join(PROJ, 'canvas.json'), 'utf8')) : {};

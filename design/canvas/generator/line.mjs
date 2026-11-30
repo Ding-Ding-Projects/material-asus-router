@@ -44,7 +44,7 @@ export const MINI = (() => {
 })();
 export const LCSS = `
 /* ---------- the signal line ---------- */
-.sline{position:relative;border-radius:18px;background:var(--surf);box-shadow:var(--e1);overflow:hidden}
+.sline{position:relative;border-radius:18px;background:var(--surf);border:1px solid var(--line);overflow:hidden}
 .scan{position:relative;height:300px;margin:18px 26px 10px}
 .scan>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .scan path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
