@@ -84,6 +84,7 @@ export const REFUSALS = {
   CONFIRM_HOLD: { en: "Hold the button a little longer.", yue: "請再撳耐啲。" },
   CONFIRM_PERMANENT: { en: "Tick that you know this stays changed.", yue: "請剔你知道呢項改動會一直存在。" },
   CONFIRM_CHORD: { en: "Press the key combination.", yue: "請撳指定嘅組合鍵。" },
+  L4_LOCKED: { en: "War prevented. Level 4 is locked while your brother's devices are on. Nothing was changed.", yue: "戰爭已阻止。你兄弟啲裝置開緊，第 4 級鎖住咗。乜都冇改過。" },
   ALLOWANCE: { en: "This would disturb the house more than keeps the peace right now. You are in control: the owner can go past it.", yue: "呢個會擾到屋企唔太平。話事嘅係你：擁有人可以越過。" },
   OVERRIDE_OWNER: { en: "The owner can go past this limit. It is here so nobody at home gets mad.", yue: "擁有人可以越過呢個限制。佢係為咗屋企人唔好嬲。" },
   LIVE_MODE_OFF: { en: "Live mode is off. Review the change, then apply it.", yue: "即時模式已關閉，請先檢查再套用。" },

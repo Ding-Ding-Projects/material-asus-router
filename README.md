@@ -62,6 +62,14 @@ two-key super confirmation can release one change once. See
 | --- | --- |
 | ![The Level 2 warning](docs/captures/brother-warning.png) | ![The Level 3 warning](docs/captures/brother-warning-level-3.png) |
 
+| War prevented | War prevented, phone |
+| --- | --- |
+| ![War prevented](docs/captures/war-prevented.png) | ![War prevented on a phone](docs/captures/war-prevented-phone.png) |
+
+| The five keys, open | The five keys, phone |
+| --- | --- |
+| ![The five-key vault opening](docs/captures/five-keys-open.png) | ![The five keys on a phone](docs/captures/five-keys-phone.png) |
+
 | Level 4 warning | Five keys |
 | --- | --- |
 | ![The Level 4 warning](docs/captures/brother-warning-level-4.png) | ![The five keys](docs/captures/five-keys.png) |

@@ -2,6 +2,11 @@
 
 State of the project for whoever picks it up next. See `ROADMAP.md` for the full checklist.
 
+## Level 4 lock and the vault (2026-11-30)
+
+- `server/changes/l4-lock.mjs`; `SafetyService.#l4Check` runs in commit, actions and waiting changes. A new way of writing must reach one of them.
+- `confirmDialog` in `safety.js` is built once and only changes state; drawing is in `five-keys.js`, the refusal scene in `war-prevented.js`.
+
 ## Permanent brother record (2026-11-30)
 
 - `server/changes/brother-record.mjs` keeps `brother-record.jsonl` (append only, hash chained). `SafetyService.allowance`

@@ -151,17 +151,39 @@ export function defineSafetyRoutes(app, route, { liveContext, readDevices, actio
     return record().addTo(params.id, "mistake", body, who);
   });
 
+  // ---- Level 4 is locked while the brother's devices are on -----------------------------------------
+  // Everyone sees whether it is locked; whose devices are on is for the owner.
+
+  const l4View = async (who) => {
+    const s = await safety().l4.state();
+    return who.role === "owner" ? s : { ...s, devices: [] };
+  };
+  route("GET", "/api/safety/l4", async ({ who }) => l4View(who));
+  route("POST", "/api/safety/l4/unlock", async ({ body, who }) => safety().l4Keys("unlock", who, body.confirmation));
+  route("POST", "/api/safety/l4/off", async ({ body, who }) => safety().l4Keys("off", who, body.confirmation));
+  route("POST", "/api/safety/l4/on", async ({ who }) => {
+    ownerOnly(who);
+    await safety().l4.setOn(true);
+    return l4View(who);
+  });
+  route("POST", "/api/safety/l4/lock", async ({ who }) => {
+    ownerOnly(who);
+    safety().l4.lock();
+    return l4View(who);
+  });
+
   // Asked before anything is applied: how bad it is and what may be brought up. Changes nothing.
   route("POST", "/api/safety/ahead", async ({ body, who }) => {
     if (body.previewId) {
       const p = app.engine.peek(String(body.previewId));
       if (!p) throw bad("That preview expired. Preview the changes again.", 410);
-      return { level: p.impact.level, name: p.shortName, ...(await record().ahead(who, p.items.map((i) => i.key))) };
+      return { level: p.impact.level, name: p.shortName, ...(await record().ahead(who, p.items.map((i) => i.key))), l4: p.impact.level >= 4 ? await l4View(who) : null };
     }
     if (body.action) {
       const name = String(body.action);
       if (!ACTIONS.includes(name) && !actionInfo(name)) throw bad("That action does not exist.", 404);
-      return { level: safety().actionImpact(name, body.body ?? {}).level, name: safety().actionShortName(name, body.body ?? {}), ...(await record().ahead(who)) };
+      const { level } = safety().actionImpact(name, body.body ?? {});
+      return { level, name: safety().actionShortName(name, body.body ?? {}), ...(await record().ahead(who)), l4: level >= 4 ? await l4View(who) : null };
     }
     return { level: 0, name: "", ...(await record().ahead(who, (Array.isArray(body.keys) ? body.keys : []).map(String).slice(0, 50))) };
   });

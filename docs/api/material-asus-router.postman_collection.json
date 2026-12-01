@@ -1518,6 +1518,129 @@
           }
         },
         {
+          "name": "GET /api/safety/l4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/l4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "l4"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/l4/unlock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/l4/unlock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "l4",
+                "unlock"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/l4/off",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/l4/off",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "l4",
+                "off"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/l4/on",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/l4/on",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "l4",
+                "on"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/l4/lock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/l4/lock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "l4",
+                "lock"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
           "name": "POST /api/safety/ahead",
           "request": {
             "method": "POST",

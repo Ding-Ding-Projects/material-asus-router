@@ -5,6 +5,7 @@
 import { api, bus, clear, getLang, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
 import { OUTAGE_SECONDS, PERMANENT, buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
 import { PATIENCE_SECONDS, enoughLine, enoughNote, isNuclear, loadRecord, lots, pastBlock, record, tooLong, whyLine } from "./record.js";
+import { l4, minutesLeft, setL4, warPrevented } from "./war-prevented.js";
 import { brotherStatus, vault } from "./five-keys.js";
 import { riceLine } from "./rice.js";
 import { nextTurn, pickWords, someoneAtWork, thinkFirst, wordsOn } from "./words.js";
@@ -105,6 +106,12 @@ export async function guarded(call, context = {}, firstError = null) {
         extra.confirmation = proof;
         continue;
       }
+      if (error.code === "L4_LOCKED") {
+        // His devices came on after the question: the server said no, so the same scene answers.
+        if (error.data?.detail?.previewId) context.previewId = error.data.detail.previewId;
+        if ((await passL4({ state: error.data?.detail?.l4 ?? null })) !== true) return null;
+        continue;
+      }
       if (error.code === "ALLOWANCE") {
         if (error.data?.detail?.previewId) context.previewId = error.data.detail.previewId;
         const ok = await allowanceDialog(error.data?.detail ?? {});
@@ -151,6 +158,41 @@ function think(level) {
 
 // One look at what is coming before anything is sent: how bad it is, what is on the record, and
 // what he may bring up. Resolves false when the person backs out or chooses to wait instead.
+// Level 4 while his devices are on: nothing is asked of the change itself until the lock is open.
+// Resolves true when it is open, "later" when the person would rather wait, or false.
+export async function passL4({ state = null, name = "", later = null } = {}) {
+  try {
+    setL4(state ?? (await api.get("/api/safety/l4")));
+  } catch {
+    return true; // the server refuses a locked Level 4 by itself
+  }
+  if (!l4.locked) return true;
+  const answer = await warPrevented({ devices: l4.devices, known: l4.known, owner: safety.owner === true, name, later: Boolean(later), still: reducedMotion() });
+  if (answer !== "unlock") return answer;
+  return (await unlockL4()) === true;
+}
+// The five keys, then ten minutes. A confirmation that is cancelled changes nothing.
+export async function unlockL4(kind = "unlock") {
+  try {
+    const out = await guarded((extra) => rawPost(`/api/safety/l4/${kind}`, extra), { warned: true, level: 4 });
+    if (!out) return false;
+    setL4(out);
+    toast(kind === "off" ? t("The Level 4 lock is off.", "第 4 級嘅鎖已經關咗。") : t("Level 4 is unlocked for 10 minutes.", "第 4 級解鎖咗 10 分鐘。"));
+    return true;
+  } catch (error) {
+    toast(errorText(error), "bad");
+    return false;
+  }
+}
+export async function lockL4(kind = "lock") {
+  try {
+    setL4(await rawPost(`/api/safety/l4/${kind}`));
+    toast(t("Level 4 is locked again while his devices are on.", "佢啲裝置開緊嗰陣，第 4 級再鎖返。"));
+  } catch (error) {
+    toast(errorText(error), "bad");
+  }
+}
+
 export async function gate(query, { level = 0, name = "", later = null, onLater = null } = {}) {
   let ahead = null;
   try {
@@ -159,7 +201,16 @@ export async function gate(query, { level = 0, name = "", later = null, onLater 
   } catch {
     // The router or the preview may be gone: the request itself says so, and the server keeps its own keys.
   }
-  const answer = await warnBrother(Math.max(level, ahead?.level ?? 0), { name: name || ahead?.name || "", past: ahead?.past ?? [], later, repeat: Boolean(query.action) });
+  if (Math.max(level, ahead?.level ?? 0) >= PERMANENT) {
+    const open = await passL4({ state: ahead?.l4 ?? null, name: name || ahead?.name || "", later });
+    if (open === "later") {
+      const out = await scheduleDialog(later);
+      if (out) onLater?.();
+      return false;
+    }
+    if (open !== true) return false;
+  }
+  const answer = await warnBrother(Math.max(level, ahead?.level ?? 0), { l4Passed: true, name: name || ahead?.name || "", past: ahead?.past ?? [], later, repeat: Boolean(query.action) });
   if (answer === "later") {
     const out = await scheduleDialog(later);
     if (out) onLater?.();
@@ -174,7 +225,7 @@ const recordLine = (level) => { const line = enoughLine(level, record.standing.s
 // Level 1 is a small sheet (only with lots of warnings), Level 2 is a card that shakes, Level 3 fills the screen,
 // Level 4 is for what stays changed: the house goes dark and the invented words arrive.
 let warned = { at: 0, level: 0, name: "", any: false };
-export async function warnBrother(level, { name = "", past = null, later = null, chain = false, keys = [], repeat = false } = {}) {
+export async function warnBrother(level, { name = "", past = null, later = null, chain = false, keys = [], repeat = false, l4Passed = false } = {}) {
   if (level < 1) return true;
   // The same decision is not asked twice: the two keys asked first pass their yes to the change that
   // follows, once, and one action sent to several things asks once. Everything else gets its own
@@ -183,6 +234,7 @@ export async function warnBrother(level, { name = "", past = null, later = null,
     if (warned.any) warned = { at: 0, level: 0, name: "", any: false };
     return true;
   }
+  if (level >= PERMANENT && !l4Passed && (await passL4({ name })) !== true) return false;
   past ??= (await rawPost("/api/safety/ahead", { keys }).catch(() => null))?.past ?? [];
   // Working hours decide which words come first, so they are read when missing, but never waited for long.
   if (level >= 2 && !safety.allowance) await Promise.race([refreshAllowance(), wait(700)]);
@@ -874,6 +926,18 @@ export function mountBar(host, { onOpenHistory } = {}) {
   host.append(chip, live, undoBtn, redoBtn);
   const off = [bus.on("safety", draw), bus.on("lang", draw), bus.on("changed", refreshAllowance)];
   refreshAllowance();
+  // Level 4 opened for a while: how long is left, and one press to lock it again.
+  const opened = h("button", { class: "chip l4-open", hidden: true, title: t("Lock Level 4 again now", "而家鎖返第 4 級"), onClick: () => lockL4() });
+  host.prepend(opened);
+  const drawL4 = () => {
+    const open = l4.unlockedUntil && Date.parse(l4.unlockedUntil) > Date.now();
+    opened.hidden = !open;
+    if (open) opened.replaceChildren(icon("lock_open", "sm"), h("span", {}, t(`Level 4 open ${minutesLeft(l4.unlockedUntil)}, lock now`, `第 4 級開緊 ${minutesLeft(l4.unlockedUntil)}，而家鎖`)));
+    else if (l4.unlockedUntil) setL4({ unlockedUntil: null });
+  };
+  const l4Tick = setInterval(drawL4, 1000);
+  off.push(bus.on("l4", drawL4), () => clearInterval(l4Tick));
+  api.get("/api/safety/l4").then(setL4, () => {});
   const poll = setInterval(refreshAllowance, 30000);
   return () => { off.forEach((f) => f()); clearInterval(poll); };
 }
@@ -930,7 +994,7 @@ export function installApiGuard() {
         if (id) return { ok: true, runId: id, message: t("Reboot sent.", "已送出重啟。") };
         throw Object.assign(new Error(t("Cancelled.", "已取消。")), { code: "CANCELLED" });
       }
-      if (!["CONFIRM_REQUIRED", "ALLOWANCE"].includes(error.code)) throw error;
+      if (!["CONFIRM_REQUIRED", "ALLOWANCE", "L4_LOCKED"].includes(error.code)) throw error;
       const out = await withProgress(() => guarded((extra) => RAW_POST(url, { ...body, ...extra }), { previewId: body.previewId, warned: Boolean(query) }, error), { previewId: body.previewId ?? null });
       if (out === null) throw Object.assign(new Error(t("Cancelled.", "已取消。")), { code: "CANCELLED" });
       refreshUndo();

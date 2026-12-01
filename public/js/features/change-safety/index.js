@@ -6,7 +6,8 @@
 import { historyScreen } from "./history-screen.js";
 import { LEVELS, SHORTCUTS, isTextTarget } from "./model.js";
 import { setWordsOn, wordsOn } from "./words.js";
-import { launchSequence, levelBadge, loadSafety, redo, safety, setLiveMode, undo } from "./safety.js";
+import { l4, setL4 } from "./war-prevented.js";
+import { launchSequence, levelBadge, loadSafety, lockL4, redo, safety, setLiveMode, undo, unlockL4 } from "./safety.js";
 
 const label = { en: "History manager", yue: "改動記錄管理" };
 const NAV = (globalThis.marNav ??= {});
@@ -24,6 +25,24 @@ function wordsSwitch({ h, t }) {
   return h("div", { class: "row" }, h("div", { class: "grow" }, h("b", {}, name), h("div", { class: "t2" }, t("Level 2, 3 and 4. The warnings, the questions and the keys stay when this is off.", "第 2、3、4 級。關咗都仲有警告、問題同鎖匙。"))), sw);
 }
 
+// The Level 4 lock. Switching it off takes the five keys; switching it on takes nothing.
+function l4Row({ h, t, api, bus, state }) {
+  const name = t("Lock Level 4 while his devices are on", "佢啲裝置開緊嗰陣鎖住第 4 級");
+  const owner = state.me?.role === "owner";
+  const note = h("div", { class: "t2" });
+  const sw = h("button", { class: "sw", role: "switch", "aria-label": name, disabled: !owner, onClick: async () => { if (l4.on) await unlockL4("off"); else await lockL4("on"); } }, h("i"));
+  const open = h("button", { class: "btn o sm", onClick: () => unlockL4() }, t("Unlock for 10 minutes with five keys", "用五把匙解鎖 10 分鐘"));
+  const draw = () => {
+    sw.setAttribute("aria-checked", String(l4.on));
+    open.hidden = !owner || !l4.on || Boolean(l4.unlockedUntil);
+    note.textContent = !l4.on ? t("Off: Level 4 only asks for its five keys.", "關咗：第 4 級淨係會問五把匙。") : l4.locked ? t("Locked now. Five keys open it for 10 minutes.", "而家鎖住。五把匙可以開 10 分鐘。") : l4.unlockedUntil ? t("Open for a few minutes.", "開緊幾分鐘。") : t("On, and nobody's devices are on right now.", "開咗，而家冇人嘅裝置開緊。");
+  };
+  draw();
+  bus.on("l4", draw);
+  api.get("/api/safety/l4").then(setL4, () => {});
+  return h("div", { class: "row" }, h("div", { class: "grow" }, h("b", {}, name), note), open, sw);
+}
+
 function legend(ctx) {
   const { h, tt, t } = ctx;
   return h("section", { class: "card rise legend" },
@@ -31,6 +50,7 @@ function legend(ctx) {
     h("div", { class: "legend-grid" }, LEVELS.map((l) => h("div", { class: `legend-item lv${l.level}` }, levelBadge(l.level), h("div", { class: "t2" }, tt(l.about))))),
     h("div", { class: "row" }, h("div", { class: "grow" }, h("b", {}, t("Live mode", "即時模式")), h("div", { class: "t2" }, t("Live: changes apply as you make them, with an Undo toast. Review: you check every change first.", "即時：改動會即刻套用，並有「還原」提示。檢查：每項改動要先檢查。"))),
       h("div", { class: "seg", role: "radiogroup", "aria-label": t("Change mode", "改動模式") }, [[true, t("Live", "即時")], [false, t("Review", "檢查")]].map(([on, text]) => h("button", { role: "radio", "aria-checked": String(safety.live === on), class: safety.live === on ? "on" : "", onClick: async (e) => { await setLiveMode(on); [...e.target.closest(".seg").children].forEach((b, i) => { const isOn = (i === 0) === safety.live; b.classList.toggle("on", isOn); b.setAttribute("aria-checked", String(isOn)); }); } }, text)))),
+    l4Row(ctx),
     wordsSwitch(ctx),
     h("div", { class: "t2" }, t(`Shortcuts: ${SHORTCUTS.undo} undo, ${SHORTCUTS.redo} or Ctrl+Y redo. They do not run while you are typing in a field.`, `快速鍵：${SHORTCUTS.undo} 還原，${SHORTCUTS.redo} 或 Ctrl+Y 重做。喺輸入欄入面打字時唔會生效。`)));
 }

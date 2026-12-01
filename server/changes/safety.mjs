@@ -22,6 +22,7 @@ import { BrotherRecord } from "./brother-record.mjs";
 import { Confirmations, LaunchSequences } from "./confirm.mjs";
 import { ConfigHistory } from "./history-repo.mjs";
 import { Household } from "./household.mjs";
+import { L4Lock } from "./l4-lock.mjs";
 import { PERMANENT, impactOfAction, levelInfo } from "./impact.mjs";
 import { ProgressHub, step } from "./progress.mjs";
 import { buildSnapshot, fingerprinter } from "./snapshot.mjs";
@@ -62,6 +63,7 @@ export class SafetyService {
     this.launch = new LaunchSequences({ now, countdownMs: this.options.countdownMs ?? 10000, keysTogetherMs: this.options.keysTogetherMs });
     this.household = new Household({ store, vault, fetchImpl: this.options.fetch ?? fetch, now: () => new Date(now()) });
     this.history = new ConfigHistory({ dir: path.join(dataDir, "history", "router-config"), now });
+    this.l4 = new L4Lock({ store, household: this.household, session, now });
     this.record = new BrotherRecord({ store, dir: dataDir, history: this.history, now });
     this.ticking = false;
     engine.observer = {
@@ -178,6 +180,24 @@ export class SafetyService {
     return this.confirm.begin({ userId: w.userId, target, impact, shortName, people: this.household.affectedPeople() });
   }
 
+  // Level 4 is refused while the brother's devices are on, whatever keys come with it.
+  async #l4Check(level) {
+    if (level < PERMANENT) return;
+    const l4 = await this.l4.state();
+    if (!l4.locked) return;
+    throw refuse("War prevented. Level 4 is locked while your brother's devices are on. The owner is in control and can unlock it for ten minutes with five keys.", "戰爭已阻止。你兄弟啲裝置開緊，第 4 級鎖住咗。話事嘅係擁有人，可以用五把匙解鎖十分鐘。", "L4_LOCKED", 423, { l4 });
+  }
+
+  // Unlocking Level 4 for a while, or switching its lock off, takes the five keys.
+  async l4Keys(kind, who, proof) {
+    const w = this.#who(who);
+    if (w.role !== "owner") throw refuse("The owner can unlock Level 4. It is locked so nobody at home gets mad.", "擁有人可以解鎖第 4 級。鎖住係為咗屋企人唔好嬲。", "OWNER_ONLY", 403);
+    if (this.options.fourKey) this.#demandKeys({ who: w, target: `l4:${kind}`, proof, begin: () => this.beginConfirmation({ who: w, target: `l4:${kind}`, impact: PERMANENT, shortName: kind === "off" ? "Switch off the Level 4 lock" : "Unlock Level 4" }) });
+    if (kind === "off") await this.l4.setOn(false);
+    else this.l4.unlock();
+    return this.l4.state();
+  }
+
   // Applies a preview after the allowance and the four keys have said yes.
   async commit(previewId, { who, confirmation, override = false, verifyHost = null, title = null } = {}) {
     const w = this.#who(who);
@@ -187,6 +207,7 @@ export class SafetyService {
     const target = `preview:${previewId}`;
     let overrideNote;
     try {
+      await this.#l4Check(level);
       const checked = await this.#allowanceCheck(level, w, override, { source: p.meta.source });
       overrideNote = checked.note;
       await this.#requireConfirmation({ who: w, target, level, proof: confirmation, allowance: checked.allowance, begin: () => this.beginConfirmation({ who: w, target, impact: level, shortName: p.shortName }) });
@@ -235,6 +256,7 @@ export class SafetyService {
     const { level } = this.actionImpact(name, body);
     if (name === "reboot" && this.options.launch) throw refuse("A reboot can only be sent through the launch sequence.", "重啟要經發射程序先可以送出。", "LAUNCH_REQUIRED", 403);
     if (level < 1) return { level, override: null };
+    await this.#l4Check(level);
     const { note: override, allowance } = await this.#allowanceCheck(level, w, body.override === true);
     const target = `action:${name}`;
     await this.#requireConfirmation({ who: w, target, level, proof: body.confirmation, allowance, begin: () => this.beginConfirmation({ who: w, target, impact: level, shortName: this.actionShortName(name, body) }) });
@@ -608,8 +630,14 @@ export class SafetyService {
       const level = view.impact.level;
       let overrideNote = null;
       try {
+        await this.#l4Check(level);
         overrideNote = (await this.#allowanceCheck(level, who, Boolean(p.override), { source: "quiet", ignoreRecord: p.when.type === "quiet" })).note;
       } catch (error) {
+        if (error.code === "L4_LOCKED") {
+          this.engine.previews.delete(view.id);
+          await this.#setPending(p.id, { note: "Waiting: Level 4 is locked while your brother's devices are on." });
+          return;
+        }
         if (error.code === "ALLOWANCE") {
           this.engine.previews.delete(view.id);
           await this.#setPending(p.id, { note: "Waiting: the household does not allow this much disturbance right now." });

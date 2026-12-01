@@ -37,6 +37,12 @@ redrawn at all.
 
 Every setting that has a level shows a small badge beside its name: Level 0 green, Level 1 blue, Level 2 amber, Level 3 red and Level 4 plum, each with its own icon. The review dialog lists the reasons behind the highest level and an estimate of how long the house is disturbed.
 
+## War prevented: Level 4 while his devices are on
+
+Level 4 is locked while any device of somebody in the household is on the home Wi-Fi. Trying one anyway shows **War prevented** and changes nothing: the server refuses it (423, `L4_LOCKED`), whatever keys come with it. If the router cannot be read, the careful answer is locked. When nobody in the household has a device set up, there is nothing to lock on.
+
+The owner can **unlock it for ten minutes with five keys**. The top bar then counts down and locks again with one press; a restart is always locked. Unlocking is not confirming: the change still asks for its own five keys. A change that waits until nobody is on the Wi-Fi needs no unlocking. Switching the lock off, under Change safety, takes the five keys too. What the brother says on that screen is made up and stamped so.
+
 ## Four keys
 
 A change above the level your household chose, or above what it allows right now, asks for four keys, in any order. With the default choice of Level 1, a Level 1 change asks for none:

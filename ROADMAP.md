@@ -20,6 +20,8 @@ real browser. Unticked items say what is still missing.
 - [ ] The same watch on the real router, signed in
 - [x] Permanent brother record: incidents that only grow, war and settling rules, warnings on every screen, setting and change
 - [ ] Permanent brother record on the real router, and the warning first on features with their own apply route
+- [x] Five-key vault with the brother status; Level 4 locked while his devices are on, unlocked for ten minutes with five keys
+- [ ] The vault, the lock and War prevented on the real router (only driven in the demo)
 - [x] Split view with the required docking library (the owner allowed its bundle here)
 - [ ] Split view: side bar tabs on the same library, background panes that rest, touch and real router checks
 - [ ] Publish to a code host from the app
