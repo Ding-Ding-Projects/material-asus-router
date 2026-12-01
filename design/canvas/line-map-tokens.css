@@ -1,0 +1,45 @@
+/* Line map tokens. Copied into theme.css by the generator (theme20.mjs) and free for the app to copy.
+   Every --ln-* is a full oklch colour with --on-ln-* text on it; both pairs pass 4.5:1 (light with white,
+   dark with near black; checked by design/canvas/generator/line-contrast.mjs). The pattern is drawn in the
+   track with --lp-* so colour is never the only difference. */
+:root,.mx{
+  /* letter tile: 36 px, station 18 px, interchange 24 px, track 14 px, train 22 by 34 px */
+  --lm-tile:36px;--lm-stop:18px;--lm-track:14px;--lm-train-w:22px;--lm-train-h:34px;--lm-rail:264px;--lm-rail-fold:84px;--lm-edge:6px;--lm-sign-h:132px;--lm-flap-h:30px;--lm-touch:48px;
+  --lm-flip:.42s;--lm-slide:.7s;--lm-drop:.6s;--lm-grow:.5s;--lm-ease:cubic-bezier(.2,.8,.2,1);
+  /* the sign and the board are dark in both themes */
+  --lm-enamel:oklch(.23 .03 250);--lm-enamel-2:oklch(.29 .035 250);--lm-on-enamel:oklch(.97 .01 90);--lm-on-enamel-2:oklch(.83 .02 250);
+  --lm-board:oklch(.17 .015 250);--lm-flap:oklch(.25 .018 250);--lm-flap-seam:oklch(.11 .01 250);--lm-flap-t:oklch(.9 .13 88);
+  --lm-paper:oklch(.955 .008 90);--lm-wall:oklch(.92 .012 90);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lm-paper:oklch(.2 .012 250);--lm-wall:oklch(.25 .014 250)}}
+:root[data-theme="dark"]{--lm-paper:oklch(.2 .012 250);--lm-wall:oklch(.25 .014 250)}
+/* one class per line: .ln-h .ln-d .ln-w .ln-n .ln-l .ln-s .ln-p .ln-r .ln-a
+   light: --ln-c with --ln-on; dark: --ln-cd with --ln-ond. Use --ln / --on-ln after choosing the theme.
+   letter  group         pattern (always runs along the track)
+   H       home          solid                D  devices   long dashes
+   W       wifi          double line          N  internet  dots
+   L       lan           ladder               S  security  hatch
+   P       performance   arrows (chevrons)    R  router    beads on a thin line
+   A       app           short dashes */
+.ln-h{--ln-c:oklch(.5 .18 30);--ln-cd:oklch(.78 .13 35);--ln-letter:"H"}
+.ln-d{--ln-c:oklch(.46 .17 262);--ln-cd:oklch(.78 .11 258);--ln-letter:"D"}
+.ln-w{--ln-c:oklch(.47 .19 300);--ln-cd:oklch(.8 .12 302);--ln-letter:"W"}
+.ln-n{--ln-c:oklch(.47 .12 152);--ln-cd:oklch(.82 .14 152);--ln-letter:"N"}
+.ln-l{--ln-c:oklch(.47 .095 105);--ln-cd:oklch(.85 .13 108);--ln-letter:"L"}
+.ln-s{--ln-c:oklch(.48 .19 355);--ln-cd:oklch(.79 .13 355);--ln-letter:"S"}
+.ln-p{--ln-c:oklch(.5 .12 62);--ln-cd:oklch(.84 .14 75);--ln-letter:"P"}
+.ln-r{--ln-c:oklch(.43 .035 250);--ln-cd:oklch(.82 .03 250);--ln-letter:"R"}
+.ln-a{--ln-c:oklch(.47 .085 205);--ln-cd:oklch(.83 .1 200);--ln-letter:"A"}
+[class*="ln-"]{--ln:var(--ln-c);--on-ln:#fff;--lp:linear-gradient(var(--ln),var(--ln))}
+:root[data-theme="dark"] [class*="ln-"],.lm-dark [class*="ln-"],.lm-dark[class*="ln-"]{--ln:var(--ln-cd);--on-ln:oklch(.16 .02 250)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [class*="ln-"]{--ln:var(--ln-cd);--on-ln:oklch(.16 .02 250)}}
+/* vertical tracks; --lm-track wide. For a horizontal track rotate the angle by 90deg. --lm-dir: 180deg down, 90deg across */
+.lm-track{width:var(--lm-track);background:var(--lp)}
+.ln-d{--lp:repeating-linear-gradient(var(--lm-dir,180deg),var(--ln) 0 22px,transparent 22px 30px)}
+.ln-w{--lp:linear-gradient(calc(var(--lm-dir,180deg) + 90deg),var(--ln) 0 36%,transparent 36% 64%,var(--ln) 64%)}
+.ln-n{--lp:radial-gradient(circle at center,var(--ln) 0 5px,transparent 5.5px) 0 0/14px 14px}
+.ln-l{--lp:linear-gradient(calc(var(--lm-dir,180deg) + 90deg),var(--ln) 0 22%,transparent 22% 78%,var(--ln) 78%),repeating-linear-gradient(var(--lm-dir,180deg),var(--ln) 0 4px,transparent 4px 14px)}
+.ln-s{--lp:repeating-linear-gradient(45deg,var(--ln) 0 5px,transparent 5px 9px)}
+.ln-p{--lp:linear-gradient(135deg,transparent 0 35%,var(--ln) 35% 65%,transparent 65%) 0 0/7px 14px,linear-gradient(225deg,transparent 0 35%,var(--ln) 35% 65%,transparent 65%) 7px 0/7px 14px}
+.ln-r{--lp:radial-gradient(circle at center,var(--ln) 0 6px,transparent 6.5px) 0 0/14px 28px,linear-gradient(calc(var(--lm-dir,180deg) + 90deg),transparent 40%,var(--ln) 40% 60%,transparent 60%)}
+.ln-a{--lp:repeating-linear-gradient(var(--lm-dir,180deg),var(--ln) 0 9px,transparent 9px 14px)}
