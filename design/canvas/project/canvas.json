@@ -1441,39 +1441,39 @@
       "is_interactive": true
     },
     "FreshKit.dc.html": {
+      "page": "fresh",
       "x": 0,
       "y": 0,
       "w": 1440,
       "h": 1180,
       "title": "Fresh Material 3: the parts",
-      "page": "fresh",
       "is_interactive": true
     },
     "FreshOverview.dc.html": {
-      "x": 1540,
+      "page": "overview",
+      "x": 3620,
       "y": 0,
       "w": 1440,
       "h": 900,
       "title": "Fresh Material 3: Overview",
-      "page": "fresh",
       "is_interactive": true
     },
     "FreshWifi.dc.html": {
-      "x": 3080,
+      "page": "wifi",
+      "x": 3620,
       "y": 0,
       "w": 1440,
       "h": 900,
       "title": "Fresh Material 3: Wi-Fi and Explain",
-      "page": "fresh",
       "is_interactive": true
     },
     "PhoneFresh.dc.html": {
-      "x": 4620,
+      "page": "phone",
+      "x": 3580,
       "y": 0,
       "w": 390,
       "h": 844,
       "title": "Fresh Material 3: phone",
-      "page": "fresh",
       "is_interactive": true
     }
   },
@@ -3014,26 +3014,26 @@
       "text": "The parts of the fresh direction: every colour role made from the one accent, the type scale with Roboto Flex wide and expressive, pill buttons that turn into a rounded square while pressed, the connected Live and Review group, filled fields, switches, level chips, the cookie, burst and clover shapes, and the navigation items. Try: Tweaks accent, dark, motion, lang; the switches and the Live and Review group. Unbuilt in the app: the shapes and the expressive type."
     },
     "s_freshoverview": {
-      "x": 1540,
+      "x": 3620,
       "y": 940,
       "w": 560,
-      "page": "fresh",
+      "page": "overview",
       "fill": "blue",
       "text": "Overview, fresh: a navigation rail with a floating action button and pill indicators, a full-round search bar, a large greeting, the purpose line as a tonal pill with his face, and a bento of tonal cards: the internet speed on a turning cookie shape, devices with his laptop locking Level 4, the narcissism meter on a burst, the record and Before he finds out. An extended button reviews waiting changes. Try: the rail, Live and Review, Tweaks. Unbuilt in the app: all of it; the app has the Material 3 colours and shapes only."
     },
     "s_freshwifi": {
-      "x": 3080,
+      "x": 3620,
       "y": 940,
       "w": 560,
-      "page": "fresh",
+      "page": "wifi",
       "fill": "blue",
       "text": "Wi-Fi, fresh: settings as list items with a tonal icon, the level as a coloured chip, switches and a filled field, and channel width as a connected button group. Explain opens as a side sheet with a picture that shows Now and an Example, labelled picture only, the meaning, a worked example and what he notices. Try: the switches, Now and Example, Tweaks. Unbuilt in the app: the side sheet and its pictures."
     },
     "s_phonefresh": {
-      "x": 4620,
+      "x": 3580,
       "y": 884,
       "w": 390,
-      "page": "fresh",
+      "page": "phone",
       "fill": "blue",
       "text": "The phone, fresh: the search bar and avatar on top, the greeting, the purpose line, the speed on a cookie shape, devices and the narcissism meter side by side, Before he finds out, an extended review button and a navigation bar with pill indicators. Try: the bar, Tweaks lang both, dark. Unbuilt in the app: the layout; the bar pills are built."
     }
