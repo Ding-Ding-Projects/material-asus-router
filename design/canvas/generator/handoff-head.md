@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 122 boards (120 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 124 boards (122 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -26,7 +26,12 @@ Design is not implementation. The app was being built to the same sentences in a
 - **About the keys**, folded, keeps what stood on the page: what each key proves, what needs the keys, and the three rules.
 - The vault, the brother status, the keys and their input are the same. The screen behind is the real Wi-Fi board, inert. Escape, the x and Cancel turn every key back.
 
-Generator files added: `boards23.mjs`, `theme14.mjs`, `theme15.mjs`.
+### The welcome page designer (unfinished)
+
+- **Welcome page designer** (new, page `guest`, file `PortalDesigner`) and **Phone: welcome page designer** (new, page `phone`, file `PhonePortalDesigner`): a page builder with Add, Layers, Pages and Templates, a device frame, an inspector, undo, preview, publish and versions, in nine states. Both pass the generator checks.
+- **Unfinished**: only the text-selected and the dragging state on the desktop and the text-selected state on the phone were looked at, in English. Not yet looked at: the other states, both languages, Cantonese, dark, reduced motion, 1024 px, 360 px. Dragging, resizing and undo were not operated with a pointer. No frames were filmed.
+
+Generator files added: `boards23.mjs`, `theme14.mjs`, `theme15.mjs`, `boards24.mjs`, `theme16.mjs`.
 
 ## What changed in the pass before: the key confirmation as a vault
 

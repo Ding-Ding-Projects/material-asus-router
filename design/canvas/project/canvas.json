@@ -148,7 +148,7 @@
     },
     {
       "id": "guest",
-      "name": "Guest Pro and captive portal"
+      "name": "Guest Pro, captive portal and the welcome page designer"
     },
     {
       "id": "dsl",
@@ -1143,6 +1143,16 @@
       "is_interactive": true,
       "expand": "fill"
     },
+    "PortalDesigner.dc.html": {
+      "x": 2080,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Welcome page designer",
+      "page": "guest",
+      "is_interactive": true,
+      "expand": "fill"
+    },
     "Dsl.dc.html": {
       "x": 0,
       "y": 0,
@@ -1342,6 +1352,15 @@
       "page": "phone",
       "is_interactive": true
     },
+    "PhonePortalDesigner.dc.html": {
+      "x": 0,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: welcome page designer",
+      "page": "phone",
+      "is_interactive": true
+    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1460,6 +1479,7 @@
     "Cloud.dc.html",
     "FirewallInternals.dc.html",
     "GuestPro.dc.html",
+    "PortalDesigner.dc.html",
     "Dsl.dc.html",
     "RouterAddon.dc.html",
     "Phone.dc.html",
@@ -1482,6 +1502,7 @@
     "PhoneLogs.dc.html",
     "PhoneKeys.dc.html",
     "PhoneWarPrevented.dc.html",
+    "PhonePortalDesigner.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
@@ -2576,14 +2597,22 @@
       "fill": "purple",
       "text": "Guest networks done properly: the five Guest Pro profiles as cards with switches (party, shop, kids, smart home, VPN), a designer for the page guests see before they get online with a live phone preview that follows every choice, three ways in (one tap, a passcode, printed vouchers), time and speed limits, vouchers with a QR code, and the guests online now with a way to end a visit. Try: the portal style buttons (the phone preview changes title and colour), the three ways in (the preview button and field change), the terms switch, the limit sliders, Make vouchers, Publish (success), End visit on a guest, Tweaks > stage failure, role viewer, lang. Stands for: the guest Wi-Fi on or off setting per band. Unbuilt in the app: Profiles, the captive portal and its designer, vouchers, limits and the live guest list are design only."
     },
+    "s_portaldesigner": {
+      "x": 3580,
+      "y": 0,
+      "w": 440,
+      "page": "guest",
+      "fill": "purple",
+      "text": "A full page builder for the page guests see, in the manner of the tools web designers use, over the whole window. Top: back, the page name with its saved or unsaved state, undo and redo, phone, tablet and desktop, zoom, Preview, Save, Publish and More (export HTML, export and import JSON, versions). Left: Add (section, two and three columns, heading, text, button, image, icon, Wi-Fi name, list, terms tick, divider, spacer), Layers as a tree with hide, Pages (Welcome, Terms, You are online, Problem) and Templates (Cafe, Home, Event, Night, Plain). Middle: the page in a device frame with rulers, a snap line, hover outlines, a selection with handles and a floating toolbar, and a drop line while dragging. Right: the inspector with Content, Style (text colour, background, gradient, type size, weight, shadow, corner) and Layout (width, align, padding, gap). The foot says the truth: the app serves the page at /portal on the home network and can export it, and the router does not redirect guests to it yet; no block asks guests for a password or a card. States: text selected, empty, dragging, image selected, preview, published with link and code, versions, unsaved, viewer. Try: drag a block from Add onto the page (the drop line follows) or click it; click anything on the page; drag the dots of the toolbar, or the handle at the right edge for the width; arrows, duplicate, delete; both texts, colours, sliders; Layers and its eyes; Pages; Templates; undo, redo (also Ctrl+Z, Delete, Escape); devices and zoom; Preview (tick the rules, then Go online); Save; Publish; More; Back with unsaved changes; the states at the foot; Tweaks > lang (the page follows), role viewer, dark, motion off. Stands for: a welcome page designer for guest Wi-Fi. Unbuilt in the app: Design only here; the app was being built to the same description in another lane, and nothing on this board is evidence about it. Export, import and copying the link write no files on the canvas; the code is drawn and does not scan; the pictures are five drawings, uploading one is not drawn; the demo of the dragging state stays until another state is chosen. The router does not redirect guests to the page."
+    },
     "t_guest": {
       "kind": "title1",
       "x": 0,
       "y": -300,
       "w": 1900,
-      "maxW": 1940,
+      "maxW": 4020,
       "page": "guest",
-      "text": "Guest Pro and captive portal"
+      "text": "Guest Pro, captive portal and the welcome page designer"
     },
     "s_dsl": {
       "x": 1500,
@@ -2778,6 +2807,14 @@
       "page": "phone",
       "fill": "pink",
       "text": "War prevented at phone width: the scene at the top, the word across it, his line with its stamp, the three facts and the reason, and the buttons under each other with Good, keep the peace largest and focused. How mad he gets in a meeting is left out here for lack of room. Try: the buttons; the two canvas-only buttons at the bottom edge (state, operator); Tweaks > motion off, lang both, role operator. Stands for: the war prevented screen at phone width. Unbuilt in the app: Design only; the app was built in another lane."
+    },
+    "s_phoneportaldesigner": {
+      "x": 450,
+      "y": 6500,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The same designer on a phone, the page first. Top: back, the page name with its saved state, undo, redo, More. The page fills the middle with its selection and toolbar. Below: the truth about /portal in one line that opens nothing, then Add, Layers, Pages, Edit, Preview and Publish; Add, Layers, Pages (with Templates) and the inspector come as bottom sheets over the lower part, so the page stays in view. Try: tap something on the page, then Edit; Add a block; the eyes in Layers; Templates under Pages; undo; Preview; Publish; More; the canvas-only button at the bottom edge steps through the nine states; Tweaks > lang both, dark, role viewer, motion off. Stands for: the designer at phone width. Unbuilt in the app: Design only, as on the desktop board. Blocks are moved with the arrows here; dragging is a desktop thing."
     },
     "t_phone": {
       "kind": "title1",

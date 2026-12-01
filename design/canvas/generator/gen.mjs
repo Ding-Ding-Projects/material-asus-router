@@ -30,6 +30,8 @@ import { B22 } from './boards22.mjs';
 import { CSS13 } from './theme13.mjs';
 import { CSS14 } from './theme14.mjs';
 import { CSS15 } from './theme15.mjs';
+import { B24 } from './boards24.mjs';
+import { CSS16 } from './theme16.mjs';
 import { CSS9 } from './theme9.mjs';
 import { B18 } from './boards18.mjs';
 import { CSS8 } from './theme8.mjs';
@@ -46,10 +48,10 @@ import { LCSS } from './line.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PROJ = path.join(here, '..', 'project');
 const PREV = process.env.PREVIEW_DIR || '';
-const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16, ...B17, ...B18, ...B19, ...B21, ...B22];
+const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16, ...B17, ...B18, ...B19, ...B21, ...B22, ...B24];
 const errors = [];
 
-fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11 + CSS12 + CSS13 + CSS14 + CSS15);
+fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11 + CSS12 + CSS13 + CSS14 + CSS15 + CSS16);
 fs.writeFileSync(path.join(PROJ, 'Rail.dc.html'), rail());
 fs.writeFileSync(path.join(PROJ, 'TopBar.dc.html'), topbar());
 const keep = new Set(['Rail.dc.html', 'TopBar.dc.html', ...SPECS.map(s => s.file)]);
@@ -152,8 +154,8 @@ const PAGES = [
   ['record', 'The permanent brother record and the warnings it puts everywhere', 'red', ['BrotherRecord', 'RecordWarnings', 'RecordLevel1', 'RecordRefusal']],
   ['history5', 'Full history and logs', 'pink', ['FullHistory', 'WanHistory', 'Logs', 'Recorder']], ['motion5', 'Motion', 'purple', ['MotionLanguage', 'LiveNoRedraw']],
   ['household', 'Household and who is using the most', 'teal', ['Household', 'Leaderboard']], ['wdiag', 'Wi-Fi diagnostics', 'teal', ['WifiDiag']], ['hardware', 'Ports and hardware', 'orange', ['PortsHardware']],
-  ['services', 'Network services, web access and cloud', 'green', ['Services', 'Cloud']], ['fwint', 'Firewall internals', 'red', ['FirewallInternals']], ['guest', 'Guest Pro and captive portal', 'purple', ['GuestPro']], ['dsl', 'DSL', 'gray', ['Dsl']], ['addon', 'The router add-on page', 'orange', ['RouterAddon']],
-  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneSplitView', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad', 'PhoneLevel4', 'PhoneNuclear', 'PhoneRecord', 'PhoneRecordLevel1', 'PhoneHistory', 'PhoneWan', 'PhoneLogs', 'PhoneKeys', 'PhoneWarPrevented']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
+  ['services', 'Network services, web access and cloud', 'green', ['Services', 'Cloud']], ['fwint', 'Firewall internals', 'red', ['FirewallInternals']], ['guest', 'Guest Pro, captive portal and the welcome page designer', 'purple', ['GuestPro', 'PortalDesigner']], ['dsl', 'DSL', 'gray', ['Dsl']], ['addon', 'The router add-on page', 'orange', ['RouterAddon']],
+  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneSplitView', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad', 'PhoneLevel4', 'PhoneNuclear', 'PhoneRecord', 'PhoneRecordLevel1', 'PhoneHistory', 'PhoneWan', 'PhoneLogs', 'PhoneKeys', 'PhoneWarPrevented', 'PhonePortalDesigner']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
 ];
 const heights = fs.existsSync(path.join(here, 'heights.json')) ? JSON.parse(fs.readFileSync(path.join(here, 'heights.json'), 'utf8')) : {};
 const meta = {

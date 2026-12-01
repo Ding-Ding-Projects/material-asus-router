@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 122 boards (120 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 124 boards (122 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -26,7 +26,12 @@ Design is not implementation. The app was being built to the same sentences in a
 - **About the keys**, folded, keeps what stood on the page: what each key proves, what needs the keys, and the three rules.
 - The vault, the brother status, the keys and their input are the same. The screen behind is the real Wi-Fi board, inert. Escape, the x and Cancel turn every key back.
 
-Generator files added: `boards23.mjs`, `theme14.mjs`, `theme15.mjs`.
+### The welcome page designer (unfinished)
+
+- **Welcome page designer** (new, page `guest`, file `PortalDesigner`) and **Phone: welcome page designer** (new, page `phone`, file `PhonePortalDesigner`): a page builder with Add, Layers, Pages and Templates, a device frame, an inspector, undo, preview, publish and versions, in nine states. Both pass the generator checks.
+- **Unfinished**: only the text-selected and the dragging state on the desktop and the text-selected state on the phone were looked at, in English. Not yet looked at: the other states, both languages, Cantonese, dark, reduced motion, 1024 px, 360 px. Dragging, resizing and undo were not operated with a pointer. No frames were filmed.
+
+Generator files added: `boards23.mjs`, `theme14.mjs`, `theme15.mjs`, `boards24.mjs`, `theme16.mjs`.
 
 ## What changed in the pass before: the key confirmation as a vault
 
@@ -1292,7 +1297,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the firewall domain as on or off settings and port forwards.
 - Still unbuilt in the real app: Reading chains and counters, the connection table, the tracer and custom rules are design only.
 
-### Guest Pro and captive portal (page id `guest`)
+### Guest Pro, captive portal and the welcome page designer (page id `guest`)
 
 **Guest Pro and captive portal** (`GuestPro.dc.html`, 1440 wide, fills, interactive)
 
@@ -1303,6 +1308,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the guest Wi-Fi on or off setting per band.
 - Still unbuilt in the real app: Profiles, the captive portal and its designer, vouchers, limits and the live guest list are design only.
+
+**Welcome page designer** (`PortalDesigner.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: A full page builder for the page guests see, in the manner of the tools web designers use, over the whole window. Top: back, the page name with its saved or unsaved state, undo and redo, phone, tablet and desktop, zoom, Preview, Save, Publish and More (export HTML, export and import JSON, versions). Left: Add (section, two and three columns, heading, text, button, image, icon, Wi-Fi name, list, terms tick, divider, spacer), Layers as a tree with hide, Pages (Welcome, Terms, You are online, Problem) and Templates (Cafe, Home, Event, Night, Plain). Middle: the page in a device frame with rulers, a snap line, hover outlines, a selection with handles and a floating toolbar, and a drop line while dragging. Right: the inspector with Content, Style (text colour, background, gradient, type size, weight, shadow, corner) and Layout (width, align, padding, gap). The foot says the truth: the app serves the page at /portal on the home network and can export it, and the router does not redirect guests to it yet; no block asks guests for a password or a card. States: text selected, empty, dragging, image selected, preview, published with link and code, versions, unsaved, viewer.
+- Try: drag a block from Add onto the page (the drop line follows) or click it; click anything on the page; drag the dots of the toolbar, or the handle at the right edge for the width; arrows, duplicate, delete; both texts, colours, sliders; Layers and its eyes; Pages; Templates; undo, redo (also Ctrl+Z, Delete, Escape); devices and zoom; Preview (tick the rules, then Go online); Save; Publish; More; Back with unsaved changes; the states at the foot; Tweaks > lang (the page follows), role viewer, dark, motion off.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: None: a tool to work in.
+- Normal motion: Panels slide 200 ms, the selection outline springs, the drop line breathes, dialogs spring up.
+- Stands for: a welcome page designer for guest Wi-Fi.
+- Still unbuilt in the real app: Design only here; the app was being built to the same description in another lane, and nothing on this board is evidence about it. Export, import and copying the link write no files on the canvas; the code is drawn and does not scan; the pictures are five drawings, uploading one is not drawn; the demo of the dragging state stays until another state is chosen. The router does not redirect guests to the page.
 
 ### DSL (page id `dsl`)
 
@@ -1529,6 +1544,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: None.
 - Stands for: the war prevented screen at phone width.
 - Still unbuilt in the real app: Design only; the app was built in another lane.
+
+**Phone: welcome page designer** (`PhonePortalDesigner.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The same designer on a phone, the page first. Top: back, the page name with its saved state, undo, redo, More. The page fills the middle with its selection and toolbar. Below: the truth about /portal in one line that opens nothing, then Add, Layers, Pages, Edit, Preview and Publish; Add, Layers, Pages (with Templates) and the inspector come as bottom sheets over the lower part, so the page stays in view.
+- Try: tap something on the page, then Edit; Add a block; the eyes in Layers; Templates under Pages; undo; Preview; Publish; More; the canvas-only button at the bottom edge steps through the nine states; Tweaks > lang both, dark, role viewer, motion off.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: None.
+- Normal motion: Sheets rise.
+- Stands for: the designer at phone width.
+- Still unbuilt in the real app: Design only, as on the desktop board. Blocks are moved with the arrows here; dragging is a desktop thing.
 
 ### Shared shell components (page id `components`)
 

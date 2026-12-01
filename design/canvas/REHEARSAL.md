@@ -29,6 +29,10 @@ Operated on both boards at Level 4 and 3: every key with mouse, keyboard and tap
 
 Still open: the last two sentences of the brother status are reached by scrolling; at 1024 by 768 and with both languages the canvas-only strip takes two rows and the dialog moves up; the small vault has no numbers on its cylinders.
 
+## The welcome page designer (not rehearsed)
+
+Generator checks pass. Looked at in English only: text selected and dragging at 1440 by 900, text selected on the phone at 390. Everything else is still to be looked at and operated. Seen and not fixed: the phone has no clock line at its top.
+
 # Earlier rehearsal: the key confirmation as a vault
 
 Design review of the canvas only. It is not evidence about the running app.
