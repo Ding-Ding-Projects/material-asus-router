@@ -993,8 +993,18 @@
       "is_interactive": true,
       "expand": "fill"
     },
-    "RecordWarnings.dc.html": {
+    "FoundOut.dc.html": {
       "x": 0,
+      "y": 3170,
+      "w": 1440,
+      "h": 1500,
+      "title": "Before he finds out",
+      "page": "record",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "RecordWarnings.dc.html": {
+      "x": 2080,
       "y": 3170,
       "w": 1440,
       "h": 2120,
@@ -1004,7 +1014,7 @@
       "expand": "fill"
     },
     "RecordLevel1.dc.html": {
-      "x": 2080,
+      "x": 4160,
       "y": 3170,
       "w": 1440,
       "h": 1350,
@@ -1014,8 +1024,8 @@
       "expand": "fill"
     },
     "RecordRefusal.dc.html": {
-      "x": 4160,
-      "y": 3170,
+      "x": 0,
+      "y": 5490,
       "w": 1440,
       "h": 1290,
       "title": "Not right now",
@@ -1399,6 +1409,15 @@
       "page": "phone",
       "is_interactive": true
     },
+    "PhoneFoundOut.dc.html": {
+      "x": 3090,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: before he finds out",
+      "page": "phone",
+      "is_interactive": true
+    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1502,6 +1521,7 @@
     "BrotherRecord.dc.html",
     "Purpose.dc.html",
     "Narcissism.dc.html",
+    "FoundOut.dc.html",
     "RecordWarnings.dc.html",
     "RecordLevel1.dc.html",
     "RecordRefusal.dc.html",
@@ -1545,6 +1565,7 @@
     "PhonePortalDesigner.dc.html",
     "PhonePurpose.dc.html",
     "PhoneNarcissism.dc.html",
+    "PhoneFoundOut.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
@@ -2447,8 +2468,16 @@
       "fill": "red",
       "text": "The permanent narcissism meter. He stands in a golden mirror and gets a crown, rays, a world that turns round him and at last a universe; beside it the rank in words, the number, for good, the dial, and the bar to the next rank. Under it the seven ranks, what a change of each level adds (nothing, 1, 5, 20, 100), that a reset is not possible, with a button that cannot be pressed, and What he will bring up: every change with its date and points, by year, back to 2021. The numbers add up to the total. It is stamped a household joke, not a diagnosis. Try: the seven ranks (the list, number, dial and bar follow); Tweaks > accent, motion standard, calm and off, dark, lang yue and both. Stands for: the meter and its list, which the app was being given in another lane. Unbuilt in the app: The page is a design; the app has the card and a list. The seven ranks are a canvas-only control, and the last one adds five changes dated 2027."
     },
-    "s_recordwarnings": {
+    "s_foundout": {
       "x": 1500,
+      "y": 3170,
+      "w": 440,
+      "page": "record",
+      "fill": "red",
+      "text": "Router problems the owner may not know about and settings that were played with past the household limit, as a list to get through before he does. An eye that opens and looks about counts what is still open; each row has its level, what it is, why it is on the list and its date, and I know now, Fix it or Change history, and He found out. He found out opens the scene: searchlights over the house at night, an eye, a router in the beam, footsteps, HE FOUND OUT, the thing, what he says with the stamp Made up, and twice the madness for good. The line over the list is the one every page gets while something is open; under the list the narcissism card and what one change adds. States: the list, nothing to find, the list not read, the router not read, not the owner, and the scene for a problem and for a setting. Try: I know now (the count falls), He found out on any row, Not yet, hurry or Put it on the record (the row is marked), the states at the foot; Tweaks > role operator, motion standard, calm and off, dark, lang both. Stands for: the screen Before he finds out and its scene in the app. Unbuilt in the app: The layout of the list, the night scene and the sleeping eye are a design; the app has a smaller scene. The items are demo data."
+    },
+    "s_recordwarnings": {
+      "x": 3580,
       "y": 3170,
       "w": 440,
       "page": "record",
@@ -2456,7 +2485,7 @@
       "text": "Where the record shows up on every other screen, in its three states under each other: the strip under the top bar with the count and the link, the line under every row of Level 1 and above with You changed this before and the date, the bar of waiting changes, and the Undo toast, which after a change of Level 2 and above also offers It started something: put it on the record. Below them six places that carry the same line: the review dialog, the four keys, Apply later, the reboot launch, and Undo and Redo, which ask too. Back out comes first in each of them and has the focus, and over them stands the line that says who is in control. Try: It started something in each toast; Peace, Settling and War over the six places; Tweaks > record (the strip of this page and of every other board follows), dark, lang both, motion off. Stands for: the strip, the row lines, the waiting bar, the toast and the dialogs of the app. Unbuilt in the app: Design only. The strip and the waiting bar are also drawn on the other boards through the shared parts, the row lines on Wi-Fi; the other boards do not have the row lines yet. The buttons of the six places are pictures."
     },
     "s_recordlevel1": {
-      "x": 3580,
+      "x": 5660,
       "y": 3170,
       "w": 440,
       "page": "record",
@@ -2464,8 +2493,8 @@
       "text": "The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now; over the buttons stands the short line that the owner can still do it. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: Lots and Only when it matters; the three buttons; Show it again; Tweaks > motion off (the gap stands still), dark, lang both, role viewer. Stands for: the Level 1 sheet of the app. Unbuilt in the app: Design only. Escape backs out."
     },
     "s_recordrefusal": {
-      "x": 5660,
-      "y": 3170,
+      "x": 1500,
+      "y": 5490,
       "w": 440,
       "page": "record",
       "fill": "red",
@@ -2889,6 +2918,14 @@
       "page": "phone",
       "fill": "pink",
       "text": "The narcissism meter at phone width: the mirror and the number first, the rank, the bar, then the seven ranks, the points per level, that a reset is not possible, and What he will bring up by year. The page scrolls. The dial is left out; the bar says the same. Try: the seven ranks, scroll; Tweaks > motion, dark, lang both. Stands for: the meter at phone width. Unbuilt in the app: A design, as on the desktop."
+    },
+    "s_phonefoundout": {
+      "x": 3540,
+      "y": 6500,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The same list at phone width, one card per thing with its three actions under it, and the scene as a full sheet with Not yet, hurry and Put it on the record under the thumb. The page scrolls. The narcissism card is left to its own board. Try: I know now, He found out, the two buttons of the scene; Tweaks > motion, dark, lang both, role operator. Stands for: the screen and its scene at phone width. Unbuilt in the app: A design, as on the desktop."
     },
     "t_phone": {
       "kind": "title1",

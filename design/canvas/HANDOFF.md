@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 128 boards (126 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 130 boards (128 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -36,6 +36,13 @@ A household joke, not a diagnosis, and it says so. The words and points are a co
 - **Looked at**: the meter at ranks 1, 3, 5, 6 and 7, both languages, Cantonese dark still, 1440 px; the phone in English, both and Cantonese dark; the record in English, both, dark standard; the warnings in English and both with reduced motion; Level 4, the World War 3 warning and War prevented in English and both; the phone Level 1 sheet. **Not looked at**: ranks 2 and 4, 1024 and 360 px, the gain line inside the scrolling part of the keys (desktop and phone), the orbit and the rays as motion, the altered-outside note of the app (not drawn).
 
 Generator files added: `narcissismwords.mjs`, `narcissism.mjs`, `theme18.mjs`, `boards26.mjs`.
+
+### Before he finds out
+
+- **Before he finds out** (new, page `record`, file `FoundOut`) and **Phone: before he finds out** (new, page `phone`, file `PhoneFoundOut`): the list of router problems nobody looked at and settings that were played with, the line every page gets while something is open, the sleeping eye when there is nothing, and the HE FOUND OUT scene for a problem and for a setting. The words are those of the app; the items are demo data.
+- **Looked at**: the list in English and both, nothing to find, the scene for both kinds, on the phone the list in English and both, the scene and nothing to find. **Not looked at**: list not read, router not read, not the owner, dark, the phone scene in both languages, 360 and 1024 px.
+
+Generator files added: `boards27.mjs`, `theme19.mjs`.
 
 ## The pass before: how mad he gets in a meeting
 
@@ -1172,6 +1179,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the meter and its list, which the app was being given in another lane.
 - Still unbuilt in the real app: The page is a design; the app has the card and a list. The seven ranks are a canvas-only control, and the last one adds five changes dated 2027.
 
+**Before he finds out** (`FoundOut.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Router problems the owner may not know about and settings that were played with past the household limit, as a list to get through before he does. An eye that opens and looks about counts what is still open; each row has its level, what it is, why it is on the list and its date, and I know now, Fix it or Change history, and He found out. He found out opens the scene: searchlights over the house at night, an eye, a router in the beam, footsteps, HE FOUND OUT, the thing, what he says with the stamp Made up, and twice the madness for good. The line over the list is the one every page gets while something is open; under the list the narcissism card and what one change adds. States: the list, nothing to find, the list not read, the router not read, not the owner, and the scene for a problem and for a setting.
+- Try: I know now (the count falls), He found out on any row, Not yet, hurry or Put it on the record (the row is marked), the states at the foot; Tweaks > role operator, motion standard, calm and off, dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The searchlights swing over 4.5 s and meet on the router, the eye opens and looks left and right over 5 s, footsteps come one after another, the title lands once. Nothing flashes.
+- Normal motion: Rows rise 55 ms apart and lift on hover.
+- Stands for: the screen Before he finds out and its scene in the app.
+- Still unbuilt in the real app: The layout of the list, the night scene and the sleeping eye are a design; the app has a smaller scene. The items are demo data.
+
 **Warnings everywhere** (`RecordWarnings.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: Where the record shows up on every other screen, in its three states under each other: the strip under the top bar with the count and the link, the line under every row of Level 1 and above with You changed this before and the date, the bar of waiting changes, and the Undo toast, which after a change of Level 2 and above also offers It started something: put it on the record. Below them six places that carry the same line: the review dialog, the four keys, Apply later, the reboot launch, and Undo and Redo, which ask too. Back out comes first in each of them and has the focus, and over them stands the line that says who is in control.
@@ -1622,6 +1639,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Dramatic motion: The same mirror, smaller.
 - Normal motion: The rows rise.
 - Stands for: the meter at phone width.
+- Still unbuilt in the real app: A design, as on the desktop.
+
+**Phone: before he finds out** (`PhoneFoundOut.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The same list at phone width, one card per thing with its three actions under it, and the scene as a full sheet with Not yet, hurry and Put it on the record under the thumb. The page scrolls. The narcissism card is left to its own board.
+- Try: I know now, He found out, the two buttons of the scene; Tweaks > motion, dark, lang both, role operator.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same scene, smaller.
+- Normal motion: Cards rise.
+- Stands for: the screen and its scene at phone width.
 - Still unbuilt in the real app: A design, as on the desktop.
 
 ### Shared shell components (page id `components`)

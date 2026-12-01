@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 128 boards (126 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 130 boards (128 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -36,6 +36,13 @@ A household joke, not a diagnosis, and it says so. The words and points are a co
 - **Looked at**: the meter at ranks 1, 3, 5, 6 and 7, both languages, Cantonese dark still, 1440 px; the phone in English, both and Cantonese dark; the record in English, both, dark standard; the warnings in English and both with reduced motion; Level 4, the World War 3 warning and War prevented in English and both; the phone Level 1 sheet. **Not looked at**: ranks 2 and 4, 1024 and 360 px, the gain line inside the scrolling part of the keys (desktop and phone), the orbit and the rays as motion, the altered-outside note of the app (not drawn).
 
 Generator files added: `narcissismwords.mjs`, `narcissism.mjs`, `theme18.mjs`, `boards26.mjs`.
+
+### Before he finds out
+
+- **Before he finds out** (new, page `record`, file `FoundOut`) and **Phone: before he finds out** (new, page `phone`, file `PhoneFoundOut`): the list of router problems nobody looked at and settings that were played with, the line every page gets while something is open, the sleeping eye when there is nothing, and the HE FOUND OUT scene for a problem and for a setting. The words are those of the app; the items are demo data.
+- **Looked at**: the list in English and both, nothing to find, the scene for both kinds, on the phone the list in English and both, the scene and nothing to find. **Not looked at**: list not read, router not read, not the owner, dark, the phone scene in both languages, 360 and 1024 px.
+
+Generator files added: `boards27.mjs`, `theme19.mjs`.
 
 ## The pass before: how mad he gets in a meeting
 
