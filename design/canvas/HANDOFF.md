@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 126 boards (124 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 128 boards (126 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -23,6 +23,19 @@ Design is not implementation. The words are a copy of the app's own (`purposewor
 - **Not checked**: the live canvas runtime, the climbing of the level by itself, the unlock button being pressed in a browser, Kick and ban with its sheet closed, the phone poster at 360 px, staged variants of the other boards. Filmed as stills only: the two posters, Traffic priority, Priority board and Wi-Fi.
 
 Generator files added: `purposewords.mjs`, `purpose.mjs`, `theme17.mjs`, `boards25.mjs`.
+
+### The permanent narcissism meter
+
+A household joke, not a diagnosis, and it says so. The words and points are a copy of `public/js/features/change-safety/narcissism-model.js` (`narcissismwords.mjs`; replace with an import once that file is on main).
+
+- **Narcissism meter** (new, page `record`, file `Narcissism`) and **Phone: narcissism meter** (new, page `phone`, file `PhoneNarcissism`): the mirror with its crown, the dial, the number, the bar, the points per level, Reset is not possible, and What he will bring up by year back to 2021, whose points add up to the number. The seven ranks are a canvas-only control; the seventh adds five changes dated 2027. On the phone the dial is left out.
+- **The gain line** (+1, +5, +20, +100) is part of the meeting meter: the warnings and their stills, Level 4, the World War 3 warning, the keys, War prevented, Warnings everywhere, Level 1 (desktop and phone) and the phone keys.
+- **Left off**: the phone Level 3 and Level 4 warnings (it pushed lines out), the phone World War 3 warning and phone War prevented (no meeting meter there), and every phone board with both languages.
+- **The card** is on the Permanent brother record; its number is the demo of the meter board, also in the settling and war states.
+- Taller frames: the warnings and their stills, Level 4, the World War 3 warning, War prevented, the record.
+- **Looked at**: the meter at ranks 1, 3, 5, 6 and 7, both languages, Cantonese dark still, 1440 px; the phone in English, both and Cantonese dark; the record in English, both, dark standard; the warnings in English and both with reduced motion; Level 4, the World War 3 warning and War prevented in English and both; the phone Level 1 sheet. **Not looked at**: ranks 2 and 4, 1024 and 360 px, the gain line inside the scrolling part of the keys (desktop and phone), the orbit and the rays as motion, the altered-outside note of the app (not drawn).
+
+Generator files added: `narcissismwords.mjs`, `narcissism.mjs`, `theme18.mjs`, `boards26.mjs`.
 
 ## The pass before: how mad he gets in a meeting
 
@@ -1149,6 +1162,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the purpose line, the bandwidth note, the locked tag and the after lines, which the app was being given in another lane.
 - Still unbuilt in the real app: The poster itself is a design. The app has the small face and the lines.
 
+**Narcissism meter** (`Narcissism.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The permanent narcissism meter. He stands in a golden mirror and gets a crown, rays, a world that turns round him and at last a universe; beside it the rank in words, the number, for good, the dial, and the bar to the next rank. Under it the seven ranks, what a change of each level adds (nothing, 1, 5, 20, 100), that a reset is not possible, with a button that cannot be pressed, and What he will bring up: every change with its date and points, by year, back to 2021. The numbers add up to the total. It is stamped a household joke, not a diagnosis.
+- Try: the seven ranks (the list, number, dial and bar follow); Tweaks > accent, motion standard, calm and off, dark, lang yue and both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The rays turn in 60 s, the crown drops on with a spring and then sways over 4 s, the needle swings to its place, the bar fills, the world goes round him in 14 s, stars breathe over 4 s. Nothing flashes.
+- Normal motion: The rows of the list rise 35 ms apart.
+- Stands for: the meter and its list, which the app was being given in another lane.
+- Still unbuilt in the real app: The page is a design; the app has the card and a list. The seven ranks are a canvas-only control, and the last one adds five changes dated 2027.
+
 **Warnings everywhere** (`RecordWarnings.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: Where the record shows up on every other screen, in its three states under each other: the strip under the top bar with the count and the link, the line under every row of Level 1 and above with You changed this before and the date, the bar of waiting changes, and the Undo toast, which after a change of Level 2 and above also offers It started something: put it on the record. Below them six places that carry the same line: the review dialog, the four keys, Apply later, the reboot launch, and Undo and Redo, which ask too. Back out comes first in each of them and has the focus, and over them stands the line that says who is in control.
@@ -1590,6 +1613,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: The area cards rise.
 - Stands for: the purpose line, the bandwidth note and the after lines at phone width.
 - Still unbuilt in the real app: The poster is a design.
+
+**Phone: narcissism meter** (`PhoneNarcissism.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The narcissism meter at phone width: the mirror and the number first, the rank, the bar, then the seven ranks, the points per level, that a reset is not possible, and What he will bring up by year. The page scrolls. The dial is left out; the bar says the same.
+- Try: the seven ranks, scroll; Tweaks > motion, dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same mirror, smaller.
+- Normal motion: The rows rise.
+- Stands for: the meter at phone width.
+- Still unbuilt in the real app: A design, as on the desktop.
 
 ### Shared shell components (page id `components`)
 

@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 126 boards (124 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 128 boards (126 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -23,6 +23,19 @@ Design is not implementation. The words are a copy of the app's own (`purposewor
 - **Not checked**: the live canvas runtime, the climbing of the level by itself, the unlock button being pressed in a browser, Kick and ban with its sheet closed, the phone poster at 360 px, staged variants of the other boards. Filmed as stills only: the two posters, Traffic priority, Priority board and Wi-Fi.
 
 Generator files added: `purposewords.mjs`, `purpose.mjs`, `theme17.mjs`, `boards25.mjs`.
+
+### The permanent narcissism meter
+
+A household joke, not a diagnosis, and it says so. The words and points are a copy of `public/js/features/change-safety/narcissism-model.js` (`narcissismwords.mjs`; replace with an import once that file is on main).
+
+- **Narcissism meter** (new, page `record`, file `Narcissism`) and **Phone: narcissism meter** (new, page `phone`, file `PhoneNarcissism`): the mirror with its crown, the dial, the number, the bar, the points per level, Reset is not possible, and What he will bring up by year back to 2021, whose points add up to the number. The seven ranks are a canvas-only control; the seventh adds five changes dated 2027. On the phone the dial is left out.
+- **The gain line** (+1, +5, +20, +100) is part of the meeting meter: the warnings and their stills, Level 4, the World War 3 warning, the keys, War prevented, Warnings everywhere, Level 1 (desktop and phone) and the phone keys.
+- **Left off**: the phone Level 3 and Level 4 warnings (it pushed lines out), the phone World War 3 warning and phone War prevented (no meeting meter there), and every phone board with both languages.
+- **The card** is on the Permanent brother record; its number is the demo of the meter board, also in the settling and war states.
+- Taller frames: the warnings and their stills, Level 4, the World War 3 warning, War prevented, the record.
+- **Looked at**: the meter at ranks 1, 3, 5, 6 and 7, both languages, Cantonese dark still, 1440 px; the phone in English, both and Cantonese dark; the record in English, both, dark standard; the warnings in English and both with reduced motion; Level 4, the World War 3 warning and War prevented in English and both; the phone Level 1 sheet. **Not looked at**: ranks 2 and 4, 1024 and 360 px, the gain line inside the scrolling part of the keys (desktop and phone), the orbit and the rays as motion, the altered-outside note of the app (not drawn).
+
+Generator files added: `narcissismwords.mjs`, `narcissism.mjs`, `theme18.mjs`, `boards26.mjs`.
 
 ## The pass before: how mad he gets in a meeting
 

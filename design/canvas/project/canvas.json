@@ -887,7 +887,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 5240,
+      "h": 5640,
       "title": "Prepare for brother mad",
       "page": "danger",
       "is_interactive": true,
@@ -895,9 +895,9 @@
     },
     "Level4.dc.html": {
       "x": 0,
-      "y": 5440,
+      "y": 5840,
       "w": 1440,
-      "h": 1410,
+      "h": 1520,
       "title": "Level 4: permanent",
       "page": "danger",
       "is_interactive": true,
@@ -905,9 +905,9 @@
     },
     "Nuclear.dc.html": {
       "x": 2080,
-      "y": 5440,
+      "y": 5840,
       "w": 1440,
-      "h": 1180,
+      "h": 1230,
       "title": "World War 3 warning",
       "page": "danger",
       "is_interactive": true,
@@ -915,7 +915,7 @@
     },
     "LevelScale.dc.html": {
       "x": 4160,
-      "y": 5440,
+      "y": 5840,
       "w": 1440,
       "h": 1960,
       "title": "The five levels",
@@ -925,7 +925,7 @@
     },
     "MadeUpWords.dc.html": {
       "x": 0,
-      "y": 7600,
+      "y": 8000,
       "w": 1440,
       "h": 1810,
       "title": "Made-up words",
@@ -935,7 +935,7 @@
     },
     "MissileLaunch.dc.html": {
       "x": 2080,
-      "y": 7600,
+      "y": 8000,
       "w": 1440,
       "h": 1510,
       "title": "Reboot missile launch sequence",
@@ -945,7 +945,7 @@
     },
     "RebootTimeline.dc.html": {
       "x": 4160,
-      "y": 7600,
+      "y": 8000,
       "w": 1440,
       "h": 1730,
       "title": "Live reboot timeline",
@@ -955,9 +955,9 @@
     },
     "WarPrevented.dc.html": {
       "x": 0,
-      "y": 9610,
+      "y": 10010,
       "w": 1440,
-      "h": 1120,
+      "h": 1160,
       "title": "War prevented",
       "page": "danger",
       "is_interactive": true,
@@ -967,7 +967,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2640,
+      "h": 2880,
       "title": "Permanent brother record",
       "page": "record",
       "is_interactive": true,
@@ -983,9 +983,19 @@
       "is_interactive": true,
       "expand": "fill"
     },
-    "RecordWarnings.dc.html": {
+    "Narcissism.dc.html": {
       "x": 4160,
       "y": 0,
+      "w": 1440,
+      "h": 2520,
+      "title": "Narcissism meter",
+      "page": "record",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "RecordWarnings.dc.html": {
+      "x": 0,
+      "y": 3170,
       "w": 1440,
       "h": 2120,
       "title": "Warnings everywhere",
@@ -994,7 +1004,7 @@
       "expand": "fill"
     },
     "RecordLevel1.dc.html": {
-      "x": 0,
+      "x": 2080,
       "y": 3170,
       "w": 1440,
       "h": 1350,
@@ -1004,7 +1014,7 @@
       "expand": "fill"
     },
     "RecordRefusal.dc.html": {
-      "x": 2080,
+      "x": 4160,
       "y": 3170,
       "w": 1440,
       "h": 1290,
@@ -1380,6 +1390,15 @@
       "page": "phone",
       "is_interactive": true
     },
+    "PhoneNarcissism.dc.html": {
+      "x": 2060,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: narcissism meter",
+      "page": "phone",
+      "is_interactive": true
+    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1482,6 +1501,7 @@
     "WarPrevented.dc.html",
     "BrotherRecord.dc.html",
     "Purpose.dc.html",
+    "Narcissism.dc.html",
     "RecordWarnings.dc.html",
     "RecordLevel1.dc.html",
     "RecordRefusal.dc.html",
@@ -1524,6 +1544,7 @@
     "PhoneWarPrevented.dc.html",
     "PhonePortalDesigner.dc.html",
     "PhonePurpose.dc.html",
+    "PhoneNarcissism.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
@@ -2339,7 +2360,7 @@
     },
     "s_level4": {
       "x": 1500,
-      "y": 5440,
+      "y": 5840,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2347,7 +2368,7 @@
     },
     "s_nuclear": {
       "x": 3580,
-      "y": 5440,
+      "y": 5840,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2355,7 +2376,7 @@
     },
     "s_levelscale": {
       "x": 5660,
-      "y": 5440,
+      "y": 5840,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2363,7 +2384,7 @@
     },
     "s_madeupwords": {
       "x": 1500,
-      "y": 7600,
+      "y": 8000,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2371,7 +2392,7 @@
     },
     "s_missilelaunch": {
       "x": 3580,
-      "y": 7600,
+      "y": 8000,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2379,7 +2400,7 @@
     },
     "s_reboottimeline": {
       "x": 5660,
-      "y": 7600,
+      "y": 8000,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2387,7 +2408,7 @@
     },
     "s_warprevented": {
       "x": 1500,
-      "y": 9610,
+      "y": 10010,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2418,16 +2439,24 @@
       "fill": "red",
       "text": "The poster of the one purpose. A big face on a mountain goes through the five levels: calm, annoyed, mad, furious and volcanic. Beside it the purpose in both languages, whatever the language Tweak says, and the line of the level. Under it why bandwidth controls are locked, that the owner is in control, and the tag of a locked setting; then every area of the side bar with its line and the line of each screen that has one; then what the app says after a change. His mood is a guess and the poster says so. The same face, small, stands under the heading of the other boards. Try: the five levels, Let it climb and Stop on this level; Tweaks > accent, motion standard, calm and off, dark, lang yue and both, role operator (the sentence about control is the owner's). Stands for: the purpose line, the bandwidth note, the locked tag and the after lines, which the app was being given in another lane. Unbuilt in the app: The poster itself is a design. The app has the small face and the lines."
     },
-    "s_recordwarnings": {
+    "s_narcissism": {
       "x": 5660,
       "y": 0,
+      "w": 440,
+      "page": "record",
+      "fill": "red",
+      "text": "The permanent narcissism meter. He stands in a golden mirror and gets a crown, rays, a world that turns round him and at last a universe; beside it the rank in words, the number, for good, the dial, and the bar to the next rank. Under it the seven ranks, what a change of each level adds (nothing, 1, 5, 20, 100), that a reset is not possible, with a button that cannot be pressed, and What he will bring up: every change with its date and points, by year, back to 2021. The numbers add up to the total. It is stamped a household joke, not a diagnosis. Try: the seven ranks (the list, number, dial and bar follow); Tweaks > accent, motion standard, calm and off, dark, lang yue and both. Stands for: the meter and its list, which the app was being given in another lane. Unbuilt in the app: The page is a design; the app has the card and a list. The seven ranks are a canvas-only control, and the last one adds five changes dated 2027."
+    },
+    "s_recordwarnings": {
+      "x": 1500,
+      "y": 3170,
       "w": 440,
       "page": "record",
       "fill": "red",
       "text": "Where the record shows up on every other screen, in its three states under each other: the strip under the top bar with the count and the link, the line under every row of Level 1 and above with You changed this before and the date, the bar of waiting changes, and the Undo toast, which after a change of Level 2 and above also offers It started something: put it on the record. Below them six places that carry the same line: the review dialog, the four keys, Apply later, the reboot launch, and Undo and Redo, which ask too. Back out comes first in each of them and has the focus, and over them stands the line that says who is in control. Try: It started something in each toast; Peace, Settling and War over the six places; Tweaks > record (the strip of this page and of every other board follows), dark, lang both, motion off. Stands for: the strip, the row lines, the waiting bar, the toast and the dialogs of the app. Unbuilt in the app: Design only. The strip and the waiting bar are also drawn on the other boards through the shared parts, the row lines on Wi-Fi; the other boards do not have the row lines yet. The buttons of the six places are pictures."
     },
     "s_recordlevel1": {
-      "x": 1500,
+      "x": 3580,
       "y": 3170,
       "w": 440,
       "page": "record",
@@ -2435,7 +2464,7 @@
       "text": "The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now; over the buttons stands the short line that the owner can still do it. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: Lots and Only when it matters; the three buttons; Show it again; Tweaks > motion off (the gap stands still), dark, lang both, role viewer. Stands for: the Level 1 sheet of the app. Unbuilt in the app: Design only. Escape backs out."
     },
     "s_recordrefusal": {
-      "x": 3580,
+      "x": 5660,
       "y": 3170,
       "w": 440,
       "page": "record",
@@ -2852,6 +2881,14 @@
       "page": "phone",
       "fill": "pink",
       "text": "The poster at phone width: the face and the purpose in both languages first, the five levels under the thumb, then why bandwidth is locked, the nine areas and the after lines. The page scrolls. The lines of the single screens are on the desktop poster only; on a phone they stand under the heading of their own screen. Try: the five levels, Let it climb, scroll; Tweaks > accent, motion, dark, lang both. Stands for: the purpose line, the bandwidth note and the after lines at phone width. Unbuilt in the app: The poster is a design."
+    },
+    "s_phonenarcissism": {
+      "x": 2510,
+      "y": 6500,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The narcissism meter at phone width: the mirror and the number first, the rank, the bar, then the seven ranks, the points per level, that a reset is not possible, and What he will bring up by year. The page scrolls. The dial is left out; the bar says the same. Try: the seven ranks, scroll; Tweaks > motion, dark, lang both. Stands for: the meter at phone width. Unbuilt in the app: A design, as on the desktop."
     },
     "t_phone": {
       "kind": "title1",
