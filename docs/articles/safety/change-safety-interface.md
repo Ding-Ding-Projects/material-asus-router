@@ -43,6 +43,10 @@ Level 4 is locked while any device of somebody in the household is on the home W
 
 The owner can **unlock it for ten minutes with five keys**. The top bar then counts down and locks again with one press; a restart is always locked. Unlocking is not confirming: the change still asks for its own five keys. A change that waits until nobody is on the Wi-Fi needs no unlocking. Switching the lock off, under Change safety, takes the five keys too. What the brother says on that screen is made up and stamped so.
 
+## Before he finds out
+
+The **Before he finds out** screen lists two things: router problems the Wi-Fi check finds that nobody has looked at, and settings that were changed past the household's limit. **I know now** clears a line. **He found out** opens its own scene, puts the thing on the permanent record and adds twice the points of its level to the narcissism meter, because he found it first. A line on every page counts what is open, for the owner only. The router is only read, when the screen opens and every ten minutes while the app is in front. When the router can not be read the screen says so instead of saying there is nothing. Changes made outside this app are not found.
+
 ## Narcissism meter
 
 Every madness adds to a meter that only goes up: Level 1 adds 1, Level 2 adds 5, Level 3 adds 20 and Level 4 adds 100. Each warning says what you will get, the message after a change says what you got, and the line under the top bar shows the number on every screen. The whole meter is on the permanent brother record, under Change safety and in Household, and **What he will bring up** lists everything with its date.
