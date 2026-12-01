@@ -62,7 +62,7 @@ class Component extends DCLogic {
     secs: c[1] ? T('about ' + c[1] + ' s (an estimate)', '大約 ' + c[1] + ' 秒（估計）') : T('for good', '永久'), times: c[2] || '∞', small: c[2] ? (100 / Number(c[2])).toFixed(3) + '%' : '0.02%',
     launchT: !can ? T('The owner can launch', '擁有人可以發射') : n === 1 ? T('Launch anyway', '照樣發射') : T('Launch anyway, after 3 seconds', '照樣發射，等 3 秒'),
     back: () => put({ _n: 2 }), wait: () => put({ _n: 3 }), launch: () => { if (n === 1 && can) put({ _n: 4 }); }, again: () => put({ _n: 0, _again: (V._again || 0) + 1 }),
-    sti: n === 5 ? 2 : n === 1 ? 1 : 0, stp: [0, 1, 5].map(i => ({ pressed: n === i ? 'true' : 'false', go: () => put({ _n: i, _again: (V._again || 0) + 1 }) })), lvi: lv - 1, lvp: [1, 2, 3, 4].map(i => ({ pressed: lv === i ? 'true' : 'false', go: () => put({ _lv: i }) })), warP: war ? 'true' : 'false', flipW: () => set({ _wr: V._wr ? 0 : 1 }) };
+    sti: n === 5 ? 2 : n === 1 ? 1 : 0, stp: [0, 1, 5].map(i => ({ pressed: n === i ? 'true' : 'false', go: () => put({ _n: i, _again: (V._again || 0) + 1 }) })), lvi: lv - 1, mmL: [1, 2, 3, 4].map(i => lv === i), lvp: [1, 2, 3, 4].map(i => ({ pressed: lv === i ? 'true' : 'false', go: () => put({ _lv: i }) })), warP: war ? 'true' : 'false', flipW: () => set({ _wr: V._wr ? 0 : 1 }) };
 };
     const x = LOGIC ? LOGIC(h) : {};
     const extra = (h.extraPend || 0);

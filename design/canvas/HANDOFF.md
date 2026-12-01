@@ -2,13 +2,38 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 122 boards (120 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 124 boards (122 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: the key confirmation as a vault
+## What changed in this pass: how mad he gets in a meeting
+
+Design is not implementation. The app was being built to the same sentences in another lane; nothing here is evidence about it.
+
+- **One shared part** (`boards23.mjs`, styles in `theme14.mjs`): ten flames and a small video call window, the sentence of the level and the stamp a guess, not a measurement. 0, 7, 8, 9 and 10 flames; at Level 4 they grow out of their row and the window burns past its frame. The window says the same: he talks, he freezes, he is dropped and three people wait, the call is over and the boss looks, everything burns.
+- **All five side by side** on The five levels and on Household.
+- **The one level** in Level 1 to 4, in the warnings board and its stills, in the World War 3 warning and the keys (both follow the chosen level), in War prevented, and on the phone in Level 1, 3 and 4 and the keys.
+- **Left out on two phone boards**, the World War 3 warning and War prevented: there it would push other facts out of view. On the phone Level 1 sheet with both languages the call window is left out and the flames stay.
+- **Motion**: the flames light one after another, 140 ms apart, then breathe; the call runs over 8 s: talk, freeze, burn. Nothing strobes. Standard, calm, off and reduced motion show the end.
+- The frames of the warnings, Level 4 and the World War 3 warning are taller to make room.
+
+### The key confirmation is a dialog
+
+- **Key confirmation** (`FourKey`) is no longer a page: a dialog 880 px wide and at most 84% of the height (756 px at 1440 by 900) over the dimmed Wi-Fi screen it was asked from. The head (level, change, setting, x) and the foot (the two minutes, Cancel, the turn button) stay; one part scrolls. Left the vault, smaller, and the brother status, both sticky; right the cards, how mad he gets in a meeting, and About the keys.
+- **Phone** (`PhoneKeys`): a centred sheet with a margin of 14 px over phone Wi-Fi, with the same head and foot; the vault stays at the top of the scrolling part as before.
+- **About the keys**, folded, keeps what stood on the page: what each key proves, what needs the keys, and the three rules.
+- The vault, the brother status, the keys and their input are the same. The screen behind is the real Wi-Fi board, inert. Escape, the x and Cancel turn every key back.
+
+### The welcome page designer (unfinished)
+
+- **Welcome page designer** (new, page `guest`, file `PortalDesigner`) and **Phone: welcome page designer** (new, page `phone`, file `PhonePortalDesigner`): a page builder with Add, Layers, Pages and Templates, a device frame, an inspector, undo, preview, publish and versions, in nine states. Both pass the generator checks.
+- **Unfinished**: only the text-selected and the dragging state on the desktop and the text-selected state on the phone were looked at, in English. Not yet looked at: the other states, both languages, Cantonese, dark, reduced motion, 1024 px, 360 px. Dragging, resizing and undo were not operated with a pointer. No frames were filmed.
+
+Generator files added: `boards23.mjs`, `theme14.mjs`, `theme15.mjs`, `boards24.mjs`, `theme16.mjs`.
+
+## What changed in the pass before: the key confirmation as a vault
 
 Design is not implementation. The app was being built to the same description in another lane; nothing here is evidence about it.
 
@@ -27,7 +52,7 @@ Design is not implementation. The app was being built to the same description in
 
 Generator files added: `boards21.mjs`, `theme12.mjs`, `boards22.mjs`, `lock22.mjs`, `theme13.mjs`. The key part of `boards7.mjs` was removed.
 
-## What changed in the pass before: you are in control
+## Two passes before: you are in control
 
 Design is not implementation. Nothing here is evidence about the app.
 
@@ -42,7 +67,7 @@ Kept as they were: the three-word screen, what the app never writes over SSH, th
 
 Generator files added: `boards20.mjs`, `theme11.mjs`.
 
-## Two passes before: the permanent brother record
+## Three passes before: the permanent brother record
 
 Design is not implementation. The app work was going on in another lane at the same time; nothing here is evidence about it.
 
@@ -64,7 +89,7 @@ Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, fo
 
 Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
 
-## Three passes before: split view
+## Four passes before: split view
 
 Design is not implementation. The app screen was being built on dockview in another lane at the same time; nothing here is evidence about it.
 
@@ -79,7 +104,7 @@ No older board said that split panes were missing; the card that says so is in t
 
 Generator files added: `boards17.mjs`, `theme8.mjs`.
 
-## Four passes before: made-up words at Levels 2, 3 and 4
+## Five passes before: made-up words at Levels 2, 3 and 4
 
 Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
 
@@ -95,7 +120,7 @@ A change can drop a meeting while he is at work through this network, so the inv
 
 Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
 
-## Five passes before: Level 4
+## Six passes before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
@@ -112,7 +137,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## Six passes before: drama, history and live pages
+## Seven passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -127,7 +152,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Seven passes before: the Signal line
+## Eight passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -998,8 +1023,8 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Key confirmation, four and five keys** (`FourKey.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The confirmation before a change at home, drawn as a vault. Left: the status of the brother and under it the vault; right: one card per key. Five keys at Level 4, four at Levels 1 to 3, the keys of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed. Turning a key turns its cylinder by a quarter with a spring, sends a beam to the core and lights its segment; undoing it turns it back. Holding key 3 fills a ring round the core in step with the button. With every key turned the core opens, one soft ring goes out, and the one dangerous button is enabled. The card that is next is raised; done cards are one line with a tick and can be opened again; later cards are dimmed and can be used in any order. The brother card has a small house (Wi-Fi waves when he is home, a meeting light when he works, a dimmed lamp when he sleeps, dark windows when he is away, a question mark when the app cannot tell, a small shake in a war), where he is, what the schedule says, his devices on the Wi-Fi, what is allowed now against the level of this change, the record, and the two sentences. Cancel is always the first button.
-- Try: turn all five keys for real: tick, type RT-AX86U (a wrong letter shakes the card), press and hold key 3 (letting go drains it), Ctrl+Shift+Enter or the three taps (wrong order starts again), tick key 5, then Turn all five keys; open a done card and turn its key back; Cancel and Escape; under the cards the states, the level (1 to 4) and where he is; Tweaks > record peace, settling and war, motion standard and off, role operator, lang both, dark.
+- Shows: The confirmation before a change at home: a dialog over the dimmed Wi-Fi screen it was asked from, 880 px wide and at most 84% of the height, with a head and a foot that stay and one part that scrolls. Left: the vault and under it the status of the brother; right: one card per key, then how mad he gets in a meeting and About the keys, folded (what each key proves, what needs the keys, the rules). Five keys at Level 4, four at Levels 1 to 3, the keys of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed. Turning a key turns its cylinder by a quarter with a spring, sends a beam to the core and lights its segment; undoing it turns it back. Holding key 3 fills a ring round the core in step with the button. With every key turned the core opens, one soft ring goes out, and the one dangerous button is enabled. The card that is next is raised; done cards are one line with a tick and can be opened again; later cards are dimmed and can be used in any order. The brother card has a small house (Wi-Fi waves when he is home, a meeting light when he works, a dimmed lamp when he sleeps, dark windows when he is away, a question mark when the app cannot tell, a small shake in a war), where he is, what the schedule says, his devices on the Wi-Fi, what is allowed now against the level of this change, the record, and the two sentences. Cancel is always the first button of the foot; the x at the top cancels too. How mad he gets in a meeting follows the level: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement.
+- Try: turn all five keys for real: tick, type RT-AX86U (a wrong letter shakes the card), press and hold key 3 (letting go drains it), Ctrl+Shift+Enter or the three taps (wrong order starts again), tick key 5, then Turn all five keys; open a done card and turn its key back; Cancel, the x and Escape; About the keys; at the foot the states, the level (1 to 4) and where he is; Tweaks > record peace, settling and war, motion standard and off, role operator, lang both, dark.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: Cylinders spring round by a quarter, a beam and a spark run to the core, segments light; at the end the segments slide apart, the twelve bolts draw back and one soft ring spreads over 1.4 s. Nothing strobes. A wrong name shakes its card once.
 - Normal motion: Cards raise and fold; the house moves slowly. Standard keeps the turns and folds only; off and reduced motion are still.
@@ -1008,7 +1033,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The warning about the brother in its four strengths, each playing inside a small picture of the app. In each of them a small grain of rice turns around beside the sentence about super high expectations. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a small sheet in the corner (Lots mode). Levels 2, 3 and 4 have a block He will bring up with three to five dated past changes, each stamped Really happened, the same setting first, and a third button, Wait until nobody is on the Wi-Fi, between Back out and going on. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and two questions, Level 3 five and three, Level 4 eight (five drawn, three counted) and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out.
+- Shows: The warning about the brother in its four strengths, each playing inside a small picture of the app. In each of them a small grain of rice turns around beside the sentence about super high expectations. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a small sheet in the corner (Lots mode). Levels 2, 3 and 4 have a block He will bring up with three to five dated past changes, each stamped Really happened, the same setting first, and a third button, Wait until nobody is on the Wi-Fi, between Back out and going on. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and two questions, Level 3 five and three, Level 4 eight (five drawn, three counted) and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out. How mad he gets in a meeting stands in each of the four: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement.
 - Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: Level 3: the title slams in (520 ms), two sirens sweep every 1.6 s, the stripes run, the line stretches and snaps with eight sparks at 900 ms, the three devices go dark in turn, the hold fills in 3 s. Level 2: one shake of 600 ms and three rings. Level 1: one nudge of 420 ms and a gap that runs along the line. The past changes are stamped one after the other.
@@ -1018,7 +1043,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Level 4: permanent** (`Level4.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark; meanwhile three honest questions stand large in the middle, and stay above the rest as a strip. Act two: speech bubbles with things he may make up land on each other, and five of the eight are drawn and the other three counted, every one is stamped Made up; under them is what the change history says. While he is at work the meeting words take their place, and the words can be hidden without hiding the warning. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Above the bubbles stands He will bring up: five dated things out of the record and the change history, the same setting first, every one stamped Really happened; they are facts, the bubbles are not. Then Back out, large and first, Wait until nobody is on the Wi-Fi, and a four-second hold. Seven states: playing, settled, holding, continued, backed out, calm still, waiting.
+- Shows: The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark; meanwhile three honest questions stand large in the middle, and stay above the rest as a strip. Act two: speech bubbles with things he may make up land on each other, and five of the eight are drawn and the other three counted, every one is stamped Made up; under them is what the change history says. While he is at work the meeting words take their place, and the words can be hidden without hiding the warning. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Above the bubbles stands He will bring up: five dated things out of the record and the change history, the same setting first, every one stamped Really happened; they are facts, the bubbles are not. Then Back out, large and first, Wait until nobody is on the Wi-Fi, and a four-second hold. Seven states: playing, settled, holding, continued, backed out, calm still, waiting. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement.
 - Try: At work and Hide the words at the foot; Back out (the house lights up again), Show it again, Wait until nobody is on the Wi-Fi, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: The three questions arrive 750 ms apart from 0.25 s and leave at 3 s. Eight devices go dark 300 ms apart from 0.6 s; five bubbles slam in 260 ms apart from 3.1 s and jitter for one second; the stamp hits at 5.3 s; the past changes drop in 130 ms apart from 2.9 s, each with its stamp; the ledger is written from 5.9 s. While held, the bubbles jitter. Back out can be pressed at any moment.
@@ -1028,7 +1053,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **World War 3 warning** (`Nuclear.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. A small turning grain of rice carries the sentence about super high expectations. Under the meter a calm line says that the owner is in control and why the limit is there. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers.
+- Shows: The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. A small turning grain of rice carries the sentence about super high expectations. Under the meter a calm line says that the owner is in control and why the limit is there. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers. How mad he gets in a meeting follows the level: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement.
 - Try: wait three seconds and Launch anyway; Stand down; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: One soft fade of 1.2 s when it opens, never a strobe: nothing flashes more than once. The sign turns once in 14 s; three hazard rings spread from it, 1.1 s apart, 5 s each; the long bar of the meter fills in 1.6 s; the countdown ring empties in 3 s.
@@ -1038,7 +1063,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **The five levels** (`LevelScale.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: Every level beside the others: its number, icon and colour, what it means for the people at home, what the app asks before it goes on, and the settings and actions at that level. A line under the columns shows how far the household scale goes: it ends at 3, and Level 4 is outside it. The search filters all five lists at once.
+- Shows: Every level beside the others: its number, icon and colour, what it means for the people at home, what the app asks before it goes on, and the settings and actions at that level. A line under the columns shows how far the household scale goes: it ends at 3, and Level 4 is outside it. The search filters all five lists at once. Under that, how mad he gets in a meeting at all five levels side by side, 0, 7, 8, 9 and 10 flames of ten (10 grow out of their row), each with a small call window, stamped a guess, not a measurement.
 - Try: type in the search, the regex button, Clear; Tweaks > dark, lang yue and both, accent, motion off.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: None.
@@ -1078,7 +1103,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **War prevented** (`WarPrevented.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: What appears when somebody tries a Level 4 change while his devices are on and the lock is on. Full screen: an angry brother on a cracking globe, everything at once. Energy beams come from every side and fizzle out on a shield dome, his missiles stop against its inside, mushroom clouds stand on the horizon, radiation signs turn. WAR PREVENTED is the largest word. His line is in a big bubble with the stamp Made up, because nobody said it. Under it three facts: his devices are on, Level 4 is locked while they are on, nothing was changed; then why the lock is there. Good, keep the peace is first, largest and focused; then Wait until nobody is on the Wi-Fi; the owner also has Unlock for 10 minutes with five keys. States: war prevented, for an operator (no unlock button), unlocked with 10:00 counting down, calm still, the five keys first, and the two answers.
+- Shows: What appears when somebody tries a Level 4 change while his devices are on and the lock is on. Full screen: an angry brother on a cracking globe, everything at once. Energy beams come from every side and fizzle out on a shield dome, his missiles stop against its inside, mushroom clouds stand on the horizon, radiation signs turn. WAR PREVENTED is the largest word. His line is in a big bubble with the stamp Made up, because nobody said it. Under it three facts: his devices are on, Level 4 is locked while they are on, nothing was changed; then why the lock is there. Good, keep the peace is first, largest and focused; then Wait until nobody is on the Wi-Fi; the owner also has Unlock for 10 minutes with five keys. States: war prevented, for an operator (no unlock button), unlocked with 10:00 counting down, calm still, the five keys first, and the two answers. How mad he gets in a meeting stands at Level 4: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement.
 - Try: the three buttons; Unlock, then Open the five keys; at the foot the states (Unlocked really counts) and As an operator; Tweaks > motion standard, calm and off, role operator, lang both.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: Beams run inward, missiles rise to the dome one after another and end in a soft ring (two a second at most, nothing flashes the screen), cracks of the globe breathe over 3.4 s, clouds swell over 6 s, signs turn in 14 s, waves run over the dome, the title lands once.
@@ -1110,7 +1135,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Level 1: a small blip is enough** (`RecordLevel1.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now; over the buttons stands the short line that the owner can still do it. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level.
+- Shows: The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now; over the buttons stands the short line that the owner can still do it. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement.
 - Try: Lots and Only when it matters; the three buttons; Show it again; Tweaks > motion off (the gap stands still), dark, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: None; it is the small one.
@@ -1196,7 +1221,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Household** (`Household.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home.
+- Shows: The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home. At the end, how mad he gets in a meeting at all five levels side by side, 0, 7, 8, 9 and 10 flames of ten (10 grow out of their row), each with a small call window, stamped a guess, not a measurement.
 - Try: Lock Level 4 while his devices are on and its Unlock button, Tweaks > level4 unlocked and off, the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None.
@@ -1272,7 +1297,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the firewall domain as on or off settings and port forwards.
 - Still unbuilt in the real app: Reading chains and counters, the connection table, the tracer and custom rules are design only.
 
-### Guest Pro and captive portal (page id `guest`)
+### Guest Pro, captive portal and the welcome page designer (page id `guest`)
 
 **Guest Pro and captive portal** (`GuestPro.dc.html`, 1440 wide, fills, interactive)
 
@@ -1283,6 +1308,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: the guest Wi-Fi on or off setting per band.
 - Still unbuilt in the real app: Profiles, the captive portal and its designer, vouchers, limits and the live guest list are design only.
+
+**Welcome page designer** (`PortalDesigner.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: A full page builder for the page guests see, in the manner of the tools web designers use, over the whole window. Top: back, the page name with its saved or unsaved state, undo and redo, phone, tablet and desktop, zoom, Preview, Save, Publish and More (export HTML, export and import JSON, versions). Left: Add (section, two and three columns, heading, text, button, image, icon, Wi-Fi name, list, terms tick, divider, spacer), Layers as a tree with hide, Pages (Welcome, Terms, You are online, Problem) and Templates (Cafe, Home, Event, Night, Plain). Middle: the page in a device frame with rulers, a snap line, hover outlines, a selection with handles and a floating toolbar, and a drop line while dragging. Right: the inspector with Content, Style (text colour, background, gradient, type size, weight, shadow, corner) and Layout (width, align, padding, gap). The foot says the truth: the app serves the page at /portal on the home network and can export it, and the router does not redirect guests to it yet; no block asks guests for a password or a card. States: text selected, empty, dragging, image selected, preview, published with link and code, versions, unsaved, viewer.
+- Try: drag a block from Add onto the page (the drop line follows) or click it; click anything on the page; drag the dots of the toolbar, or the handle at the right edge for the width; arrows, duplicate, delete; both texts, colours, sliders; Layers and its eyes; Pages; Templates; undo, redo (also Ctrl+Z, Delete, Escape); devices and zoom; Preview (tick the rules, then Go online); Save; Publish; More; Back with unsaved changes; the states at the foot; Tweaks > lang (the page follows), role viewer, dark, motion off.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: None: a tool to work in.
+- Normal motion: Panels slide 200 ms, the selection outline springs, the drop line breathes, dialogs spring up.
+- Stands for: a welcome page designer for guest Wi-Fi.
+- Still unbuilt in the real app: Design only here; the app was being built to the same description in another lane, and nothing on this board is evidence about it. Export, import and copying the link write no files on the canvas; the code is drawn and does not scan; the pictures are five drawings, uploading one is not drawn; the demo of the dragging state stays until another state is chosen. The router does not redirect guests to the page.
 
 ### DSL (page id `dsl`)
 
@@ -1412,7 +1447,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: prepare for brother mad** (`PhoneMad.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line, five stamped lines, who loses what, four dated past changes and three questions, in a part that scrolls. At work the meeting words take over. Back out is the large button under the thumb; Wait until nobody is on the Wi-Fi and the slow hold are above it, and nothing covers them.
+- Shows: Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line, five stamped lines, who loses what, four dated past changes and three questions, in a part that scrolls. At work the meeting words take over. Back out is the large button under the thumb; Wait until nobody is on the Wi-Fi and the slow hold are above it, and nothing covers them. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement.
 - Try: Level 4, At work and Hide words (canvas only, at the foot), the hold, Back out, Tweaks > motion off, dark, lang both.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: The title slams, the sirens sweep, the line snaps, the hold fills in 3 s.
@@ -1422,7 +1457,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: Level 4** (`PhoneLevel4.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: Level 4 at phone width: the house in one row, the three questions, the dated past changes stamped Really happened, the stamped bubbles, then the ledger, in a part that scrolls. Below it, never covered: the four-second hold, Wait until nobody is on the Wi-Fi, and Back out, the large one under the thumb, which holds the focus.
+- Shows: Level 4 at phone width: the house in one row, the three questions, the dated past changes stamped Really happened, the stamped bubbles, then the ledger, in a part that scrolls. Below it, never covered: the four-second hold, Wait until nobody is on the Wi-Fi, and Back out, the large one under the thumb, which holds the focus. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement.
 - Try: scroll the middle; At work and Hide words (canvas only); Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: The rooms go dark one by one, the bubbles slam in, the stamp hits, the hold fills in 4 s.
@@ -1432,7 +1467,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: World War 3 warning** (`PhoneNuclear.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: The World War 3 warning at phone width: the sign, the line, the turning grain, the meter, the short line that the owner can still do it, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown.
+- Shows: The World War 3 warning at phone width: the sign, the line, the turning grain, the meter, the short line that the owner can still do it, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown. How mad he gets in a meeting is left out here for lack of room.
 - Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: One soft fade, the sign turns, the rings spread.
@@ -1452,7 +1487,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: the Level 1 sheet** (`PhoneRecordLevel1.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: The Level 1 sheet at phone width, over Wi-Fi: the row it came from with its warning line, the two things he will bring up, the short line that the owner can still do it, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus.
+- Shows: The Level 1 sheet at phone width, over Wi-Fi: the row it came from with its warning line, the two things he will bring up, the short line that the owner can still do it, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus. How mad he gets in a meeting stands in it: ten flames and a small call window (left out with both languages) that freezes and catches fire, stamped a guess, not a measurement.
 - Try: the three buttons, Show it again, Tweaks > record, dark, lang both, motion off.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: None.
@@ -1492,7 +1527,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: key confirmation** (`PhoneKeys.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: The key confirmation at phone width: the level and the change, then one part that scrolls with the brother status, the vault (which stays at the top while the cards pass under it) and the key cards, and a foot that always shows Cancel and the turn button beside each other. Same keys, same states, every control at least 48 px.
+- Shows: The key confirmation at phone width, as a centred sheet with a margin over the dimmed Wi-Fi screen: the level and the change, then one part that scrolls with the brother status, the vault (which stays at the top while the cards pass under it) and the key cards, and a foot that always shows Cancel and the turn button beside each other. Same keys, same states, every control at least 48 px. How mad he gets in a meeting follows the level, after the last card: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement.
 - Try: scroll down, tick, type RT-AX86U, hold key 3, tap 1, 2, 3 in order, tick key 5, turn; Cancel; the three canvas-only buttons at the bottom edge step through the states, the level and where he is; Tweaks > record war, motion off, lang both, role operator.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: The same cylinders, beams, hold ring and opening core, smaller.
@@ -1502,13 +1537,23 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Phone: war prevented** (`PhoneWarPrevented.dc.html`, 390 by 844, fixed root, interactive)
 
-- Shows: War prevented at phone width: the scene at the top, the word across it, his line with its stamp, the three facts and the reason, and the buttons under each other with Good, keep the peace largest and focused.
+- Shows: War prevented at phone width: the scene at the top, the word across it, his line with its stamp, the three facts and the reason, and the buttons under each other with Good, keep the peace largest and focused. How mad he gets in a meeting is left out here for lack of room.
 - Try: the buttons; the two canvas-only buttons at the bottom edge (state, operator); Tweaks > motion off, lang both, role operator.
 - Tweaks: accent, dark, motion, firmware, role, record, lang.
 - Dramatic motion: The same scene, smaller.
 - Normal motion: None.
 - Stands for: the war prevented screen at phone width.
 - Still unbuilt in the real app: Design only; the app was built in another lane.
+
+**Phone: welcome page designer** (`PhonePortalDesigner.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The same designer on a phone, the page first. Top: back, the page name with its saved state, undo, redo, More. The page fills the middle with its selection and toolbar. Below: the truth about /portal in one line that opens nothing, then Add, Layers, Pages, Edit, Preview and Publish; Add, Layers, Pages (with Templates) and the inspector come as bottom sheets over the lower part, so the page stays in view.
+- Try: tap something on the page, then Edit; Add a block; the eyes in Layers; Templates under Pages; undo; Preview; Publish; More; the canvas-only button at the bottom edge steps through the nine states; Tweaks > lang both, dark, role viewer, motion off.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: None.
+- Normal motion: Sheets rise.
+- Stands for: the designer at phone width.
+- Still unbuilt in the real app: Design only, as on the desktop board. Blocks are moved with the arrows here; dragging is a desktop thing.
 
 ### Shared shell components (page id `components`)
 

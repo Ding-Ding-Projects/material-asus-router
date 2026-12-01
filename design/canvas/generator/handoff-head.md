@@ -2,13 +2,38 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 122 boards (120 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 124 boards (122 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: the key confirmation as a vault
+## What changed in this pass: how mad he gets in a meeting
+
+Design is not implementation. The app was being built to the same sentences in another lane; nothing here is evidence about it.
+
+- **One shared part** (`boards23.mjs`, styles in `theme14.mjs`): ten flames and a small video call window, the sentence of the level and the stamp a guess, not a measurement. 0, 7, 8, 9 and 10 flames; at Level 4 they grow out of their row and the window burns past its frame. The window says the same: he talks, he freezes, he is dropped and three people wait, the call is over and the boss looks, everything burns.
+- **All five side by side** on The five levels and on Household.
+- **The one level** in Level 1 to 4, in the warnings board and its stills, in the World War 3 warning and the keys (both follow the chosen level), in War prevented, and on the phone in Level 1, 3 and 4 and the keys.
+- **Left out on two phone boards**, the World War 3 warning and War prevented: there it would push other facts out of view. On the phone Level 1 sheet with both languages the call window is left out and the flames stay.
+- **Motion**: the flames light one after another, 140 ms apart, then breathe; the call runs over 8 s: talk, freeze, burn. Nothing strobes. Standard, calm, off and reduced motion show the end.
+- The frames of the warnings, Level 4 and the World War 3 warning are taller to make room.
+
+### The key confirmation is a dialog
+
+- **Key confirmation** (`FourKey`) is no longer a page: a dialog 880 px wide and at most 84% of the height (756 px at 1440 by 900) over the dimmed Wi-Fi screen it was asked from. The head (level, change, setting, x) and the foot (the two minutes, Cancel, the turn button) stay; one part scrolls. Left the vault, smaller, and the brother status, both sticky; right the cards, how mad he gets in a meeting, and About the keys.
+- **Phone** (`PhoneKeys`): a centred sheet with a margin of 14 px over phone Wi-Fi, with the same head and foot; the vault stays at the top of the scrolling part as before.
+- **About the keys**, folded, keeps what stood on the page: what each key proves, what needs the keys, and the three rules.
+- The vault, the brother status, the keys and their input are the same. The screen behind is the real Wi-Fi board, inert. Escape, the x and Cancel turn every key back.
+
+### The welcome page designer (unfinished)
+
+- **Welcome page designer** (new, page `guest`, file `PortalDesigner`) and **Phone: welcome page designer** (new, page `phone`, file `PhonePortalDesigner`): a page builder with Add, Layers, Pages and Templates, a device frame, an inspector, undo, preview, publish and versions, in nine states. Both pass the generator checks.
+- **Unfinished**: only the text-selected and the dragging state on the desktop and the text-selected state on the phone were looked at, in English. Not yet looked at: the other states, both languages, Cantonese, dark, reduced motion, 1024 px, 360 px. Dragging, resizing and undo were not operated with a pointer. No frames were filmed.
+
+Generator files added: `boards23.mjs`, `theme14.mjs`, `theme15.mjs`, `boards24.mjs`, `theme16.mjs`.
+
+## What changed in the pass before: the key confirmation as a vault
 
 Design is not implementation. The app was being built to the same description in another lane; nothing here is evidence about it.
 
@@ -27,7 +52,7 @@ Design is not implementation. The app was being built to the same description in
 
 Generator files added: `boards21.mjs`, `theme12.mjs`, `boards22.mjs`, `lock22.mjs`, `theme13.mjs`. The key part of `boards7.mjs` was removed.
 
-## What changed in the pass before: you are in control
+## Two passes before: you are in control
 
 Design is not implementation. Nothing here is evidence about the app.
 
@@ -42,7 +67,7 @@ Kept as they were: the three-word screen, what the app never writes over SSH, th
 
 Generator files added: `boards20.mjs`, `theme11.mjs`.
 
-## Two passes before: the permanent brother record
+## Three passes before: the permanent brother record
 
 Design is not implementation. The app work was going on in another lane at the same time; nothing here is evidence about it.
 
@@ -64,7 +89,7 @@ Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, fo
 
 Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
 
-## Three passes before: split view
+## Four passes before: split view
 
 Design is not implementation. The app screen was being built on dockview in another lane at the same time; nothing here is evidence about it.
 
@@ -79,7 +104,7 @@ No older board said that split panes were missing; the card that says so is in t
 
 Generator files added: `boards17.mjs`, `theme8.mjs`.
 
-## Four passes before: made-up words at Levels 2, 3 and 4
+## Five passes before: made-up words at Levels 2, 3 and 4
 
 Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
 
@@ -95,7 +120,7 @@ A change can drop a meeting while he is at work through this network, so the inv
 
 Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
 
-## Five passes before: Level 4
+## Six passes before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
@@ -112,7 +137,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## Six passes before: drama, history and live pages
+## Seven passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -127,7 +152,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Seven passes before: the Signal line
+## Eight passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
