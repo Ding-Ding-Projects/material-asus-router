@@ -134,7 +134,8 @@ export default {
         if (command === "test -d /jffs/scripts") return { code: router.nvram["3rd-party"] === "merlin" ? 0 : 1 };
         if (command === "test -f /jffs/scripts/firewall-start") return { code: router.nvram["3rd-party"] === "merlin" ? 0 : 1 };
         if (command === "grep -q nf_conntrack_acct /jffs/scripts/firewall-start") return { code: router.conntrackAcct === false ? 1 : 0 };
-        if (command.startsWith("printf ") && command.includes("/jffs/scripts/firewall-start")) {
+        // Only this feature's own file: any other save of a script is answered by the feature that made it.
+        if (command.startsWith("printf ") && command.endsWith("nf_conntrack_acct' > /jffs/scripts/firewall-start")) {
           router.firewallStart = true;
           return { stdout: "" };
         }

@@ -9,6 +9,7 @@ import { findByKey, validate } from "../router/catalog.mjs";
 import { LIST_LABELS, applyOps } from "../router/editors.mjs";
 import { parseNvram } from "../router/detect.mjs";
 import { MASK, isSecret } from "../router/secrets.mjs";
+import { fromRouter } from "../router/schedules.mjs";
 import { MULTILINE_KEYS, NVRAM_KEY, SERVICE, hostTarget, nvramSet, nvramUnset, service } from "../router/shell.mjs";
 import { buildGuardCommand, buildRevertScript, cancelCommands, parsePid } from "./guard.mjs";
 import { impactOfChange, shortNameOf } from "./impact.mjs";
@@ -161,6 +162,8 @@ export class ChangeEngine {
         label: item.label,
         old: maskIf(item.secret, item.old),
         new: maskIf(item.secret, item.new),
+        // A schedule also comes as days and times, so the review reads like the screen.
+        ...(item.entry?.storage && !item.secret ? { oldText: fromRouter(item.entry.storage, item.old), newText: fromRouter(item.entry.storage, item.new) } : {}),
         secret: item.secret,
         risk: item.risk,
         impact: impactOfChange({ items: [item] }).level,

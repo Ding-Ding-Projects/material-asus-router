@@ -7,7 +7,7 @@ const bad = (message, status = 400) => Object.assign(new Error(message), { statu
 const block = (tag, text) => (text.trim() ? `<${tag}>\n${text.trim()}\n</${tag}>` : null);
 
 // The profile for a computer or phone that connects to this router.
-export function serverProfile({ host, port, proto, cipher, userPass, ca, staticKey }) {
+export function serverProfile({ host, port, proto, cipher, userPass, ca, staticKey, cert = "", key = "" }) {
   const tcp = proto === "tcp" || proto === "tcp-client";
   const gcm = /GCM|POLY1305/.test(cipher);
   return [
@@ -25,9 +25,37 @@ export function serverProfile({ host, port, proto, cipher, userPass, ca, staticK
     userPass ? "auth-user-pass" : null,
     staticKey.trim() ? "key-direction 1" : null,
     block("ca", ca),
+    block("cert", cert),
+    block("key", key),
     block("tls-auth", staticKey),
     "",
   ].filter((line) => line !== null).join("\n");
+}
+
+// The files the router's OpenVPN client reads, one per inline block of a profile
+// (Asuswrt-Merlin keeps them in /jffs/openvpn as vpn_crt_clientN_<name>).
+const FILES = { ca: "ca", cert: "crt", key: "key", "tls-auth": "static", "tls-crypt": "static", "tls-crypt-v2": "static" };
+const PEM = /-----BEGIN [A-Za-z0-9 ]{3,40}-----\n[A-Za-z0-9+/=\n]+\n-----END [A-Za-z0-9 ]{3,40}-----/g;
+
+// The certificates and keys inside a provider profile, checked to be nothing
+// but PEM blocks, and the tls-auth setting that goes with them.
+export function clientFiles(text) {
+  const source = String(text ?? "");
+  if (!source.trim() || source.length > 200000 || source.includes("\0")) throw bad("That does not look like an OpenVPN profile.");
+  const files = new Map();
+  let hmac = "-1";
+  for (const [, tag, inner] of source.matchAll(/<(ca|cert|key|tls-auth|tls-crypt|tls-crypt-v2)>([\s\S]*?)<\/\1>/g)) {
+    const blocks = inner.replace(/\r/g, "").split("\n").map((l) => l.replace(/^\s*#.*$/, "").trim()).filter(Boolean).join("\n").match(PEM);
+    if (!blocks) throw bad(`The <${tag}> part of the profile holds no certificate or key.`);
+    const content = `${blocks.join("\n")}\n`;
+    if (content.length > 16384) throw bad(`The <${tag}> part of the profile is too large.`);
+    files.set(FILES[tag], content);
+    if (tag === "tls-crypt") hmac = "3";
+    else if (tag === "tls-crypt-v2") hmac = "4";
+    else if (tag === "tls-auth") hmac = source.match(/^\s*key-direction\s+([01])\s*$/m)?.[1] ?? "2";
+  }
+  if (!files.has("ca")) throw bad("The profile holds no <ca> certificate, so there is nothing to store.");
+  return { files, hmac };
 }
 
 // What a provider profile says. Certificates are counted, never returned.

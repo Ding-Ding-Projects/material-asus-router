@@ -43,7 +43,7 @@ export const entries = () => [
   e("btn.mode", "lights", "btn_ez_mode", "segmented", L("What the front button does", "前面個掣做咩"), L("Choose between WPS and switching the lights.", "揀 WPS 定係開關燈。"), { options: [["0", L("Start WPS", "啟動 WPS")], ["1", L("Lights on and off", "開關燈")]], meta: { note: NOTE } }),
   e("usb.mode", "usb", "usb_usb3", "select", L("USB speed", "USB 速度"), L("USB 2.0 reduces interference with 2.4 GHz Wi-Fi. Takes effect after the router restarts.", "USB 2.0 可以減少對 2.4 GHz Wi-Fi 嘅干擾。路由器重啟後生效。"), { requires: "usbX1", options: [["1", L("USB 3.0 (faster)", "USB 3.0（較快）")], ["0", L("USB 2.0 (less interference)", "USB 2.0（干擾較少）")]] }),
   e("reboot.enable", "reboot", "reboot_schedule_enable", "switch", L("Restart the router on a schedule", "定時重啟路由器"), L("A weekly restart keeps some routers steady.", "每週重啟一次可以令部分路由器更穩定。"), { values: ON_OFF, meta: { note: NOTE } }),
-  e("reboot.schedule", "reboot", "reboot_schedule", "schedule", L("When to restart", "幾時重啟"), L("Paint the days and the hour. The router restarts at the start of each painted slot.", "塗上日子同鐘數。每個塗咗嘅時段開始時，路由器會重啟。"), { step: 60, meta: { note: NOTE } }),
+  e("reboot.schedule", "reboot", "reboot_schedule", "schedule", L("When to restart", "幾時重啟"), L("Paint the days and the hour. The router restarts at the start of each painted slot.", "塗上日子同鐘數。每個塗咗嘅時段開始時，路由器會重啟。"), { step: 60, storage: "reboot", meta: { note: L("One time of day for every painted day. If the router's own page is set to monthly, the router ignores this weekly list.", "所有塗咗嘅日子用同一個時間。如果路由器自己嘅網頁設咗每月重啟，就唔會理呢個每週清單。") } }),
 ];
 
 // ---- readers ---------------------------------------------------------------
@@ -132,7 +132,7 @@ export default {
       http_username: "pat-router", http_enable: "2", https_lanport: "8443", misc_httpsport_x: "8443", http_client: "0",
       sshd_pass: "1", sshd_bfp: "1", telnetd_enable: "0", time_zone_dst: "0", time_zone_dstoff: "M3.2.0/2,M11.1.0/2",
       ntp_server1: "", ntpd_enable: "0", ntpd_server_redir: "0", log_ipaddr: "", log_port: "514", led_eth_disable: "0",
-      btn_ez_radiotoggle: "0", btn_ez_mode: "0", usb_usb3: "1", reboot_schedule_enable: "0", reboot_schedule: "0@04:00-05:00",
+      btn_ez_radiotoggle: "0", btn_ez_mode: "0", usb_usb3: "1", reboot_schedule_enable: "0", reboot_schedule: "10000000400",
       wollist: "<Living room PC>AA:BB:CC:00:11:22",
     },
   },

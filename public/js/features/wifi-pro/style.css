@@ -12,3 +12,8 @@
   .wp-tile { padding: 12px; }
   .wp-val { font-size: 16px; }
 }
+
+.wp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.wp-cell{display:flex;flex-direction:column;gap:4px}
+.wp-cellrow{display:flex;align-items:center;gap:6px}
+.wp-cell .field.num{width:100%;min-width:64px;height:48px}

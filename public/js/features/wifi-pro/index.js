@@ -88,7 +88,6 @@ async function render(ctx) {
       h("p", { class: "muted" }, t("These are not finished or not yet proved on real hardware. They are marked here so nothing looks more certain than it is.", "以下項目未完成，或者未喺真機證實過。特登標示出嚟，免得睇落比實際更肯定。")),
       h("ul", { class: "wp-list" },
         h("li", {}, h("strong", {}, t("WPA Enterprise sign-in", "WPA 企業登入")), " ", t("The RADIUS address, port and secret can be set above, but choosing Enterprise as the security mode is not available yet, so it cannot lock you out.", "上面可以設 RADIUS 地址、連接埠同密碼，但暫時未能揀企業模式做保安模式，所以唔會鎖死你。")),
-        h("li", {}, h("strong", {}, t("Smart Connect steering rules", "Smart Connect 引導規則")), " ", t("You can switch the mode, but the signal and load thresholds behind it are not editable yet.", "可以轉模式，但背後嘅訊號同負載門檻暫時未能編輯。")),
         h("li", {}, h("strong", {}, t("Regulatory region", "法規地區")), " ", t("Shown for reference only. The firmware decides it.", "只供參考，由韌體決定。")),
         h("li", {}, h("strong", {}, t(`Settings to confirm on your model: ${noted.length}`, `要喺你部型號確認嘅設定：${noted.length}`)),
           h("details", {}, h("summary", {}, t("Show which ones", "睇邊啲")),
@@ -97,7 +96,7 @@ async function render(ctx) {
 
   const draw = () => {
     ctx.clear(body);
-    const smart = data.entries.filter((e) => e.id === "wifi-pro.smart-connect");
+    const smart = data.entries.filter((e) => e.group === "smart" || e.group === "smart-rules");
     const tabs = h("div", { class: "seg", role: "radiogroup", "aria-label": t("Choose a band", "揀頻段") },
       data.bands.map((b) =>
         h("button", { role: "radio", "aria-checked": String(String(b.index) === band), class: String(b.index) === band ? "on" : "", onClick() { band = String(b.index); saveBand(band); draw(); } }, tt(b.label))));
@@ -135,8 +134,26 @@ async function render(ctx) {
   });
 }
 
+// The control for a setting that is one row of numbers: only the listed positions are offered, the rest stay.
+export const rowWith = (text, at, value) => {
+  const parts = String(text ?? "").trim().split(/\s+/).filter(Boolean);
+  while (parts.length <= at) parts.push("0");
+  parts[at] = String(value === "" ? 0 : value);
+  return parts.join(" ");
+};
+function numberRowControl(entry, current, commit, locked, ctx) {
+  const { h } = ctx;
+  const fields = entry.meta?.fields ?? [];
+  const at = (i) => current().trim().split(/\s+/)[fields[i].at] ?? "";
+  const inputs = fields.map((f) => h("input", { class: "field num", type: "number", inputmode: "numeric", min: String(f.min), max: String(f.max), disabled: locked, "aria-label": ctx.tt(f.label), onInput: (e) => commit(rowWith(current(), f.at, e.target.value)) }));
+  const sync = () => inputs.forEach((input, i) => { if (input.value !== at(i)) input.value = at(i); });
+  sync();
+  return { el: h("div", { class: "wp-row" }, fields.map((f, i) => h("label", { class: "wp-cell" }, h("span", { class: "t2" }, ctx.tt(f.label)), h("span", { class: "wp-cellrow" }, inputs[i], f.unit ? h("span", { class: "muted" }, f.unit) : null)))), sync };
+}
+
 export default {
   id: "wifi-pro",
+  controls: { "number-row": numberRowControl },
 
   screens: [{ id: "wifi-pro", group: { en: "Network", yue: "網絡" }, icon: "tune", label, render }],
 

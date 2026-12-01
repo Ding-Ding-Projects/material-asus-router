@@ -10,8 +10,12 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { featureErrors, features } from "../server/features/registry.mjs";
 import { validate } from "../server/router/catalog.mjs";
+import { fromRouter } from "../server/router/schedules.mjs";
 import { controlFor, invalidValue, knownControlTypes, sampleValue } from "../server/router/controls.mjs";
 import { startApp, waitFor } from "./helpers.mjs";
+
+// A schedule is shown as days and times and stored in the router's own form.
+const asShown = (entry, raw) => (entry.storage ? fromRouter(entry.storage, raw) : raw);
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const folders = async (...parts) => (await readdir(path.join(ROOT, ...parts), { withFileTypes: true }).catch(() => [])).filter((e) => e.isDirectory()).map((e) => e.name).sort();
@@ -116,7 +120,7 @@ for (const [firmware, startOptions] of ROUTERS) {
         if (view.secret) {
           assert.equal(view.value, "", `${label}: a secret must not be sent to the browser`);
           assert.equal(view.masked, original !== "", `${label}: the masked flag must match the router`);
-        } else assert.equal(view.value, original, `${label}: shows ${JSON.stringify(view.value)} but the router has ${JSON.stringify(original)}`);
+        } else assert.equal(view.value, asShown(entry, original), `${label}: shows ${JSON.stringify(view.value)} but the router has ${JSON.stringify(original)}`);
 
         if (entry.readOnly) {
           const refused = await t.owner.post("/api/changes/preview", { changes: [{ id: entry.id, value: sampleValue(entry, original) }] });
@@ -142,7 +146,7 @@ for (const [firmware, startOptions] of ROUTERS) {
         assert.equal(t.router.nvram[entry.key], expected, `${label}: the router has ${JSON.stringify(t.router.nvram[entry.key])} after the change`);
         assert.equal(t.router.committed[entry.key], expected, `${label}: the change was not committed`);
         const reread = (await t.owner.get("/api/catalog")).data.entries.find((e) => e.id === entry.id);
-        if (!view.secret) assert.equal(reread.value, expected, `${label}: the browser does not read back the new value`);
+        if (!view.secret) assert.equal(reread.value, asShown(entry, expected), `${label}: the browser does not read back the new value`);
 
         // 4. Undo puts the original back.
         assert.equal(record.canUndo, true, `${label}: cannot be undone`);

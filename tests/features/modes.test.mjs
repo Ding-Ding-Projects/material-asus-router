@@ -109,7 +109,7 @@ test("modes: Bedtime schedules the chosen devices and keeps the ones already lis
     t.router.nvram.MULTIFILTER_MAC = "02:00:00:00:00:01";
     t.router.nvram.MULTIFILTER_ENABLE = "2";
     t.router.nvram.MULTIFILTER_DEVICENAME = "Old Tablet";
-    t.router.nvram.MULTIFILTER_MACFILTER_DAYTIME = "";
+    t.router.nvram.MULTIFILTER_MACFILTER_DAYTIME_V2 = "";
     const devices = [{ mac: "02:00:00:00:00:01", name: "Old Tablet" }, { mac: "02:00:00:00:00:02", name: "Alex Phone" }];
     const { confirmed } = await run(t, "bedtime", "apply", { devices, begin: "21:30", finish: "07:00" });
     assert.equal(confirmed.active, true);
@@ -117,7 +117,7 @@ test("modes: Bedtime schedules the chosen devices and keeps the ones already lis
     assert.equal(t.router.nvram.MULTIFILTER_MAC, "02:00:00:00:00:01>02:00:00:00:00:02");
     assert.equal(t.router.nvram.MULTIFILTER_ENABLE, "2>1", "a device that is always blocked stays always blocked");
     assert.equal(t.router.nvram.MULTIFILTER_DEVICENAME, "Old Tablet>Alex Phone");
-    assert.equal(t.router.nvram.MULTIFILTER_MACFILTER_DAYTIME, "W07F21300700>W07F21300700");
+    assert.equal(t.router.nvram.MULTIFILTER_MACFILTER_DAYTIME_V2, "W17F21300700>W17F21300700");
 
     const bedtime = modeOf(await list(t), "bedtime");
     assert.equal(bedtime.active, true);
@@ -126,7 +126,7 @@ test("modes: Bedtime schedules the chosen devices and keeps the ones already lis
 
     await run(t, "bedtime", "undo");
     assert.equal(t.router.nvram.MULTIFILTER_MAC, "02:00:00:00:00:01");
-    assert.equal(t.router.nvram.MULTIFILTER_MACFILTER_DAYTIME, "");
+    assert.equal(t.router.nvram.MULTIFILTER_MACFILTER_DAYTIME_V2, "");
   } finally {
     await t.stop();
   }
@@ -162,7 +162,7 @@ test("modes: Guest party, Work from home, Lock it down, Privacy DNS and Away eac
 
     await run(t, "away", "apply", { begin: "08:00", minutes: "30" });
     assert.equal(t.router.nvram.wl0_timesched, "1");
-    assert.equal(t.router.nvram.wl0_sched, "0123456@08:00-08:30");
+    assert.equal(t.router.nvram.wl0_sched_v2, "W17F00000800<W17F08302400");
     assert.equal("mar_wol_enabled" in t.router.nvram, false, "app preferences never become router settings");
     assert.equal((await t.owner.post("/api/x/modes/preview", { id: "away", action: "apply", params: { begin: "23:30", minutes: "120" } })).status, 400, "a window may not run past midnight");
 

@@ -15,17 +15,17 @@ test("schedule-paint: parental slots and the grid convert both ways, including o
   assert.deepEqual(back.grid, PRESETS.nights.build());
   assert.equal(countOn(PRESETS.nights.build()), 7 * 9);
   // An overnight slot from the router fills the evening and the next morning.
-  const { grid } = slotsToGrid([parseSlot("W03E21000700")]);
+  const { grid } = slotsToGrid([parseSlot("W13E21000700")]);
   assert.equal(grid[1][21], true, "Monday evening");
   assert.equal(grid[2][3], true, "Tuesday early morning is the same night");
   assert.equal(grid[1][3], false);
-  assert.equal(slotsToGrid([parseSlot("W03E21300700")]).exact, false, "a half hour start is flagged");
-  assert.equal(formatSlot({ days: [1, 2], start: "2100", end: "0700" }), "W006" + "21000700");
-  assert.equal(parseSlot("W00021000700"), null);
+  assert.equal(slotsToGrid([parseSlot("W13E21300700")]).exact, false, "a half hour start is flagged");
+  assert.equal(formatSlot({ days: [1, 2], start: "2100", end: "0700" }), "W106" + "21000700");
+  assert.equal(parseSlot("W10021000700"), null);
 });
 
 test("schedule-paint: the four router lists read and write the same devices", () => {
-  const devices = [{ mac: "AA:BB:CC:DD:EE:01", mode: "1", name: "Tablet", slots: [parseSlot("W03E21000700")] }, { mac: "AA:BB:CC:DD:EE:02", mode: "2", name: "TV", slots: [] }, { mac: "AA:BB:CC:DD:EE:03", mode: "0", name: "Gone", slots: [] }];
+  const devices = [{ mac: "AA:BB:CC:DD:EE:01", mode: "1", name: "Tablet", slots: [parseSlot("W13E21000700")] }, { mac: "AA:BB:CC:DD:EE:02", mode: "2", name: "TV", slots: [] }, { mac: "AA:BB:CC:DD:EE:03", mode: "0", name: "Gone", slots: [] }];
   const values = writeDevices(devices);
   assert.equal(values[COLUMN_KEYS.mac], "AA:BB:CC:DD:EE:01>AA:BB:CC:DD:EE:02");
   assert.equal(values[COLUMN_KEYS.mode], "1>2");
@@ -87,7 +87,7 @@ test("schedule-paint: a painted schedule goes through the change engine for devi
     assert.equal(preview.status, 200, preview.text);
     const applied = await t.owner.post("/api/changes/apply", { previewId: preview.data.id });
     assert.equal(applied.status, 200, applied.text);
-    assert.equal(t.router.nvram.wl0_sched, "12345@08:00-17:00");
+    assert.equal(t.router.nvram.wl0_sched_v2, "W14100002400<W13E00000800<W13E17002400");
     assert.equal(t.router.nvram.wl0_timesched, "1");
     const domain = (await t.owner.get("/api/domain/parental-pro")).data;
     assert.deepEqual(domain.devices.map((d) => [d.mac, d.mode, d.slots.length]), [["AC:5A:F0:01:02:03", "1", slots.length]]);

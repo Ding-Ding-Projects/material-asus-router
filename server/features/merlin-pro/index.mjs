@@ -85,6 +85,15 @@ export default {
       return { token, name, exists: old.code === 0, added: diff.filter((d) => d.type === "add").length, removed: diff.filter((d) => d.type === "del").length, diff: diff.slice(0, 600), truncated: diff.length > 600, warnings: warnings(name, content), expiresIn: REVIEW_MS / 1000 };
     });
 
+    // Safe test: the router's own shell reads the script for mistakes. It runs nothing and writes nothing.
+    api.post("/scripts/check", async ({ body, live }) => {
+      const { exec } = await needMerlin(live);
+      const name = String(body.name ?? "");
+      const content = checkScript(name, body.content);
+      const out = await exec(`printf '%s' '${Buffer.from(content).toString("base64")}' | base64 -d | sh -n 2>&1`, { timeoutMs: 10000 });
+      return { name, ok: out.code === 0, message: out.code === 0 ? "" : (out.stdout || out.stderr || "The shell refused the script.").trim().slice(0, 400), warnings: warnings(name, content) };
+    });
+
     // Cron builder: from a painted schedule to the exact lines. Nothing is written.
     api.post("/cron/build", async ({ body }) => ({ entries: buildCron(body) }));
   },
@@ -159,6 +168,13 @@ export default {
         if (m) {
           files.set(m[2].split("/").pop(), Buffer.from(m[1], "base64").toString("utf8"));
           return { stdout: "" };
+        }
+        m = command.match(/^printf '%s' '([A-Za-z0-9+/=]*)' \| base64 -d \| sh -n 2>&1$/);
+        if (m) {
+          // A small stand-in for the shell's own reading: every if needs its fi.
+          const words = Buffer.from(m[1], "base64").toString("utf8").replace(/#.*$/gm, "").split(/\s+/);
+          const open = words.filter((w) => w === "if").length - words.filter((w) => /^fi;?$/.test(w)).length;
+          return open === 0 ? { stdout: "" } : { code: 2, stdout: 'sh: syntax error: unexpected end of file (expecting "fi")\n' };
         }
         if (command === "cru l") return { stdout: [...cron].map(([id, line]) => `${line} #${id}#`).join("\n") + (cron.size ? "\n" : "") };
         m = command.match(/^cru a ([A-Za-z0-9_-]+) '(.*)'$/);

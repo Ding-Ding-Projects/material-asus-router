@@ -202,9 +202,9 @@ export function diffRows(items) {
       "div",
       { class: "diff" },
       h("div", {}, h("div", { class: "t1" }, item.impact !== undefined ? levelBadge(item.impact, { label: false }) : null, " ", tt(item.label)), h("div", { class: "t2 mono" }, item.key, item.secret ? ` · ${t("secret", "機密")}` : "")),
-      h("div", { class: "was" }, item.added ? t("not set", "未設定") : item.old === "" ? t("empty", "空") : item.old),
+      h("div", { class: "was" }, item.added ? t("not set", "未設定") : item.old === "" ? t("empty", "空") : item.oldText || item.old),
       h("div", { class: "arrow" }, icon("arrow_forward", "sm")),
-      h("div", { class: "now" }, item.removed ? t("removed", "移除") : item.new === "" ? t("empty", "空") : item.new),
+      h("div", { class: "now" }, item.removed ? t("removed", "移除") : item.new === "" ? t("empty", "空") : item.newText || item.new),
     ),
   );
 }

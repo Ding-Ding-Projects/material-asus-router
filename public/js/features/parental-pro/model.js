@@ -3,15 +3,15 @@
 // server's own copy (server/features/parental-pro/columns.mjs).
 //
 // The router keeps one record per device in four parallel ">"-joined lists.
-// A blocked-time slot is "W" + three hex day digits (bit 0 is Sunday) + a start
-// and an end as HHMM; an end before the start runs overnight into the next
+// A blocked-time slot is "W" + 1 (it counts) or 0 (paused) + two hex day digits
+// (bit 0 is Sunday) + a start and an end as HHMM; an end before the start runs overnight into the next
 // morning. The screen edits whole hours, as a 7 by 24 grid of blocked cells.
 
-export const COLUMN_KEYS = { mac: "MULTIFILTER_MAC", mode: "MULTIFILTER_ENABLE", name: "MULTIFILTER_DEVICENAME", daytime: "MULTIFILTER_MACFILTER_DAYTIME" };
+export const COLUMN_KEYS = { mac: "MULTIFILTER_MAC", mode: "MULTIFILTER_ENABLE", name: "MULTIFILTER_DEVICENAME", daytime: "MULTIFILTER_MACFILTER_DAYTIME_V2" };
 export const ENTRY_IDS = { mac: "parental-pro.macs", mode: "parental-pro.modes", name: "parental-pro.names", daytime: "parental-pro.daytime" };
 
-const TIME = /^([01]\d|2[0-3])[0-5]\d$/;
-const SLOT = /^W([0-9A-F]{3})(\d{4})(\d{4})$/;
+const TIME = /^(([01]\d|2[0-3])[0-5]\d|2400)$/;
+const SLOT = /^W([01])([0-9A-F]{2})(\d{4})(\d{4})$/;
 
 export const splitColumn = (value) => (value === "" || value === undefined || value === null ? [] : String(value).split(">"));
 export const joinColumn = (items) => items.join(">");
@@ -19,14 +19,14 @@ export const joinColumn = (items) => items.join(">");
 export function parseSlot(text) {
   const m = String(text).match(SLOT);
   if (!m) return null;
-  const mask = parseInt(m[1], 16);
-  if (mask < 1 || mask > 127 || !TIME.test(m[2]) || !TIME.test(m[3]) || m[2] === m[3]) return null;
-  return { days: [0, 1, 2, 3, 4, 5, 6].filter((d) => mask & (1 << d)), start: m[2], end: m[3] };
+  const mask = parseInt(m[2], 16);
+  if (mask < 1 || mask > 127 || !TIME.test(m[3]) || !TIME.test(m[4]) || m[3] === m[4] || m[3] === "2400") return null;
+  return { days: [0, 1, 2, 3, 4, 5, 6].filter((d) => mask & (1 << d)), start: m[3], end: m[4], ...(m[1] === "0" ? { paused: true } : {}) };
 }
 
-export function formatSlot({ days, start, end }) {
+export function formatSlot({ days, start, end, paused = false }) {
   const mask = days.reduce((m, d) => m | (1 << d), 0);
-  return `W${mask.toString(16).toUpperCase().padStart(3, "0")}${start}${end}`;
+  return `W${paused ? 0 : 1}${mask.toString(16).toUpperCase().padStart(2, "0")}${start}${end}`;
 }
 
 export const parseSlots = (item) => (item === "" ? [] : String(item).split("<").map(parseSlot).filter(Boolean));
@@ -59,6 +59,7 @@ export function slotsToGrid(slots) {
     for (let h = 0; h < 24; h += 1) if (h * 60 < to && h * 60 + 60 > from) grid[day][h] = true;
   };
   for (const slot of slots) {
+    if (slot.paused) continue;
     const [start, end] = [minutes(slot.start), minutes(slot.end)];
     if (start % 60 !== 0 || (end % 60 !== 0 && end !== 1439)) exact = false;
     for (const day of slot.days) {

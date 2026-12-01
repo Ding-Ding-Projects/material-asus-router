@@ -40,6 +40,14 @@ function editor(ctx, ui, state, holder, refresh) {
       toast(error.message, "bad");
     }
   } }, icon("fact_check", "sm"), t("Review and save", "檢查並儲存"));
+  const test = h("button", { class: "btn t", onClick: async () => {
+    try {
+      const out = await api.post("/api/x/merlin-pro/scripts/check", { name: state.name, content: text });
+      toast(out.ok ? t("The router's shell found no mistakes. Nothing was run.", "路由器嘅 shell 搵唔到錯處。冇執行任何嘢。") : out.message, out.ok ? "" : "bad");
+    } catch (error) {
+      toast(error.message, "bad");
+    }
+  } }, icon("rule", "sm"), t("Safe test", "安全測試"));
   const showReview = (out) => ctx.openDialog((close) => [
     h("h2", { class: "h2" }, t(`Changes to ${out.name}`, `${out.name} 嘅改動`)),
     h("div", { class: "muted" }, out.exists ? t(`${out.added} lines added, ${out.removed} removed.`, `加咗 ${out.added} 行，刪咗 ${out.removed} 行。`) : t("A new script.", "新腳本。")),
@@ -58,7 +66,7 @@ function editor(ctx, ui, state, holder, refresh) {
     view.parentNode.scrollLeft = area.scrollLeft;
   });
   holder.replaceChildren(
-    h("div", { class: "row" }, h("div", { class: "grow" }, h("div", { class: "t1 mono" }, `/jffs/scripts/${state.name}`), state.hook ? h("div", { class: "t2" }, tt(state.hook)) : null), review),
+    h("div", { class: "row" }, h("div", { class: "grow" }, h("div", { class: "t1 mono" }, `/jffs/scripts/${state.name}`), state.hook ? h("div", { class: "t2" }, tt(state.hook)) : null), test, review),
     h("div", { class: "code-box" }, h("pre", { class: "code-pre", "aria-hidden": "true" }, view), area));
   sync();
   return () => dirty();

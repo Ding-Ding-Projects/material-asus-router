@@ -30,7 +30,7 @@ async function apply(t, preview) {
 
 const change = (t, changes) => t.owner.post("/api/changes/preview", { changes }).then((p) => apply(t, p));
 const device = (t, body) => t.owner.post("/api/x/parental-pro/device", body);
-const lists = (t) => ({ mac: t.router.nvram.MULTIFILTER_MAC, mode: t.router.nvram.MULTIFILTER_ENABLE, name: t.router.nvram.MULTIFILTER_DEVICENAME, daytime: t.router.nvram.MULTIFILTER_MACFILTER_DAYTIME });
+const lists = (t) => ({ mac: t.router.nvram.MULTIFILTER_MAC, mode: t.router.nvram.MULTIFILTER_ENABLE, name: t.router.nvram.MULTIFILTER_DEVICENAME, daytime: t.router.nvram.MULTIFILTER_MACFILTER_DAYTIME_V2 });
 
 test("parental-pro: the four lists are real entries that read, apply, read back and undo", async () => {
   const t = await startApp();
@@ -40,16 +40,16 @@ test("parental-pro: the four lists are real entries that read, apply, read back 
       ["parental-pro.macs", "MULTIFILTER_MAC", "column-list"],
       ["parental-pro.modes", "MULTIFILTER_ENABLE", "column-list"],
       ["parental-pro.names", "MULTIFILTER_DEVICENAME", "column-list"],
-      ["parental-pro.daytime", "MULTIFILTER_MACFILTER_DAYTIME", "column-list"],
+      ["parental-pro.daytime", "MULTIFILTER_MACFILTER_DAYTIME_V2", "column-list"],
     ]);
     for (const e of entries) assert.equal(isSecretKey(e.key), false);
     const record = await change(t, [
       { id: "parental-pro.macs", value: "aa:bb:cc:dd:ee:01>AA:BB:CC:DD:EE:02" },
       { id: "parental-pro.modes", value: "1>2" },
       { id: "parental-pro.names", value: "Alex laptop>Pat tablet" },
-      { id: "parental-pro.daytime", value: "W03E21000700<W04122000800>" },
+      { id: "parental-pro.daytime", value: "W13E21000700<W14122000800>" },
     ]);
-    assert.deepEqual(lists(t), { mac: "AA:BB:CC:DD:EE:01>AA:BB:CC:DD:EE:02", mode: "1>2", name: "Alex laptop>Pat tablet", daytime: "W03E21000700<W04122000800>" });
+    assert.deepEqual(lists(t), { mac: "AA:BB:CC:DD:EE:01>AA:BB:CC:DD:EE:02", mode: "1>2", name: "Alex laptop>Pat tablet", daytime: "W13E21000700<W14122000800>" });
     assert.equal((await t.owner.get("/api/domain/parental-pro")).data.entries.find((e) => e.id === "parental-pro.modes").value, "1>2");
     const undo = await t.owner.post(`/api/changes/${record.id}/undo`);
     await apply(t, undo);
@@ -67,9 +67,9 @@ test("parental-pro: bad device lists are refused", async () => {
     await refuse("parental-pro.macs", "AA:BB:CC:DD:EE:01>aa:bb:cc:dd:ee:01"); // repeated device
     await refuse("parental-pro.modes", "3");
     await refuse("parental-pro.names", "<script>");
-    await refuse("parental-pro.daytime", "W03E25000700"); // 25:00 is not a time
-    await refuse("parental-pro.daytime", "W00021000700"); // no days
-    await refuse("parental-pro.daytime", "W03E21002100"); // starts and ends together
+    await refuse("parental-pro.daytime", "W13E25000700"); // 25:00 is not a time
+    await refuse("parental-pro.daytime", "W10021000700"); // no days
+    await refuse("parental-pro.daytime", "W13E21002100"); // starts and ends together
     await refuse("parental-pro.daytime", "Monday 9 to 5");
     await refuse("parental-pro.macs", Array.from({ length: 65 }, (_, i) => `02:00:00:00:00:${i.toString(16).padStart(2, "0")}`).join(">"));
   } finally {
@@ -82,14 +82,14 @@ test("parental-pro: the device route sets a schedule in all four lists at once, 
   try {
     const slots = [{ days: [1, 2, 3, 4, 5], start: "2100", end: "0700" }, { days: [0, 6], start: "2200", end: "0800" }];
     const preview = await device(t, { mac: "f0:18:98:aa:bb:01", name: "Pats-iPhone", mode: "1", slots });
-    assert.deepEqual(preview.data.items.map((i) => i.key).sort(), ["MULTIFILTER_DEVICENAME", "MULTIFILTER_ENABLE", "MULTIFILTER_MAC", "MULTIFILTER_MACFILTER_DAYTIME"]);
+    assert.deepEqual(preview.data.items.map((i) => i.key).sort(), ["MULTIFILTER_DEVICENAME", "MULTIFILTER_ENABLE", "MULTIFILTER_MAC", "MULTIFILTER_MACFILTER_DAYTIME_V2"]);
     await apply(t, preview);
-    assert.deepEqual(lists(t), { mac: "F0:18:98:AA:BB:01", mode: "1", name: "Pats-iPhone", daytime: "W03E21000700<W04122000800" });
+    assert.deepEqual(lists(t), { mac: "F0:18:98:AA:BB:01", mode: "1", name: "Pats-iPhone", daytime: "W13E21000700<W14122000800" });
     assert.ok(t.router.services.includes("restart_firewall"));
 
     // A second device: always blocked, no schedule. The first one is kept.
     await apply(t, await device(t, { mac: "3C:22:FB:10:20:30", mode: "2" }));
-    assert.deepEqual(lists(t), { mac: "F0:18:98:AA:BB:01>3C:22:FB:10:20:30", mode: "1>2", name: "Pats-iPhone>", daytime: "W03E21000700<W04122000800>" });
+    assert.deepEqual(lists(t), { mac: "F0:18:98:AA:BB:01>3C:22:FB:10:20:30", mode: "1>2", name: "Pats-iPhone>", daytime: "W13E21000700<W14122000800>" });
 
     const domain = (await t.owner.get("/api/domain/parental-pro")).data;
     assert.deepEqual(domain.devices.map((d) => [d.mac, d.mode, d.name, d.ip, d.slots.length]), [
@@ -168,12 +168,12 @@ test("parental-pro: web and apps filters work on a bwdpi model and are visible b
 });
 
 test("parental-pro: the slot format round-trips and the client model equals the server", () => {
-  const mon_fri_night = model.parseSlot("W03E21000700");
+  const mon_fri_night = model.parseSlot("W13E21000700");
   assert.deepEqual(mon_fri_night, { days: [1, 2, 3, 4, 5], start: "2100", end: "0700" });
-  assert.deepEqual(model.parseSlot("W041" + "22000800"), { days: [0, 6], start: "2200", end: "0800" });
-  for (const bad of ["", "W000" + "21000700", "W03E" + "21002100", "W03E" + "25000700", "X03E21000700", "W03E2100"]) assert.equal(model.parseSlot(bad), null, bad);
-  assert.equal(model.formatSlot(mon_fri_night), "W03E21000700");
-  assert.deepEqual(server.parseSlot("W03E21000700"), mon_fri_night);
+  assert.deepEqual(model.parseSlot("W141" + "22000800"), { days: [0, 6], start: "2200", end: "0800" });
+  for (const bad of ["", "W100" + "21000700", "W13E" + "21002100", "W13E" + "25000700", "X03E21000700", "W03E2100"]) assert.equal(model.parseSlot(bad), null, bad);
+  assert.equal(model.formatSlot(mon_fri_night), "W13E21000700");
+  assert.deepEqual(server.parseSlot("W13E21000700"), mon_fri_night);
   assert.equal(server.formatSlot(mon_fri_night), model.formatSlot(mon_fri_night));
 
   const devices = [

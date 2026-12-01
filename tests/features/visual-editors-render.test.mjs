@@ -161,7 +161,7 @@ test("render: the schedule painter paints with the pointer and with the keyboard
   try {
     // One device already has a rule, so there is a grid to paint on.
     const seed = await t.owner.post("/api/changes/preview", { changes: [
-      { id: "parental-pro.macs", value: "AC:5A:F0:01:02:03" }, { id: "parental-pro.modes", value: "1" }, { id: "parental-pro.names", value: "Living room TV" }, { id: "parental-pro.daytime", value: "W03E21000700" },
+      { id: "parental-pro.macs", value: "AC:5A:F0:01:02:03" }, { id: "parental-pro.modes", value: "1" }, { id: "parental-pro.names", value: "Living room TV" }, { id: "parental-pro.daytime", value: "W13E21000700" },
     ] });
     assert.equal((await t.owner.post("/api/changes/apply", { previewId: seed.data.id })).status, 200);
     const m = await mount(t, "schedule-paint");
@@ -191,7 +191,7 @@ test("render: the schedule painter paints with the pointer and with the keyboard
     button(w.root, /Weekdays 08:00 to 17:00/).click();
     assert.equal(w.dock.changes.get("wifi-pro.wl0.sched").value, "12345@08:00-17:00");
     assert.equal((await apply(t, w.dock)).status, "applied");
-    assert.equal(t.router.nvram.wl0_sched, "12345@08:00-17:00");
+    assert.equal(t.router.nvram.wl0_sched_v2, "W14100002400<W13E00000800<W13E17002400");
     w.done();
   } finally {
     await t.stop();
@@ -350,7 +350,7 @@ test("render: a viewer sees every editor but cannot stage anything", async () =>
 test("render: a setting the router does not have is switched off with the reason, and never written", async () => {
   const t = await startApp();
   try {
-    for (const key of ["switch_stb_x", "bwdpi_app_rulelist", "wl0_sched", "wl0_chanspec"]) {
+    for (const key of ["switch_stb_x", "bwdpi_app_rulelist", "wl0_sched", "wl0_sched_v2", "wl0_chanspec"]) {
       delete t.router.nvram[key];
       delete t.router.committed[key];
     }

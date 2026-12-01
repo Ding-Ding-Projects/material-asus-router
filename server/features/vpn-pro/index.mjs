@@ -5,7 +5,7 @@
 // a reviewed preview. Private keys are made here and stored only on the router.
 import { L, cleanText, formatRows, isIpv4, nvramKey, parseRows } from "../kit.mjs";
 import { ID, UNITS, catalog } from "./entries.mjs";
-import { serverProfile, readProfile } from "./openvpn.mjs";
+import { clientFiles, serverProfile, readProfile } from "./openvpn.mjs";
 import { PEER_NAME, clientConfig, formatPeers, generateKeyPair, generatePsk, isCidr, isShared, lanNetwork, networkOf, nextAddress, parsePeers } from "./wireguard.mjs";
 
 const bad = (message, status = 400) => Object.assign(new Error(message), { status });
@@ -86,10 +86,16 @@ export default {
     api.post("/openvpn/export", async ({ live }) => {
       const { nvram, exec } = await need(live);
       const ep = endpoint(nvram);
-      const get = async (key) => (await exec(`nvram get ${nvramKey(key)}`)).stdout.replace(/\n$/, "");
+      // Older firmware keeps the server's keys in its settings, newer firmware in files.
+      const get = async (key) => {
+        const value = (await exec(`nvram get ${nvramKey(key)}`)).stdout.replace(/\n$/, "");
+        if (value.trim()) return value;
+        const file = await exec(`head -n 1000 /jffs/openvpn/${nvramKey(key)}`);
+        return file.code === 0 ? file.stdout.replace(/\n$/, "") : "";
+      };
       const ca = await get("vpn_crt_server1_ca");
       if (!ca.includes("BEGIN CERTIFICATE")) throw bad("The OpenVPN server has no certificate yet. Turn the server on and wait a minute for it to make its keys.", 409);
-      const text = serverProfile({ host: ep.host || "YOUR-ADDRESS", port: nvram.get("vpn_server1_port") ?? "1194", proto: nvram.get("vpn_server1_proto") ?? "udp", cipher: nvram.get("vpn_server1_cipher") ?? "AES-128-CBC", userPass: nvram.get("vpn_server1_userpass_auth") === "1", ca, staticKey: await get("vpn_crt_server1_static") });
+      const text = serverProfile({ host: ep.host || "YOUR-ADDRESS", port: nvram.get("vpn_server1_port") ?? "1194", proto: nvram.get("vpn_server1_proto") ?? "udp", cipher: nvram.get("vpn_server1_cipher") ?? "AES-128-CBC", userPass: nvram.get("vpn_server1_userpass_auth") === "1", ca, staticKey: await get("vpn_crt_server1_static"), cert: await get("vpn_crt_server1_client_crt"), key: await get("vpn_crt_server1_client_key") });
       return { filename: "home-vpn.ovpn", text, warnings: endpointWarnings(ep) };
     });
 
@@ -111,13 +117,24 @@ export default {
     });
 
     // ---- OpenVPN clients: read a provider profile and offer its settings ----
-    api.post("/openvpn/profile", async ({ body, preview }) => {
+    api.post("/openvpn/profile", async ({ body, live, preview }) => {
       const unit = Number(body.unit);
       if (!UNITS.includes(unit)) throw bad("Choose a client from 1 to 5.");
       const profile = readProfile(body.text, body.filename);
       const names = { addr: "addr", port: "port", proto: "proto", rgw: "rgw", desc: "desc" };
       const changes = Object.entries(profile.settings).map(([field, value]) => ({ id: `${ID}.ovpnc${unit}.${names[field]}`, value }));
-      return { unit, settings: profile.settings, needsLogin: profile.needsLogin, certificates: profile.certs, certificatesStored: false, preview: await preview({ changes, restart: [`restart_vpnclient${unit}`] }) };
+      const ctx = await live();
+      let storable = null;
+      if (profile.certs.length && ctx.info.merlin) {
+        try {
+          storable = clientFiles(body.text);
+        } catch (error) {
+          storable = { error: error.message };
+        }
+      }
+      const hmacKey = `vpn_client${unit}_hmac`;
+      if (storable?.files && ctx.nvram.has(hmacKey)) changes.push({ key: hmacKey, value: storable.hmac, risk: "network" });
+      return { unit, settings: profile.settings, needsLogin: profile.needsLogin, certificates: profile.certs, certificatesStored: false, canStore: Boolean(storable?.files), storeProblem: storable?.error ?? null, preview: await preview({ changes, restart: [`restart_vpnclient${unit}`] }) };
     }, { limit: 300 * 1024 });
 
     // ---- WireGuard peers ----
@@ -195,6 +212,35 @@ export default {
       return rules;
     }, preview));
   },
+  actions: {
+    // Stores the certificates and keys of a provider profile where the router's
+    // OpenVPN client reads them. The files are multi-line, so they are not
+    // router settings: each is written beside the old one, moved into place and
+    // read back. The earlier file is kept with ".before". Nothing is echoed.
+    "store-client-files": {
+      risk: "network",
+      confirm: ["hold"],
+      writes: ["vpn_client_files"],
+      run: async ({ body, exec, info }) => {
+        if (!info.merlin) throw bad("Storing certificates needs Asuswrt-Merlin firmware. Paste them on the router's own OpenVPN page.", 409);
+        const unit = Number(body.unit);
+        if (!UNITS.includes(unit)) throw bad("Choose a client from 1 to 5.");
+        const { files, hmac } = clientFiles(body.text);
+        await exec("mkdir -p /jffs/openvpn && chmod 700 /jffs/openvpn");
+        const stored = [];
+        for (const [name, content] of files) {
+          const path = `/jffs/openvpn/vpn_crt_client${unit}_${name}`;
+          const encoded = Buffer.from(content).toString("base64");
+          const out = await exec(`umask 077; printf '%s' '${encoded}' | base64 -d > ${path}.new && { [ ! -f ${path} ] || cp -p ${path} ${path}.before; } && mv ${path}.new ${path}`);
+          if (out.code !== 0) throw bad(`The router could not store the ${name} file. ${stored.length ? `Stored before that: ${stored.join(", ")}.` : "Nothing was changed."}`, 502);
+          const back = await exec(`head -n 1000 ${path}`);
+          if (back.code !== 0 || back.stdout !== content) throw bad(`The ${name} file reads back differently from what was sent. The earlier file is kept beside it.`, 502);
+          stored.push(name);
+        }
+        return { ok: true, unit, stored, verified: true, hmac };
+      },
+    },
+  },
   fakeRouter: {
     nvram: () => ({
       vpn_server1_sn: "192.0.2.0", vpn_server1_nm: "255.255.255.0", vpn_server1_plan: "1", vpn_server1_c2c: "0", vpn_server1_pdns: "1", vpn_server1_cipher: "AES-128-CBC", vpn_server1_comp: "-1", vpn_server1_userpass_auth: "0", vpn_server1_clientlist: "",
@@ -210,6 +256,17 @@ export default {
         if (command === "nvram get vpn_crt_server1_ca") return { stdout: "-----BEGIN CERTIFICATE-----\nMIIBsampleSampleSampleSampleSampleSampleSample\nQWxleCBhbmQgUGF0IHdlcmUgaGVyZQ\n-----END CERTIFICATE-----\n" };
         if (command === "nvram get vpn_crt_server1_static") return { stdout: "-----BEGIN OpenVPN Static key V1-----\n0123456789abcdef0123456789abcdef\n-----END OpenVPN Static key V1-----\n" };
         return undefined;
+      },
+      (command, router) => {
+        const files = (router.openvpnFiles ??= new Map());
+        if (command === "mkdir -p /jffs/openvpn && chmod 700 /jffs/openvpn") return { stdout: "" };
+        let m = command.match(/^head -n 1000 (\/jffs\/openvpn\/vpn_crt_(?:client|server)\d_[a-z_]+)$/);
+        if (m) return files.has(m[1]) ? { stdout: files.get(m[1]) } : { code: 1, stdout: "" };
+        m = command.match(/^umask 077; printf '%s' '([A-Za-z0-9+/=]+)' \| base64 -d > (\/jffs\/openvpn\/vpn_crt_client\d_[a-z]+)\.new && \{ \[ ! -f \2 \] \|\| cp -p \2 \2\.before; \} && mv \2\.new \2$/);
+        if (!m) return undefined;
+        if (files.has(m[2])) files.set(`${m[2]}.before`, files.get(m[2]));
+        files.set(m[2], Buffer.from(m[1], "base64").toString("utf8"));
+        return { stdout: "" };
       },
     ],
   },

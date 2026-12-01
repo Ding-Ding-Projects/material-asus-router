@@ -87,7 +87,7 @@ function blockedWindow(nvram, devices, slot, bad) {
   const macs = split(nvram.get("MULTIFILTER_MAC"));
   const modes = split(nvram.get("MULTIFILTER_ENABLE"));
   const names = split(nvram.get("MULTIFILTER_DEVICENAME"));
-  const times = split(nvram.get("MULTIFILTER_MACFILTER_DAYTIME"));
+  const times = split(nvram.get("MULTIFILTER_MACFILTER_DAYTIME_V2"));
   while (modes.length < macs.length) modes.push("0");
   while (names.length < macs.length) names.push("");
   while (times.length < macs.length) times.push("");
@@ -144,7 +144,7 @@ export const PRESETS = [
     items: (info, nvram, p, bad) => {
       if (!p.devices.length) return [];
       if (p.begin === p.finish) throw bad("Choose different start and end times.");
-      const slot = `W07F${hhmm(p.begin)}${hhmm(p.finish)}`;
+      const slot = `W17F${hhmm(p.begin)}${hhmm(p.finish)}`;
       const lists = blockedWindow(nvram, p.devices, slot, bad);
       const names = p.devices.map((d) => d.name).join(", ");
       return [
@@ -152,7 +152,7 @@ export const PRESETS = [
         { id: "parental-pro.macs", key: "MULTIFILTER_MAC", value: lists.macs, shown: L(`${names}, off ${p.begin} to ${p.finish}`, `${names}，${p.begin} 至 ${p.finish} 斷網`) },
         { id: "parental-pro.modes", key: "MULTIFILTER_ENABLE", value: lists.modes, hidden: true },
         { id: "parental-pro.names", key: "MULTIFILTER_DEVICENAME", value: lists.names, hidden: true },
-        { id: "parental-pro.daytime", key: "MULTIFILTER_MACFILTER_DAYTIME", value: lists.times, hidden: true },
+        { id: "parental-pro.daytime", key: "MULTIFILTER_MACFILTER_DAYTIME_V2", value: lists.times, hidden: true },
       ];
     },
   },

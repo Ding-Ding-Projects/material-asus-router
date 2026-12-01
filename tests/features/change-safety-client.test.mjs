@@ -180,7 +180,7 @@ test("each change gets the picture that explains it, built from its real values"
   assert.equal(ipToNumber("999.1.1.1"), null);
   const pool = poolOf({ key: "dhcp_start", old: "198.51.100.2", new: "198.51.100.50" }, [{ key: "dhcp_end", old: "198.51.100.254", new: "198.51.100.200" }]);
   assert.equal(pool.newEnd - pool.oldEnd, -54);
-  assert.deepEqual(scheduleOf("W03E21000700<W04122000800"), [{ days: [1, 2, 3, 4, 5], from: "21:00", to: "07:00" }, { days: [0, 6], from: "22:00", to: "08:00" }]);
+  assert.deepEqual(scheduleOf("W13E21000700<W14122000800"), [{ days: [1, 2, 3, 4, 5], from: "21:00", to: "07:00" }, { days: [0, 6], from: "22:00", to: "08:00" }]);
   assert.match(describeChange({ key: "x", label: { en: "Name", yue: "名" }, old: "a", new: "b" }).en, /Name: a to b/);
   assert.match(describeChange({ key: "x", label: "Name", old: "", new: "b" }).en, /set to b/);
   assert.equal(describeChange({ key: "x", label: "Name", old: "secret", new: "other", secret: true }).en.includes("secret"), false, "a secret is never written out");

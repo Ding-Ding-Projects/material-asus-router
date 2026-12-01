@@ -57,6 +57,7 @@ export const LIST_LABELS = {
   MULTIFILTER_MAC: { en: "Internet blocks: devices", yue: "封鎖上網：裝置" },
   MULTIFILTER_DEVICENAME: { en: "Internet blocks: names", yue: "封鎖上網：名稱" },
   MULTIFILTER_MACFILTER_DAYTIME: { en: "Internet blocks: schedule", yue: "封鎖上網：時間表" },
+  MULTIFILTER_MACFILTER_DAYTIME_V2: { en: "Internet blocks: schedule", yue: "封鎖上網：時間表" },
 };
 
 const set = (work, key, value) => work.set(key, value);
@@ -104,11 +105,13 @@ const OPS = {
   // Cut a device off from the internet (or let it back on).
   block(work, { mac, name, blocked }, out) {
     const address = macAddress(mac);
+    // The lists run in parallel, so the schedule list this firmware reads gets an item too.
+    const daytime = work.has("MULTIFILTER_MACFILTER_DAYTIME_V2") ? "MULTIFILTER_MACFILTER_DAYTIME_V2" : "MULTIFILTER_MACFILTER_DAYTIME";
     const columns = {
       MULTIFILTER_ENABLE: parseColumn(work.get("MULTIFILTER_ENABLE")),
       MULTIFILTER_MAC: parseColumn(work.get("MULTIFILTER_MAC")),
       MULTIFILTER_DEVICENAME: parseColumn(work.get("MULTIFILTER_DEVICENAME")),
-      MULTIFILTER_MACFILTER_DAYTIME: parseColumn(work.get("MULTIFILTER_MACFILTER_DAYTIME")),
+      [daytime]: parseColumn(work.get(daytime)),
     };
     const count = columns.MULTIFILTER_MAC.length;
     for (const key of Object.keys(columns)) while (columns[key].length < count) columns[key].push("");
@@ -119,7 +122,7 @@ const OPS = {
         columns.MULTIFILTER_ENABLE.push("2");
         columns.MULTIFILTER_MAC.push(address);
         columns.MULTIFILTER_DEVICENAME.push(label);
-        columns.MULTIFILTER_MACFILTER_DAYTIME.push("");
+        columns[daytime].push("");
       } else columns.MULTIFILTER_ENABLE[at] = "2";
     } else if (at !== -1) {
       for (const key of Object.keys(columns)) columns[key].splice(at, 1);

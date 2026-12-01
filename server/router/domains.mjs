@@ -5,6 +5,7 @@ import { featureDomain } from "../features/registry.mjs";
 import { DOMAINS } from "./catalog.mjs";
 import { parseRows } from "./editors.mjs";
 import { MASK, isSecret } from "./secrets.mjs";
+import { fromRouter } from "./schedules.mjs";
 import { isMac } from "./shell.mjs";
 
 const num = (text, fallback = 0) => {
@@ -15,7 +16,7 @@ const get = (nvram, key) => nvram.get(key) ?? "";
 const bandLabel = (nband) => ({ "2": "2.4 GHz", "1": "5 GHz", "4": "6 GHz" })[String(nband)] ?? "Wi-Fi";
 
 // Entry fields a control may need in the browser, beyond the ones above.
-const PASSED_FIELDS = ["options", "values", "min", "max", "step", "unit", "minLength", "maxLength", "presets", "pattern", "delimiter", "maxItems", "network", "allowRange", "within", "accept", "encoding", "minPrefix", "maxPrefix", "freeText", "freeTextReason", "readOnly", "feature", "columns", "item", "hint", "counter", "meta"];
+const PASSED_FIELDS = ["options", "values", "min", "max", "step", "unit", "minLength", "maxLength", "presets", "pattern", "delimiter", "maxItems", "network", "allowRange", "within", "accept", "encoding", "minPrefix", "maxPrefix", "freeText", "freeTextReason", "readOnly", "feature", "columns", "item", "storage", "hint", "counter", "meta"];
 
 // A catalogue entry plus its current value, safe to send to the browser.
 export function describeEntry(entry, nvram, policy = null) {
@@ -36,7 +37,7 @@ export function describeEntry(entry, nvram, policy = null) {
     disabled: entry.disabled,
     optional: Boolean(entry.optional),
     secret,
-    value: secret ? "" : raw,
+    value: secret ? "" : entry.storage ? fromRouter(entry.storage, raw) : raw,
     hasValue: raw !== "",
     masked: secret && raw !== "",
     writes: [entry.key],

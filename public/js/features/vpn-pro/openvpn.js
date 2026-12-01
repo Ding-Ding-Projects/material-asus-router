@@ -76,12 +76,29 @@ function importCard(ctx, ui, unit, refresh) {
     if (!file) return;
     if (file.size > 250 * 1024) return toast(t("That file is too large for a profile.", "個檔案太大，唔似係設定檔。"), "bad");
     try {
-      const out = await api.post("/api/x/vpn-pro/openvpn/profile", { unit, filename: file.name, text: await file.text() });
+      const text = await file.text();
+      const out = await api.post("/api/x/vpn-pro/openvpn/profile", { unit, filename: file.name, text });
       await new Promise((resolve) => ctx.openDialog((close) => [
         h("h2", { class: "h2" }, t(`What ${file.name} says`, `${file.name} 嘅內容`)),
         Object.entries(out.settings).map(([k, v]) => h("div", { class: "row" }, h("div", { class: "grow t1" }, { addr: t("Server", "伺服器"), port: t("Port", "端口"), proto: t("Protocol", "協定"), rgw: t("All traffic through the VPN", "全部流量經 VPN"), desc: t("Name", "名稱") }[k]), h("div", { class: "mono" }, k === "rgw" ? t("Yes", "係") : v))),
         out.needsLogin ? h("div", { class: "note" }, icon("info"), h("div", {}, t("This provider asks for an account name and password. Enter them below after applying.", "呢個供應商要求帳戶名稱同密碼。套用之後請喺下面輸入。"))) : null,
-        out.certificates.length ? h("div", { class: "note warn" }, icon("construction"), h("div", {}, h("b", {}, t("In progress: ", "進行中：")), t(`The profile holds ${out.certificates.map((c) => c.name).join(", ")}. Certificates and keys are not stored yet because the change engine only handles single-line values. Add them on the router's own OpenVPN page.`, `設定檔包含 ${out.certificates.map((c) => c.name).join("、")}。證書同金鑰暫時未能儲存，因為變更引擎只處理單行數值。請喺路由器自己嘅 OpenVPN 頁面加入。`))) : null,
+        out.certificates.length
+          ? out.canStore
+            ? h("div", { class: "note" }, icon("key"), h("div", { class: "grow" }, t(`The profile holds ${out.certificates.map((c) => c.name).join(", ")}. Store them on the router for client ${unit}, then review the settings.`, `設定檔包含 ${out.certificates.map((c) => c.name).join("、")}。先將佢哋存入路由器俾客戶端 ${unit} 用，再檢查設定。`)),
+                h("button", { class: "btn t sm", disabled: !ctx.state.canWrite, onClick: async (e) => {
+                  const button = e.currentTarget;
+                  const keys = await ui.superConfirm({ title: t(`Store the keys for client ${unit}?`, `儲存客戶端 ${unit} 嘅金鑰？`), body: t("The certificates and keys replace the ones this client has now. The earlier files stay on the router beside them.", "證書同金鑰會取代呢個客戶端而家用緊嗰啲。舊檔案會留喺路由器隔離。"), action: t("Store keys", "儲存金鑰"), typeModel: false });
+                  if (!keys) return;
+                  try {
+                    const done = await api.post("/api/actions/vpn-pro.store-client-files", { unit, text, ...keys });
+                    button.disabled = true;
+                    toast(t(`Stored and read back: ${done.stored.join(", ")}.`, `已儲存並讀返確認：${done.stored.join("、")}。`));
+                  } catch (error) {
+                    toast(error.message, "bad");
+                  }
+                } }, icon("save", "sm"), t("Store keys", "儲存金鑰")))
+            : h("div", { class: "note warn" }, icon("info"), h("div", {}, out.storeProblem ?? t(`The profile holds ${out.certificates.map((c) => c.name).join(", ")}. Storing them from here needs Asuswrt-Merlin. Paste them on the router's own OpenVPN page.`, `設定檔包含 ${out.certificates.map((c) => c.name).join("、")}。喺度儲存要用 Asuswrt-Merlin。請喺路由器自己嘅 OpenVPN 頁面貼上。`)))
+          : null,
         h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => close(false) }, t("Cancel", "取消")), h("button", { class: "btn f", onClick: async () => { close(true); (await ui.review(out.preview, { title: t(`Fill in client ${unit}`, `填寫客戶端 ${unit}`) }).closed) && refresh(); } }, t("Review the settings", "檢查設定"))),
       ], { label: t("Profile contents", "設定檔內容") }).closed.then(resolve));
     } catch (error) {

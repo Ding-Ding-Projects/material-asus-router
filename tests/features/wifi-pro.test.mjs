@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkFeatureModule } from "../../public/js/features/validate.js";
 import feature from "../../public/js/features/wifi-pro/index.js";
+import { fromRouter } from "../../server/router/schedules.mjs";
 import { startApp, waitFor } from "../helpers.mjs";
 
 const settle = (t, record) =>
@@ -47,7 +48,7 @@ for (const firmware of ["merlin", "stock"]) {
         }
         const original = t.router.nvram[key];
         assert.notEqual(original, undefined, `${entry.id}: ${key} is not on the router`);
-        if (!entry.secret) assert.equal(entry.value, original, `${entry.id} shows the router's value`);
+        if (!entry.secret) assert.equal(entry.value, entry.storage ? fromRouter(entry.storage, original) : original, `${entry.id} shows the router's value`);
         const pick = { switch: () => (original === entry.values.on ? entry.values.off : entry.values.on), select: () => entry.options.map(([v]) => v).find((v) => v !== original), slider: () => String(entry.max), stepper: () => String(entry.max), port: () => "1645", ipv4: () => "203.0.113.9", password: () => "a-new-radius-secret", schedule: () => "12345@08:00-17:00" };
         assert.ok(pick[entry.control], `${entry.id}: the test has no example for ${entry.control}`);
         const record = await change(t, entry.id, pick[entry.control]());

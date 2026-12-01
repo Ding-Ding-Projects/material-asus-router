@@ -36,7 +36,7 @@ const ENTRIES = [
   column("modes", COLUMN_KEYS.mode, "mode", L("Rule for each device", "每部裝置嘅規則"), L("0 is no rule, 1 is blocked on the schedule, 2 is blocked all the time. One value per device, in the same order.", "0 係冇規則，1 係按時間表封鎖，2 係全日封鎖。每部裝置一個值，次序一樣。")),
   column("names", COLUMN_KEYS.name, "name", L("Device names", "裝置名稱"), L("A name for each device, in the same order.", "每部裝置嘅名稱，次序一樣。")),
   column("daytime", COLUMN_KEYS.daytime, "daytime", L("Blocked times", "封鎖時段"), L("For each device, the windows when the internet is blocked. A window is the days, a start and an end; an end before the start runs overnight.", "每部裝置封鎖上網嘅時段。每個時段有日子、開始同結束；結束早過開始即係跨夜。"), {
-    meta: { note: L("The window form was reconstructed from router output and has not been checked on hardware, and whether windows mean blocked or allowed time still needs confirming.", "時段格式係根據路由器輸出推斷，未喺硬件驗證，而且時段代表封鎖定容許，都仲要確認。") },
+    meta: { note: L("Written the way the published Asuswrt-Merlin source stores it: each window is a blocked time. Not checked on hardware.", "按已公開嘅 Asuswrt-Merlin 原始碼嘅格式寫入：每個時段係封鎖時間。未喺真機核實。") },
   }),
 
   web("enable", "wrs_enable", "switch", L("Web filter", "網頁過濾"), L("Blocks websites in the chosen categories for the devices that have a rule.", "對有規則嘅裝置封鎖所揀類別嘅網站。"), { values: ON_OFF }),
@@ -129,6 +129,6 @@ export default {
   },
 
   fakeRouter: {
-    nvram: { MULTIFILTER_MACFILTER_DAYTIME: "", wrs_enable: "0", wrs_app_enable: "0", wrs_rulelist: "1>3" },
+    nvram: { MULTIFILTER_MACFILTER_DAYTIME_V2: "", wrs_enable: "0", wrs_app_enable: "0", wrs_rulelist: "1>3" },
   },
 };

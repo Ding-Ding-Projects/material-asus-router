@@ -8,6 +8,7 @@
 // them beside the new ones so a person never has to hunt for a band's settings.
 import { L } from "../kit.mjs";
 import { bandDefaults, bandEntries, bandName } from "./entries.mjs";
+import { numberRow, steeringDefaults, steeringEntries } from "./steering.mjs";
 
 const STOCK_ID = /^wl\d+\.(radio|ssid|hidden|auth|password|channel|width|power)$/;
 
@@ -24,7 +25,7 @@ export default {
   id: "wifi-pro",
 
   catalog(info) {
-    const entries = info.bands.flatMap((band) => bandEntries(band.index, band.nband));
+    const entries = info.bands.flatMap((band) => bandEntries(band.index, band.nband, info.settingKeys));
     entries.push({
       id: "wifi-pro.smart-connect", domain: "wifi-pro", group: "smart", groupLabel: L("Smart Connect", "Smart Connect"),
       key: "smart_connect_x", control: "select", restart: "restart_wireless", risk: "network", requires: "smart_connect",
@@ -35,10 +36,13 @@ export default {
       ],
       label: L("Smart Connect band steering", "Smart Connect 頻段引導"),
       help: L("Joins the bands under one network name and moves each device to the band that suits it. Turn it off if a gadget keeps joining the slow band.", "將各頻段合併成一個網絡名，再將每部裝置引導去最適合嘅頻段。如果有裝置老係連上慢嘅頻段，就關咗佢。"),
-      meta: { note: L("Smart Connect needs the router to support it. The steering rules behind it are not editable yet.", "路由器要支援先有 Smart Connect。背後嘅引導規則暫時未能編輯。") },
+      meta: { note: L("Smart Connect needs the router to support it.", "路由器要支援先有 Smart Connect。") },
     });
+    entries.push(...steeringEntries(info.bands));
     return entries;
   },
+
+  controls: { "number-row": numberRow },
 
   domainMeta: [{ id: "wifi-pro", icon: "tune", label: L("Wi-Fi Pro", "Wi-Fi 進階"), group: { en: "Network", yue: "網絡" } }],
   domains: {
@@ -76,6 +80,7 @@ export default {
       ...bandDefaults(0, "2"),
       ...bandDefaults(1, "1"),
       smart_connect_x: "0",
+      ...steeringDefaults([0, 1]),
     }),
   },
 };

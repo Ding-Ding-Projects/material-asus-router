@@ -5,7 +5,7 @@
 // An item is never invented. When the setting is not in the router's own
 // settings list (nvram show), or the firmware or model cannot use it, the item
 // is marked unavailable with the reason, and it is left out of every write.
-import { L } from "../kit.mjs";
+import { L, fromRouter, toRouter } from "../kit.mjs";
 
 const SHOWN_MAX = 80;
 
@@ -22,6 +22,7 @@ export function showValue(entry, value) {
     const option = entry.options.find(([v]) => v === value);
     if (option) return L(option[1].en, option[1].yue);
   }
+  if (entry.storage) value = fromRouter(entry.storage, value);
   if (value === "") return L("empty", "空");
   if (["number", "slider", "stepper"].includes(entry.control)) {
     const unit = entry.unit ? ` ${String(entry.unit).trim()}` : "";
@@ -42,6 +43,8 @@ export function resolveItems(templates, ctx) {
     const entry = byId.get(template.id) ?? null;
     const key = entry?.key ?? template.key ?? template.id;
     let unavailable = null;
+    // A schedule is compared, and written, in the form the router stores it in.
+    const target = entry?.storage ? toRouter(entry.storage, String(template.value), () => {}) : String(template.value);
     if (!entry) unavailable = missing(key);
     else if (entry.disabled) unavailable = entry.disabled;
     else if (entry.readOnly) unavailable = L("This setting is read only.", "呢個設定淨係可以睇。");
@@ -53,12 +56,12 @@ export function resolveItems(templates, ctx) {
       key,
       label: entry?.label ?? L(key, key),
       group: entry?.groupLabel ?? null,
-      value: String(template.value),
+      value: target,
       current,
       hidden: Boolean(template.hidden),
       essential: Boolean(template.essential),
       unavailable,
-      matches: !unavailable && current === String(template.value),
+      matches: !unavailable && current === target,
       shownNow: showValue(entry, current),
       shownNew: template.shown ?? showValue(entry, String(template.value)),
     };

@@ -3,23 +3,26 @@
 //   MULTIFILTER_MAC                 the device's MAC address
 //   MULTIFILTER_ENABLE              0 off, 1 blocked on a schedule, 2 blocked always
 //   MULTIFILTER_DEVICENAME          a name to show
-//   MULTIFILTER_MACFILTER_DAYTIME   the blocked time windows ("slots")
+//   MULTIFILTER_MACFILTER_DAYTIME_V2  the blocked time windows ("slots")
 //
-// A slot is "W" + the days as three hex digits (bit 0 is Sunday, bit 6 is
-// Saturday) + the start as HHMM + the end as HHMM. A start after the end means
-// the window runs overnight into the next morning, so "W03E21000700" is
+// A slot is "W" + 1 (it counts) or 0 (paused, the router ignores it) + the days
+// as two hex digits (bit 0 is Sunday, bit 6 is Saturday) + the start as HHMM +
+// the end as HHMM (2400 is midnight). A start after the end means
+// the window runs overnight into the next morning, so "W13E21000700" is
 // Monday to Friday, 21:00 to 07:00. Several slots in one device's item are
 // joined with "<".
 //
-// The slot form was reconstructed from router output, not from the firmware
-// source, and has not been checked on hardware; the entry says so.
+// The slot form is the one in the published Asuswrt-Merlin source
+// (shared/sched_v2.c). It has not been checked on hardware; the entry says so.
+// Firmware too old to have the V2 list keeps hours in another form, so there
+// the schedule is switched off with the reason instead of being written wrong.
 import { isMac } from "../kit.mjs";
 
-export const COLUMN_KEYS = { mac: "MULTIFILTER_MAC", mode: "MULTIFILTER_ENABLE", name: "MULTIFILTER_DEVICENAME", daytime: "MULTIFILTER_MACFILTER_DAYTIME" };
+export const COLUMN_KEYS = { mac: "MULTIFILTER_MAC", mode: "MULTIFILTER_ENABLE", name: "MULTIFILTER_DEVICENAME", daytime: "MULTIFILTER_MACFILTER_DAYTIME_V2" };
 export const MAX_DEVICES = 64;
 
-const TIME = /^([01]\d|2[0-3])[0-5]\d$/;
-const SLOT = /^W([0-9A-F]{3})(\d{4})(\d{4})$/;
+const TIME = /^(([01]\d|2[0-3])[0-5]\d|2400)$/;
+const SLOT = /^W([01])([0-9A-F]{2})(\d{4})(\d{4})$/;
 export const MODES = ["0", "1", "2"];
 
 export const splitColumn = (value) => (value === "" || value === undefined || value === null ? [] : String(value).split(">"));
@@ -28,14 +31,14 @@ export const joinColumn = (items) => items.join(">");
 export function parseSlot(text) {
   const m = String(text).match(SLOT);
   if (!m) return null;
-  const mask = parseInt(m[1], 16);
-  if (mask < 1 || mask > 127 || !TIME.test(m[2]) || !TIME.test(m[3]) || m[2] === m[3]) return null;
-  return { days: [0, 1, 2, 3, 4, 5, 6].filter((d) => mask & (1 << d)), start: m[2], end: m[3] };
+  const mask = parseInt(m[2], 16);
+  if (mask < 1 || mask > 127 || !TIME.test(m[3]) || !TIME.test(m[4]) || m[3] === m[4] || m[3] === "2400") return null;
+  return { days: [0, 1, 2, 3, 4, 5, 6].filter((d) => mask & (1 << d)), start: m[3], end: m[4], ...(m[1] === "0" ? { paused: true } : {}) };
 }
 
-export function formatSlot({ days, start, end }) {
+export function formatSlot({ days, start, end, paused = false }) {
   const mask = days.reduce((m, d) => m | (1 << d), 0);
-  return `W${mask.toString(16).toUpperCase().padStart(3, "0")}${start}${end}`;
+  return `W${paused ? 0 : 1}${mask.toString(16).toUpperCase().padStart(2, "0")}${start}${end}`;
 }
 
 export const parseSlots = (item) => (item === "" ? [] : String(item).split("<").map(parseSlot));
@@ -61,10 +64,10 @@ const ITEM = {
     check(v, fail) {
       if (v === "") return "";
       const slots = parseSlots(v);
-      if (slots.length > 8 || slots.includes(null)) return fail(`"${v}" is not a list of time windows. Each is W, three hex day digits, a start and an end (HHMM), such as W03E21000700.`);
+      if (slots.length > 8 || slots.includes(null)) return fail(`"${v}" is not a list of time windows. Each is W, 1 or 0, two hex day digits, a start and an end (HHMM), such as W13E21000700.`);
       return slots.map(formatSlot).join("<");
     },
-    sample: (n) => ["W03E21000700", "W04122000800"][n % 2],
+    sample: (n) => ["W13E21000700", "W14122000800"][n % 2],
     invalid: "W9999999999",
   },
 };

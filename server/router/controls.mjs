@@ -9,6 +9,7 @@
 // examples plus the richer types below. A feature adds a brand new type with
 // `controls: { name: { validate, sample, invalid } }` in its own folder.
 import { featureControl } from "../features/registry.mjs";
+import { isRouterText, toRouter } from "./schedules.mjs";
 import { isIpv4, isMac } from "./shell.mjs";
 
 export const ipToNumber = (ip) => ip.split(".").reduce((n, part) => n * 256 + Number(part), 0);
@@ -83,6 +84,8 @@ const RICH = {
     // Days 0 (Sunday) to 6, an @, then a start and end time: "12345@08:00-17:00,06@10:00-12:00".
     validate(entry, text, fail) {
       if (entry.optional && text === "") return "";
+      // A value already in the router's own form (an undo, a restored copy) is kept as it is.
+      if (entry.storage && text !== "" && isRouterText(entry.storage, text)) return text;
       const slots = text.split(",");
       if (!text || slots.length > 28) fail("enter between 1 and 28 time slots such as 12345@08:00-17:00.");
       for (const slot of slots) {
@@ -91,7 +94,7 @@ const RICH = {
         if (new Set(m[1]).size !== m[1].length) fail(`"${slot}" repeats a day.`);
         if (minutes(m[2]) >= minutes(m[4])) fail(`"${slot}" must end after it starts.`);
       }
-      return text;
+      return entry.storage ? toRouter(entry.storage, text, fail) : text;
     },
     sample: (_entry, current) => other(["12345@08:00-17:00", "06@10:00-12:00,12345@18:00-22:00"], current),
     invalid: () => "9@25:00-26:00",

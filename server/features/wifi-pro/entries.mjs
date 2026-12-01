@@ -17,7 +17,7 @@ const NEEDS_HARDWARE = UNSURE(
   "設定名稱跟足常見 Asuswrt 版本，只喺模擬路由器證實過。請喺你部型號上確認。",
 );
 
-export function bandEntries(index, nband) {
+export function bandEntries(index, nband, settingKeys = new Set()) {
   const p = `wl${index}`;
   const band = bandName(nband, index);
   const five = nband === "1" || nband === "4";
@@ -147,11 +147,12 @@ export function bandEntries(index, nband) {
     }),
 
     sw("sched-on", sched, "timesched", L("Switch the radio on a schedule", "按時間表開關電台"), L("Turns this band on only during the times painted below. Outside them the radio is off.", "淨係喺下面畫咗嘅時段開呢個頻段，其他時間關閉。")),
-    base("sched", sched, "sched", {
-      control: "schedule", step: 60,
+    // Firmware from 386 on keeps the hours the radio is off in wlX_sched_v2; older firmware keeps the hours it is on.
+    base("sched", sched, settingKeys.has(`${p}_sched_v2`) ? "sched_v2" : "sched", {
+      control: "schedule", step: 60, storage: settingKeys.has(`${p}_sched_v2`) ? "wifi-v2" : "wifi-v1",
       label: L("Wi-Fi schedule", "Wi-Fi 時間表"),
       help: L("Paint the hours this band should be on. Click or drag across the grid; keyboard users press Space on a cell.", "畫出呢個頻段應該開嘅時間。撳或者拖過格仔；鍵盤用戶喺格仔撳空白鍵。"),
-      meta: UNSURE("The schedule is stored as days and times, and the router's own on-disk format still needs to be confirmed on your model.", "時間表以日同時間儲存，路由器自己嘅儲存格式仍要喺你部型號上確認。"),
+      meta: UNSURE("Written the way the published Asuswrt-Merlin source stores it, and proved against the pretend router only.", "按已公開嘅 Asuswrt-Merlin 原始碼嘅格式寫入，只喺模擬路由器證實過。"),
     }),
   ];
 }
@@ -169,6 +170,6 @@ export function bandDefaults(index, nband) {
     [`${p}_bcn`]: "100", [`${p}_dtim`]: "3", [`${p}_mrate_x`]: "0",
     [`${p}_crypto`]: "aes", [`${p}_radius_ipaddr`]: "", [`${p}_radius_port`]: "1812", [`${p}_radius_key`]: "change-this-secret",
     [`${p}_country_code`]: "HK",
-    [`${p}_timesched`]: "0", [`${p}_sched`]: "0123456@07:00-23:00",
+    [`${p}_timesched`]: "0", [`${p}_sched`]: "000000", [`${p}_sched_v2`]: "W17F23000700",
   };
 }
