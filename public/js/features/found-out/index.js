@@ -4,6 +4,7 @@
 import { narcissismCard, narcissismGain } from "../change-safety/narcissism.js";
 import { pointsOf } from "../change-safety/narcissism-model.js";
 import { record, loadRecord } from "../change-safety/record.js";
+import { boardSource } from "../../line-map/board.js";
 import { levelBadge } from "../change-safety/safety.js";
 
 const ID = "found-out";
@@ -108,22 +109,22 @@ export default {
   overlays: [{ id: "found-out.strip", mount(ctx) {
     if (ctx.state.me?.role !== "owner") return undefined;
     const { h, icon, t, bus } = ctx;
-    const el = h("button", { type: "button", class: "fo-strip", hidden: true, "data-keep": "", onClick: () => ctx.navigate(ID) });
-    document.querySelector(".shell .main #content")?.before(el);
+    const open = () => state.view?.open ?? 0;
+    const unboard = boardSource("found-out", () => open() === 0 ? [] : [{ id: "found-out", rank: 60, tone: "warn", flap: { en: `${open()} UNSEEN`, yue: `未睇 ${open()}` },
+      el: h("button", { type: "button", class: "fo-strip", onClick: () => ctx.navigate(ID) }, icon("visibility", "sm"), h("span", { class: "grow" }, t(`${open()} ${open() === 1 ? "thing" : "things"} he could find out before you look`, `${open()} 樣嘢，你未睇，佢可能先發現`)), icon("chevron_right", "sm")) }]);
     let last = null;
     const draw = () => {
-      const open = state.view?.open ?? 0;
-      el.hidden = open === 0;
-      el.replaceChildren(icon("visibility", "sm"), h("span", { class: "grow" }, t(`${open} ${open === 1 ? "thing" : "things"} he could find out before you look`, `${open} 樣嘢，你未睇，佢可能先發現`)), icon("chevron_right", "sm"));
-      if (last !== null && open > last) ctx.toast(t("Something new he could find out. Look before he does.", "有新嘢佢可能會發現，快啲睇。"), "bad");
-      last = open;
+      if (last !== null && open() > last) ctx.toast(t("Something new he could find out. Look before he does.", "有新嘢佢可能會發現，快啲睇。"), "bad");
+      last = open();
     };
+    // The full map marks this station while something is open, and the record's while there is a war.
+    (globalThis.marNav ??= {}).lineMapTrouble = () => [open() ? ID : null, ["war", "unreadable"].includes(record.standing.state) ? "brother-record" : null].filter(Boolean);
     const off = bus.on("found-out", draw);
     const look = () => { if (document.visibilityState !== "hidden") load(ctx); };
     // The first look waits, so opening the app stays quick.
     const first = setTimeout(look, 8000);
     const poll = setInterval(look, 10 * 60 * 1000);
     const changed = bus.on("changed", () => setTimeout(look, 4000));
-    return () => { clearTimeout(first); clearInterval(poll); off(); changed(); el.remove(); };
+    return () => { clearTimeout(first); clearInterval(poll); off(); changed(); unboard(); };
   } }],
 };

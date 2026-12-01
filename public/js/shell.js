@@ -1,7 +1,11 @@
-// The frame around every screen: the single side bar, the phone bottom bar with
-// its menu sheet, and the top bar's popovers.
+// The frame around every screen: the line rail at the side, the phone bottom bar with
+// its menu sheet, the top bar's popovers and the one-line sign that stays while scrolling.
 import { PURPOSE_SHORT } from "./features/change-safety/purpose.js";
 import { clear, h, icon, t, tt } from "./core.js";
+import { openMap } from "./line-map/map.js";
+import { codeOf, lineIdOf, neighbours, stationOf } from "./line-map/network.js";
+import { lineTile, nameOf } from "./line-map/tile.js";
+import { slideTrain } from "./line-map/train.js";
 
 const kv = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -25,6 +29,7 @@ export function sideNav({ sections, domainInfo, navigate, route, info }) {
   const shut = h("button", { class: "icb railshut", "aria-label": t("Close the menu", "關閉選單"), onClick: () => closeMenu(true) }, icon("close"));
   const el = h("nav", { class: "rail", "aria-label": t("Sections", "版面") },
     h("div", { class: "brandrow" }, h("div", { class: "logo" }, icon("router", "lg")), h("div", { class: "brand" }, "Material Asus Router", h("small", {}, `${info.model} · ${info.merlin ? "Merlin" : t("Stock firmware", "原廠韌體")}`), h("small", { class: "pm-short" }, tt(PURPOSE_SHORT))), fold, shut),
+    h("button", { type: "button", class: "lm-mapbtn", "aria-haspopup": "dialog", title: t("Full map (M)", "全線圖（M）"), onClick: () => openMap() }, icon("map", "sm"), h("span", { class: "grow" }, t("Full map", "全線圖")), h("kbd", { "aria-hidden": "true" }, "M")),
     h("label", { class: "railfind" }, icon("search", "sm"), find),
     list);
 
@@ -66,12 +71,13 @@ export function sideNav({ sections, domainInfo, navigate, route, info }) {
       const open = q || (opened[group.id] ?? here);
       out.push(groupHead({ group, count: shown.length, open, here, onToggle() { if (el.classList.contains("narrow")) { setNarrow(false); navOpen.toggle(group.id, true); } else navOpen.toggle(group.id, !open); draw(); } }));
       if (open)
-        out.push(h("div", { class: "navgroup", role: "group", "aria-label": tt(group.label) }, shown.map((d) =>
-          h("a", { class: `navi ${d.supported === false ? "off" : ""} ${d.id === route() ? "on" : ""}`, href: `#/${d.id}`, "data-id": d.id, "aria-current": d.id === route() ? "page" : "false", title: tt(d.label), onClick: (e) => { e.preventDefault(); closeMenu(); navigate(d.id); } }, icon(d.icon, "sm"), h("span", {}, tt(d.label))))));
+        out.push(h("div", { class: "navgroup", role: "group", "data-line": group.id, "aria-label": tt(group.label) }, shown.map((d) =>
+          h("a", { class: `navi ${d.supported === false ? "off" : ""} ${d.id === route() ? "on" : ""}`, href: `#/${d.id}`, "data-id": d.id, "aria-current": d.id === route() ? "page" : "false", title: tt(d.label), onClick: (e) => { e.preventDefault(); closeMenu(); navigate(d.id); } }, icon(d.icon, "sm"), h("span", { class: "mar-label" }, tt(d.label)), h("b", { class: "lm-code", "aria-hidden": "true" }, codeOf(d.id))))));
     }
     if (!out.length) out.push(h("div", { class: "empty" }, t("No screen matches.", "冇畫面配對。")));
     clear(list).append(...out);
     list.scrollTop = keep;
+    slideTrain(list);
   }
   find.addEventListener("input", draw);
   find.addEventListener("keydown", (e) => {
@@ -82,29 +88,37 @@ export function sideNav({ sections, domainInfo, navigate, route, info }) {
   return { el, draw, closeMenu };
 }
 
-// One group heading; the tabs feature draws the same one.
+// One line's heading: its letter tile, its name and how many stations. The tabs feature draws the same one.
 export function groupHead({ group, count, open, here, onToggle }) {
-  return h("button", { type: "button", class: `navsec${here ? " here" : ""}`, "aria-expanded": String(Boolean(open)), title: tt(group.label), onClick: onToggle },
-    icon(group.icon, "sm"), h("span", { class: "grow" }, tt(group.label)), h("span", { class: "navct" }, String(count)), icon("expand_more", "sm"));
+  return h("button", { type: "button", class: `navsec${here ? " here" : ""}`, "data-line": group.id, "aria-expanded": String(Boolean(open)), title: tt(group.label), onClick: onToggle },
+    lineTile(group.id), h("span", { class: "grow" }, tt(group.label)), h("span", { class: "navct" }, String(count)), icon("expand_more", "sm"));
 }
 
-// The phone bottom bar: four places and the menu that opens the side bar as a full sheet.
+// The phone bottom bar: a piece of the current line. The station before, this one (it opens the
+// menu with every line and tab), the station after, the full map and search.
 export function botBar({ domainInfo, navigate, route, rail }) {
-  const el = h("nav", { class: "botbar", "aria-label": t("Main places", "主要位置") });
-  const places = ["overview", "devices", "wifi", "history"];
+  const el = h("nav", { class: "botbar", "aria-label": t("This line", "呢條線") });
+  const stop = (s, cls, say) => {
+    const id = s?.id ?? "overview";
+    return h("button", { type: "button", class: `lm-bb ${cls}`, "data-line": s?.line ?? "home", "aria-label": `${say}: ${tt(domainInfo(id).label)}`, onClick: () => { rail.classList.remove("open"); navigate(id); } }, h("i", { class: "lm-dot", "aria-hidden": "true" }), h("b", { class: "lm-code", "aria-hidden": "true" }, s?.code ?? ""), h("span", { "aria-hidden": "true" }, nameOf(domainInfo(id).label)));
+  };
   function draw() {
     const here = route();
-    const go = (id) => () => { rail.classList.remove("open"); navigate(id); };
-    clear(el).append(
-      ...places.map((id) => {
-        const d = domainInfo(id);
-        return h("button", { type: "button", class: here === id ? "on" : "", "aria-current": here === id ? "page" : "false", onClick: go(id) }, icon(d.icon), h("span", {}, id === "history" ? t("Changes", "改動") : tt(d.label)));
-      }),
-      h("button", { type: "button", class: `menu${places.includes(here) ? "" : " on"}`, "aria-expanded": String(rail.classList.contains("open")), onClick(e) {
+    const { previous, next } = neighbours(here);
+    el.dataset.line = lineIdOf(here);
+    const places = ["previous", "current", "next", "map", "search"];
+    const parts = {
+      previous: stop(previous, "prev", t("Previous station", "上一站")),
+      current: h("button", { type: "button", class: "lm-bb menu on", "aria-current": "page", "aria-expanded": String(rail.classList.contains("open")), "aria-label": `${t("Menu", "選單")}: ${tt(domainInfo(here).label)}`, onClick(e) {
         const open = rail.classList.toggle("open");
         e.currentTarget.setAttribute("aria-expanded", String(open));
         if (open) rail.querySelector(".railshut")?.focus();
-      } }, icon("menu"), h("span", {}, t("Menu", "選單"))));
+      } }, h("i", { class: "lm-dot here", "aria-hidden": "true" }), h("b", { class: "lm-code", "aria-hidden": "true" }, stationOf(here)?.code ?? ""), h("span", { "aria-hidden": "true" }, t("Menu", "選單"))),
+      next: stop(next, "next", t("Next station", "下一站")),
+      map: h("button", { type: "button", class: "lm-bb tool", "aria-haspopup": "dialog", onClick: () => { rail.classList.remove("open"); openMap(); } }, icon("map"), h("span", {}, t("Map", "地圖"))),
+      search: h("button", { type: "button", class: "lm-bb tool", onClick: () => { rail.classList.remove("open"); window.scrollTo(0, 0); document.querySelector(".bar .search input")?.focus(); } }, icon("search"), h("span", {}, t("Search", "搜尋"))),
+    };
+    clear(el).append(h("i", { class: "lm-track flat", "aria-hidden": "true" }), ...places.map((x) => parts[x]));
   }
   return { el, draw };
 }
@@ -145,4 +159,24 @@ export function labelTables(root) {
   const observer = new MutationObserver(() => { if (!queued) { queued = true; queueMicrotask(() => { queued = false; scan(); }); } });
   observer.observe(root, { childList: true, subtree: true });
   return () => observer.disconnect();
+}
+
+// Once the sign has scrolled away, one line of it stays under the top bar.
+export function stuckSign() {
+  const el = h("div", { class: "lm-mini", "aria-hidden": "true", hidden: true });
+  const show = () => {
+    const sign = document.querySelector("#content .lm-sign");
+    const gone = sign ? sign.getBoundingClientRect().bottom < 60 : false;
+    if (gone && el.dataset.id !== location.hash) {
+      el.dataset.id = location.hash;
+      el.dataset.line = sign.dataset.line;
+      el.replaceChildren(lineTile(sign.dataset.line, codeOf(location.hash.replace(/^#\//, "")) || undefined), h("span", {}, sign.querySelector(".lm-name")?.firstChild?.textContent ?? ""));
+    }
+    el.hidden = !gone;
+    if (!gone) el.dataset.id = "";
+  };
+  let queued = false;
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; show(); }); } };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return { el, dispose: () => window.removeEventListener("scroll", onScroll) };
 }

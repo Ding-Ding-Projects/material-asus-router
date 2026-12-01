@@ -94,16 +94,13 @@ export function enoughNote(level, { keys = [] } = {}) {
 
 export const whyLine = (owner) => h("p", { class: "why-limits" }, icon("volunteer_activism", "sm"), h("span", {}, tt(whyLimits(owner))));
 
-// The line under the top bar on every screen.
-export function recordStrip(open) {
-  const el = h("button", { type: "button", class: "rec-strip", "data-keep": "", onClick: open });
-  const draw = () => {
-    const s = record.standing;
-    el.hidden = !record.loaded;
-    el.dataset.state = s.state;
-    el.replaceChildren(icon(STATE_ICON[s.state] ?? "gavel", "sm"), h("span", { class: "grow" }, tt(standingText(s)), record.intact === false ? h("b", {}, " ", t("The record was altered outside this app.", "有人喺程式以外改過記錄。")) : null), h("span", { class: "rec-purpose" }, tt(PURPOSE)), h("span", { class: "nm-chip", title: tt(METER_PERMANENT) }, icon(rankOf(record.narcissism?.total).icon, "sm"), t(`Narcissism ${record.narcissism?.total ?? 0}`, `自戀 ${record.narcissism?.total ?? 0}`)), h("span", { class: "rec-count" }, t(`${s.total ?? 0} on record`, `記錄 ${s.total ?? 0} 單`), icon("chevron_right", "sm")));
-  };
-  draw();
-  const off = bus.on("record", draw);
-  return { el, stop: () => { off(); el.remove(); } };
+// The record's row on the departures board, on every screen.
+const FLAP = { peace: w("PEACE", "太平"), settling: w("NEW PEACE", "啱和解"), war: w("WAR", "開戰"), unreadable: w("UNREADABLE", "讀唔到") };
+const RANK = { war: 100, unreadable: 95, settling: 55, peace: 10 };
+export function recordRow(open) {
+  if (!record.loaded) return null;
+  const s = record.standing;
+  const el = h("button", { type: "button", class: "rec-strip", "data-state": s.state, onClick: open },
+    icon(STATE_ICON[s.state] ?? "gavel", "sm"), h("span", { class: "grow" }, tt(standingText(s)), record.intact === false ? h("b", {}, " ", t("The record was altered outside this app.", "有人喺程式以外改過記錄。")) : null), h("span", { class: "rec-purpose" }, tt(PURPOSE)), h("span", { class: "nm-chip", title: tt(METER_PERMANENT) }, icon(rankOf(record.narcissism?.total).icon, "sm"), t(`Narcissism ${record.narcissism?.total ?? 0}`, `自戀 ${record.narcissism?.total ?? 0}`)), h("span", { class: "rec-count" }, t(`${s.total ?? 0} on record`, `記錄 ${s.total ?? 0} 單`), icon("chevron_right", "sm")));
+  return { id: "record", rank: record.intact === false ? 98 : RANK[s.state] ?? 10, tone: s.state === "peace" ? "good" : s.state === "settling" ? "warn" : "hot", flap: FLAP[s.state] ?? FLAP.unreadable, el };
 }

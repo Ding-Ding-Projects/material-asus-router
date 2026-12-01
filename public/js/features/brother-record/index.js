@@ -2,9 +2,10 @@
 // the past changes that may be brought up beside it. Nothing can be deleted;
 // peace, notes and mistakes are added. The warnings read the same record.
 import { levelBadge, refreshAllowance, reportIncident } from "../change-safety/safety.js";
-import { STATE_ICON, dayOf, enoughLine, loadRecord, record, recordStrip, standingText, whyLine } from "../change-safety/record.js";
+import { STATE_ICON, dayOf, enoughLine, loadRecord, record, recordRow, standingText, whyLine } from "../change-safety/record.js";
 import { narcissismCard, narcissismList } from "../change-safety/narcissism.js";
 import { AREAS, areaOf, cleanCheck, expectationsScene } from "../change-safety/rice.js";
+import { boardSource } from "../../line-map/board.js";
 import { KINDS, localInput, timelineOf } from "./model.js";
 
 const ID = "brother-record";
@@ -183,11 +184,10 @@ export default {
   ],
   // The line under the top bar, on every screen.
   overlays: [{ id: "brother-record.strip", mount(ctx) {
-    const strip = recordStrip(() => ctx.navigate(ID));
-    document.querySelector(".shell .main #content")?.before(strip.el);
+    const unboard = boardSource("record", () => [recordRow(() => ctx.navigate(ID))]);
     loadRecord();
     const poll = setInterval(loadRecord, 60000);
     const off = ctx.bus.on("changed", loadRecord);
-    return () => { clearInterval(poll); off(); strip.stop(); };
+    return () => { clearInterval(poll); off(); unboard(); };
   } }],
 };

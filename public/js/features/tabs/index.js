@@ -8,6 +8,8 @@
 import { DOCKS, GROUP_COLORS, GROUP_ICONS, addGroup, closeMatching, closeTab, decorateGroup, deleteGroup, layout, moveIntoGroup, moveTab, openEvery, openTab, reconcile, sanitize, searchCatalog, searchClosed, searchGroups, searchOpen, setDock, setPinned, shiftTab } from "./tabs-model.js";
 
 import { sections } from "../../nav-model.js";
+import { codeOf } from "../../line-map/network.js";
+import { slideTrain } from "../../line-map/train.js";
 import { groupHead, navOpen } from "../../shell.js";
 
 const NAV = (globalThis.marNav ??= {});
@@ -76,7 +78,7 @@ function tabEl(t) {
   const group = state.groups.find((g) => g.id === t.group);
   const el = h("div", { class: `mar-tab${active ? " on" : ""}${t.pinned ? " pinned" : ""}`, "data-id": t.id, draggable: "true" },
     h("button", { type: "button", role: "tab", class: "mar-tab-main", "aria-selected": String(active), tabindex: active ? "0" : "-1", title: shown(t.id), onClick: () => go(t.id), onKeydown: (e) => tabKey(e, t) },
-      icon(iconOf(t.id), "sm"), h("span", { class: "mar-label" }, shown(t.id)), t.pinned ? icon("push_pin", "sm") : null),
+      icon(iconOf(t.id), "sm"), h("span", { class: "mar-label" }, shown(t.id)), t.pinned ? icon("push_pin", "sm") : null, h("b", { class: "lm-code", "aria-hidden": "true" }, codeOf(t.id))),
     t.pinned ? null : h("button", { type: "button", class: "mar-x", tabindex: "-1", "aria-label": `${tr("Close", "關閉")} ${shown(t.id)}`, onClick: () => closeById(t.id) }, icon("close", "sm")));
   if (group) el.style.setProperty("--g", group.color);
   el.addEventListener("dragstart", (e) => { e.dataTransfer?.setData("text/plain", t.id); el.classList.add("dragging"); });
@@ -137,7 +139,7 @@ function groupedList(lay) {
   const byId = new Map(state.tabs.map((x) => [x.id, x]));
   const out = [];
   const pinned = lay.loose.filter((x) => x.pinned && hit(x.id));
-  if (pinned.length) out.push(h("div", { class: "navsec static" }, icon("push_pin", "sm"), h("span", { class: "grow" }, t("Pinned", "已固定"))), h("div", { class: "navgroup", role: "group", "aria-label": t("Pinned", "已固定") }, pinned.map(tabEl)));
+  if (pinned.length) out.push(h("div", { class: "navsec static" }, icon("push_pin", "sm"), h("span", { class: "grow" }, t("Pinned", "已固定"))), h("div", { class: "navgroup pins", role: "group", "aria-label": t("Pinned", "已固定") }, pinned.map(tabEl)));
   for (const { group, tabs } of lay.groups) { const some = tabs.filter((x) => hit(x.id)); if (some.length || !q) out.push(groupEl(group, some)); }
   const loose = new Set(lay.loose.filter((x) => !x.pinned).map((x) => x.id));
   for (const { group, items } of sections(dests)) {
@@ -152,7 +154,7 @@ function groupedList(lay) {
       if (rail?.classList.contains("narrow")) { rail.querySelector(".railfold")?.click(); navOpen.toggle(group.id, true); } else navOpen.toggle(group.id, !open);
       draw();
     } }));
-    if (open) out.push(h("div", { class: "navgroup", role: "group", "aria-label": C.tt(group.label) }, mine.map((d) => tabEl(byId.get(d.id))), closed.map(closedRow)));
+    if (open) out.push(h("div", { class: "navgroup", role: "group", "data-line": group.id, "aria-label": C.tt(group.label) }, mine.map((d) => tabEl(byId.get(d.id))), closed.map(closedRow)));
   }
   if (!out.length) out.push(h("div", { class: "empty" }, t("No screen matches.", "冇畫面配對。")));
   return out;
@@ -180,6 +182,7 @@ export function draw() {
   strip.dataset.dock = rail ? "rail" : state.dock;
   strip.classList.toggle("mar-v", orientation() === "vertical");
   scroller.scrollTop = keep;
+  if (rail) slideTrain(list);
   const active = list.querySelector('[aria-selected="true"]');
   if (active && active !== lastShown) active.scrollIntoView({ block: "nearest", inline: "nearest" });
   lastShown = active;

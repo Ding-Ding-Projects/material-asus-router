@@ -2,15 +2,15 @@
 // belongs to. Plain data and pure functions, so the side bar, the phone menu,
 // the command palette and the tests all read the same map.
 export const NAV_GROUPS = [
-  { id: "home", icon: "home", label: { en: "Home", yue: "主頁" }, ids: ["overview", "split-view", "modes", "mode-builder", "household", "brother-record", "found-out", "bandwidth-control", "history", "full-history", "notifications", "map"] },
-  { id: "devices", icon: "devices", label: { en: "Devices", yue: "裝置" }, ids: ["devices", "device-traffic", "top-talkers", "dhcp-map", "wol-schedules"] },
-  { id: "wifi", icon: "wifi", label: { en: "Wi-Fi", yue: "Wi-Fi" }, ids: ["wifi", "wifi-diagnostics", "slow-wifi", "wifi-qr", "channel-analyser", "spectrum-editor", "wifi-pro", "wifi-advanced-gaps", "wifi-band-extras", "wifi-multilink", "wifi-guest-plus", "portal-designer", "guest-pro", "guest-network-pro", "captive-portal", "wifi-wps-macfilter", "aimesh", "aimesh-pro", "map-editor"] },
-  { id: "internet", icon: "public", label: { en: "Internet", yue: "互聯網" }, ids: ["internet", "internet-pro", "wan-ipv6-extras", "ipv6", "dual-wan", "dsl", "dns-pro", "dns-benchmark", "cloud"] },
-  { id: "lan", icon: "lan", label: { en: "Local network", yue: "本地網絡" }, ids: ["lan", "lan-pro", "ports", "port-canvas", "routing", "network-services", "subnet-calculator", "usb", "usb-apps"] },
-  { id: "security", icon: "shield", label: { en: "Security", yue: "安全" }, ids: ["firewall", "firewall-pro", "firewall-internals", "rule-canvas", "forwarding", "port-checker", "aiprotection", "parental", "parental-pro", "schedule-paint", "vpn", "vpn-pro", "vpn-clients-pro", "vpn-director-canvas", "web-access", "change-safety", "unlock-ladder"] },
-  { id: "performance", icon: "speed", label: { en: "Performance", yue: "效能" }, ids: ["speed-test", "latency-monitor", "live-charts", "qos", "qos-pro", "priority-board", "example-uptime"] },
-  { id: "router", icon: "router", label: { en: "Router", yue: "路由器" }, ids: ["system", "system-pro", "hardware", "firmware", "firmware-pro", "logs", "tools", "jobs", "backup", "flash-backup", "settings-snapshots", "maintenance", "merlin", "merlin-pro", "addons", "entware", "owner-terminal", "ssh-actions", "routers", "all-settings", "advanced"] },
-  { id: "app", icon: "tune", label: { en: "App", yue: "程式" }, ids: ["feature-settings", "voice", "material-design", "appearance-editor", "motion", "app-update", "data-folders", "every-feature"] },
+  { id: "home", line: "H", icon: "home", label: { en: "Home", yue: "主頁" }, ids: ["overview", "split-view", "modes", "mode-builder", "household", "brother-record", "found-out", "bandwidth-control", "history", "full-history", "notifications", "map"] },
+  { id: "devices", line: "D", icon: "devices", label: { en: "Devices", yue: "裝置" }, ids: ["devices", "device-traffic", "top-talkers", "dhcp-map", "wol-schedules"] },
+  { id: "wifi", line: "W", icon: "wifi", label: { en: "Wi-Fi", yue: "Wi-Fi" }, ids: ["wifi", "wifi-diagnostics", "slow-wifi", "wifi-qr", "channel-analyser", "spectrum-editor", "wifi-pro", "wifi-advanced-gaps", "wifi-band-extras", "wifi-multilink", "wifi-guest-plus", "portal-designer", "guest-pro", "guest-network-pro", "captive-portal", "wifi-wps-macfilter", "aimesh", "aimesh-pro", "map-editor"] },
+  { id: "internet", line: "N", icon: "public", label: { en: "Internet", yue: "互聯網" }, ids: ["internet", "internet-pro", "wan-ipv6-extras", "ipv6", "dual-wan", "dsl", "dns-pro", "dns-benchmark", "cloud"] },
+  { id: "lan", line: "L", icon: "lan", label: { en: "Local network", yue: "本地網絡" }, ids: ["lan", "lan-pro", "ports", "port-canvas", "routing", "network-services", "subnet-calculator", "usb", "usb-apps"] },
+  { id: "security", line: "S", icon: "shield", label: { en: "Security", yue: "安全" }, ids: ["firewall", "firewall-pro", "firewall-internals", "rule-canvas", "forwarding", "port-checker", "aiprotection", "parental", "parental-pro", "schedule-paint", "vpn", "vpn-pro", "vpn-clients-pro", "vpn-director-canvas", "web-access", "change-safety", "unlock-ladder"] },
+  { id: "performance", line: "P", icon: "speed", label: { en: "Performance", yue: "效能" }, ids: ["speed-test", "latency-monitor", "live-charts", "qos", "qos-pro", "priority-board", "example-uptime"] },
+  { id: "router", line: "R", icon: "router", label: { en: "Router", yue: "路由器" }, ids: ["system", "system-pro", "hardware", "firmware", "firmware-pro", "logs", "tools", "jobs", "backup", "flash-backup", "settings-snapshots", "maintenance", "merlin", "merlin-pro", "addons", "entware", "owner-terminal", "ssh-actions", "routers", "all-settings", "advanced"] },
+  { id: "app", line: "A", icon: "tune", label: { en: "App", yue: "程式" }, ids: ["feature-settings", "voice", "material-design", "appearance-editor", "motion", "app-update", "data-folders", "every-feature"] },
 ];
 
 const DIRECT = new Map(NAV_GROUPS.flatMap((g) => g.ids.map((id) => [id, g.id])));
@@ -59,3 +59,16 @@ const SEGMENT_OF = {
   app: [],
 };
 export const segmentsFor = (id, declared) => SEGMENT_OF[groupOf(id, declared)] ?? [];
+
+// Where to change: the screens on other lines that go with each line's work.
+export const INTERCHANGES = {
+  home: ["internet", "system", "wifi", "lan", "devices"],
+  devices: ["wifi", "lan", "qos-pro", "household"],
+  wifi: ["devices", "channel-analyser", "latency-monitor", "household"],
+  internet: ["speed-test", "firewall", "system", "dns-pro"],
+  lan: ["devices", "internet", "firewall", "wifi"],
+  security: ["internet", "system", "devices", "household"],
+  performance: ["internet", "wifi", "devices", "bandwidth-control"],
+  router: ["overview", "internet", "change-safety", "app-update"],
+  app: ["overview", "system", "notifications"],
+};

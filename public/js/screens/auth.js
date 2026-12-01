@@ -1,12 +1,13 @@
 // First-run setup (owner, router, host key) and sign-in.
 import { purposeLine } from "../features/change-safety/purpose-view.js";
+import { plainSign } from "../line-map/sign.js";
 import { api, auth, confirmDialog, copyText, getLang, h, icon, setLang, t, toast } from "../core.js";
 
 function frame(content, step) {
   const names = [[t("Create the owner", "建立擁有者")], [t("Connect the router", "連接路由器")], [t("Approve its host key", "核准主機金鑰")]];
   return h("div", { class: "center" }, h("div", { class: "panel" },
     h("div", { class: "langbar" }, langSwitch()),
-    step ? h("div", { class: "steps", "aria-label": t("Setup progress", "設定進度") }, names.map(([n], i) => h("span", { class: `step ${i + 1 === step ? "on" : i + 1 < step ? "done" : ""}`, "aria-current": i + 1 === step ? "step" : null }, h("span", { class: "num" }, i + 1 < step ? icon("check", "sm") : i + 1), n))) : null,
+    plainSign("Material Asus Router", { level: 2, stops: step ? names.map(([n]) => n) : [], at: step ? step - 1 : -1 }),
     content,
     purposeLine()));
 }

@@ -15,8 +15,13 @@ import { history } from "./screens/history.js";
 import { aimesh, backup, firmware, maintenance, merlin, system, usb } from "./screens/system.js";
 import { featureState, loadFeatures, mountOverlays } from "./features/registry.js";
 import { openPalette } from "./palette.js";
-import { sections } from "./nav-model.js";
-import { barPopover, botBar, labelTables, sideNav } from "./shell.js";
+import { NAV_GROUPS, sections } from "./nav-model.js";
+import { departuresBoard, drawBoards } from "./line-map/board.js";
+import { openMap } from "./line-map/map.js";
+import { lineIdOf, setNetwork } from "./line-map/network.js";
+import { watchPlatform } from "./line-map/platform.js";
+import { arrivingPage, plainSign } from "./line-map/sign.js";
+import { barPopover, botBar, labelTables, sideNav, stuckSign } from "./shell.js";
 import { SCREEN_ID as SPLIT_VIEW, isPane } from "./features/dockview-workspace/workspace-model.js";
 import { installApiGuard, loadSafety, mountBadges, mountBar } from "./features/change-safety/safety.js";
 
@@ -42,6 +47,7 @@ function paletteItems() {
   const items = [];
   for (const { group, items: list } of railSections())
     for (const { id } of list) items.push({ id, icon: domainInfo(id).icon, label: domainInfo(id).label, kind: group.label, run: () => navigate(id) });
+  items.push({ id: "line-map", icon: "map", label: { en: "Full map of every screen", yue: "所有畫面嘅全線圖" }, kind: { en: "Command", yue: "指令" }, keywords: "map lines stations 地圖 車站", run: () => openMap() });
   items.push({ id: "theme", icon: "contrast", label: { en: "Switch theme", yue: "轉主題" }, kind: { en: "Command", yue: "指令" }, keywords: "dark light", run: () => applyTheme(THEMES[(THEMES.indexOf(theme()) + 1) % 3]) });
   for (const c of featureState.commands) items.push({ id: c.id, icon: c.icon, label: c.label, kind: { en: "Command", yue: "指令" }, keywords: c.keywords, run: () => c.run(featureState.ctx) });
   for (const section of featureState.settings) items.push({ id: `settings-${section.id}`, icon: section.icon ?? "tune", label: section.label, kind: { en: "Setting", yue: "設定" }, run: () => { app.focusSection = section.id; navigate("feature-settings"); } });
@@ -74,7 +80,7 @@ async function boot() {
   try {
     session = await api.get("/api/session");
   } catch (error) {
-    return void root.replaceChildren(h("div", { class: "center" }, h("div", { class: "card" }, h("h1", { class: "disp" }, t("Cannot reach the app", "連唔到程式")), h("p", { class: "lede" }, error.message), h("button", { class: "btn f", onClick: boot }, t("Try again", "再試")))));
+    return void root.replaceChildren(h("div", { class: "center" }, h("div", { class: "panel" }, plainSign(t("Cannot reach the app", "連唔到程式"), { line: "security", mark: "!" }), h("div", { class: "card" }, h("p", { class: "lede" }, error.message), h("button", { class: "btn f", onClick: boot }, t("Try again", "再試"))))));
   }
   auth.csrf = session.csrf ?? "";
   // The sign-in and connect screens count as started; the full app sets this again once its shell is up.
@@ -95,21 +101,21 @@ async function boot() {
 
 // A visible loading card, so a slow link never looks like a dead button.
 function loadingScreen(step, detail = "") {
-  const bar = h("div", { class: "load-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100" });
+  const bar = h("div", { class: "load-bar", role: "progressbar", "aria-label": t("Opening your router", "打開緊你嘅路由器"), "aria-valuemin": "0", "aria-valuemax": "100" }, NAV_GROUPS.map((g) => h("i", { class: "lm-stop", "data-line": g.id, "aria-hidden": "true" }, g.line)), h("i", { class: "lm-car", "aria-hidden": "true" }));
   const card = h("section", { class: "card load-card", "aria-busy": "true" },
-    h("div", { class: "load-spin", "aria-hidden": "true" }),
-    h("h1", { class: "disp" }, t("Opening your router", "打開緊你嘅路由器")),
     h("p", { class: "lede" }, step),
-    h("p", { class: "load-detail" }, detail),
     bar,
+    h("p", { class: "load-detail" }, detail),
     purposeLine("overview"));
-  root.replaceChildren(h("div", { class: "center" }, card));
+  root.replaceChildren(h("div", { class: "center" }, h("div", { class: "panel" }, plainSign(t("Opening your router", "打開緊你嘅路由器")), card)));
   return {
     step: (text) => { card.querySelector(".lede").textContent = text; },
     progress: (done, total) => {
       const pct = total ? Math.round((done / total) * 100) : 0;
       bar.style.setProperty("--pct", `${pct}%`);
+      bar.style.setProperty("--pct-n", String(pct / 100));
       bar.setAttribute("aria-valuenow", String(pct));
+      bar.querySelectorAll(".lm-stop").forEach((el, i, all) => el.classList.toggle("past", pct >= (i / (all.length - 1)) * 100));
       card.querySelector(".load-detail").textContent = done >= total ? t(`Features loaded: ${total}`, `功能已載入：${total}`) : t(`Loading features: ${done} of ${total}`, `載入功能：${done} / ${total}`);
     },
   };
@@ -123,8 +129,8 @@ async function enterApp() {
   } catch (error) {
     if (error.code === "HOST_KEY_CHANGED" || error.code === "HOST_KEY_UNKNOWN")
       return connectScreen(root, boot, { owner: app.me.role === "owner", warning: error.message });
-    return root.replaceChildren(h("div", { class: "center" }, h("div", { class: "panel" }, h("div", { class: "langbar" }, langSwitch()), h("section", { class: "card bad" },
-      h("h1", { class: "disp" }, t("Cannot reach the router", "連唔到路由器")), h("p", { class: "lede" }, error.message), purposeLine("router", "router"),
+    return root.replaceChildren(h("div", { class: "center" }, h("div", { class: "panel" }, h("div", { class: "langbar" }, langSwitch()), plainSign(t("Cannot reach the router", "連唔到路由器"), { line: "security", mark: "!" }), h("section", { class: "card bad" },
+      h("p", { class: "lede" }, error.message), purposeLine("router", "router"),
       h("div", { class: "actions" }, app.me.role === "owner" ? h("button", { class: "btn o", onClick: () => connectScreen(root, boot, { owner: true }) }, t("Change router", "更換路由器")) : null, h("button", { class: "btn f", onClick: boot }, icon("refresh", "sm"), t("Try again", "再試")))))));
   }
   installApiGuard();
@@ -173,6 +179,8 @@ function buildShell() {
   shell.dispose();
   shell.dispose = () => {};
   loadTabs();
+  setNetwork(railSections());
+  (globalThis.marNav ??= {}).lineMapGo = (id) => navigate(id);
   const side = sideNav({ sections: railSections, domainInfo, navigate, route: () => app.route, info: app.catalog.info });
   const rail = side.el;
   const tabBar = h("div", { class: "tabs", role: "tablist", "aria-label": t("Open screens", "已開啟嘅畫面") });
@@ -204,10 +212,12 @@ function buildShell() {
       h("button", { class: "btn o", onClick: signOut }, icon("logout", "sm"), t("Sign out", "登出")),
     ],
   });
-  const bar = h("div", { class: "bar" }, h("label", { class: "search" }, icon("search"), search), safetyHost, bell, more.el, account.el, results);
+  const mapButton = h("button", { class: "icb lm-mapicon", "aria-haspopup": "dialog", "aria-label": t("Full map (M)", "全線圖（M）"), title: t("Full map (M)", "全線圖（M）"), onClick: () => openMap() }, icon("map"));
+  const stuck = stuckSign();
+  const bar = h("div", { class: "bar" }, h("label", { class: "search" }, icon("search"), search), safetyHost, mapButton, bell, more.el, account.el, results, stuck.el);
   // On a phone the Live switch, undo, redo and the household chip live in More, so the bar stays one row.
   const phone = window.matchMedia("(max-width: 900px)");
-  const placeSafety = () => { if (phone.matches) more.panel.querySelector(".more-safety").append(safetyHost); else bar.insertBefore(safetyHost, bell); };
+  const placeSafety = () => { if (phone.matches) more.panel.querySelector(".more-safety").append(safetyHost); else bar.insertBefore(safetyHost, mapButton); };
   phone.addEventListener?.("change", placeSafety);
   placeSafety();
   content = h("main", { id: "content" });
@@ -215,6 +225,7 @@ function buildShell() {
   const dockEl = h("div", { class: "dock", hidden: true, role: "region", "aria-label": t("Changes waiting", "等緊嘅改動") });
   root.replaceChildren(h("div", { class: "shell" }, rail, h("div", { class: "main" }, tabBar, bar, content)), bottom.el, dockEl);
   const drawTabs = () => {
+    setNetwork(railSections());
     bottom.draw();
     side.draw();
     clear(tabBar).append(...tabs.map((id) => h("div", { class: `tabcell ${id === app.route ? "on" : ""}`, role: "presentation" },
@@ -232,10 +243,11 @@ function buildShell() {
   const playSweep = () => { sweep.classList.remove("go"); void sweep.offsetWidth; sweep.classList.add("go"); };
   const offs = [bus.on("changed", playSweep), () => sweep.remove(), bus.on("dock", () => renderDock(dockEl)), bus.on("safety", () => renderDock(dockEl)), bus.on("notices", drawBell), bus.on("lang", () => queueMicrotask(() => { shell.dispose(); buildShell(); navigate(app.route, { replace: true }); })), bus.on("changed", () => api.get("/api/catalog").then((c) => { app.catalog = c; if (app.route !== "overview") navigate(app.route, { replace: true, keepScroll: true, quiet: true }); }).catch(() => {}))];
   const stopTables = labelTables(content);
+  const stopPlatform = watchPlatform(content);
   const stopOverlays = PANE ? () => {} : mountOverlays();
   const stopSafety = mountBar(safetyHost, { onOpenHistory: (id) => navigate(id) });
   const stopBadges = mountBadges(() => app.catalog.entries);
-  shell.dispose = () => { phone.removeEventListener?.("change", placeSafety); stopTables(); more.dispose(); account.dispose(); offs.forEach((f) => f()); stopOverlays(); stopSafety(); stopBadges(); };
+  shell.dispose = () => { phone.removeEventListener?.("change", placeSafety); stopTables(); stopPlatform(); stuck.dispose(); more.dispose(); account.dispose(); offs.forEach((f) => f()); stopOverlays(); stopSafety(); stopBadges(); };
   document.addEventListener("click", (e) => { if (!results.contains(e.target) && e.target !== search) results.hidden = true; }, { capture: true });
 }
 
@@ -314,7 +326,9 @@ export async function navigate(id, { replace = false, keepScroll = false, quiet 
   const mine = ++token;
   cleanup?.();
   cleanup = null;
-  if (!again) clear(content).append(h("div", { class: "page" }, h("div", { class: "empty" }, h("div", { class: "spin" }), t("Loading…", "載入緊…"))));
+  if (!again) clear(content).append(arrivingPage(id, domainInfo(id).label));
+  const shellEl = document.querySelector(".shell");
+  if (shellEl) shellEl.dataset.line = lineIdOf(id, domainInfo(id).group);
   const holder = h("div", {});
   try {
     const result = await SCREENS[id](holder);
@@ -323,7 +337,10 @@ export async function navigate(id, { replace = false, keepScroll = false, quiet 
     // Read just before the swap: the person may have scrolled or opened a section while it loaded.
     const scroll = again ? window.scrollY : start;
     const opened = again ? [...content.querySelectorAll("details")].map((d) => d.open) : [];
+    // A screen that draws its own head still has the board.
+    if (!PANE && !holder.querySelector(".lm-board")) holder.prepend(h("div", { class: "lm-lone" }, departuresBoard()));
     clear(content).append(holder);
+    drawBoards();
     // Entrances play once, when a page arrives; nothing that refreshes later replays them.
     if (!again) {
       clearTimeout(arriving);
