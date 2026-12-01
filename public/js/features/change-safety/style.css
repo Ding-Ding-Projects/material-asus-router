@@ -484,3 +484,14 @@ figure.sim{margin:0;background:var(--surf-low);border:1px solid var(--line);bord
 @media (prefers-reduced-motion:reduce){.mm *{animation:none!important}}
 .warn1 .actions{position:sticky;bottom:-18px;z-index:2;margin:0 -6px;padding:10px 6px 18px;background:linear-gradient(transparent,var(--surf) 14px)}
 .mm-row .mm-body{gap:8px}
+/* The keys are a dialog over the screen, never a page of their own. */
+.keys-sheet{width:min(880px,calc(100vw - 32px));max-height:min(84vh,760px);max-height:min(84dvh,760px);padding-top:0}
+.fk-top{position:sticky;top:0;z-index:4;margin:0 -24px;padding:16px 24px 12px;background:color-mix(in srgb,var(--surf) 94%,transparent);backdrop-filter:blur(10px)}
+.fk{grid-template-columns:minmax(270px,4fr) minmax(0,5fr)}
+.fk-left{position:static}
+.keys-sheet .vt{width:min(220px,100%);--r:calc(50cqw - 24px)}.keys-sheet .vt-cyl{width:44px;height:44px;margin:-22px}.keys-sheet .vt-plug{width:30px;height:30px}.keys-sheet .vt-num{font-size:18px}
+.keys-sheet .bs{grid-template-columns:minmax(0,1fr);padding:12px;gap:4px}.keys-sheet .bs-house{zoom:.62;justify-self:center}
+.keys-sheet .fk-head{min-height:52px}
+@media (max-width:860px){.fk{grid-template-columns:minmax(0,1fr)}.fk-top{margin:0 -18px;padding:14px 18px 10px}}
+@media (max-width:600px){.keys-sheet{max-height:86dvh}}
+.fk-left .vt{order:-1}
