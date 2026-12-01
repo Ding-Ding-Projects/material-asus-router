@@ -43,6 +43,10 @@ Level 4 is locked while any device of somebody in the household is on the home W
 
 The owner can **unlock it for ten minutes with five keys**. The top bar then counts down and locks again with one press; a restart is always locked. Unlocking is not confirming: the change still asks for its own five keys. A change that waits until nobody is on the Wi-Fi needs no unlocking. Switching the lock off, under Change safety, takes the five keys too. What the brother says on that screen is made up and stamped so.
 
+## How mad he gets in a meeting
+
+Every level has a meter of ten flames, because even one second lights him up: none at Level 0, seven at Level 1, eight, nine and ten. It stands on every warning, in the vault and on War prevented, and all five together under Change safety and Household. It is a guess and says so; no meeting is read.
+
 ## Four keys
 
 A change above the level your household chose, or above what it allows right now, asks for four keys, in any order. With the default choice of Level 1, a Level 1 change asks for none:

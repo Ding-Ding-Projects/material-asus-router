@@ -1,6 +1,7 @@
 // "War prevented": what is shown when somebody tries a Level 4 change while the
 // brother's devices are on. Nothing has been written. The drawing is plain
 // elements; its motion is in style.css, slow and without any strobe.
+import { madMeter } from "./mad-meter.js";
 import { bus, h, icon, openDialog, t, tt } from "../../core.js";
 
 export const BROTHER_SAYS = {
@@ -39,6 +40,7 @@ export async function warPrevented({ devices = [], known = true, owner = false, 
         h("h1", { id: "wp-title", class: "disp wp-title" }, t("War prevented", "戰爭已阻止")),
         name ? h("p", { class: "wp-name" }, name) : null,
         h("div", { class: "wp-talk" }, h("div", { class: "wp-face", "aria-hidden": "true" }, icon("sentiment_extremely_dissatisfied")), h("blockquote", { class: "wp-says" }, h("p", {}, tt(BROTHER_SAYS)), h("em", {}, t("made up", "作出嚟")))),
+        madMeter(4),
         h("ul", { id: "wp-facts", class: "wp-facts" },
           h("li", {}, icon("devices", "sm"), devices.length ? t(`His devices are on: ${devices.map((d) => d.label).join(", ")}`, `佢啲裝置開緊：${devices.map((d) => d.label).join("、")}`) : known ? t("His devices are on.", "佢啲裝置開緊。") : t("Cannot tell whether his devices are on, so the careful answer is yes.", "睇唔到佢啲裝置有冇開，所以小心啲當有。")),
           h("li", {}, icon("lock", "sm"), t("Level 4 is locked while they are on.", "佢啲裝置開緊嗰陣，第 4 級會鎖住。")),

@@ -7,6 +7,7 @@ import { OUTAGE_SECONDS, PERMANENT, buildProof, chipText, chordMatches, keyState
 import { PATIENCE_SECONDS, enoughLine, enoughNote, isNuclear, loadRecord, lots, pastBlock, record, tooLong, whyLine } from "./record.js";
 import { l4, minutesLeft, setL4, warPrevented } from "./war-prevented.js";
 import { brotherStatus, vault } from "./five-keys.js";
+import { madMeter } from "./mad-meter.js";
 import { riceLine } from "./rice.js";
 import { nextTurn, pickWords, someoneAtWork, thinkFirst, wordsOn } from "./words.js";
 import { simulateChange } from "./sims/index.js";
@@ -273,6 +274,7 @@ export async function warnNuclear(level, { name = "", later = null, seconds = nu
           h("div", { class: "nuke-bar", "aria-hidden": "true" }, h("i"), h("b")),
           recordLine(level),
           riceLine(),
+          madMeter(level),
           whyLine(safety.owner === true),
           homeNow() ? h("p", { class: "nuke-name" }, homeNow()) : null,
           h("div", { class: "actions" }, h("button", { class: "btn f nuke-back", onClick: () => closeIt(false) }, icon("arrow_back", "sm"), t("Stand down", "收手")), laterButton(later, closeIt), go))),
@@ -293,6 +295,7 @@ export async function warnLevel1({ name = "", past = [], later = null } = {}) {
       name ? h("p", { class: "t2" }, name) : null,
       recordLine(1),
       riceLine(),
+      madMeter(1),
       h("p", {}, t("A call, a game or a film can stop for a moment, and that moment is the one he remembers.", "通話、遊戲或者影片可能會停一停，而佢記住嘅就係嗰一下。")),
       pastBlock(past.slice(0, 3)),
       whyLine(safety.owner === true),
@@ -317,6 +320,7 @@ export async function warnLevel2({ past = [], later = null } = {}) {
         h("p", {}, t("Wi-Fi may drop for a moment. Calls, games and streams can stop until devices come back.", "Wi-Fi 可能會斷一陣。通話、遊戲同影片可能要等裝置連返先得。")),
         recordLine(2),
         riceLine(),
+        madMeter(2),
         pastBlock(past.slice(0, 3)),
         madeUp(2),
         think(2),
@@ -345,6 +349,7 @@ export async function warnLevel3({ past = [], later = null } = {}) {
           h("p", { class: "warn3-sub" }, t("This change can take the internet or the router down. Devices may need to be reconnected by hand.", "呢個改動可能令上網或路由器停頓，裝置可能要人手重新連線。")),
           recordLine(3),
           riceLine(),
+          madMeter(3),
           pastBlock(past.slice(0, 4)),
           madeUp(3),
           think(3),
@@ -397,6 +402,7 @@ export async function warnLevel4({ name = "", past = [], later = null } = {}) {
           h("p", { id: "warn4-about", class: "warn3-sub" }, name ? t(`${name} stays changed until somebody changes it back.`, `「${name}」會一直係改咗嘅樣，直到有人改返。`) : t("This stays changed until somebody changes it back.", "呢項會一直係改咗嘅樣，直到有人改返。")),
           recordLine(4),
           riceLine(),
+          madMeter(4),
           pastBlock(past),
           madeUp(4),
           h("div", { class: "l4-facts" }, think(4), h("ul", { class: "l4-ledger" },
@@ -496,7 +502,7 @@ export async function confirmDialog(detail, context = {}) {
     return [
       h("div", { class: "fk-top" }, levelBadge(level), h("h2", { class: "h2" }, five ? t("Five keys to turn", "要轉五把匙") : t("Four keys to turn", "要轉四把匙"))),
       h("div", { class: `fk ${reducedMotion() ? "still" : ""} lv${level}` },
-        h("div", { class: "fk-left" }, brother.el, scene.el, h("p", { class: "t2 fk-out" }, icon("timer", "sm"), tt(outageText(level, detail.target === "action:reboot")))),
+        h("div", { class: "fk-left" }, brother.el, madMeter(level), scene.el, h("p", { class: "t2 fk-out" }, icon("timer", "sm"), tt(outageText(level, detail.target === "action:reboot")))),
         h("div", { class: "fk-cards" }, detail.steps ? null : h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router did not ask for any keys.", "路由器冇要求任何匙。"))), cards, simulateChange ? simulationHost(context) : null)),
       h("div", { class: `fk-foot lv${level}` }, h("div", { class: "fk-say" }, h("span", { class: "fk-pips", "aria-hidden": "true" }, pips), status), h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => close(null) }, icon("close", "sm"), t("Cancel", "取消")), go)),
     ];

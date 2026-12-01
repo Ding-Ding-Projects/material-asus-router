@@ -50,6 +50,20 @@ test("four keys: the proof is complete only when all four are done", () => {
   assert.equal(chordMatches({ key: "Enter", ctrlKey: true, shiftKey: true, altKey: true }, "Ctrl+Shift+Enter"), false);
 });
 
+test("the meeting meter: even one second lights him up, every level has both languages, and it says it is a guess", async () => {
+  const { FLAMES, MEETING_MAD, meetingMad } = await load("mad-meter.js");
+  assert.equal(MEETING_MAD.length, model.LEVELS.length, "one for every level");
+  assert.equal(MEETING_MAD[0].lit, 0);
+  assert.ok(MEETING_MAD[1].lit > FLAMES / 2, "one second is already most of the way");
+  for (let n = 1; n < MEETING_MAD.length; n += 1) assert.ok(MEETING_MAD[n].lit > MEETING_MAD[n - 1].lit);
+  assert.equal(MEETING_MAD[4].lit, FLAMES);
+  for (const m of MEETING_MAD) assert.ok(m.text.en && m.text.yue && m.text.en !== m.text.yue);
+  assert.match(MEETING_MAD[1].text.en, /Even one second/);
+  assert.equal(meetingMad(99), MEETING_MAD[4]);
+  assert.equal(meetingMad("nothing"), MEETING_MAD[0]);
+  assert.match(await readFile(path.join(FEATURES, "change-safety", "mad-meter.js"), "utf8"), /a guess, not a measurement/);
+});
+
 test("the five keys: the brother's status says only what is known, and the vault has a place for each key", async () => {
   const { SKY_HIGH, angles, statusOf } = await load("five-keys.js");
   const person = { id: "a", name: "Alex", nameYue: "阿力", presence: "home", allowed: 1, block: { kind: "work", from: "09:00", to: "18:00" } };
