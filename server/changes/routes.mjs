@@ -120,7 +120,12 @@ export function defineSafetyRoutes(app, route, { liveContext, readDevices, actio
   // Everyone sees whether there is peace; what happened is for the owner.
 
   const record = () => app.safety.record;
-  route("GET", "/api/safety/record/summary", async ({ who }) => record().summary(who));
+  route("GET", "/api/safety/record/summary", async ({ who }) => ({ ...(await record().summary(who)), narcissism: await app.safety.narcissism.total() }));
+  // The narcissism meter is only ever read here: nothing lowers it.
+  route("GET", "/api/safety/narcissism", async ({ who }) => {
+    ownerOnly(who);
+    return app.safety.narcissism.view();
+  });
   route("GET", "/api/safety/record", async ({ who }) => {
     ownerOnly(who);
     return record().view();
@@ -136,7 +141,9 @@ export function defineSafetyRoutes(app, route, { liveContext, readDevices, actio
   });
   route("POST", "/api/safety/record/incidents", async ({ body, who }) => {
     ownerOnly(who);
-    return http(201, await record().addIncident(body, who));
+    const out = await record().addIncident(body, who);
+    await app.safety.narcissism.sync().catch(() => {});
+    return http(201, out);
   });
   route("POST", "/api/safety/record/incidents/:id/note", async ({ params, body, who }) => {
     ownerOnly(who);

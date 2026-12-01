@@ -1343,6 +1343,25 @@
           }
         },
         {
+          "name": "GET /api/safety/narcissism",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/narcissism",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "narcissism"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
           "name": "GET /api/safety/record",
           "request": {
             "method": "GET",

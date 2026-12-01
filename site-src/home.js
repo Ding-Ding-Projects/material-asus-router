@@ -6,6 +6,38 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  // ---------- the brother and the narcissism meter (kept in this browser, only ever goes up) ----------
+  var mad = $('#mad-app');
+  if (mad) {
+    var MKEY = 'mar.site.narcissism', POINTS = [0, 1, 5, 20, 100], FROM = [0, 1, 10, 50, 150, 400, 1000];
+    var total = 0, level = 0;
+    try { total = Math.max(0, Math.min(99999, parseInt(localStorage.getItem(MKEY), 10) || 0)); } catch (e) { /* private mode: it lasts for this visit */ }
+    var say = function (el, key) { el.setAttribute('data-key', key); el.textContent = M.tr(key); };
+    var drawMad = function (state) {
+      var r = 0;
+      while (r + 1 < FROM.length && total >= FROM[r + 1]) r += 1;
+      var part = r + 1 < FROM.length ? (total - FROM[r]) / (FROM[r + 1] - FROM[r]) : 1;
+      mad.setAttribute('data-rank', String(r));
+      mad.setAttribute('data-level', String(level));
+      $('#mad-total').textContent = String(total);
+      $('#mad-fill').style.width = Math.round(((r + part) / FROM.length) * 100) + '%';
+      say($('#mad-rank'), 'mad.r' + r);
+      say($('#mad-state'), state || (level ? 'mad.mad' : 'mad.calm'));
+      $('#mad-undo').disabled = !level;
+    };
+    $$('[data-mad]', mad).forEach(function (b) {
+      b.addEventListener('click', function () {
+        level = Number(b.getAttribute('data-mad'));
+        total += POINTS[level];
+        try { localStorage.setItem(MKEY, String(total)); } catch (e) { /* as above */ }
+        mad.classList.remove('hit'); void mad.offsetWidth; mad.classList.add('hit');
+        drawMad();
+      });
+    });
+    $('#mad-undo').addEventListener('click', function () { level = 0; drawMad('mad.undone'); });
+    drawMad();
+  }
+
   // ---------- change-flow demonstration (no network, no router) ----------
   var app = $('#demo-app');
   if (app) {

@@ -39,6 +39,7 @@ State on 2026-11-30:
   after, merlin-pro was red before, entware fails about every other run. Boards: 122.
 - Meeting meter (c4c783f), keys as a dialog (3d3d7c1) and the portal creator (2cf472d, served at /portal, no router writes). 1030 of 1031
   tests passed, merlin-pro was red before. Boards are merged (124); PortalDesigner and PhonePortalDesigner are drawn but mostly unchecked. Live: sha-2cf472d7fcfb.
+- One purpose on every page, lock, confirmation and sign-in (036d389): purpose.js, purpose-view.js; 106 screens watched in the demo, locks unchanged.
 
 Open:
 0. Level 4 on the real router. The app has no remove-node button. The boards show what stays changed in more detail than

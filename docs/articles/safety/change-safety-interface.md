@@ -43,6 +43,12 @@ Level 4 is locked while any device of somebody in the household is on the home W
 
 The owner can **unlock it for ten minutes with five keys**. The top bar then counts down and locks again with one press; a restart is always locked. Unlocking is not confirming: the change still asks for its own five keys. A change that waits until nobody is on the Wi-Fi needs no unlocking. Switching the lock off, under Change safety, takes the five keys too. What the brother says on that screen is made up and stamped so.
 
+## Narcissism meter
+
+Every madness adds to a meter that only goes up: Level 1 adds 1, Level 2 adds 5, Level 3 adds 20 and Level 4 adds 100. Each warning says what you will get, the message after a change says what you got, and the line under the top bar shows the number on every screen. The whole meter is on the permanent brother record, under Change safety and in Household, and **What he will bring up** lists everything with its date.
+
+Undo puts a setting back and never lowers the meter, and an undo is not counted as a new madness. Peace or marking a mistake leaves it too. There is no reset. What was already in the change history and on the record counts with its own date, because he brings up the past from years ago. Actions and reboots count when they are allowed to go. The file is `narcissism-meter.jsonl` in the data folder; it is only added to, each line carries the hash of the line before it, and a change made outside the app shows. It is a household joke, not a diagnosis, and nothing is sent anywhere.
+
 ## One purpose
 
 The app says everywhere that it has one purpose: to stop your brother getting mad. The line stands under every page heading with a reason of its own for that page, on the sign-in and loading screens, in the side bar, in the confirmations and on the Unkick page. What he would do is a guess and nothing is measured.

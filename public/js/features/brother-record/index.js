@@ -3,6 +3,7 @@
 // peace, notes and mistakes are added. The warnings read the same record.
 import { levelBadge, refreshAllowance, reportIncident } from "../change-safety/safety.js";
 import { STATE_ICON, dayOf, enoughLine, loadRecord, record, recordStrip, standingText, whyLine } from "../change-safety/record.js";
+import { narcissismCard, narcissismList } from "../change-safety/narcissism.js";
 import { AREAS, areaOf, cleanCheck, expectationsScene } from "../change-safety/rice.js";
 import { KINDS, localInput, timelineOf } from "./model.js";
 
@@ -19,6 +20,7 @@ async function render(ctx) {
     return undefined;
   }
   let view = await api.get("/api/safety/record");
+  let meter = await api.get("/api/safety/narcissism").catch(() => null);
   const filter = { q: "", kind: "all" };
   const fail = (error) => toast(error.message, "bad");
 
@@ -30,6 +32,7 @@ async function render(ctx) {
 
   async function refresh(next) {
     view = next ?? (await api.get("/api/safety/record"));
+    meter = await api.get("/api/safety/narcissism").catch(() => meter);
     await loadRecord();
     refreshAllowance();
     draw();
@@ -60,6 +63,17 @@ async function render(ctx) {
         h("button", { class: "btn f", onClick: () => addDialog() }, icon("gavel", "sm"), t("Put something on the record", "記低一單")),
         h("a", { class: "btn o", href: "/api/safety/record/export?format=json" }, icon("download", "sm"), "JSON"),
         h("a", { class: "btn o", href: "/api/safety/record/export?format=csv" }, icon("download", "sm"), "CSV")));
+  }
+
+  const meterHost = h("div", {});
+  function drawMeter() {
+    if (!meter) return patch(meterHost, h("div", { class: "note bad" }, icon("error"), h("div", {}, t("The narcissism meter can not be read.", "讀唔到自戀表。"))));
+    patch(meterHost, narcissismCard(meter, { onDetails: () => openDialog((close) => [
+      h("h2", { class: "h2" }, t("What he will bring up", "佢會翻出嚟嘅嘢")),
+      h("p", {}, t(`${meter.count} things since ${meter.since ? dayOf(meter.since) : "today"}, ${meter.total} in total. None of it ever goes away.`, `由 ${meter.since ? dayOf(meter.since) : "今日"} 到而家 ${meter.count} 件，合共 ${meter.total}。永遠唔會走。`)),
+      narcissismList(meter.events),
+      h("div", { class: "actions" }, h("button", { class: "btn f", onClick: () => close(true) }, t("Close", "關閉"))),
+    ], { label: t("What he will bring up", "佢會翻出嚟嘅嘢") }) }));
   }
 
   function drawList() {
@@ -142,10 +156,11 @@ async function render(ctx) {
   const settingsHost = h("div", {});
   function draw() {
     drawHero();
+    drawMeter();
     drawList();
     patch(settingsHost, settingsCard());
   }
-  ctx.root.append(ctx.page(label, lede, hero, expectationsScene(),
+  ctx.root.append(ctx.page(label, lede, hero, meterHost, expectationsScene(),
     h("section", { class: "card" }, h("div", { class: "br-tools" }, h("label", { class: "search" }, icon("search"), search), kinds), found, list), cleanCheck(), settingsHost));
   draw();
 

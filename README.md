@@ -76,6 +76,10 @@ two-key super confirmation can release one change once. See
 | --- | --- |
 | ![Bandwidth controls locked for one reason only](docs/captures/one-purpose.png) | ![The same on a phone](docs/captures/one-purpose-phone.png) |
 
+| Narcissism meter, permanent | Narcissism meter, phone |
+| --- | --- |
+| ![The narcissism meter](docs/captures/narcissism-meter.png) | ![The narcissism meter on a phone](docs/captures/narcissism-meter-phone.png) |
+
 | Portal creator | Portal creator, phone |
 | --- | --- |
 | ![The portal creator](docs/captures/portal-creator.png) | ![The portal creator on a phone](docs/captures/portal-creator-phone.png) |

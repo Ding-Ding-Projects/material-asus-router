@@ -19,6 +19,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import path from "node:path";
 import { BrotherRecord } from "./brother-record.mjs";
+import { NarcissismMeter } from "./narcissism-meter.mjs";
 import { Confirmations, LaunchSequences } from "./confirm.mjs";
 import { ConfigHistory } from "./history-repo.mjs";
 import { Household } from "./household.mjs";
@@ -65,6 +66,7 @@ export class SafetyService {
     this.history = new ConfigHistory({ dir: path.join(dataDir, "history", "router-config"), now });
     this.l4 = new L4Lock({ store, household: this.household, session, now });
     this.record = new BrotherRecord({ store, dir: dataDir, history: this.history, now });
+    this.narcissism = new NarcissismMeter({ dir: dataDir, history: this.history, record: this.record, now });
     this.ticking = false;
     engine.observer = {
       step: (runId, key, label, state, detail) => this.progress.step(runId, key, label, state, detail),
@@ -260,6 +262,7 @@ export class SafetyService {
     const { note: override, allowance } = await this.#allowanceCheck(level, w, body.override === true);
     const target = `action:${name}`;
     await this.#requireConfirmation({ who: w, target, level, proof: body.confirmation, allowance, begin: () => this.beginConfirmation({ who: w, target, impact: level, shortName: this.actionShortName(name, body) }) });
+    await this.narcissism.action({ ref: randomUUID(), level, what: this.actionShortName(name, body) }).catch(() => {});
     return { level, override };
   }
 
@@ -279,6 +282,7 @@ export class SafetyService {
     const sequence = this.launch.launch(id, w.userId);
     const runId = this.progress.start({ kind: "reboot", title: step("Reboot the router", "重啟路由器"), user: w.name, meta: { impact: 3 } });
     this.launch.attachRun(sequence, runId);
+    await this.narcissism.action({ ref: runId, level: 3, what: "Reboot" }).catch(() => {});
     void this.#reboot(runId).catch((error) => {
       this.progress.step(runId, "error", step("The reboot watcher stopped", "重啟監察停止咗"), "failed", error.message);
       this.progress.finish(runId, "failed", error.message);
@@ -432,6 +436,8 @@ export class SafetyService {
       trailers: { Mode: meta.mode ?? "review", Source: meta.source ?? "change", Impact: record.impact ?? 0, Guard: record.guardResult ?? "none", Keys: keys.join(","), Areas: areas.join(","), "Change-Id": record.id, Run: record.runId ?? "", Override: meta.override ?? "" },
     });
     await this.#stackAfter(record, meta);
+    // The change is done either way: a meter that can not be written is caught up at the next reading.
+    await this.narcissism.sync().catch(() => {});
   }
 
   #line(item) {
