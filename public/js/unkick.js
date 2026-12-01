@@ -13,6 +13,7 @@
   var lift = document.getElementById("lift");
   var again = document.getElementById("again");
   document.getElementById("note").textContent = t("This page can only lift a pause on the device you are using now. It never shows anyone else's devices.", "呢頁淨係可以解除你而家用緊嗰部裝置嘅暫停，唔會顯示其他人嘅裝置。");
+  document.getElementById("purpose").textContent = t("This app has one purpose: to stop a brother getting mad. Nothing else.", "呢個程式得一個用途：唔好畀個兄弟嬲，冇第二樣。");
   lift.textContent = t("Unkick me", "解除我嘅暫停");
   again.textContent = t("Check again", "再檢查");
 

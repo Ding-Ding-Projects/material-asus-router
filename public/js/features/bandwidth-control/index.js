@@ -162,7 +162,7 @@ async function screen(ctx) {
         h("h2", { class: "h2" }, title),
         h("p", {}, t(`This pauses ${who} only. Everyone else keeps their internet.`, `只會暫停 ${who}，其他人照常上網。`)),
         h("div", { class: `kick-impact ${brother ? "mad" : ""}` }, icon(brother ? "sentiment_extremely_dissatisfied" : "info", "sm"),
-          h("span", {}, brother ? t(`Level 1 for the network, but this is ${owner.name}'s device: expect your brother to notice.`, `對網絡係 1 級，但呢部係 ${owner.name} 嘅裝置：你個兄弟應該會發現。`) : t("Level 1: one device, nobody else is affected.", "1 級：得一部裝置，其他人唔受影響。"))),
+          h("span", {}, brother ? t(`Level 1 for the network, but this is ${owner.name}'s device: expect your brother to get mad. This app exists so that does not happen.`, `對網絡係 1 級，但呢部係 ${owner.name} 嘅裝置：你個兄弟會嬲。呢個程式就係為咗唔好發生呢件事。`) : t("Level 1: one device, nobody else is affected.", "1 級：得一部裝置，其他人唔受影響。"))),
         h("div", { class: "k" }, t("How", "點樣")),
         h("div", { class: "seg wrap", role: "radiogroup", "aria-label": t("How to pause", "點樣暫停") }, Object.entries(data.methods).map(([id, m]) => radio(choice.method === id, tt(m.label), () => { choice.method = id; redraw(); }))),
         h("p", { class: "t2" }, tt(data.methods[choice.method]?.about)),

@@ -8,6 +8,7 @@ import { PATIENCE_SECONDS, enoughLine, enoughNote, isNuclear, loadRecord, lots, 
 import { l4, minutesLeft, setL4, warPrevented } from "./war-prevented.js";
 import { brotherStatus, vault } from "./five-keys.js";
 import { madMeter } from "./mad-meter.js";
+import { afterLine } from "./purpose.js";
 import { riceLine } from "./rice.js";
 import { nextTurn, pickWords, someoneAtWork, thinkFirst, wordsOn } from "./words.js";
 import { simulateChange } from "./sims/index.js";
@@ -695,7 +696,7 @@ export function reportIncident(draft) {
 export function undoToast(record, preview) {
   const host = document.querySelector("#toasts");
   if (!host) return;
-  const el = h("div", { class: "toast undo-toast", role: "status" }, icon("check_circle", "sm"), h("span", { class: "grow" }, t("Applied.", "已套用。"), preview?.items?.length ? ` ${tt(preview.items[0].label)}${preview.items.length > 1 ? ` +${preview.items.length - 1}` : ""}` : ""),
+  const el = h("div", { class: "toast undo-toast", role: "status" }, icon("check_circle", "sm"), h("span", { class: "grow" }, tt(record_level(record, preview) >= 1 ? afterLine(Date.now() / 1000) : { en: "Applied.", yue: "已套用。" }), preview?.items?.length ? ` ${tt(preview.items[0].label)}${preview.items.length > 1 ? ` +${preview.items.length - 1}` : ""}` : ""),
     h("button", { class: "btn t sm", onClick: async () => { el.remove(); await undo(); } }, icon("undo", "sm"), t("Undo", "還原"), h("kbd", {}, SHORTCUTS.undo)));
   const level = record_level(record, preview);
   // It dropped something. If that started anything, it goes on the record while it is fresh.

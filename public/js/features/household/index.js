@@ -6,8 +6,9 @@
 // people by upload and download.
 import { api, bus, clear, h, icon, patch, request, t, tt, toast } from "../../core.js";
 import { madScale } from "../change-safety/mad-meter.js";
+import { purposeLine } from "../change-safety/purpose-view.js";
 import { riceLine } from "../change-safety/rice.js";
-import { whyLine } from "../change-safety/record.js";
+import { lots, whyLine } from "../change-safety/record.js";
 import { levelBadge, loadSafety, refreshAllowance, safety } from "../change-safety/safety.js";
 import { LEVEL_WORDS, presenceText, wiredOnlyNote } from "./model.js";
 import { memberCard } from "./people.js";
@@ -145,6 +146,7 @@ async function render(ctx, start = "people") {
   }
 
   page.append(h("div", { class: "rise" }, h("h1", { class: "disp" }, tt(label)), h("p", { class: "lede" }, t("Who lives here, when they are at work, asleep or home, and how much disturbance they will put up with. The router only looks at which home Wi-Fi a device is on.", "屋企有邊個、佢幾時返工、瞓覺或者喺屋企，以及佢可以接受幾多滋擾。路由器只睇裝置連住邊個屋企 Wi-Fi。"))), tabs, body);
+  if (lots()) page.append(purposeLine("household"));
   await loadSafety();
   await reloadAll();
   timer = setInterval(() => { if (state.tab === "presence") load().then(() => drawBody({ again: true })).catch(() => {}); }, 15000);

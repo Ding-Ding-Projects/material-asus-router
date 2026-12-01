@@ -1,4 +1,5 @@
 // First-run setup (owner, router, host key) and sign-in.
+import { purposeLine } from "../features/change-safety/purpose-view.js";
 import { api, auth, confirmDialog, copyText, getLang, h, icon, setLang, t, toast } from "../core.js";
 
 function frame(content, step) {
@@ -6,7 +7,8 @@ function frame(content, step) {
   return h("div", { class: "center" }, h("div", { class: "panel" },
     h("div", { class: "langbar" }, langSwitch()),
     step ? h("div", { class: "steps", "aria-label": t("Setup progress", "設定進度") }, names.map(([n], i) => h("span", { class: `step ${i + 1 === step ? "on" : i + 1 < step ? "done" : ""}`, "aria-current": i + 1 === step ? "step" : null }, h("span", { class: "num" }, i + 1 < step ? icon("check", "sm") : i + 1), n))) : null,
-    content));
+    content,
+    purposeLine()));
 }
 
 export function langSwitch() {

@@ -43,6 +43,12 @@ Level 4 is locked while any device of somebody in the household is on the home W
 
 The owner can **unlock it for ten minutes with five keys**. The top bar then counts down and locks again with one press; a restart is always locked. Unlocking is not confirming: the change still asks for its own five keys. A change that waits until nobody is on the Wi-Fi needs no unlocking. Switching the lock off, under Change safety, takes the five keys too. What the brother says on that screen is made up and stamped so.
 
+## One purpose
+
+The app says everywhere that it has one purpose: to stop your brother getting mad. The line stands under every page heading with a reason of its own for that page, on the sign-in and loading screens, in the side bar, in the confirmations and on the Unkick page. What he would do is a guess and nothing is measured.
+
+Locked settings say **Locked so brother stays calm**, and every lock reason ends with the same sentence. On the screens that share out the internet a note says that bandwidth controls are locked for one reason only. It says locked only while they are. Setting **Warnings** to fewer hides the page lines; the lock reasons stay. The locks themselves did not change.
+
 ## How mad he gets in a meeting
 
 Every level has a meter of ten flames, because even one second lights him up: none at Level 0, seven at Level 1, eight, nine and ten. It stands on every warning, in the vault and on War prevented, and all five together under Change safety and Household. It is a guess and says so; no meeting is read.

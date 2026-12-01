@@ -1,5 +1,6 @@
 // The frame around every screen: the single side bar, the phone bottom bar with
 // its menu sheet, and the top bar's popovers.
+import { PURPOSE_SHORT } from "./features/change-safety/purpose.js";
 import { clear, h, icon, t, tt } from "./core.js";
 
 const kv = {
@@ -23,7 +24,7 @@ export function sideNav({ sections, domainInfo, navigate, route, info }) {
   const fold = h("button", { class: "icb railfold", "aria-label": foldLabel, title: foldLabel, onClick: () => setNarrow(!el.classList.contains("narrow")) }, icon("left_panel_close"));
   const shut = h("button", { class: "icb railshut", "aria-label": t("Close the menu", "關閉選單"), onClick: () => closeMenu(true) }, icon("close"));
   const el = h("nav", { class: "rail", "aria-label": t("Sections", "版面") },
-    h("div", { class: "brandrow" }, h("div", { class: "logo" }, icon("router", "lg")), h("div", { class: "brand" }, "Material Asus Router", h("small", {}, `${info.model} · ${info.merlin ? "Merlin" : t("Stock firmware", "原廠韌體")}`)), fold, shut),
+    h("div", { class: "brandrow" }, h("div", { class: "logo" }, icon("router", "lg")), h("div", { class: "brand" }, "Material Asus Router", h("small", {}, `${info.model} · ${info.merlin ? "Merlin" : t("Stock firmware", "原廠韌體")}`), h("small", { class: "pm-short" }, tt(PURPOSE_SHORT))), fold, shut),
     h("label", { class: "railfind" }, icon("search", "sm"), find),
     list);
 

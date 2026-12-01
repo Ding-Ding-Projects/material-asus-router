@@ -2,7 +2,7 @@
   "name": "material-asus-router",
   "version": "0.1.0",
   "private": true,
-  "description": "A self-hosted web app that manages an Asus router over SSH with readable controls, previews and undo.",
+  "description": "Stops your brother getting mad: a self-hosted web app that manages an Asus router over SSH with readable controls, previews and undo.",
   "license": "MIT",
   "type": "module",
   "engines": {
