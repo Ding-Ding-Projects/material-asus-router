@@ -47,7 +47,7 @@
  "DimSumOnly.dc.html": 1250,
  "LiveMode.dc.html": 1490,
  "HistoryManager.dc.html": 2890,
- "FourKey.dc.html": 1810,
+ "FourKey.dc.html": 1760,
  "BrotherMad.dc.html": 4660,
  "MissileLaunch.dc.html": 1510,
  "RebootTimeline.dc.html": 1730,
@@ -60,9 +60,9 @@
  "Dsl.dc.html": 2070,
  "Main.dc.html": 1640,
  "Devices.dc.html": 1110,
- "WiFi.dc.html": 1530,
+ "WiFi.dc.html": 1550,
  "Modes.dc.html": 1130,
- "Household.dc.html": 1210,
+ "Household.dc.html": 1230,
  "WifiDiag.dc.html": 1340,
  "Changes.dc.html": 1210,
  "Settings.dc.html": 1400,
@@ -93,5 +93,6 @@
  "RecordWarnings.dc.html": 2120,
  "RecordLevel1.dc.html": 1240,
  "RecordRefusal.dc.html": 1290,
- "Nuclear.dc.html": 1120
+ "Nuclear.dc.html": 1120,
+ "WarPrevented.dc.html": 1120
 }

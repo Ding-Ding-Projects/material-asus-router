@@ -86,6 +86,7 @@ export function topbar() {
 <a class="avb" href="Settings.dc.html" aria-label="{{who}}">P</a></div>
 <sc-if value="{{moreOpen}}" hint-placeholder-val="{{ false }}"><div class="mmenu" role="menu">${menu}</div></sc-if>
 <a class="rs9 {{record}}" href="BrotherRecord.dc.html" aria-label="{{recW}}, {{recN}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{recD}}"/></svg><b>{{recW}}</b><span class="grow">{{recS}}</span><em>{{recN}}</em><u>{{recL}}</u></a>
+<sc-if value="{{l4Open}}" hint-placeholder-val="{{ false }}"><div class="ul22" role="status"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 7.6-1.8"/></svg><span>{{l4T}}</span><button onClick="{{l4Lock}}">{{l4B}}</button></div></sc-if>
 <div class="phead"><h1>{{title}}</h1><div class="mini"><svg viewBox="0 0 248 40" aria-hidden="true"><path class="l0" d="${MINI.P.all}"/><path class="l1" d="{{litD}}"/><path class="fl" d="{{litD}}"/><sc-for list="{{nodes}}" as="n" hint-placeholder-count="7"><circle class="{{n.c}}" cx="{{n.x}}" cy="{{n.y}}" r="{{n.r}}"/></sc-for></svg><span>{{affects}} <b>{{segName}}</b></span></div></div>
 <sc-if value="{{viewer}}" hint-placeholder-val="{{ false }}"><div class="ro robar" role="status">${ic('lock', 18)}<span><b>{{roT}}</b> {{roWhy}}</span></div></sc-if>
 <sc-if value="{{locked}}" hint-placeholder-val="{{ false }}"><div class="ro robar" role="status">${ic('lock', 18)}<span><b>{{polT}}</b> {{polWhy}}</span><button class="btn ton sm" onClick="{{unlock}}">{{polBtn}}</button></div></sc-if>
@@ -107,7 +108,10 @@ export function topbar() {
     const pol = p.policy === true || p.policy === 'true' || p.policy === 1 || p.policy === '1';
     const m = {}, mv = {}; ${JSON.stringify(MORE)}.forEach(r => { m[r[0]] = T(r[1], r[2]); mv[r[0]] = ''; });
     mv.lang = lang === 'en' ? 'English' : lang === 'yue' ? '繁體中文（香港）' : 'English + 中文'; mv.theme = dark ? T('Dark', '深色') : T('Light', '淺色'); mv.sound = T('On', '開'); mv.flo = T('Off', '閂');
-    return Object.assign(base, { title: p.title || 'Overview', tabs, nodes, litD: M.P[seg] || 'M0 0', segName: SN[lang === 'yue' ? 1 : 0], affects: T('Affects', '影響'), m, mv,
+    const l4Open = p.l4 === 'unlocked' && !s.re, left = s.left ?? 598;
+    if (typeof window !== 'undefined') { if (l4Open && !this._l4) this._l4 = setInterval(() => { const q = (this.state || {}).left ?? 598; this.setState(q > 1 ? { left: q - 1 } : { re: 1 }); }, 1000); if (!l4Open && this._l4) { clearInterval(this._l4); this._l4 = 0; } }
+    const l4C = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    return Object.assign(base, { l4Open, l4T: T('Level 4 unlocked, ' + l4C + ' left', '第 4 級解鎖咗，仲有 ' + l4C), l4B: T('Lock now', '而家鎖返'), l4Lock: () => this.setState({ re: 1 }), title: p.title || 'Overview', tabs, nodes, litD: M.P[seg] || 'M0 0', segName: SN[lang === 'yue' ? 1 : 0], affects: T('Affects', '影響'), m, mv,
       search: T('Search settings and screens', '搜尋設定同畫面'), rxLabel: T('Regular expression', '正則表達式'), rxOn: s.rx ? 'true' : 'false', flipRx: () => this.setState({ rx: !s.rx }),
       record, recD: RS.d, recW: T(RS.w[0], RS.w[1]), recS: T(RS.s[0], RS.s[1]), recN: RS.n + ' ' + T('on record', '單記錄'), recL: T('Open the record', '睇記錄'), alwC: record === 'war' ? 'r3' : record === 'settling' ? 'r2' : 'r1',
       alw: record === 'war' ? T('Allowance: level 0', '容許：第 0 級') : T('Allowance: level 1', '容許：第 1 級'), lrLabel: T('When changes are written', '幾時寫入變更'), review: T('Review', '檢視'), lri: rev ? 1 : 0, live: rev ? 'false' : 'true', rev: rev ? 'true' : 'false', setLive: () => this.setState({ rev: false }), setRev: () => this.setState({ rev: true }),
@@ -117,5 +121,5 @@ export function topbar() {
       who: T('Account: Pat, ', '帳戶：Pat，') + (role === 'owner' ? T('owner', '擁有人') : role === 'operator' ? T('operator', '操作員') : T('viewer', '檢視者')) });
   }
 }`;
-  return page('Top bar', markup, PR(1176, 200, { title: { editor: 'string', default: 'Overview', section: 'Content' }, tabs: { editor: 'string', default: 'Overview,Traffic,Health', section: 'Content' }, active: { editor: 'number', default: 0, section: 'Content' }, seg: { editor: 'enum', options: ['all', 'internet', 'router', 'radio', 'wired', 'devices', 'app'], default: 'all', section: 'Content' }, policy: { editor: 'boolean', default: false, section: 'Content' } }), script);
+  return page('Top bar', markup, PR(1176, 200, { title: { editor: 'string', default: 'Overview', section: 'Content' }, tabs: { editor: 'string', default: 'Overview,Traffic,Health', section: 'Content' }, active: { editor: 'number', default: 0, section: 'Content' }, l4: { editor: 'enum', options: ['off', 'locked', 'unlocked'], default: 'off', section: 'Content' }, seg: { editor: 'enum', options: ['all', 'internet', 'router', 'radio', 'wired', 'devices', 'app'], default: 'all', section: 'Content' }, policy: { editor: 'boolean', default: false, section: 'Content' } }), script);
 }

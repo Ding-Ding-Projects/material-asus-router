@@ -2,13 +2,32 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 119 boards (117 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 122 boards (120 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: you are in control
+## What changed in this pass: the key confirmation as a vault
+
+Design is not implementation. The app was being built to the same description in another lane; nothing here is evidence about it.
+
+- **Key confirmation, four and five keys** (redrawn, page `danger`, file `FourKey`): the status of the brother and the vault on the left, one card per key on the right, then Cancel and the turn button. The old board (a switch, a choice of three routers, a dial) is gone; the keys are those of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed.
+- **Phone: key confirmation** (new, page `phone`, file `PhoneKeys`): the same in one part that scrolls, with the vault staying at the top and a foot that always shows Cancel and the turn button.
+- **Vault**: a core of five segments (four at Levels 1 to 3) and a cylinder for each. A finished key turns its cylinder by 90 degrees with a spring, sends a beam to the core and lights its segment; undoing the key reverses it. Holding key 3 fills a ring round the core from the same number as the button. When every key is turned the segments slide apart, twelve bolts draw back, one soft ring spreads over 1.4 s and the button is enabled. Nothing strobes.
+- **Cards**: the next one is raised and open, done cards are one line with a tick and open again, later cards are dimmed and can be used in any order.
+- **Brother status**: a small house in five states (home, working, asleep, away, cannot tell) and a small shake in a war; where he is, the schedule, his devices on the Wi-Fi, what is allowed now (Level 1 at home, 0 asleep, 3 away, 1 when the app cannot tell, 0 in a war) against the level of the change, the record, and two sentences.
+- **Real input**: press and hold, the key combination, Escape and typing work on the board. They are read by one listener of the page, so two boards in one document do not answer together.
+- **Motion**: expressive has everything, standard keeps the turns and folds, calm, off and reduced motion are still and complete. The fill of the hold is progress, so it stays.
+- **Record**: the sentence says 105 days of peace, as the strip of the same board does.
+
+- **War prevented** (new, page `danger`, file `WarPrevented`) and **Phone: war prevented** (new, page `phone`, file `PhoneWarPrevented`): what appears on a Level 4 change while his devices are on. Beams from every side fizzle out on a shield dome, missiles stop against its inside, an angry brother stands on a cracking globe, mushroom clouds and radiation signs round it. His line is in a bubble with the stamp Made up; below it the three facts and the reason. Good, keep the peace is first and focused; waiting is next; the owner also has Unlock for 10 minutes with five keys, which goes to the keys. States: war prevented, for an operator, unlocked (10:00, really counting), calm still, five keys first, peace kept, waiting. The words are those of the app.
+- **Nothing flashes the screen**: one missile ends every half second in a soft ring of its own, which is two a second; cracks, clouds, signs and waves move slowly. Standard, calm, off and reduced motion show a whole still picture.
+- **Level 4 lock on other boards**: the switch Lock Level 4 while his devices are on, with its note and the unlock button, on Household; a lock mark on each Level 4 row of Wi-Fi (desktop and phone); and Level 4 unlocked, 9:58 left, Lock now as a line under the top strip. These three boards have a new Tweak, `level4` (locked, unlocked, off). The other boards do not show the line yet.
+
+Generator files added: `boards21.mjs`, `theme12.mjs`, `boards22.mjs`, `lock22.mjs`, `theme13.mjs`. The key part of `boards7.mjs` was removed.
+
+## What changed in the pass before: you are in control
 
 Design is not implementation. Nothing here is evidence about the app.
 
@@ -23,7 +42,7 @@ Kept as they were: the three-word screen, what the app never writes over SSH, th
 
 Generator files added: `boards20.mjs`, `theme11.mjs`.
 
-## What changed in the pass before: the permanent brother record
+## Two passes before: the permanent brother record
 
 Design is not implementation. The app work was going on in another lane at the same time; nothing here is evidence about it.
 
@@ -45,7 +64,7 @@ Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, fo
 
 Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
 
-## Two passes before: split view
+## Three passes before: split view
 
 Design is not implementation. The app screen was being built on dockview in another lane at the same time; nothing here is evidence about it.
 
@@ -60,7 +79,7 @@ No older board said that split panes were missing; the card that says so is in t
 
 Generator files added: `boards17.mjs`, `theme8.mjs`.
 
-## Three passes before: made-up words at Levels 2, 3 and 4
+## Four passes before: made-up words at Levels 2, 3 and 4
 
 Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
 
@@ -76,7 +95,7 @@ A change can drop a meeting while he is at work through this network, so the inv
 
 Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
 
-## Four passes before: Level 4
+## Five passes before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
@@ -93,7 +112,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## Five passes before: drama, history and live pages
+## Six passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -108,7 +127,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Six passes before: the Signal line
+## Seven passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -342,7 +361,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 **Wi-Fi** (`WiFi.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, hiding it, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network.
-- Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark.
+- Try: the lock mark on the Level 4 rows (opens War prevented), Tweaks > level4 unlocked (the line under the strip counts down, with Lock now), the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None. The small line in the header shows the radios this screen affects.
 - Normal motion: The band underline moves, details rise under their row, switches spring.
@@ -977,15 +996,15 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the two-key confirmation the app already asks for before a destructive action.
 - Still unbuilt in the real app: The full-screen scene, the cylinders and the sliding bolt are design only. On the canvas the hold is one click; the app uses a real press and hold, with the Space key for keyboards.
 
-**Four-key confirmation** (`FourKey.dc.html`, 1440 wide, fills, interactive)
+**Key confirmation, four and five keys** (`FourKey.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. At Level 4 key 1 asks for five ticks, the fifth being that it stays changed until somebody changes it back, and key 4 is held for 4 seconds instead of 1.5. Over the keys a calm line says that the owner is in control and why the keys are there.
-- Try: Level 4 in the header of the keys (key 1 becomes five ticks, key 4 a four-second hold), turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang.
-- Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Each key rotates a quarter turn in its lock and its card lifts and turns green; the next key to turn pulses; the arming bar grows through green, amber and red; the open launch pad action is the one filled button.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the two-key confirmation for destructive actions that the app already has.
-- Still unbuilt in the real app: Four keys, the three different key controls, the arming bar and the expiry are design only.
+- Shows: The confirmation before a change at home, drawn as a vault. Left: the status of the brother and under it the vault; right: one card per key. Five keys at Level 4, four at Levels 1 to 3, the keys of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed. Turning a key turns its cylinder by a quarter with a spring, sends a beam to the core and lights its segment; undoing it turns it back. Holding key 3 fills a ring round the core in step with the button. With every key turned the core opens, one soft ring goes out, and the one dangerous button is enabled. The card that is next is raised; done cards are one line with a tick and can be opened again; later cards are dimmed and can be used in any order. The brother card has a small house (Wi-Fi waves when he is home, a meeting light when he works, a dimmed lamp when he sleeps, dark windows when he is away, a question mark when the app cannot tell, a small shake in a war), where he is, what the schedule says, his devices on the Wi-Fi, what is allowed now against the level of this change, the record, and the two sentences. Cancel is always the first button.
+- Try: turn all five keys for real: tick, type RT-AX86U (a wrong letter shakes the card), press and hold key 3 (letting go drains it), Ctrl+Shift+Enter or the three taps (wrong order starts again), tick key 5, then Turn all five keys; open a done card and turn its key back; Cancel and Escape; under the cards the states, the level (1 to 4) and where he is; Tweaks > record peace, settling and war, motion standard and off, role operator, lang both, dark.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: Cylinders spring round by a quarter, a beam and a spark run to the core, segments light; at the end the segments slide apart, the twelve bolts draw back and one soft ring spreads over 1.4 s. Nothing strobes. A wrong name shakes its card once.
+- Normal motion: Cards raise and fold; the house moves slowly. Standard keeps the turns and folds only; off and reduced motion are still.
+- Stands for: the key confirmation of the app before a guarded change, and the household status.
+- Still unbuilt in the real app: Drawn while the app was being built to the same description in another lane; not evidence about it. A second person for the last key is design only.
 
 **Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
 
@@ -1056,6 +1075,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
 - Stands for: nothing yet: today the app simply loses its connection during a restart.
 - Still unbuilt in the real app: Listening for the router during a restart, the timeline, the ping strip and the rejoin list are design only.
+
+**War prevented** (`WarPrevented.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: What appears when somebody tries a Level 4 change while his devices are on and the lock is on. Full screen: an angry brother on a cracking globe, everything at once. Energy beams come from every side and fizzle out on a shield dome, his missiles stop against its inside, mushroom clouds stand on the horizon, radiation signs turn. WAR PREVENTED is the largest word. His line is in a big bubble with the stamp Made up, because nobody said it. Under it three facts: his devices are on, Level 4 is locked while they are on, nothing was changed; then why the lock is there. Good, keep the peace is first, largest and focused; then Wait until nobody is on the Wi-Fi; the owner also has Unlock for 10 minutes with five keys. States: war prevented, for an operator (no unlock button), unlocked with 10:00 counting down, calm still, the five keys first, and the two answers.
+- Try: the three buttons; Unlock, then Open the five keys; at the foot the states (Unlocked really counts) and As an operator; Tweaks > motion standard, calm and off, role operator, lang both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: Beams run inward, missiles rise to the dome one after another and end in a soft ring (two a second at most, nothing flashes the screen), cracks of the globe breathe over 3.4 s, clouds swell over 6 s, signs turn in 14 s, waves run over the dome, the title lands once.
+- Normal motion: The answer rises.
+- Stands for: the war prevented screen of the app and the Level 4 lock.
+- Still unbuilt in the real app: Drawn while the app was being built to the same description in another lane; not evidence about it. What happens after the keys (the unlocked screen) is a design; the app says it in a short message and in the strip.
 
 ### The permanent brother record and the warnings it puts everywhere (page id `record`)
 
@@ -1168,7 +1197,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 **Household** (`Household.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home.
-- Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer.
+- Try: Lock Level 4 while his devices are on and its Unlock button, Tweaks > level4 unlocked and off, the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None.
 - Normal motion: The bars grow from midnight; the chosen level tints.
@@ -1294,7 +1323,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 **Phone: Wi-Fi** (`PhoneWifi.dc.html`, 390 by 844, fixed root, interactive)
 
 - Shows: Wi-Fi at phone width: the band switcher, then one ruled list for the chosen band, 58 px a row, with the control or the value at the right and the risk as one dot and word.
-- Try: the bands, the switches, Tweaks > lang both, dark, role viewer.
+- Try: the bands, the switches, Tweaks > level4 unlocked (Lock now under the strip), lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None.
 - Normal motion: The band marker slides.
@@ -1460,6 +1489,26 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: A row opens under itself.
 - Stands for: logs at phone width.
 - Still unbuilt in the real app: Design only.
+
+**Phone: key confirmation** (`PhoneKeys.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The key confirmation at phone width: the level and the change, then one part that scrolls with the brother status, the vault (which stays at the top while the cards pass under it) and the key cards, and a foot that always shows Cancel and the turn button beside each other. Same keys, same states, every control at least 48 px.
+- Try: scroll down, tick, type RT-AX86U, hold key 3, tap 1, 2, 3 in order, tick key 5, turn; Cancel; the three canvas-only buttons at the bottom edge step through the states, the level and where he is; Tweaks > record war, motion off, lang both, role operator.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same cylinders, beams, hold ring and opening core, smaller.
+- Normal motion: Cards raise and fold; the house moves slowly.
+- Stands for: the key confirmation at phone width.
+- Still unbuilt in the real app: Drawn while the app was being built to the same description in another lane; not evidence about it.
+
+**Phone: war prevented** (`PhoneWarPrevented.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: War prevented at phone width: the scene at the top, the word across it, his line with its stamp, the three facts and the reason, and the buttons under each other with Good, keep the peace largest and focused.
+- Try: the buttons; the two canvas-only buttons at the bottom edge (state, operator); Tweaks > motion off, lang both, role operator.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same scene, smaller.
+- Normal motion: None.
+- Stands for: the war prevented screen at phone width.
+- Still unbuilt in the real app: Design only; the app was built in another lane.
 
 ### Shared shell components (page id `components`)
 
