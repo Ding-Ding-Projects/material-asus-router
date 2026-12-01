@@ -2447,7 +2447,7 @@
 .lkr17{grid-column:1/-1}.lkr17 .lk22{margin:0;white-space:normal;line-height:1.25;min-height:28px}
 .ph .pm-line{margin:0;padding:6px 10px 6px 8px;gap:9px;flex:none}.ph .pm-words{font-size:13.5px}.ph .pm-words span{font-size:12.5px}
 .ph .pm-lock{margin:0;flex-wrap:wrap;font-size:13.5px;padding:8px 10px 8px 12px;flex:none}.ph .pm-lock .btn{min-height:44px;width:100%}
-.lang-both.ph .pm-words span{font-size:12px}
+.lang-both.ph .pm-words b~span{display:none}.ph main.pc:has(>.pm-line){overflow-y:auto;scrollbar-width:none}
 
 /* ---------- the poster ---------- */
 .po27{--fc:oklch(.56 .23 25);--gw:oklch(.6 .23 30);--ba:28deg;--by:18px;--ps:.55;display:flex;flex-direction:column;gap:24px}

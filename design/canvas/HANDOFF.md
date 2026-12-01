@@ -2,13 +2,29 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 124 boards (122 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 126 boards (124 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: how mad he gets in a meeting
+## What changed in this pass: the one purpose
+
+Design is not implementation. The words are a copy of the app's own (`purposewords.mjs`, taken from `public/js/features/change-safety/purpose.js` while that file was on its way to main; replace it with an import then, as `words.mjs` does).
+
+- **The line with his face** is in the shared top bar, under the page heading, so every desktop board has it, with the line of its own screen or of its group (`purpose.mjs` holds the map). The face reddens, drops its brows and lets off steam over 7 s; standard has no steam; calm, off and reduced motion show it angry and still. On a phone it is the first thing of the page; with both languages the phone line keeps the mad line only, and a page that has the line scrolls.
+- **Bandwidth note**, with Unlock for 10 minutes for the owner: Traffic priority, Priority board, Channel spectrum, Speed lab, Who's using the most, and Kick and ban (there it is behind the open sheet).
+- **Locked setting tag**: Locked so brother stays calm, Super confirmation required, on its own line in the Level 4 rows of Wi-Fi; on the phone the lock mark keeps its size and the words are its accessible name.
+- **Short line**: the rail brand, Set up, and Start-up. The setup boards have the line with the purpose only. **Two-key confirmation** (desktop and phone) says why it is locked.
+- **One purpose** (new, page `record`, file `Purpose`) and **Phone: one purpose** (new, page `phone`, file `PhonePurpose`): the poster with the face through five levels.
+- **Left off**, because the line would push facts out of a full frame: Phone overview, Phone menu, Phone split view, Lock IP, Saved routers. The full-screen warnings and the pages outside the signed-in app have no page heading and no line. Boards with a full-screen scene have the line behind it.
+- Taller frames: Wi-Fi, Traffic priority, Priority board, Channel spectrum, Speed lab, Who's using the most.
+- **Looked at**: the poster at all five levels, in Cantonese dark still, both languages, dark standard, 1024 px, and on the phone in English, both languages and Cantonese dark; Wi-Fi in English, both, Cantonese dark; phone Wi-Fi, phone Devices; Traffic priority, Priority board, Channel spectrum, Speed lab, Who's using the most, Set up, Start-up, the two-key boards, Level 1. Every other board was rendered and measured (no sideways overflow in both languages), not looked at.
+- **Not checked**: the live canvas runtime, the climbing of the level by itself, the unlock button being pressed in a browser, Kick and ban with its sheet closed, the phone poster at 360 px, staged variants of the other boards. Filmed as stills only: the two posters, Traffic priority, Priority board and Wi-Fi.
+
+Generator files added: `purposewords.mjs`, `purpose.mjs`, `theme17.mjs`, `boards25.mjs`.
+
+## The pass before: how mad he gets in a meeting
 
 Design is not implementation. The app was being built to the same sentences in another lane; nothing here is evidence about it.
 
@@ -33,7 +49,7 @@ Design is not implementation. The app was being built to the same sentences in a
 
 Generator files added: `boards23.mjs`, `theme14.mjs`, `theme15.mjs`, `boards24.mjs`, `theme16.mjs`.
 
-## What changed in the pass before: the key confirmation as a vault
+## Two passes before: the key confirmation as a vault
 
 Design is not implementation. The app was being built to the same description in another lane; nothing here is evidence about it.
 
@@ -52,7 +68,7 @@ Design is not implementation. The app was being built to the same description in
 
 Generator files added: `boards21.mjs`, `theme12.mjs`, `boards22.mjs`, `lock22.mjs`, `theme13.mjs`. The key part of `boards7.mjs` was removed.
 
-## Two passes before: you are in control
+## Three passes before: you are in control
 
 Design is not implementation. Nothing here is evidence about the app.
 
