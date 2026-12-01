@@ -8,6 +8,12 @@ This folder holds the design canvas for Material Asus Router, a self-hosted web 
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
+## Fresh Material 3 (2026-12-01)
+
+- Every board now wears the fresh Material 3 Expressive look from `generator/themefresh.mjs`, laid over the older theme: a tonal side bar with pill indicators, a full-round search bar, 28 px tonal panels, pill buttons that squish when pressed, filled fields and emphasised headings. The dramatic scenes keep their own colours and motion.
+- New page **Fresh Material 3** (`fresh`, the launch page) with four boards made by `generator/fresh.mjs`: `FreshKit`, `FreshOverview`, `FreshWifi` (with the Explain side sheet) and `PhoneFresh`. Run `fresh.mjs` after `gen.mjs`, which rewrites `canvas.json`.
+- This direction replaces the line map, which stays on its own branch.
+
 ## What changed in this pass: the one purpose
 
 Design is not implementation. The words are a copy of the app's own (`purposewords.mjs`, taken from `public/js/features/change-safety/purpose.js` while that file was on its way to main; replace it with an import then, as `words.mjs` does).
