@@ -30,16 +30,16 @@
 .ln-p{--ln-c:oklch(.5 .12 62);--ln-cd:oklch(.84 .14 75);--ln-letter:"P"}
 .ln-r{--ln-c:oklch(.43 .035 250);--ln-cd:oklch(.82 .03 250);--ln-letter:"R"}
 .ln-a{--ln-c:oklch(.47 .085 205);--ln-cd:oklch(.83 .1 200);--ln-letter:"A"}
-[class*="ln-"]{--ln:var(--ln-c);--on-ln:#fff;--lp:linear-gradient(var(--ln),var(--ln))}
+[class*="ln-"]{--ln:var(--ln-c);--on-ln:#fff;--lp:linear-gradient(var(--ln),var(--ln));--lpx:var(--lp)}
 :root[data-theme="dark"] [class*="ln-"],.lm-dark [class*="ln-"],.lm-dark[class*="ln-"]{--ln:var(--ln-cd);--on-ln:oklch(.16 .02 250)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [class*="ln-"]{--ln:var(--ln-cd);--on-ln:oklch(.16 .02 250)}}
-/* vertical tracks; --lm-track wide. For a horizontal track rotate the angle by 90deg. --lm-dir: 180deg down, 90deg across */
+/* --lp is the vertical track, --lpx the same pattern across; --lm-track wide or high */
 .lm-track{width:var(--lm-track);background:var(--lp)}
-.ln-d{--lp:repeating-linear-gradient(var(--lm-dir,180deg),var(--ln) 0 22px,transparent 22px 30px)}
-.ln-w{--lp:linear-gradient(calc(var(--lm-dir,180deg) + 90deg),var(--ln) 0 36%,transparent 36% 64%,var(--ln) 64%)}
-.ln-n{--lp:radial-gradient(circle at center,var(--ln) 0 5px,transparent 5.5px) 0 0/14px 14px}
-.ln-l{--lp:linear-gradient(calc(var(--lm-dir,180deg) + 90deg),var(--ln) 0 22%,transparent 22% 78%,var(--ln) 78%),repeating-linear-gradient(var(--lm-dir,180deg),var(--ln) 0 4px,transparent 4px 14px)}
-.ln-s{--lp:repeating-linear-gradient(45deg,var(--ln) 0 5px,transparent 5px 9px)}
-.ln-p{--lp:linear-gradient(135deg,transparent 0 35%,var(--ln) 35% 65%,transparent 65%) 0 0/7px 14px,linear-gradient(225deg,transparent 0 35%,var(--ln) 35% 65%,transparent 65%) 7px 0/7px 14px}
-.ln-r{--lp:radial-gradient(circle at center,var(--ln) 0 6px,transparent 6.5px) 0 0/14px 28px,linear-gradient(calc(var(--lm-dir,180deg) + 90deg),transparent 40%,var(--ln) 40% 60%,transparent 60%)}
-.ln-a{--lp:repeating-linear-gradient(var(--lm-dir,180deg),var(--ln) 0 9px,transparent 9px 14px)}
+.ln-d{--lp:repeating-linear-gradient(180deg,var(--ln) 0 22px,transparent 22px 30px);--lpx:repeating-linear-gradient(90deg,var(--ln) 0 22px,transparent 22px 30px)}
+.ln-w{--lp:linear-gradient(90deg,var(--ln) 0 36%,transparent 36% 64%,var(--ln) 64%);--lpx:linear-gradient(180deg,var(--ln) 0 36%,transparent 36% 64%,var(--ln) 64%)}
+.ln-n{--lp:radial-gradient(circle at center,var(--ln) 0 5px,transparent 5.5px) 0 0/14px 14px;--lpx:radial-gradient(circle at center,var(--ln) 0 5px,transparent 5.5px) 0 0/14px 14px}
+.ln-l{--lp:linear-gradient(90deg,var(--ln) 0 22%,transparent 22% 78%,var(--ln) 78%),repeating-linear-gradient(180deg,var(--ln) 0 4px,transparent 4px 14px);--lpx:linear-gradient(180deg,var(--ln) 0 22%,transparent 22% 78%,var(--ln) 78%),repeating-linear-gradient(90deg,var(--ln) 0 4px,transparent 4px 14px)}
+.ln-s{--lp:repeating-linear-gradient(45deg,var(--ln) 0 5px,transparent 5px 9px);--lpx:repeating-linear-gradient(45deg,var(--ln) 0 5px,transparent 5px 9px)}
+.ln-p{--lp:linear-gradient(135deg,transparent 0 35%,var(--ln) 35% 65%,transparent 65%) 0 0/7px 14px,linear-gradient(225deg,transparent 0 35%,var(--ln) 35% 65%,transparent 65%) 7px 0/7px 14px;--lpx:linear-gradient(45deg,transparent 0 35%,var(--ln) 35% 65%,transparent 65%) 0 0/14px 7px,linear-gradient(135deg,transparent 0 35%,var(--ln) 35% 65%,transparent 65%) 0 7px/14px 7px}
+.ln-r{--lp:radial-gradient(circle at center,var(--ln) 0 6px,transparent 6.5px) 0 0/14px 28px,linear-gradient(90deg,transparent 40%,var(--ln) 40% 60%,transparent 60%);--lpx:radial-gradient(circle at center,var(--ln) 0 6px,transparent 6.5px) 0 0/28px 14px,linear-gradient(180deg,transparent 40%,var(--ln) 40% 60%,transparent 60%)}
+.ln-a{--lp:repeating-linear-gradient(180deg,var(--ln) 0 9px,transparent 9px 14px);--lpx:repeating-linear-gradient(90deg,var(--ln) 0 9px,transparent 9px 14px)}

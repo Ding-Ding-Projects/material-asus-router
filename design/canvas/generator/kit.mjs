@@ -7,7 +7,8 @@ import { line } from './line.mjs';
 import { foot } from './feet.mjs';
 import { STRIPD, DOCKW } from './record.mjs';
 import { line22 } from './lock22.mjs';
-import { BAND, phoneLine, phoneNote, pmId } from './purpose.mjs';
+import { BAND, SAY, TABLE, pmId } from './purpose.mjs';
+import { PNAVOF, boardPhone, boardRows, boardSheet, lineOfNav, stations } from './lm.mjs';
 
 export const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -120,10 +121,13 @@ const RUNTIME = `class Component extends DCLogic {
     const x = LOGIC ? LOGIC(h) : {};
     const extra = (h.extraPend || 0);
     const record = h.rec || p.record || 'peace', RS = D.rs[record] || D.rs.peace;
+    const LM = D.lm, boardRows = __BOARD__, bdA = !!V._bd, bwO = !!V._bw;
+    const allB = LM ? boardRows({ T, pm: LM.pm, say: LM.say, rs: RS, rk: LM.rk || (RS === D.rs.peace ? 'peace' : record), role, pol: false, un: false, bw: LM.band, bwOpen: bwO, l4T: '', pend: D.pend + pendKeys.length, found: LM.rk ? 0 : 3, acts: { record: 'PhoneRecord.dc.html', found: 'PhoneFoundOut.dc.html', review: 'PhoneGuard.dc.html', unlock: () => {}, band: () => set({ _bw: bwO ? 0 : 1 }), l4: () => {} } }) : [];
     return {
+      bdOn: allB.length > 0, bdAll: bdA, bdRowsAll: allB, bdOne: allB.slice(0, 1), bdN: allB.length > 1 ? '+' + (allB.length - 1) : '', bdName: T('Departures', '開出'), bdAria: bdA ? 'true' : 'false', bdFlip: () => set({ _bd: bdA ? 0 : 1 }),
       accent, dark, darkNum: dark ? 1 : 0, lang, role, firmware, motion,
       motionCls: motion === 'calm' || motion === 'off' ? 'calm' : motion === 'standard' ? 'std' : '',
-      rootCls: 'role-' + role + ' fw-' + firmware + ' lang-' + lang + ' st-' + stage,
+      rootCls: (dark ? 'lm-dark ' : '') + 'role-' + role + ' fw-' + firmware + ' lang-' + lang + ' st-' + stage,
       record: RS === D.rs.peace ? 'peace' : record, recD: RS.d, recW: T(RS.w[0], RS.w[1]), recS: T(RS.s[0], RS.s[1]), recN: RS.n + ' ' + T('on record', '單記錄'), recE: T('0.1 s is enough', '0.1 秒就夠'), recDock: T(RS.k[0], RS.k[1]),
       owner: role === 'owner', viewer: role === 'viewer', canWrite, notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
       fwName: firmware === 'merlin' ? 'Asuswrt-Merlin 388.8_4' : T('Stock ASUS 388.24198', '原廠 ASUS 388.24198'),
@@ -186,23 +190,25 @@ export function emit(spec) {
   const root = 'style="position:relative;--accent:{{accent}};--dark:{{darkNum}}"';
   const ro = `<sc-if value="{{viewer}}" hint-placeholder-val="{{ false }}"><div class="ro" role="status">${ic('lock', 18)}<span>{{readOnly}}</span></div></sc-if>`;
   let markup;
-  const pm = pmId(spec), pmPh = spec.kind === 'phone' && pm && !spec.noPm && !spec.bare ? phoneLine(L, pm) + (BAND.has(pm) ? phoneNote(L, ic) : '') : '';
+  const pm = pmId(spec), STN = stations(), navId = spec.kind === 'phone' ? PNAVOF[spec.file.replace('.dc.html', '')] || 'overview' : spec.nav, me = STN[navId], ln = lineOfNav(navId);
+  if (spec.kind === 'phone') D.lm = { pm: pm ? [TABLE[pm] || null] : null, band: BAND.has(pm), rk: spec.noRec ? 'none' : '', say: SAY };
   if (spec.kind === 'phone') {
     // spec.bare: a page outside the signed-in app, so no app bar, bottom bar or read-only banner
     const sb = `<div class="sb" aria-hidden="true"><span>19:49</span><span style="display:flex;gap:6px;align-items:center">${ic('wifi', 16, 2.4)}<svg width="26" height="13" viewBox="0 0 26 13"><rect x=".7" y=".7" width="22" height="11.6" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2.4" y="2.4" width="15" height="8.2" rx="2" fill="currentColor"/></svg></span></div>`;
-    const ab = `<header class="ab"><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Menu|選單')}">${ic('menu')}</a><h1>{{title}}</h1><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Search everything|搜尋所有嘢')}">${ic('search', 20)}</a><a class="icb" href="PhoneSettings.dc.html" aria-label="${L('Notifications, 4 unread|通知，4 則未讀')}">${ic('bell', 20)}<span class="dotb">4</span></a><a class="avb" href="PhoneSettings.dc.html" aria-label="${L('Account: Pat|帳戶：Pat')}">P</a></header>`;
-    const bn = `<nav class="bn" aria-label="${L('Main areas|主要功能')}">${PNAV.map((n, i) => `<a class="${i === spec.bn ? 'on' : ''}" href="${n[2]}"${i === spec.bn ? ' aria-current="page"' : ''}><span class="pl">${ic(n[0], 22)}</span>${L(n[1])}</a>`).join('')}</nav>`;
-    markup = `<div class="mx ph {{motionCls}} {{rootCls}}" ${root}>${sb}${spec.bare ? '' : ab}${spec.bare || spec.noRec ? '' : `<a class="rs9 ph9 {{record}}" href="PhoneRecord.dc.html"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{recD}}"/></svg><b>{{recW}}</b><span class="grow">{{recN}}, {{recE}}</span>${ic('chev', 16, 2.2)}</a>`}${spec.l4 ? line22(L) : ''}<main class="pc">${spec.bare ? '' : ro}${pmPh}${body}</main>${spec.noNav || spec.bare ? '' : bn}${C.over}</div>`;
+    const ab = `<header class="ab"><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Menu|選單')}">${ic('menu')}</a><span class="lt">${me[1]}</span><h1>{{title}}</h1><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Search everything|搜尋所有嘢')}">${ic('search', 20)}</a><a class="icb" href="PhoneSettings.dc.html" aria-label="${L('Notifications, 4 unread|通知，4 則未讀')}">${ic('bell', 20)}<span class="dotb">4</span></a><a class="avb" href="PhoneSettings.dc.html" aria-label="${L('Account: Pat|帳戶：Pat')}">P</a></header>`;
+    const pv = STN[me[7]], nx = STN[me[8]], stop = (q, cls) => q ? `<a class="sto ${cls}" href="${q[4]}.dc.html"><b>${q[1]}</b><span>${L(q[2] + '|' + q[3])}</span></a>` : `<span class="sto ${cls} end"><b>${L('End|總站')}</b></span>`;
+    const bn = `<nav class="bn lmb" aria-label="${L('This line|呢條線')}"><i class="tkx" aria-hidden="true"></i>${stop(pv, 'pv')}<a class="sto now" aria-current="page" href="#"><b>${me[1]}</b><span>${L(me[2] + '|' + me[3])}</span></a>${stop(nx, 'nx')}<a class="bb" href="PhoneLineMap.dc.html">${ic('mesh', 22)}<span>${L('Map|地圖')}</span></a><a class="bb" href="PhoneNav.dc.html">${ic('search', 22)}<span>${L('Search|搜尋')}</span></a></nav>`;
+    markup = `<div class="mx ph lmx ln-${ln} {{motionCls}} {{rootCls}}" ${root}>${sb}${spec.bare ? '' : ab}${spec.bare ? '' : boardPhone(ic, L)}${spec.l4 ? line22(L) : ''}<main class="pc">${body}</main>${spec.noNav || spec.bare ? '' : bn}${spec.bare ? '' : boardSheet(ic, L)}${C.over}</div>`;
   } else {
     const imp = 'lang="{{lang}}" role="{{role}}" firmware="{{firmware}}" motion="{{motion}}" accent="{{accent}}" dark="{{dark}}" record="{{record}}"' + (spec.l4 ? ' l4="{{x.l4}}"' : '');
-    markup = `<div class="mx shell {{motionCls}} {{rootCls}}" ${root}>
+    markup = `<div class="mx shell lmx ln-${ln} {{motionCls}} {{rootCls}}" ${root}>
 <div class="railwrap"><dc-import name="Rail" page="${spec.nav}" pending="{{pendCount}}" ${imp} hint-size="264px,900px"></dc-import></div>
-<div class="main"><dc-import name="TopBar" title="{{title}}" pm="${pm}" tabs="{{tabsStr}}" active="0" seg="${spec.seg || SEG[spec.nav] || 'app'}" policy="${spec.policy ? 1 : 0}" ${imp} hint-size="1176px,200px"></dc-import>
+<div class="main"><dc-import name="TopBar" title="{{title}}" pm="${pm}" nav="${spec.nav}" pending="{{pendCount}}" tabs="{{tabsStr}}" active="0" seg="${spec.seg || SEG[spec.nav] || 'app'}" policy="${spec.policy ? 1 : 0}" ${imp} hint-size="1176px,200px"></dc-import>
 <main class="content">${body}</main></div>${C.over}
 </div>`;
   }
   const logic = spec.logic ? spec.logic.toString() : 'null';
-  const script = RUNTIME.replace('__D__', JSON.stringify(D)).replace('__LOGIC__', () => logic);
+  const script = RUNTIME.replace('__BOARD__', () => boardRows.toString()).replace('__D__', JSON.stringify(D)).replace('__LOGIC__', () => logic);
   const ph = spec.kind === 'phone';
   const tw = TWEAKS(ph ? 390 : 1440, ph ? 844 : spec.h || 1600, spec.hasStage ? (spec.stage || 'ready') : null);
   if (spec.l4) tw.level4 = { editor: 'enum', options: ['locked', 'unlocked', 'off'], default: 'locked', section: 'Household' };

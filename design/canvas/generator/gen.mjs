@@ -33,6 +33,9 @@ import { CSS15 } from './theme15.mjs';
 import { B24 } from './boards24.mjs';
 import { CSS16 } from './theme16.mjs';
 import { B25 } from './boards25.mjs';
+import { B28 } from './boards28.mjs';
+import { CSS21 } from './theme21.mjs';
+import { CSS20 } from './theme20.mjs';
 import { B27 } from './boards27.mjs';
 import { CSS19 } from './theme19.mjs';
 import { B26 } from './boards26.mjs';
@@ -54,10 +57,10 @@ import { LCSS } from './line.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PROJ = path.join(here, '..', 'project');
 const PREV = process.env.PREVIEW_DIR || '';
-const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16, ...B17, ...B18, ...B19, ...B21, ...B22, ...B24, ...B25, ...B26, ...B27];
+const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16, ...B17, ...B18, ...B19, ...B21, ...B22, ...B24, ...B25, ...B26, ...B27, ...B28];
 const errors = [];
 
-fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11 + CSS12 + CSS13 + CSS14 + CSS15 + CSS16 + CSS17 + CSS18 + CSS19);
+fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11 + CSS12 + CSS13 + CSS14 + CSS15 + CSS16 + CSS17 + CSS18 + CSS19 + CSS20() + CSS21);
 fs.writeFileSync(path.join(PROJ, 'Rail.dc.html'), rail());
 fs.writeFileSync(path.join(PROJ, 'TopBar.dc.html'), topbar());
 const keep = new Set(['Rail.dc.html', 'TopBar.dc.html', ...SPECS.map(s => s.file)]);
@@ -147,6 +150,7 @@ scan(path.join(here, '..'));
 
 // ---- canvas.json ----
 const PAGES = [
+  ['linemap', 'The line map: the layout of every screen', 'red', ['LineMap', 'LineMapFull']],
   ['setup', 'Setup, onboarding and start-up', 'blue', ['Setup', 'Startup']], ['routers', 'Saved routers and connection keys', 'blue', ['Routers']], ['overview', 'Overview and notifications', 'blue', ['Main', 'Notifications']],
   ['modes', 'One-click modes', 'pink', ['Modes', 'ModeBuilder']], ['devices', 'Devices and Lock IP', 'teal', ['Devices', 'LockIp']], ['kick', 'Kick, ban and the public Unkick page', 'red', ['KickBan', 'Unkick']], ['wifi', 'Wi-Fi and AiMesh', 'teal', ['WiFi', 'Mesh']],
   ['network', 'Internet, local network, ports, traffic priority', 'green', ['Network', 'Lan', 'Qos']], ['security', 'Firewall, parental controls, VPN', 'red', ['Security', 'Firewall', 'Parental', 'Vpn']],
@@ -161,7 +165,7 @@ const PAGES = [
   ['history5', 'Full history and logs', 'pink', ['FullHistory', 'WanHistory', 'Logs', 'Recorder']], ['motion5', 'Motion', 'purple', ['MotionLanguage', 'LiveNoRedraw']],
   ['household', 'Household and who is using the most', 'teal', ['Household', 'Leaderboard']], ['wdiag', 'Wi-Fi diagnostics', 'teal', ['WifiDiag']], ['hardware', 'Ports and hardware', 'orange', ['PortsHardware']],
   ['services', 'Network services, web access and cloud', 'green', ['Services', 'Cloud']], ['fwint', 'Firewall internals', 'red', ['FirewallInternals']], ['guest', 'Guest Pro, captive portal and the welcome page designer', 'purple', ['GuestPro', 'PortalDesigner']], ['dsl', 'DSL', 'gray', ['Dsl']], ['addon', 'The router add-on page', 'orange', ['RouterAddon']],
-  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneSplitView', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad', 'PhoneLevel4', 'PhoneNuclear', 'PhoneRecord', 'PhoneRecordLevel1', 'PhoneHistory', 'PhoneWan', 'PhoneLogs', 'PhoneKeys', 'PhoneWarPrevented', 'PhonePortalDesigner', 'PhonePurpose', 'PhoneNarcissism', 'PhoneFoundOut']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
+  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneSplitView', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad', 'PhoneLevel4', 'PhoneNuclear', 'PhoneRecord', 'PhoneRecordLevel1', 'PhoneHistory', 'PhoneWan', 'PhoneLogs', 'PhoneKeys', 'PhoneWarPrevented', 'PhonePortalDesigner', 'PhonePurpose', 'PhoneNarcissism', 'PhoneFoundOut', 'PhoneLineMap']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
 ];
 const heights = fs.existsSync(path.join(here, 'heights.json')) ? JSON.parse(fs.readFileSync(path.join(here, 'heights.json'), 'utf8')) : {};
 const meta = {

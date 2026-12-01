@@ -295,6 +295,28 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 ## Pages and boards
 
+### The line map: the layout of every screen (page id `linemap`)
+
+**The line map** (`LineMap.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The whole idea on one board: the network is a transit system. Nine lines, each with a letter, a colour and a pattern; the station sign at a middle, a first, a last and a two-stop station; the departures board in six situations with every sentence of the app, worst first; the platform panels; loading as a train that moves along the stations with the real progress, and the same train stopped when the app cannot start; signing in; the phone bar. The rail on the left and the top of the page are the real shared parts.
+- Try: the sign and the situations of the board, Unlock for 10 minutes, the loading slider and Show the error, the rail (open a line), Show all on the board of the page, Full map; Tweaks > lang, dark, motion standard, calm and off, role, record.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The sign drops on its chains, the train slides to its stop, the flaps turn once, a line grows its track. Nothing repeats.
+- Normal motion: Stops grow on hover.
+- Stands for: design/line-map.md, which the app is being changed to in another lane.
+- Still unbuilt in the real app: Design only. Our own drawing: no real operator is copied.
+
+**Full map** (`LineMapFull.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Every line and station on one map that opens over the page with M: nine lines leave the router as a hub, each in its colour and pattern, with interchange stations larger. The train stands at the current station; a station with waiting changes has an amber mark and one with a problem a red mark, which flash once and then hold. Search with its regex button dims the rest, a line tile shows one line, and the foot says which station is chosen.
+- Try: any station, then Ride there (the train slides); the arrow keys on a focused station; search, the regex button, a line tile, Clear; Tweaks > lang both, dark, motion off.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The lines appear from the hub once (900 ms), the train slides to a chosen station over 700 ms.
+- Normal motion: Stations grow on hover and focus.
+- Stands for: the full map of design/line-map.md.
+- Still unbuilt in the real app: Design only. The stations are the screens of the canvas; the app draws its own from nav-model.js, which has more.
+
 ### Setup, onboarding and start-up (page id `setup`)
 
 **Set up** (`Setup.dc.html`, 1440 wide, fills, interactive)
@@ -1650,6 +1672,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: Cards rise.
 - Stands for: the screen and its scene at phone width.
 - Still unbuilt in the real app: A design, as on the desktop.
+
+**Phone: map** (`PhoneLineMap.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The map on a phone: nine letter tiles, and the chosen line as a vertical track with every station, 52 px a stop. The train is at the current one; search looks through all lines at once.
+- Try: the tiles, any station (the train moves), search; Tweaks > lang both, dark, motion.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The track grows when the line changes.
+- Normal motion: Stops arrive in turn.
+- Stands for: the map of the phone.
+- Still unbuilt in the real app: Design only.
 
 ### Shared shell components (page id `components`)
 

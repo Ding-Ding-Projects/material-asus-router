@@ -11,6 +11,10 @@
   },
   "pages": [
     {
+      "id": "linemap",
+      "name": "The line map: the layout of every screen"
+    },
+    {
       "id": "setup",
       "name": "Setup, onboarding and start-up"
     },
@@ -168,6 +172,26 @@
     }
   ],
   "boards": {
+    "LineMap.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3600,
+      "title": "The line map",
+      "page": "linemap",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "LineMapFull.dc.html": {
+      "x": 2080,
+      "y": 0,
+      "w": 1440,
+      "h": 1160,
+      "title": "Full map",
+      "page": "linemap",
+      "is_interactive": true,
+      "expand": "fill"
+    },
     "Setup.dc.html": {
       "x": 0,
       "y": 0,
@@ -1418,6 +1442,15 @@
       "page": "phone",
       "is_interactive": true
     },
+    "PhoneLineMap.dc.html": {
+      "x": 0,
+      "y": 7800,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: map",
+      "page": "phone",
+      "is_interactive": true
+    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1438,6 +1471,8 @@
     }
   },
   "order": [
+    "LineMap.dc.html",
+    "LineMapFull.dc.html",
     "Setup.dc.html",
     "Startup.dc.html",
     "Routers.dc.html",
@@ -1566,10 +1601,36 @@
     "PhonePurpose.dc.html",
     "PhoneNarcissism.dc.html",
     "PhoneFoundOut.dc.html",
+    "PhoneLineMap.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
   "notes": {
+    "s_linemap": {
+      "x": 1500,
+      "y": 0,
+      "w": 440,
+      "page": "linemap",
+      "fill": "red",
+      "text": "The whole idea on one board: the network is a transit system. Nine lines, each with a letter, a colour and a pattern; the station sign at a middle, a first, a last and a two-stop station; the departures board in six situations with every sentence of the app, worst first; the platform panels; loading as a train that moves along the stations with the real progress, and the same train stopped when the app cannot start; signing in; the phone bar. The rail on the left and the top of the page are the real shared parts. Try: the sign and the situations of the board, Unlock for 10 minutes, the loading slider and Show the error, the rail (open a line), Show all on the board of the page, Full map; Tweaks > lang, dark, motion standard, calm and off, role, record. Stands for: design/line-map.md, which the app is being changed to in another lane. Unbuilt in the app: Design only. Our own drawing: no real operator is copied."
+    },
+    "s_linemapfull": {
+      "x": 3580,
+      "y": 0,
+      "w": 440,
+      "page": "linemap",
+      "fill": "red",
+      "text": "Every line and station on one map that opens over the page with M: nine lines leave the router as a hub, each in its colour and pattern, with interchange stations larger. The train stands at the current station; a station with waiting changes has an amber mark and one with a problem a red mark, which flash once and then hold. Search with its regex button dims the rest, a line tile shows one line, and the foot says which station is chosen. Try: any station, then Ride there (the train slides); the arrow keys on a focused station; search, the regex button, a line tile, Clear; Tweaks > lang both, dark, motion off. Stands for: the full map of design/line-map.md. Unbuilt in the app: Design only. The stations are the screens of the canvas; the app draws its own from nav-model.js, which has more."
+    },
+    "t_linemap": {
+      "kind": "title1",
+      "x": 0,
+      "y": -300,
+      "w": 1900,
+      "maxW": 4020,
+      "page": "linemap",
+      "text": "The line map: the layout of every screen"
+    },
     "s_setup": {
       "x": 1500,
       "y": 0,
@@ -2926,6 +2987,14 @@
       "page": "phone",
       "fill": "pink",
       "text": "The same list at phone width, one card per thing with its three actions under it, and the scene as a full sheet with Not yet, hurry and Put it on the record under the thumb. The page scrolls. The narcissism card is left to its own board. Try: I know now, He found out, the two buttons of the scene; Tweaks > motion, dark, lang both, role operator. Stands for: the screen and its scene at phone width. Unbuilt in the app: A design, as on the desktop."
+    },
+    "s_phonelinemap": {
+      "x": 450,
+      "y": 7800,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The map on a phone: nine letter tiles, and the chosen line as a vertical track with every station, 52 px a stop. The train is at the current one; search looks through all lines at once. Try: the tiles, any station (the train moves), search; Tweaks > lang both, dark, motion. Stands for: the map of the phone. Unbuilt in the app: Design only."
     },
     "t_phone": {
       "kind": "title1",
