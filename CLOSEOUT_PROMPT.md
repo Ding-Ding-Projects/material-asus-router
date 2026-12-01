@@ -7,11 +7,11 @@ Continue Material Asus Router (public repository Ding-Ding-Projects/material-asu
 
 State on 2026-11-30:
 - On main: the Signal line interface, the recorder and Full history (0703f01, b5edeca), tighter masking
-  (a1b1b19) and the design boards (122 boards on 38 pages in design/canvas).
+  (a1b1b19) and the design boards (124 boards on 39 pages in design/canvas).
 - The recorder commits every router setting, readings, events, logs and internet addresses to
   history/recorder in the data folder every five minutes. It only reads the router, secrets are kept as
   fingerprints, nothing is sent anywhere. RECORD=0 turns it off.
-- Live: image sha-4ecc7a20410d, healthy.
+- Live: image sha-2cf472d7fcfb, healthy.
 - The two-key confirmation and the Level 2 and Level 3 warnings are new scenes; the confirmation was
   driven to a real token at 1280, 1440 and 390 pixels in the demo. Live pages: 26 screens watched for
   40 seconds in the demo, no element removed.
@@ -38,7 +38,7 @@ State on 2026-11-30:
 - Five-key vault with the brother status (4d42cc8) and the Level 4 lock with War prevented (4ecc7a2); 1020 of 1024 tests passed, one fixed
   after, merlin-pro was red before, entware fails about every other run. Boards: 122.
 - Meeting meter (c4c783f), keys as a dialog (3d3d7c1) and the portal creator (2cf472d, served at /portal, no router writes). 1030 of 1031
-  tests passed, merlin-pro was red before. Boards for these three are on design/meeting-mad-boards, not merged yet.
+  tests passed, merlin-pro was red before. Boards are merged (124); PortalDesigner and PhonePortalDesigner are drawn but mostly unchecked. Live: sha-2cf472d7fcfb.
 
 Open:
 0. Level 4 on the real router. The app has no remove-node button. The boards show what stays changed in more detail than
