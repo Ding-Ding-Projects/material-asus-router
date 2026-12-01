@@ -422,7 +422,7 @@ export async function confirmDialog(detail, context = {}) {
   const level = detail.impact ?? context.level ?? 1;
   if (!context.skipWarning && !context.warned && (await warnBrother(level, { name: detail.steps?.typeName?.shortName ?? "" })) !== true) return null;
   const people = detail.steps?.acknowledge?.people ?? [];
-  const input = { acked: [], typed: "", holdMs: 0, chord: false, permanent: false, noPeopleAck: people.length > 0 };
+  const input = { acked: [], typed: "", holdMs: 0, chord: false, permanent: false, tapNext: 1, noPeopleAck: people.length > 0 };
   const minMs = detail.steps?.hold?.minMs ?? 1500;
   const combo = detail.steps?.chord?.keys ?? SHORTCUTS.confirm;
   const five = Boolean(detail.steps?.permanent);
@@ -430,7 +430,6 @@ export async function confirmDialog(detail, context = {}) {
   const scene = vault(ORDER.length);
   const brother = brotherStatus(safety, level);
   const shortName = keyState(detail, input).shortName;
-  let tapNext = 1;
   let holdStart = 0;
   let holdTimer = null;
 
@@ -446,7 +445,7 @@ export async function confirmDialog(detail, context = {}) {
   const holdBtn = h("button", { class: "btn hold", type: "button", "aria-describedby": "hold-help" }, holdFill, h("span", { class: "hold-text" }, icon("touch_app", "sm"), holdText));
   const name = h("input", { type: "text", class: "field", autocomplete: "off", spellcheck: "false", "aria-label": t(`Type ${shortName}`, `輸入 ${shortName}`), placeholder: shortName, onInput: (e) => { input.typed = e.target.value; nameWrong.hidden = true; update(); }, onChange: () => { if (input.typed.trim() && !keyState(detail, input).keys.typeName) { nameWrong.hidden = false; cards[1].classList.remove("wrong"); void cards[1].offsetWidth; cards[1].classList.add("wrong"); } } });
   const nameWrong = h("p", { class: "fk-wrong", role: "alert", hidden: true }, icon("error", "sm"), t("That is not the name. Type it exactly.", "個名唔啱，要原字輸入。"));
-  const taps = [3, 1, 2].map((n) => h("button", { type: "button", class: "btn o", "aria-label": t(`Tap ${n}`, `撳 ${n}`), onClick: () => { if (n === tapNext) tapNext += 1; else tapNext = n === 1 ? 2 : 1; if (tapNext > 3) input.chord = true; update(); } }, String(n)));
+  const taps = [3, 1, 2].map((n) => h("button", { type: "button", class: "btn o", "aria-label": t(`Tap ${n}`, `撳 ${n}`), onClick: () => { if (n === input.tapNext) input.tapNext += 1; else input.tapNext = n === 1 ? 2 : 1; if (input.tapNext > 3) input.chord = true; update(); } }, String(n)));
   const cards = [
     card(1, "groups", t("Who it touches", "影響到邊個"), people.length
       ? people.map((p) => box(false, p.id === "household" ? t("I know every device at home will be affected.", "我知道屋企所有裝置都會受影響。") : t(`I know ${p.name.replace(/^Your /, "your ").replace(/^My /, "my ")}'s devices will be affected.`, `我知道${p.nameYue ?? p.name}嘅裝置會受影響。`), (on) => { input.acked = on ? [...input.acked, p.id] : input.acked.filter((x) => x !== p.id); }))
@@ -483,7 +482,7 @@ export async function confirmDialog(detail, context = {}) {
       if (fold && body.contains(document.activeElement)) lost = true;
       body.inert = fold;
     });
-    taps.forEach((b, n) => b.classList.toggle("ok", tapNext > [3, 1, 2][n] || input.chord));
+    taps.forEach((b, n) => b.classList.toggle("ok", input.tapNext > [3, 1, 2][n] || input.chord));
     holdText.textContent = s.keys.hold ? t("Held long enough", "撳得夠耐") : t("Press and hold", "撳住唔好放");
     holdBtn.classList.toggle("ok", s.keys.hold);
     go.disabled = !s.ready;
