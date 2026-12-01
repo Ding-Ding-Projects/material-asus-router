@@ -19,6 +19,8 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import path from "node:path";
 import { BrotherRecord } from "./brother-record.mjs";
+import { check as wifiCheck } from "../features/slow-wifi/index.mjs";
+import { FoundOut } from "./found-out.mjs";
 import { NarcissismMeter } from "./narcissism-meter.mjs";
 import { Confirmations, LaunchSequences } from "./confirm.mjs";
 import { ConfigHistory } from "./history-repo.mjs";
@@ -67,6 +69,7 @@ export class SafetyService {
     this.l4 = new L4Lock({ store, household: this.household, session, now });
     this.record = new BrotherRecord({ store, dir: dataDir, history: this.history, now });
     this.narcissism = new NarcissismMeter({ dir: dataDir, history: this.history, record: this.record, now });
+    this.foundOut = new FoundOut({ store, record: this.record, narcissism: this.narcissism, history: this.history, now, readFindings: async () => (await wifiCheck(await session.context({ fresh: true }))).findings });
     this.ticking = false;
     engine.observer = {
       step: (runId, key, label, state, detail) => this.progress.step(runId, key, label, state, detail),
