@@ -26,6 +26,8 @@ import { B19 } from './boards19.mjs';
 import { CSS11 } from './theme11.mjs';
 import { B21 } from './boards21.mjs';
 import { CSS12 } from './theme12.mjs';
+import { B22 } from './boards22.mjs';
+import { CSS13 } from './theme13.mjs';
 import { CSS9 } from './theme9.mjs';
 import { B18 } from './boards18.mjs';
 import { CSS8 } from './theme8.mjs';
@@ -42,10 +44,10 @@ import { LCSS } from './line.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PROJ = path.join(here, '..', 'project');
 const PREV = process.env.PREVIEW_DIR || '';
-const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16, ...B17, ...B18, ...B19, ...B21];
+const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16, ...B17, ...B18, ...B19, ...B21, ...B22];
 const errors = [];
 
-fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11 + CSS12);
+fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11 + CSS12 + CSS13);
 fs.writeFileSync(path.join(PROJ, 'Rail.dc.html'), rail());
 fs.writeFileSync(path.join(PROJ, 'TopBar.dc.html'), topbar());
 const keep = new Set(['Rail.dc.html', 'TopBar.dc.html', ...SPECS.map(s => s.file)]);
@@ -144,12 +146,12 @@ const PAGES = [
   ['app', 'Settings, tabs, appearance, language, modes, locks, regex, updates', 'purple', ['Settings', 'Tabs', 'Appearance', 'Language', 'Focus', 'Locks', 'Regex', 'Updates']], ['updates', 'App updates, results and release notes', 'purple', ['AppUpdate', 'StatusTakeover', 'ReleaseNotes']], ['navigation', 'Navigation, the More menu and split view', 'blue', ['Navigation', 'MoreMenu', 'SplitView']], ['tables', 'Table states', 'teal', ['TableStates']], ['inventory', 'Feature inventory and data folders', 'gray', ['FeatureInventory', 'DataFolders']],
   ['toolbox', 'Toolbox and server manager', 'green', ['Toolbox', 'ServerManager']], ['deploy', 'Deploy assistant and instances', 'gray', ['Deploy']], ['docs', 'Documentation website and offline docs', 'gray', ['Docs', 'Help']],
   ['ssh', 'SSH action catalogue, owner terminal, Entware, flash backup', 'red', ['SshActions', 'Terminal', 'Entware', 'FlashBackup']], ['fwup', 'Firmware upload, the dim sum moment and the three-word screen', 'orange', ['FirmwareUpload', 'DimSumOnly']],
-  ['live', 'Live mode and the History manager', 'pink', ['LiveMode', 'HistoryManager']], ['danger', 'Two keys, four keys, the brother warnings and their five levels, the World War 3 warning, the reboot launch and its live timeline', 'red', ['SuperConfirm', 'FourKey', 'BrotherMad', 'Level4', 'Nuclear', 'LevelScale', 'MadeUpWords', 'MissileLaunch', 'RebootTimeline']],
+  ['live', 'Live mode and the History manager', 'pink', ['LiveMode', 'HistoryManager']], ['danger', 'Two keys, four keys, the brother warnings and their five levels, the World War 3 warning, the reboot launch and its live timeline', 'red', ['SuperConfirm', 'FourKey', 'BrotherMad', 'Level4', 'Nuclear', 'LevelScale', 'MadeUpWords', 'MissileLaunch', 'RebootTimeline', 'WarPrevented']],
   ['record', 'The permanent brother record and the warnings it puts everywhere', 'red', ['BrotherRecord', 'RecordWarnings', 'RecordLevel1', 'RecordRefusal']],
   ['history5', 'Full history and logs', 'pink', ['FullHistory', 'WanHistory', 'Logs', 'Recorder']], ['motion5', 'Motion', 'purple', ['MotionLanguage', 'LiveNoRedraw']],
   ['household', 'Household and who is using the most', 'teal', ['Household', 'Leaderboard']], ['wdiag', 'Wi-Fi diagnostics', 'teal', ['WifiDiag']], ['hardware', 'Ports and hardware', 'orange', ['PortsHardware']],
   ['services', 'Network services, web access and cloud', 'green', ['Services', 'Cloud']], ['fwint', 'Firewall internals', 'red', ['FirewallInternals']], ['guest', 'Guest Pro and captive portal', 'purple', ['GuestPro']], ['dsl', 'DSL', 'gray', ['Dsl']], ['addon', 'The router add-on page', 'orange', ['RouterAddon']],
-  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneSplitView', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad', 'PhoneLevel4', 'PhoneNuclear', 'PhoneRecord', 'PhoneRecordLevel1', 'PhoneHistory', 'PhoneWan', 'PhoneLogs', 'PhoneKeys']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
+  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneSplitView', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad', 'PhoneLevel4', 'PhoneNuclear', 'PhoneRecord', 'PhoneRecordLevel1', 'PhoneHistory', 'PhoneWan', 'PhoneLogs', 'PhoneKeys', 'PhoneWarPrevented']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
 ];
 const heights = fs.existsSync(path.join(here, 'heights.json')) ? JSON.parse(fs.readFileSync(path.join(here, 'heights.json'), 'utf8')) : {};
 const meta = {

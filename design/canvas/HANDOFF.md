@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 120 boards (118 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 122 boards (120 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -21,7 +21,11 @@ Design is not implementation. The app was being built to the same description in
 - **Motion**: expressive has everything, standard keeps the turns and folds, calm, off and reduced motion are still and complete. The fill of the hold is progress, so it stays.
 - **Record**: the sentence says 105 days of peace, as the strip of the same board does.
 
-Generator files added: `boards21.mjs`, `theme12.mjs`. The key part of `boards7.mjs` was removed.
+- **War prevented** (new, page `danger`, file `WarPrevented`) and **Phone: war prevented** (new, page `phone`, file `PhoneWarPrevented`): what appears on a Level 4 change while his devices are on. Beams from every side fizzle out on a shield dome, missiles stop against its inside, an angry brother stands on a cracking globe, mushroom clouds and radiation signs round it. His line is in a bubble with the stamp Made up; below it the three facts and the reason. Good, keep the peace is first and focused; waiting is next; the owner also has Unlock for 10 minutes with five keys, which goes to the keys. States: war prevented, for an operator, unlocked (10:00, really counting), calm still, five keys first, peace kept, waiting. The words are those of the app.
+- **Nothing flashes the screen**: one missile ends every half second in a soft ring of its own, which is two a second; cracks, clouds, signs and waves move slowly. Standard, calm, off and reduced motion show a whole still picture.
+- **Level 4 lock on other boards**: the switch Lock Level 4 while his devices are on, with its note and the unlock button, on Household; a lock mark on each Level 4 row of Wi-Fi (desktop and phone); and Level 4 unlocked, 9:58 left, Lock now as a line under the top strip. These three boards have a new Tweak, `level4` (locked, unlocked, off). The other boards do not show the line yet.
+
+Generator files added: `boards21.mjs`, `theme12.mjs`, `boards22.mjs`, `lock22.mjs`, `theme13.mjs`. The key part of `boards7.mjs` was removed.
 
 ## What changed in the pass before: you are in control
 
@@ -357,7 +361,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 **Wi-Fi** (`WiFi.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, hiding it, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network.
-- Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark.
+- Try: the lock mark on the Level 4 rows (opens War prevented), Tweaks > level4 unlocked (the line under the strip counts down, with Lock now), the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None. The small line in the header shows the radios this screen affects.
 - Normal motion: The band underline moves, details rise under their row, switches spring.
@@ -1072,6 +1076,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: nothing yet: today the app simply loses its connection during a restart.
 - Still unbuilt in the real app: Listening for the router during a restart, the timeline, the ping strip and the rejoin list are design only.
 
+**War prevented** (`WarPrevented.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: What appears when somebody tries a Level 4 change while his devices are on and the lock is on. Full screen: an angry brother on a cracking globe, everything at once. Energy beams come from every side and fizzle out on a shield dome, his missiles stop against its inside, mushroom clouds stand on the horizon, radiation signs turn. WAR PREVENTED is the largest word. His line is in a big bubble with the stamp Made up, because nobody said it. Under it three facts: his devices are on, Level 4 is locked while they are on, nothing was changed; then why the lock is there. Good, keep the peace is first, largest and focused; then Wait until nobody is on the Wi-Fi; the owner also has Unlock for 10 minutes with five keys. States: war prevented, for an operator (no unlock button), unlocked with 10:00 counting down, calm still, the five keys first, and the two answers.
+- Try: the three buttons; Unlock, then Open the five keys; at the foot the states (Unlocked really counts) and As an operator; Tweaks > motion standard, calm and off, role operator, lang both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: Beams run inward, missiles rise to the dome one after another and end in a soft ring (two a second at most, nothing flashes the screen), cracks of the globe breathe over 3.4 s, clouds swell over 6 s, signs turn in 14 s, waves run over the dome, the title lands once.
+- Normal motion: The answer rises.
+- Stands for: the war prevented screen of the app and the Level 4 lock.
+- Still unbuilt in the real app: Drawn while the app was being built to the same description in another lane; not evidence about it. What happens after the keys (the unlocked screen) is a design; the app says it in a short message and in the strip.
+
 ### The permanent brother record and the warnings it puts everywhere (page id `record`)
 
 **Permanent brother record** (`BrotherRecord.dc.html`, 1440 wide, fills, interactive)
@@ -1183,7 +1197,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 **Household** (`Household.dc.html`, 1440 wide, fills, interactive)
 
 - Shows: The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home.
-- Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer.
+- Try: Lock Level 4 while his devices are on and its Unlock button, Tweaks > level4 unlocked and off, the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None.
 - Normal motion: The bars grow from midnight; the chosen level tints.
@@ -1309,7 +1323,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 **Phone: Wi-Fi** (`PhoneWifi.dc.html`, 390 by 844, fixed root, interactive)
 
 - Shows: Wi-Fi at phone width: the band switcher, then one ruled list for the chosen band, 58 px a row, with the control or the value at the right and the risk as one dot and word.
-- Try: the bands, the switches, Tweaks > lang both, dark, role viewer.
+- Try: the bands, the switches, Tweaks > level4 unlocked (Lock now under the strip), lang both, dark, role viewer.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
 - Dramatic motion: None.
 - Normal motion: The band marker slides.
@@ -1485,6 +1499,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: Cards raise and fold; the house moves slowly.
 - Stands for: the key confirmation at phone width.
 - Still unbuilt in the real app: Drawn while the app was being built to the same description in another lane; not evidence about it.
+
+**Phone: war prevented** (`PhoneWarPrevented.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: War prevented at phone width: the scene at the top, the word across it, his line with its stamp, the three facts and the reason, and the buttons under each other with Good, keep the peace largest and focused.
+- Try: the buttons; the two canvas-only buttons at the bottom edge (state, operator); Tweaks > motion off, lang both, role operator.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same scene, smaller.
+- Normal motion: None.
+- Stands for: the war prevented screen at phone width.
+- Still unbuilt in the real app: Design only; the app was built in another lane.
 
 ### Shared shell components (page id `components`)
 

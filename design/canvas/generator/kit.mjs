@@ -6,6 +6,7 @@ import { wavyRing } from './theme.mjs';
 import { line } from './line.mjs';
 import { foot } from './feet.mjs';
 import { STRIPD, DOCKW } from './record.mjs';
+import { line22 } from './lock22.mjs';
 
 export const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -167,7 +168,7 @@ const PNAV = [['home', 'Overview|概覽', 'Phone.dc.html'], ['laptop', 'Devices|
 const SEG = { overview: 'all', devices: 'devices', lockip: 'devices', household: 'devices', leaderboard: 'devices', parental: 'devices', kick: 'devices', wifi: 'radio', aimesh: 'radio', wifidiag: 'radio', guestpro: 'radio', edspec: 'radio', edsched: 'radio', internet: 'internet', dsl: 'internet', speedlab: 'internet', vpn: 'internet', edvpn: 'internet', cloud: 'internet', lan: 'wired', edmap: 'all', edports: 'wired', eddhcp: 'wired', hardware: 'wired', qos: 'router', edprio: 'router', firewall: 'router', edrules: 'router', fwinternals: 'router', firmware: 'router', fwupload: 'router', system: 'router', usb: 'router', jobs: 'router', backup: 'router', advanced: 'router', sshactions: 'router', terminal: 'router', entware: 'router', flashbackup: 'router', reboot: 'router', services: 'router', utilities: 'router', tools: 'router', fourkey: 'router', modes: 'all', live: 'router', history: 'router', historymgr: 'router' };
 
 export function emit(spec) {
-  const C = mk(spec);
+  const C = mk(spec); C.ph22 = spec.kind === 'phone'; C.lock22 = !!spec.l4;
   const DEF = { empty: ['box', 'Nothing here yet|呢度暫時乜都冇', 'Connect the router or add the first item and this page fills in.|連接路由器或者加第一項，呢頁就會有嘢。', 'Get started|開始'], ok: ['Applied and verified|已套用同驗證', 'The router confirmed the change. You can undo it from change history.|路由器確認咗變更。可以喺變更記錄度還原。'], no: ['The change did not go through|變更未成功', 'The router closed the SSH session before confirming, so the guard put the old values back.|路由器未確認就斷咗 SSH，守護功能已經放返舊數值。'] };
   let body = spec.build(C);
   if (spec.hasStage) body = C.staged(body, Object.assign({}, DEF, spec.st || {}));
@@ -189,9 +190,9 @@ export function emit(spec) {
     const sb = `<div class="sb" aria-hidden="true"><span>19:49</span><span style="display:flex;gap:6px;align-items:center">${ic('wifi', 16, 2.4)}<svg width="26" height="13" viewBox="0 0 26 13"><rect x=".7" y=".7" width="22" height="11.6" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2.4" y="2.4" width="15" height="8.2" rx="2" fill="currentColor"/></svg></span></div>`;
     const ab = `<header class="ab"><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Menu|選單')}">${ic('menu')}</a><h1>{{title}}</h1><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Search everything|搜尋所有嘢')}">${ic('search', 20)}</a><a class="icb" href="PhoneSettings.dc.html" aria-label="${L('Notifications, 4 unread|通知，4 則未讀')}">${ic('bell', 20)}<span class="dotb">4</span></a><a class="avb" href="PhoneSettings.dc.html" aria-label="${L('Account: Pat|帳戶：Pat')}">P</a></header>`;
     const bn = `<nav class="bn" aria-label="${L('Main areas|主要功能')}">${PNAV.map((n, i) => `<a class="${i === spec.bn ? 'on' : ''}" href="${n[2]}"${i === spec.bn ? ' aria-current="page"' : ''}><span class="pl">${ic(n[0], 22)}</span>${L(n[1])}</a>`).join('')}</nav>`;
-    markup = `<div class="mx ph {{motionCls}} {{rootCls}}" ${root}>${sb}${spec.bare ? '' : ab}${spec.bare || spec.noRec ? '' : `<a class="rs9 ph9 {{record}}" href="PhoneRecord.dc.html"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{recD}}"/></svg><b>{{recW}}</b><span class="grow">{{recN}}, {{recE}}</span>${ic('chev', 16, 2.2)}</a>`}<main class="pc">${spec.bare ? '' : ro}${body}</main>${spec.noNav || spec.bare ? '' : bn}${C.over}</div>`;
+    markup = `<div class="mx ph {{motionCls}} {{rootCls}}" ${root}>${sb}${spec.bare ? '' : ab}${spec.bare || spec.noRec ? '' : `<a class="rs9 ph9 {{record}}" href="PhoneRecord.dc.html"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{recD}}"/></svg><b>{{recW}}</b><span class="grow">{{recN}}, {{recE}}</span>${ic('chev', 16, 2.2)}</a>`}${spec.l4 ? line22(L) : ''}<main class="pc">${spec.bare ? '' : ro}${body}</main>${spec.noNav || spec.bare ? '' : bn}${C.over}</div>`;
   } else {
-    const imp = 'lang="{{lang}}" role="{{role}}" firmware="{{firmware}}" motion="{{motion}}" accent="{{accent}}" dark="{{dark}}" record="{{record}}"';
+    const imp = 'lang="{{lang}}" role="{{role}}" firmware="{{firmware}}" motion="{{motion}}" accent="{{accent}}" dark="{{dark}}" record="{{record}}"' + (spec.l4 ? ' l4="{{x.l4}}"' : '');
     markup = `<div class="mx shell {{motionCls}} {{rootCls}}" ${root}>
 <div class="railwrap"><dc-import name="Rail" page="${spec.nav}" pending="{{pendCount}}" ${imp} hint-size="264px,900px"></dc-import></div>
 <div class="main"><dc-import name="TopBar" title="{{title}}" tabs="{{tabsStr}}" active="0" seg="${spec.seg || SEG[spec.nav] || 'app'}" policy="${spec.policy ? 1 : 0}" ${imp} hint-size="1176px,200px"></dc-import>
@@ -201,5 +202,7 @@ export function emit(spec) {
   const logic = spec.logic ? spec.logic.toString() : 'null';
   const script = RUNTIME.replace('__D__', JSON.stringify(D)).replace('__LOGIC__', () => logic);
   const ph = spec.kind === 'phone';
-  return page(spec.name, markup, TWEAKS(ph ? 390 : 1440, ph ? 844 : spec.h || 1600, spec.hasStage ? (spec.stage || 'ready') : null), script);
+  const tw = TWEAKS(ph ? 390 : 1440, ph ? 844 : spec.h || 1600, spec.hasStage ? (spec.stage || 'ready') : null);
+  if (spec.l4) tw.level4 = { editor: 'enum', options: ['locked', 'unlocked', 'off'], default: 'locked', section: 'Household' };
+  return page(spec.name, markup, tw, script);
 }

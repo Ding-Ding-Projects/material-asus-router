@@ -277,7 +277,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1530,
+      "h": 1550,
       "title": "Wi-Fi",
       "page": "wifi",
       "is_interactive": true,
@@ -953,6 +953,16 @@
       "is_interactive": true,
       "expand": "fill"
     },
+    "WarPrevented.dc.html": {
+      "x": 0,
+      "y": 8690,
+      "w": 1440,
+      "h": 1120,
+      "title": "War prevented",
+      "page": "danger",
+      "is_interactive": true,
+      "expand": "fill"
+    },
     "BrotherRecord.dc.html": {
       "x": 0,
       "y": 0,
@@ -1057,7 +1067,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1210,
+      "h": 1230,
       "title": "Household",
       "page": "household",
       "is_interactive": true,
@@ -1323,6 +1333,15 @@
       "page": "phone",
       "is_interactive": true
     },
+    "PhoneWarPrevented.dc.html": {
+      "x": 3090,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: war prevented",
+      "page": "phone",
+      "is_interactive": true
+    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1422,6 +1441,7 @@
     "MadeUpWords.dc.html",
     "MissileLaunch.dc.html",
     "RebootTimeline.dc.html",
+    "WarPrevented.dc.html",
     "BrotherRecord.dc.html",
     "RecordWarnings.dc.html",
     "RecordLevel1.dc.html",
@@ -1461,6 +1481,7 @@
     "PhoneWan.dc.html",
     "PhoneLogs.dc.html",
     "PhoneKeys.dc.html",
+    "PhoneWarPrevented.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
@@ -1613,7 +1634,7 @@
       "w": 440,
       "page": "wifi",
       "fill": "teal",
-      "text": "Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, hiding it, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network. Try: the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark. Stands for: the Wi-Fi screen. Unbuilt in the app: The band switcher and the join code panel are design only."
+      "text": "Wi-Fi as one band switcher over one ruled list. The switcher shows each band with its channel, devices and airtime; the list below belongs to the chosen band. Every row has the label and one line of help on the left, one risk dot with its word (the name, hiding it, the password, the security mode and Smart Connect carry the Level 4 mark), the control right aligned in a fixed column, and the details behind the info button. On the right, the join code and the guest network. Try: the lock mark on the Level 4 rows (opens War prevented), Tweaks > level4 unlocked (the line under the strip counts down, with Lock now), the three bands, any control (the dock counts it), the info buttons (the detail opens under the row), show and hide the password, Guest network, Tweaks > role viewer, firmware stock, dark. Stands for: the Wi-Fi screen. Unbuilt in the app: The band switcher and the join code panel are design only."
     },
     "s_mesh": {
       "x": 3580,
@@ -2322,6 +2343,14 @@
       "fill": "red",
       "text": "What happens after lift-off, live: a hero with the elapsed time and a seven-point timeline whose marker travels as each stage is seen (command sent, SSH closed, radios down, system starting, internet up, Wi-Fi up, devices back), a ping strip that turns red while the router is silent, each stage with its expected and actual time, the devices rejoining one by one, how the brother level cools as things return, and what the app does if the router does not come back. Try: Next stage (the marker travels, the ping strip grows, devices turn green, the level cools), Replay from the start, Tweaks > stage success and failure (not back after 5 minutes), motion calm, role viewer (can watch), lang. Stands for: nothing yet: today the app simply loses its connection during a restart. Unbuilt in the app: Listening for the router during a restart, the timeline, the ping strip and the rejoin list are design only."
     },
+    "s_warprevented": {
+      "x": 1500,
+      "y": 8690,
+      "w": 440,
+      "page": "danger",
+      "fill": "red",
+      "text": "What appears when somebody tries a Level 4 change while his devices are on and the lock is on. Full screen: an angry brother on a cracking globe, everything at once. Energy beams come from every side and fizzle out on a shield dome, his missiles stop against its inside, mushroom clouds stand on the horizon, radiation signs turn. WAR PREVENTED is the largest word. His line is in a big bubble with the stamp Made up, because nobody said it. Under it three facts: his devices are on, Level 4 is locked while they are on, nothing was changed; then why the lock is there. Good, keep the peace is first, largest and focused; then Wait until nobody is on the Wi-Fi; the owner also has Unlock for 10 minutes with five keys. States: war prevented, for an operator (no unlock button), unlocked with 10:00 counting down, calm still, the five keys first, and the two answers. Try: the three buttons; Unlock, then Open the five keys; at the foot the states (Unlocked really counts) and As an operator; Tweaks > motion standard, calm and off, role operator, lang both. Stands for: the war prevented screen of the app and the Level 4 lock. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it. What happens after the keys (the unlocked screen) is a design; the app says it in a short message and in the strip."
+    },
     "t_danger": {
       "kind": "title1",
       "x": 0,
@@ -2444,7 +2473,7 @@
       "w": 440,
       "page": "household",
       "fill": "teal",
-      "text": "The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home. Try: the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer. Stands for: the household screen. Unbuilt in the app: The day bars are design only; the app has the hours as fields."
+      "text": "The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home. Try: Lock Level 4 while his devices are on and its Unlock button, Tweaks > level4 unlocked and off, the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer. Stands for: the household screen. Unbuilt in the app: The day bars are design only; the app has the hours as fields."
     },
     "s_leaderboard": {
       "x": 3580,
@@ -2604,7 +2633,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Wi-Fi at phone width: the band switcher, then one ruled list for the chosen band, 58 px a row, with the control or the value at the right and the risk as one dot and word. Try: the bands, the switches, Tweaks > lang both, dark, role viewer. Stands for: the Wi-Fi screen at phone width. Unbuilt in the app: The band switcher and the single list are design only."
+      "text": "Wi-Fi at phone width: the band switcher, then one ruled list for the chosen band, 58 px a row, with the control or the value at the right and the risk as one dot and word. Try: the bands, the switches, Tweaks > level4 unlocked (Lock now under the strip), lang both, dark, role viewer. Stands for: the Wi-Fi screen at phone width. Unbuilt in the app: The band switcher and the single list are design only."
     },
     "s_phonenav": {
       "x": 2510,
@@ -2741,6 +2770,14 @@
       "page": "phone",
       "fill": "pink",
       "text": "The key confirmation at phone width: the level and the change, then one part that scrolls with the brother status, the vault (which stays at the top while the cards pass under it) and the key cards, and a foot that always shows Cancel and the turn button beside each other. Same keys, same states, every control at least 48 px. Try: scroll down, tick, type RT-AX86U, hold key 3, tap 1, 2, 3 in order, tick key 5, turn; Cancel; the three canvas-only buttons at the bottom edge step through the states, the level and where he is; Tweaks > record war, motion off, lang both, role operator. Stands for: the key confirmation at phone width. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it."
+    },
+    "s_phonewarprevented": {
+      "x": 3540,
+      "y": 5200,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "War prevented at phone width: the scene at the top, the word across it, his line with its stamp, the three facts and the reason, and the buttons under each other with Good, keep the peace largest and focused. Try: the buttons; the two canvas-only buttons at the bottom edge (state, operator); Tweaks > motion off, lang both, role operator. Stands for: the war prevented screen at phone width. Unbuilt in the app: Design only; the app was built in another lane."
     },
     "t_phone": {
       "kind": "title1",

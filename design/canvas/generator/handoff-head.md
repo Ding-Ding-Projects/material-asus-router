@@ -2,7 +2,7 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 120 boards (118 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 122 boards (120 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
@@ -21,7 +21,11 @@ Design is not implementation. The app was being built to the same description in
 - **Motion**: expressive has everything, standard keeps the turns and folds, calm, off and reduced motion are still and complete. The fill of the hold is progress, so it stays.
 - **Record**: the sentence says 105 days of peace, as the strip of the same board does.
 
-Generator files added: `boards21.mjs`, `theme12.mjs`. The key part of `boards7.mjs` was removed.
+- **War prevented** (new, page `danger`, file `WarPrevented`) and **Phone: war prevented** (new, page `phone`, file `PhoneWarPrevented`): what appears on a Level 4 change while his devices are on. Beams from every side fizzle out on a shield dome, missiles stop against its inside, an angry brother stands on a cracking globe, mushroom clouds and radiation signs round it. His line is in a bubble with the stamp Made up; below it the three facts and the reason. Good, keep the peace is first and focused; waiting is next; the owner also has Unlock for 10 minutes with five keys, which goes to the keys. States: war prevented, for an operator, unlocked (10:00, really counting), calm still, five keys first, peace kept, waiting. The words are those of the app.
+- **Nothing flashes the screen**: one missile ends every half second in a soft ring of its own, which is two a second; cracks, clouds, signs and waves move slowly. Standard, calm, off and reduced motion show a whole still picture.
+- **Level 4 lock on other boards**: the switch Lock Level 4 while his devices are on, with its note and the unlock button, on Household; a lock mark on each Level 4 row of Wi-Fi (desktop and phone); and Level 4 unlocked, 9:58 left, Lock now as a line under the top strip. These three boards have a new Tweak, `level4` (locked, unlocked, off). The other boards do not show the line yet.
+
+Generator files added: `boards21.mjs`, `theme12.mjs`, `boards22.mjs`, `lock22.mjs`, `theme13.mjs`. The key part of `boards7.mjs` was removed.
 
 ## What changed in the pass before: you are in control
 

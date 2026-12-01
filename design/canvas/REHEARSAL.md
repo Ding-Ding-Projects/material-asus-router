@@ -20,6 +20,20 @@ Looked at: desktop at 1440 in English, both languages (refused), dark in a war w
 | Two rings round the name field | One |
 | Phone, both languages: the fixed vault covered half of a card | Smaller vault and text |
 
+The second half of the pass, war prevented and the Level 4 lock: every button and state operated on both boards; the countdown, Lock now on three boards and the switch on Household too. Counted which animations run: ten kinds with expressive motion, none with standard, calm, off, reduced motion and the calm still state. Looked at: 1440 in English, both languages as operator and unlocked, 1024 in Cantonese as a still; phone at 390 and 360 in English, Cantonese reduced motion, both languages and unlocked; Household and Wi-Fi locked and unlocked, in both languages and dark, Wi-Fi at 1024.
+
+| Found | Fixed |
+| --- | --- |
+| The scene was cut at its sides and his hair stood through the dome | A wider dome, the whole drawing fits |
+| The word was a column beside the scene | It runs over the whole width |
+| Beams began in the air | They come from outside the screen |
+| He floated over the globe | He stands on it |
+| The stamp was cut at the top on a phone, and the scene was small | Room above it, a taller scene |
+| Both languages: the lock mark ran under its control | It wraps |
+| The lock made one panel of Household end 190 px before the other | It stands under his devices |
+
+Still open there: at 1024 px the beams begin under the word; on the desktop Lock now closes the line in the top bar but the marks of the rows stay unlocked, because the top bar is its own component; on phone Wi-Fi the 9:58 stands still; with both languages the names of the Level 4 rows on phone Wi-Fi are cut earlier than before; the lower third of the phone screen is empty when there are two buttons.
+
 Still open: at 1440 by 1000 the vault is whole only after scrolling about 360 px, because the heading of the page stands above it; on a phone the first view ends at the vault; with both languages at 360 px the refused card is taller than the part that scrolls; a canvas-only button at the bottom edge of the phone shortens its words.
 
 # Earlier rehearsal: you are in control, and super high expectations
