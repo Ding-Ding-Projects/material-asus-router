@@ -28,6 +28,8 @@ real browser. Unticked items say what is still missing.
 - [ ] One purpose in the server messages of every single feature, and checked on the real router
 - [x] Narcissism meter: permanent, per level, undo never lowers it, the past counts; interactive on the website
 - [ ] Narcissism meter on the real router (only driven in the demo)
+- [x] Before he finds out: unseen router problems and played-with settings, counted twice when he finds them first
+- [ ] Before he finds out: changes made outside the app, more than the Wi-Fi checks, real router
 - [x] Portal creator: drag, resize, layers, templates, undo, versions, preview, publish at `/portal`
 - [ ] Portal creator: the router sends guests to the page, real guests, more than one design, the text of the editor's own blocks in both languages
 - [x] Split view with the required docking library (the owner allowed its bundle here)
