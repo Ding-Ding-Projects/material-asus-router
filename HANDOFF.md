@@ -2,6 +2,11 @@
 
 State of the project for whoever picks it up next. See `ROADMAP.md` for the full checklist.
 
+## Portal creator (2026-11-30)
+
+- `public/js/features/portal-designer/model.js` is the only place that says what a design may hold; the editor and the server share it. `cleanDesign` runs on every way in.
+- `servePortal` in `server/features/portal-designer/index.mjs` serves `/portal` without a sign-in, with its own content policy and no script. Files are in `portal/` in the data folder. It never writes to the router.
+
 ## Level 4 lock and the vault (2026-11-30)
 
 - `server/changes/l4-lock.mjs`; `SafetyService.#l4Check` runs in commit, actions and waiting changes. A new way of writing must reach one of them.

@@ -15,7 +15,7 @@ const NAV = (globalThis.marNav ??= {});
 const def = NAV.defineShortcut ?? ((d) => (NAV.shortcutQueue ??= []).push(d));
 
 // Fields keep their own undo, and a dialog owns the keyboard while it is open.
-const free = () => !isTextTarget(document.activeElement) && !document.querySelector("dialog[open]");
+const free = () => !document.activeElement?.closest?.(".pd") && !isTextTarget(document.activeElement) && !document.querySelector("dialog[open]");
 def({ id: "router.undo", keys: "Mod+Z", label: { en: "Undo the last router change", yue: "還原上一項路由器改動" }, when: free, run: () => undo() });
 def({ id: "router.redo", keys: "Mod+Shift+Z", label: { en: "Redo the router change", yue: "重做路由器改動" }, when: free, run: () => redo() });
 def({ id: "router.redo-y", keys: "Mod+Y", alias: true, label: { en: "Redo the router change (same)", yue: "重做路由器改動（同一個）" }, when: free, run: () => redo() });

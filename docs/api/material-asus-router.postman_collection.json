@@ -6730,6 +6730,156 @@
       ]
     },
     {
+      "name": "Features / portal-designer",
+      "item": [
+        {
+          "name": "GET /api/x/portal-designer/state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/portal-designer/state",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "portal-designer",
+                "state"
+              ]
+            },
+            "description": "Source: server/features/portal-designer/index.mjs"
+          }
+        },
+        {
+          "name": "POST /api/x/portal-designer/save",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/portal-designer/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "portal-designer",
+                "save"
+              ]
+            },
+            "description": "Source: server/features/portal-designer/index.mjs"
+          }
+        },
+        {
+          "name": "GET /api/x/portal-designer/version/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/portal-designer/version/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "portal-designer",
+                "version",
+                "{{id}}"
+              ]
+            },
+            "description": "Source: server/features/portal-designer/index.mjs"
+          }
+        },
+        {
+          "name": "POST /api/x/portal-designer/publish",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/portal-designer/publish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "portal-designer",
+                "publish"
+              ]
+            },
+            "description": "Source: server/features/portal-designer/index.mjs"
+          }
+        },
+        {
+          "name": "POST /api/x/portal-designer/unpublish",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/portal-designer/unpublish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "portal-designer",
+                "unpublish"
+              ]
+            },
+            "description": "Source: server/features/portal-designer/index.mjs"
+          }
+        },
+        {
+          "name": "POST /api/x/portal-designer/export",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/x/portal-designer/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "x",
+                "portal-designer",
+                "export"
+              ]
+            },
+            "description": "Source: server/features/portal-designer/index.mjs"
+          }
+        }
+      ]
+    },
+    {
       "name": "Features / ports",
       "item": [
         {

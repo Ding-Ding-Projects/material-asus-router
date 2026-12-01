@@ -70,6 +70,14 @@ two-key super confirmation can release one change once. See
 | --- | --- |
 | ![The five-key vault opening](docs/captures/five-keys-open.png) | ![The five keys on a phone](docs/captures/five-keys-phone.png) |
 
+| Portal creator | Portal creator, phone |
+| --- | --- |
+| ![The portal creator](docs/captures/portal-creator.png) | ![The portal creator on a phone](docs/captures/portal-creator-phone.png) |
+
+| Dragging a block | What a guest sees |
+| --- | --- |
+| ![Dragging a block onto the page](docs/captures/portal-creator-drag.png) | ![The published welcome page](docs/captures/portal-page-phone.png) |
+
 | Level 4 warning | Five keys |
 | --- | --- |
 | ![The Level 4 warning](docs/captures/brother-warning-level-4.png) | ![The five keys](docs/captures/five-keys.png) |

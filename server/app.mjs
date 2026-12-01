@@ -19,6 +19,7 @@ import { DOMAINS, findByKey, validate } from "./router/catalog.mjs";
 import { createRouterDiagnostics } from "./router/diagnostics.mjs";
 import { describeEntry, readDevices, readDomain } from "./router/domains.mjs";
 import { suggestedRouter } from "./features/onboarding-wizard/index.mjs";
+import { servePortal } from "./features/portal-designer/index.mjs";
 import { selfService as bandwidthSelfService } from "./features/bandwidth-control/index.mjs";
 import { features, featureAction, featureActionNames, featureDomainMeta, mountFeatureRoutes } from "./features/registry.mjs";
 import { MASK, isSecret } from "./router/secrets.mjs";
@@ -125,6 +126,7 @@ export async function createApp(options = {}) {
       const url = new URL(req.url, "http://localhost");
       headers(res, url);
       if (url.pathname === "/health" || url.pathname.startsWith("/api/")) return await api(app, routes, req, res, url);
+      if (url.pathname === "/portal" || url.pathname.startsWith("/portal/")) return await servePortal(app, req, res, url.pathname);
       return await serveStatic(req, res, url.pathname);
     } catch (error) {
       if (!error.status) app.recorder?.log("error", "server", `${error.message}`, { stack: String(error.stack ?? "").split("\n").slice(1, 5).map((l) => l.trim()).join(" | ").slice(0, 500) });
