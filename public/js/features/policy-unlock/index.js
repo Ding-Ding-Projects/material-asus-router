@@ -173,6 +173,7 @@ async function open(ctx) {
     action: "policy:unlock",
     title: t("Unlock the router for 10 minutes", "解鎖路由器 10 分鐘"),
     affects: [
+      t("These locks have one purpose: so your brother doesn't get mad. Nothing else. You are in control.", "呢啲鎖得一個用途：唔好畀你兄弟嬲，冇第二樣。話事嘅係你。"),
       t("Every router setting becomes changeable for 10 minutes, including the ones that can slow the Wi-Fi or the internet.", "10 分鐘內所有路由器設定都改得，包括會拖慢 Wi-Fi 或者上網嘅設定。"),
       t("Every change still gets a preview, a read-back and one-click undo, and it is recorded with your name.", "每次改動照樣有預覽、讀返同埋一鍵還原，亦會記錄你個名。"),
       t("The opening ends by itself after 10 minutes. A restart locks it at once.", "10 分鐘後自動結束。程式重開即刻上鎖。"),
@@ -195,7 +196,7 @@ async function lock(ctx) {
   try {
     const out = await api.post("/api/policy/lock", {});
     applyPolicy(ctx, out.policy);
-    toast(t("Locked now. Every restriction is back.", "已經上鎖，所有限制返晒嚟。"));
+    toast(t("Locked now. Every restriction is back, so your brother doesn't get mad.", "已經上鎖，所有限制返晒嚟，等你兄弟唔好嬲。"));
   } catch (error) {
     toast(error.message, "bad");
   }

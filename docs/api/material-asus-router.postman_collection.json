@@ -1343,6 +1343,98 @@
           }
         },
         {
+          "name": "GET /api/safety/found-out",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/found-out",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "found-out"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/found-out/:id/know",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/found-out/{{id}}/know",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "found-out",
+                "{{id}}",
+                "know"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "POST /api/safety/found-out/:id/found",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-csrf",
+                "value": "{{csrf}}",
+                "description": "The token from the sign-in answer; every write needs it."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/found-out/{{id}}/found",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "found-out",
+                "{{id}}",
+                "found"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
+          "name": "GET /api/safety/narcissism",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/safety/narcissism",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "safety",
+                "narcissism"
+              ]
+            },
+            "description": "Source: server/changes/routes.mjs"
+          }
+        },
+        {
           "name": "GET /api/safety/record",
           "request": {
             "method": "GET",

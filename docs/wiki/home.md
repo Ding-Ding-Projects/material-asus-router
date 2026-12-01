@@ -34,6 +34,8 @@ The wiki holds short pages: definitions, decisions and notes for people who use,
 
 ## What the project is
 
+This app has one purpose: to stop your brother getting mad. Nothing else.
+
 Material Asus Router is a self-hosted web app that manages an Asus router over SSH. It works with stock ASUS firmware and with Asuswrt-Merlin, detects which one you have and shows Merlin-only controls as disabled, with the reason, on stock firmware. A Windows desktop app is planned in the same release.
 
 ## How to read the status labels

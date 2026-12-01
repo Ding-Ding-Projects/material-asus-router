@@ -5,6 +5,7 @@
 // color, schedule, file and any a feature adds) is registered with
 // registerControl() in control-registry.js; controls-rich.js holds the stock
 // ones. Each control edits the pending-changes dock, never the router directly.
+import { LOCK_TAG } from "./features/change-safety/purpose.js";
 import { api, h, icon, t, tt, toast } from "./core.js";
 import { app, dock } from "./dock.js";
 import { controlTypes } from "./control-registry.js";
@@ -128,7 +129,7 @@ export function settingRow(entry) {
     h("div", { class: "top" },
       h("div", { class: "grow" },
         h("div", { class: "t1" }, tt(entry.label), " ", entry.risk === "network" ? h("span", { class: "tag warn", title: t("A change here is applied with the safety net.", "改呢度會用安全機制套用。") }, icon("shield", "sm"), t("Safety net", "安全機制")) : null),
-        blocked ? h("span", { class: "tag lockline", title: `${tt(entry.blocked.reason)} ${writeText}` }, icon("lock", "sm"), t("Super confirmation required", "需要超級確認")) : null,
+        blocked ? h("span", { class: "tag lockline", title: `${tt(entry.blocked.reason)} ${writeText}` }, icon("lock", "sm"), tt(LOCK_TAG), " · ", t("Super confirmation required", "需要超級確認")) : null,
         entry.disabled
           ? h("div", { class: "t2 lockline", title: writeText }, icon("lock", "sm"), " ", tt(entry.disabled))
           : null),

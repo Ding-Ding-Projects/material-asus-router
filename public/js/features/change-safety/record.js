@@ -2,10 +2,12 @@
 // what may be brought up, and the line that goes on every screen. The record
 // screen itself is features/brother-record.
 import { api, bus, h, icon, t, tt } from "../../core.js";
+import { METER_PERMANENT, rankOf } from "./narcissism-model.js";
+import { PURPOSE } from "./purpose.js";
 
 const w = (en, yue) => ({ en, yue });
 
-export const record = { loaded: false, standing: { state: "peace", cap: null, open: 0, total: 0, days: null }, settings: { warnings: "lots", strict: true, strictDays: 14 }, keys: {}, intact: true };
+export const record = { loaded: false, standing: { state: "peace", cap: null, open: 0, total: 0, days: null }, settings: { warnings: "lots", strict: true, strictDays: 14 }, keys: {}, intact: true, narcissism: { total: 0, count: 0, intact: true } };
 
 export async function loadRecord() {
   try {
@@ -61,7 +63,7 @@ export const isNuclear = (level, state, manyWarnings = true) => (level >= 2 && m
 
 // Why there are limits at all: nobody's control is taken away, they keep the peace.
 export const WHY_LIMITS = {
-  owner: w("You are in control. This limit is only here so your brother doesn't get mad.", "話事嘅係你。呢個限制淨係為咗你兄弟唔好嬲。"),
+  owner: w("You are in control. This limit is only here so your brother doesn't get mad, nothing else.", "話事嘅係你。呢個限制淨係為咗你兄弟唔好嬲，冇第二樣。"),
   other: w("This limit is here so nobody at home gets mad. The owner can go past it.", "呢個限制係為咗屋企人唔好嬲。擁有人可以越過。"),
 };
 export const whyLimits = (owner) => (owner ? WHY_LIMITS.owner : WHY_LIMITS.other);
@@ -99,7 +101,7 @@ export function recordStrip(open) {
     const s = record.standing;
     el.hidden = !record.loaded;
     el.dataset.state = s.state;
-    el.replaceChildren(icon(STATE_ICON[s.state] ?? "gavel", "sm"), h("span", { class: "grow" }, tt(standingText(s)), record.intact === false ? h("b", {}, " ", t("The record was altered outside this app.", "有人喺程式以外改過記錄。")) : null), h("span", { class: "rec-count" }, t(`${s.total ?? 0} on record`, `記錄 ${s.total ?? 0} 單`), icon("chevron_right", "sm")));
+    el.replaceChildren(icon(STATE_ICON[s.state] ?? "gavel", "sm"), h("span", { class: "grow" }, tt(standingText(s)), record.intact === false ? h("b", {}, " ", t("The record was altered outside this app.", "有人喺程式以外改過記錄。")) : null), h("span", { class: "rec-purpose" }, tt(PURPOSE)), h("span", { class: "nm-chip", title: tt(METER_PERMANENT) }, icon(rankOf(record.narcissism?.total).icon, "sm"), t(`Narcissism ${record.narcissism?.total ?? 0}`, `自戀 ${record.narcissism?.total ?? 0}`)), h("span", { class: "rec-count" }, t(`${s.total ?? 0} on record`, `記錄 ${s.total ?? 0} 單`), icon("chevron_right", "sm")));
   };
   draw();
   const off = bus.on("record", draw);

@@ -4,6 +4,7 @@
   <div class="hero-copy reveal">
     <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>{{t:hero.eyebrow}}</p>
     <h1>{{t:hero.title}}</h1>
+    <p class="hero-purpose">{{t:hero.purpose}}</p>
     <p class="lead">{{tb:hero.lead}}</p>
     <div class="hero-actions">
       <a class="filled-btn big" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-terminal"/></svg>{{t:hero.cta.install}}</a>
@@ -49,6 +50,35 @@
     </div>
     <figcaption class="hero-caption"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span><span class="bi"><span class="en">Demonstration with made-up data. This is not your router.</span><span class="zh" lang="zh-HK">示範用嘅虛構資料，唔係你部路由器。</span></span></span></figcaption>
   </figure>
+</section>
+
+<section class="section mad reveal" id="purpose" aria-labelledby="purpose-h">
+  <div class="section-head"><h2 id="purpose-h">{{t:mad.title}}</h2><p>{{tb:mad.intro}}</p></div>
+  <div class="mad-app" id="mad-app" data-rank="0">
+    <div class="mad-stage" aria-hidden="true">
+      <span class="mad-rays"></span>
+      <span class="mad-face"><i class="l"></i><i class="r"></i><b></b><u class="a"></u><u class="z"></u></span>
+      <span class="mad-crown">♛</span>
+    </div>
+    <div class="mad-side">
+      <p class="mad-state" id="mad-state" role="status" data-key="mad.calm">{{t:mad.calm}}</p>
+      <div class="mad-num"><span>{{t:mad.meter}}</span><b id="mad-total">0</b><em>{{t:mad.forgood}}</em></div>
+      <div class="mad-bar" aria-hidden="true"><i id="mad-fill"></i></div>
+      <p class="mad-rank" id="mad-rank" data-key="mad.r0">{{t:mad.r0}}</p>
+      <div class="btn-row">
+        <button type="button" class="tonal-btn" data-mad="1">{{t:mad.l1}}</button>
+        <button type="button" class="tonal-btn" data-mad="2">{{t:mad.l2}}</button>
+        <button type="button" class="tonal-btn" data-mad="3">{{t:mad.l3}}</button>
+        <button type="button" class="tonal-btn" data-mad="4">{{t:mad.l4}}</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="filled-btn" id="mad-undo" disabled>{{t:mad.undo}}</button>
+        <button type="button" class="text-btn" disabled>{{t:mad.reset}}</button>
+      </div>
+      <p class="mad-note">{{tb:mad.note}}</p>
+      <p class="mad-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flask"/></svg>{{tb:mad.demo}}</p>
+    </div>
+  </div>
 </section>
 
 <section class="stats reveal" id="stats" aria-labelledby="stats-h">

@@ -1,5 +1,6 @@
 // App shell: boot, sign-in flow, navigation rail, workspace tabs, search,
 // notifications, language and theme switches.
+import { purposeLine } from "./features/change-safety/purpose-view.js";
 import { $, api, auth, bus, clear, getLang, h, icon, openDialog, setLang, settle, t, tt, toast } from "./core.js";
 import { app, dock, renderDock } from "./dock.js";
 import { connectScreen, langSwitch, setupScreen, signInScreen } from "./screens/auth.js";
@@ -100,7 +101,8 @@ function loadingScreen(step, detail = "") {
     h("h1", { class: "disp" }, t("Opening your router", "打開緊你嘅路由器")),
     h("p", { class: "lede" }, step),
     h("p", { class: "load-detail" }, detail),
-    bar);
+    bar,
+    purposeLine("overview"));
   root.replaceChildren(h("div", { class: "center" }, card));
   return {
     step: (text) => { card.querySelector(".lede").textContent = text; },
@@ -122,7 +124,7 @@ async function enterApp() {
     if (error.code === "HOST_KEY_CHANGED" || error.code === "HOST_KEY_UNKNOWN")
       return connectScreen(root, boot, { owner: app.me.role === "owner", warning: error.message });
     return root.replaceChildren(h("div", { class: "center" }, h("div", { class: "panel" }, h("div", { class: "langbar" }, langSwitch()), h("section", { class: "card bad" },
-      h("h1", { class: "disp" }, t("Cannot reach the router", "連唔到路由器")), h("p", { class: "lede" }, error.message),
+      h("h1", { class: "disp" }, t("Cannot reach the router", "連唔到路由器")), h("p", { class: "lede" }, error.message), purposeLine("router", "router"),
       h("div", { class: "actions" }, app.me.role === "owner" ? h("button", { class: "btn o", onClick: () => connectScreen(root, boot, { owner: true }) }, t("Change router", "更換路由器")) : null, h("button", { class: "btn f", onClick: boot }, icon("refresh", "sm"), t("Try again", "再試")))))));
   }
   installApiGuard();

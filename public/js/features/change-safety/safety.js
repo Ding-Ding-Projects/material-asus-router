@@ -7,7 +7,10 @@ import { OUTAGE_SECONDS, PERMANENT, buildProof, chipText, chordMatches, keyState
 import { PATIENCE_SECONDS, enoughLine, enoughNote, isNuclear, loadRecord, lots, pastBlock, record, tooLong, whyLine } from "./record.js";
 import { l4, minutesLeft, setL4, warPrevented } from "./war-prevented.js";
 import { brotherStatus, vault } from "./five-keys.js";
+import { narcissismGain } from "./narcissism.js";
+import { pointsOf } from "./narcissism-model.js";
 import { madMeter } from "./mad-meter.js";
+import { afterLine } from "./purpose.js";
 import { riceLine } from "./rice.js";
 import { nextTurn, pickWords, someoneAtWork, thinkFirst, wordsOn } from "./words.js";
 import { simulateChange } from "./sims/index.js";
@@ -275,6 +278,7 @@ export async function warnNuclear(level, { name = "", later = null, seconds = nu
           recordLine(level),
           riceLine(),
           madMeter(level),
+          narcissismGain(level),
           whyLine(safety.owner === true),
           homeNow() ? h("p", { class: "nuke-name" }, homeNow()) : null,
           h("div", { class: "actions" }, h("button", { class: "btn f nuke-back", onClick: () => closeIt(false) }, icon("arrow_back", "sm"), t("Stand down", "收手")), laterButton(later, closeIt), go))),
@@ -296,6 +300,7 @@ export async function warnLevel1({ name = "", past = [], later = null } = {}) {
       recordLine(1),
       riceLine(),
       madMeter(1),
+      narcissismGain(1),
       h("p", {}, t("A call, a game or a film can stop for a moment, and that moment is the one he remembers.", "通話、遊戲或者影片可能會停一停，而佢記住嘅就係嗰一下。")),
       pastBlock(past.slice(0, 3)),
       whyLine(safety.owner === true),
@@ -321,6 +326,7 @@ export async function warnLevel2({ past = [], later = null } = {}) {
         recordLine(2),
         riceLine(),
         madMeter(2),
+        narcissismGain(2),
         pastBlock(past.slice(0, 3)),
         madeUp(2),
         think(2),
@@ -350,6 +356,7 @@ export async function warnLevel3({ past = [], later = null } = {}) {
           recordLine(3),
           riceLine(),
           madMeter(3),
+          narcissismGain(3),
           pastBlock(past.slice(0, 4)),
           madeUp(3),
           think(3),
@@ -403,6 +410,7 @@ export async function warnLevel4({ name = "", past = [], later = null } = {}) {
           recordLine(4),
           riceLine(),
           madMeter(4),
+          narcissismGain(4),
           pastBlock(past),
           madeUp(4),
           h("div", { class: "l4-facts" }, think(4), h("ul", { class: "l4-ledger" },
@@ -502,7 +510,7 @@ export async function confirmDialog(detail, context = {}) {
     return [
       h("div", { class: "fk-top" }, levelBadge(level), h("h2", { class: "h2" }, five ? t("Five keys to turn", "要轉五把匙") : t("Four keys to turn", "要轉四把匙"))),
       h("div", { class: `fk ${reducedMotion() ? "still" : ""} lv${level}` },
-        h("div", { class: "fk-left" }, brother.el, madMeter(level), scene.el, h("p", { class: "t2 fk-out" }, icon("timer", "sm"), tt(outageText(level, detail.target === "action:reboot")))),
+        h("div", { class: "fk-left" }, brother.el, madMeter(level), narcissismGain(level), scene.el, h("p", { class: "t2 fk-out" }, icon("timer", "sm"), tt(outageText(level, detail.target === "action:reboot")))),
         h("div", { class: "fk-cards" }, detail.steps ? null : h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router did not ask for any keys.", "路由器冇要求任何匙。"))), cards, simulateChange ? simulationHost(context) : null)),
       h("div", { class: `fk-foot lv${level}` }, h("div", { class: "fk-say" }, h("span", { class: "fk-pips", "aria-hidden": "true" }, pips), status), h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => close(null) }, icon("close", "sm"), t("Cancel", "取消")), go)),
     ];
@@ -695,7 +703,7 @@ export function reportIncident(draft) {
 export function undoToast(record, preview) {
   const host = document.querySelector("#toasts");
   if (!host) return;
-  const el = h("div", { class: "toast undo-toast", role: "status" }, icon("check_circle", "sm"), h("span", { class: "grow" }, t("Applied.", "已套用。"), preview?.items?.length ? ` ${tt(preview.items[0].label)}${preview.items.length > 1 ? ` +${preview.items.length - 1}` : ""}` : ""),
+  const el = h("div", { class: "toast undo-toast", role: "status" }, icon("check_circle", "sm"), h("span", { class: "grow" }, tt(record_level(record, preview) >= 1 ? afterLine(Date.now() / 1000) : { en: "Applied.", yue: "已套用。" }), record_level(record, preview) >= 1 ? h("b", { class: "nm-toast" }, t(` Narcissism +${pointsOf(record_level(record, preview))}, for good.`, ` 自戀 +${pointsOf(record_level(record, preview))}，永久。`)) : null, preview?.items?.length ? ` ${tt(preview.items[0].label)}${preview.items.length > 1 ? ` +${preview.items.length - 1}` : ""}` : ""),
     h("button", { class: "btn t sm", onClick: async () => { el.remove(); await undo(); } }, icon("undo", "sm"), t("Undo", "還原"), h("kbd", {}, SHORTCUTS.undo)));
   const level = record_level(record, preview);
   // It dropped something. If that started anything, it goes on the record while it is fresh.

@@ -6,6 +6,9 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- Before he finds out: unseen router problems and played-with settings, for the owner. (d5d19d913cc8ae9643cf31a4902501e317578dad)
+- Narcissism meter: permanent, per level, undo never lowers it; interactive on the website. (3a38c780199214be406293fdee3ba1c922f90a5f)
+- The app says everywhere that its one purpose is to stop your brother getting mad, and bandwidth controls give that one reason for being locked. (036d389d9e5f31d22887cdf6ed2e2b129c07194e)
 - Portal creator: design the guest welcome page by dragging blocks, see it on a phone, publish it at /portal. (2cf472d7fcfb85884312d58f2819251a4871e11e)
 - The keys are a dialog over the screen. (3d3d7c1746ef4c1aee8bf4b8bb8bc891c8d9d551)
 - How mad he gets in a meeting, a meter on every level. (c4c783f8073ad3e868ac33db2bef946b3ae4042e)

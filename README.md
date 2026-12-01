@@ -1,5 +1,7 @@
 # Material Asus Router
 
+**This app has one purpose: to stop your brother getting mad. Nothing else.** Bandwidth controls are locked for that one reason only. You are in control and can unlock them.
+
 Manage an Asus router (stock ASUS firmware or Asuswrt-Merlin) over SSH from a self-hosted web app.
 Every setting is a real control with a preview, a router-side safety timer, a read-back and one-tap
 undo.
@@ -69,6 +71,18 @@ two-key super confirmation can release one change once. See
 | The five keys, open | The five keys, phone |
 | --- | --- |
 | ![The five-key vault opening](docs/captures/five-keys-open.png) | ![The five keys on a phone](docs/captures/five-keys-phone.png) |
+
+| One purpose, on every page | One purpose, phone |
+| --- | --- |
+| ![Bandwidth controls locked for one reason only](docs/captures/one-purpose.png) | ![The same on a phone](docs/captures/one-purpose-phone.png) |
+
+| Narcissism meter, permanent | Narcissism meter, phone |
+| --- | --- |
+| ![The narcissism meter](docs/captures/narcissism-meter.png) | ![The narcissism meter on a phone](docs/captures/narcissism-meter-phone.png) |
+
+| Before he finds out | He found out, phone |
+| --- | --- |
+| ![Before he finds out](docs/captures/found-out.png) | ![He found out](docs/captures/found-out-phone.png) |
 
 | Portal creator | Portal creator, phone |
 | --- | --- |

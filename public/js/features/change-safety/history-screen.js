@@ -4,6 +4,8 @@
 // setting or everything to a point, bookmarks, statistics, pending changes
 // and exports. Every entry carries a before-and-after picture of its real
 // old and new values.
+import { purposeLine } from "./purpose-view.js";
+import { lots } from "./record.js";
 import { api, bus, clear, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
 import { AREAS, EXPORTS, areaName, checkPattern, describeChange, groupTimeline, historyQuery, shown } from "./model.js";
 import { guarded, levelBadge, rawPost, refreshUndo, safety, openProgress, redo, undo, gate } from "./safety.js";
@@ -328,6 +330,7 @@ export async function historyScreen(root) {
 
   page.append(
     h("div", { class: "rise" }, h("h1", { class: "disp" }, t("History manager", "改動記錄管理")), h("p", { class: "lede" }, t("Every change to the router, who made it and when, with a picture of what it did. Go back to any point, one setting or everything.", "路由器每項改動、邊個改、幾時改，仲有圖解釋改咗啲乜。可以返去任何一個時間點，一項設定或者全部。"))),
+    ...(lots() ? [purposeLine("change-safety")] : []),
     bar1, filtersHost, body);
   clear(bar1).append(...headBar());
   drawFilters();

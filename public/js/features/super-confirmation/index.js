@@ -8,6 +8,7 @@
 // The scene is built once and then only changes state: each key turns, the line
 // charges one section at a time, the bolt follows the slider, and the line
 // connects at the end. With less motion every state is a still picture.
+import { LOCK_WHY } from "../change-safety/purpose.js";
 import { warnBrother } from "../change-safety/safety.js";
 
 const HOLD_MS = 700;
@@ -48,6 +49,7 @@ async function ask(ctx, detail) {
   const scene = h("div", { class: "sc-scene" },
     h("div", { class: "sc-rings", "aria-hidden": "true" }, h("i"), h("i"), h("i")),
     h("h2", { class: "sc-title" }, icon("shield_lock"), h("span", {}, detail.title ?? t("Confirm a destructive action", "確認破壞性動作"))),
+    h("p", { class: "sc-why" }, ctx.tt(LOCK_WHY)),
     h("div", { class: "sc-what" }, h("strong", {}, t("This will:", "呢個動作會：")), h("ul", { class: "sc-list" }, (detail.affects ?? []).map((l) => h("li", {}, l)))),
     h("div", { class: "sc-keys" }, key1, key2),
     line,

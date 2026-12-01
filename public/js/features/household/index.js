@@ -5,9 +5,11 @@
 // It also carries the "Who is using the most" tab, which ranks devices and
 // people by upload and download.
 import { api, bus, clear, h, icon, patch, request, t, tt, toast } from "../../core.js";
+import { narcissismCard } from "../change-safety/narcissism.js";
 import { madScale } from "../change-safety/mad-meter.js";
+import { purposeLine } from "../change-safety/purpose-view.js";
 import { riceLine } from "../change-safety/rice.js";
-import { whyLine } from "../change-safety/record.js";
+import { lots, record, whyLine } from "../change-safety/record.js";
 import { levelBadge, loadSafety, refreshAllowance, safety } from "../change-safety/safety.js";
 import { LEVEL_WORDS, presenceText, wiredOnlyNote } from "./model.js";
 import { memberCard } from "./people.js";
@@ -27,6 +29,7 @@ function madnessCard(data, owner, after) {
     h("p", { class: "t2" }, levelBadge(4, { label: false }), " ", t("Level 4 (permanent: the Wi-Fi name, password, operation mode, a removed node) is never allowed by this setting. Only the owner can go past it, with five keys.", "第 4 級（永久：Wi-Fi 名、密碼、運作模式、移除節點）呢個設定永遠唔會容許，只有擁有人可以用五把匙越過。")),
     riceLine(),
     madScale(),
+    narcissismCard(record.narcissism),
     whyLine(owner),
     h("div", { class: "seg madness", role: "radiogroup", "aria-label": t("Most brother madness allowed", "最多容許你兄弟幾火") }, buttons),
     owner ? null : h("div", { class: "muted" }, t("Only the owner can change this.", "只有擁有人可以修改。")));
@@ -145,6 +148,7 @@ async function render(ctx, start = "people") {
   }
 
   page.append(h("div", { class: "rise" }, h("h1", { class: "disp" }, tt(label)), h("p", { class: "lede" }, t("Who lives here, when they are at work, asleep or home, and how much disturbance they will put up with. The router only looks at which home Wi-Fi a device is on.", "屋企有邊個、佢幾時返工、瞓覺或者喺屋企，以及佢可以接受幾多滋擾。路由器只睇裝置連住邊個屋企 Wi-Fi。"))), tabs, body);
+  if (lots()) page.append(purposeLine("household"));
   await loadSafety();
   await reloadAll();
   timer = setInterval(() => { if (state.tab === "presence") load().then(() => drawBody({ again: true })).catch(() => {}); }, 15000);

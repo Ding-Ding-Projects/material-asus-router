@@ -14,6 +14,8 @@
 // A false positive costs one disabled control. A false negative costs the speed
 // the app exists to measure, so every rule here leans towards blocking.
 
+import { BANDWIDTH_WHY, LOCK_WHY, withLockWhy } from "../../public/js/features/change-safety/purpose.js";
+
 export const WRITE_MODES = Object.freeze(["read-only", "scoped"]);
 export const DEFAULT_WRITE_MODE = "read-only";
 export const DEFAULT_WRITE_GRANTS = Object.freeze([]);
@@ -27,7 +29,8 @@ export const UNLOCK_MS = 10 * 60 * 1000;
 // still read-only, but it is not part of the monitoring workflow.
 export const MONITOR_DOMAINS = Object.freeze(["overview", "devices", "logs", "history", "system"]);
 
-const reason = (en, yue) => ({ en, yue });
+// Every lock says the one thing it is for.
+const reason = (en, yue, why = LOCK_WHY) => withLockWhy({ en, yue }, why);
 
 const READ_ONLY_REASON = reason(
   "This app is read-only. Router settings cannot be changed.",
@@ -60,6 +63,7 @@ export const SPEED_RULES = Object.freeze([
     reason: reason(
       "Changes the Wi-Fi radio, channel, width, power, security, airtime, roaming or a guest network. Any of these can slow the wireless link.",
       "會改動 Wi-Fi 無線電、頻道、頻寬、功率、安全、airtime、漫遊或者訪客網絡。任何一項都會拖慢無線連線。",
+      BANDWIDTH_WHY,
     ),
   },
   {
@@ -68,6 +72,7 @@ export const SPEED_RULES = Object.freeze([
     reason: reason(
       "Changes the mesh link, backhaul priority or band steering. It can move a device onto a slower path.",
       "會改動 mesh 連線、backhaul 優先次序或者頻段引導，可能令裝置走較慢嘅路徑。",
+      BANDWIDTH_WHY,
     ),
   },
   {
@@ -76,6 +81,7 @@ export const SPEED_RULES = Object.freeze([
     reason: reason(
       "Changes traffic shaping, bandwidth limits or hardware acceleration. A limit or a disabled offload reduces throughput.",
       "會改動流量整形、頻寬限制或者硬件加速。限速或者關閉 offload 會降低吞吐量。",
+      BANDWIDTH_WHY,
     ),
   },
   {
@@ -84,6 +90,7 @@ export const SPEED_RULES = Object.freeze([
     reason: reason(
       "Changes the internet connection, its MTU or its fallback path. It can slow or drop the WAN link.",
       "會改動上網連線、MTU 或者備用路徑，可能拖慢或者斷開 WAN 連線。",
+      BANDWIDTH_WHY,
     ),
   },
   {
