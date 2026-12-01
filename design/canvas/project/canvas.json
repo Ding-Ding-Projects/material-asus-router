@@ -877,8 +877,8 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1810,
-      "title": "Four-key confirmation",
+      "h": 1760,
+      "title": "Key confirmation, four and five keys",
       "page": "danger",
       "is_interactive": true,
       "expand": "fill"
@@ -1314,6 +1314,15 @@
       "page": "phone",
       "is_interactive": true
     },
+    "PhoneKeys.dc.html": {
+      "x": 2060,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: key confirmation",
+      "page": "phone",
+      "is_interactive": true
+    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1451,6 +1460,7 @@
     "PhoneHistory.dc.html",
     "PhoneWan.dc.html",
     "PhoneLogs.dc.html",
+    "PhoneKeys.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
@@ -2254,7 +2264,7 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. At Level 4 key 1 asks for five ticks, the fifth being that it stays changed until somebody changes it back, and key 4 is held for 4 seconds instead of 1.5. Over the keys a calm line says that the owner is in control and why the keys are there. Try: Level 4 in the header of the keys (key 1 becomes five ticks, key 4 a four-second hold), turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang. Stands for: the two-key confirmation for destructive actions that the app already has. Unbuilt in the app: Four keys, the three different key controls, the arming bar and the expiry are design only."
+      "text": "The confirmation before a change at home, drawn as a vault. Left: the status of the brother and under it the vault; right: one card per key. Five keys at Level 4, four at Levels 1 to 3, the keys of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed. Turning a key turns its cylinder by a quarter with a spring, sends a beam to the core and lights its segment; undoing it turns it back. Holding key 3 fills a ring round the core in step with the button. With every key turned the core opens, one soft ring goes out, and the one dangerous button is enabled. The card that is next is raised; done cards are one line with a tick and can be opened again; later cards are dimmed and can be used in any order. The brother card has a small house (Wi-Fi waves when he is home, a meeting light when he works, a dimmed lamp when he sleeps, dark windows when he is away, a question mark when the app cannot tell, a small shake in a war), where he is, what the schedule says, his devices on the Wi-Fi, what is allowed now against the level of this change, the record, and the two sentences. Cancel is always the first button. Try: turn all five keys for real: tick, type RT-AX86U (a wrong letter shakes the card), press and hold key 3 (letting go drains it), Ctrl+Shift+Enter or the three taps (wrong order starts again), tick key 5, then Turn all five keys; open a done card and turn its key back; Cancel and Escape; under the cards the states, the level (1 to 4) and where he is; Tweaks > record peace, settling and war, motion standard and off, role operator, lang both, dark. Stands for: the key confirmation of the app before a guarded change, and the household status. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it. A second person for the last key is design only."
     },
     "s_brothermad": {
       "x": 5660,
@@ -2723,6 +2733,14 @@
       "page": "phone",
       "fill": "pink",
       "text": "The logs at phone width: the levels as one row of counts that are also the filter, the sources as chips, then grouped rows that open in place. Try: the levels, the sources, any row, Copy for a bug report, Tweaks > dark, lang both. Stands for: logs at phone width. Unbuilt in the app: Design only."
+    },
+    "s_phonekeys": {
+      "x": 2510,
+      "y": 5200,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The key confirmation at phone width: the level and the change, then one part that scrolls with the brother status, the vault (which stays at the top while the cards pass under it) and the key cards, and a foot that always shows Cancel and the turn button beside each other. Same keys, same states, every control at least 48 px. Try: scroll down, tick, type RT-AX86U, hold key 3, tap 1, 2, 3 in order, tick key 5, turn; Cancel; the three canvas-only buttons at the bottom edge step through the states, the level and where he is; Tweaks > record war, motion off, lang both, role operator. Stands for: the key confirmation at phone width. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it."
     },
     "t_phone": {
       "kind": "title1",

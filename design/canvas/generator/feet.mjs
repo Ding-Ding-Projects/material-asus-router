@@ -68,7 +68,6 @@ export const FEET = {
   'VpnDirector|Leak test': C => t2(C, 'Last run at 19:40, all three checks passed.|19:40 行過，三項都通過。'),
   'HistoryManager|Who changed things': C => t2(C, 'Pat made all three permanent changes.|三項永久改動都係 Pat 做。'),
   'HistoryManager|Most changed settings': C => t2(C, 'The 5 GHz channel changes about twice a month.|5 GHz 頻道每個月轉大約兩次。'),
-  'FourKey|Rules': C => t2(C, 'At Level 4 the last key is held for 4 seconds.|第 4 級嘅最後一條鎖匙要撳 4 秒。'),
-  'FourKey|What each key proves': C => r(C, [['timer', 'All four inside 2 minutes|四條要喺 2 分鐘內', 'Then they all turn back|之後全部彈返']])
+  'FourKey|Rules': C => t2(C, 'At Level 4 key 3 is held for 4 seconds.|第 4 級嘅鎖匙 3 要撳 4 秒。')
 };
 export const foot = (C, file, title) => { const f = FEET[file.replace('.dc.html', '') + '|' + String(title || '').split('|')[0]]; return f ? `<div class="foot5">${f(C)}</div>` : ''; };

@@ -1,4 +1,28 @@
-# Rehearsal: you are in control, and super high expectations
+# Rehearsal: the key confirmation as a vault
+
+Design review of the canvas only. It is not evidence about the running app.
+
+How: the generator checks, then a stand-in for the canvas runtime in headless Microsoft Edge with a script that looks for cut text and, on a phone, buttons under 48 px. A second script really operated every key with a mouse, the keyboard and taps, at Level 4 and Level 3, on the desktop and the phone board. Stageshow was not read again for this pass. No fresh-eye reviewer and no film gate.
+
+Operated: pressing the turn button too early (nothing happens), ticking, unticking (the cylinder goes back), a wrong name (refused, key 2 stays), the right name, letting go of key 3 early (drains to 0), holding it to the end (ring and button had the same number while it ran), Ctrl+Shift+Enter, the taps in a wrong and in the right order, key 5, turning, Show it again, Cancel.
+
+Looked at: desktop at 1440 in English, both languages (refused), dark in a war while held, Cantonese reduced motion with everything turned, Level 3 as operator; 1024 px empty and asleep; phone at 390 and 360 in English, both languages (war, refused), dark Cantonese while held, motion off with everything turned.
+
+| Found | Fixed |
+| --- | --- |
+| A class name of the level was taken: the whole board became the plum of Level 4 | Renamed |
+| Another taken class stopped every animation at five keys | Renamed |
+| The right column ended 380 px early | What each key proves stands under the cards |
+| The vault was under the fold beside the cards | A shorter brother card and vault, so the sticky column fits one window |
+| The waves of the house were cut at 1024 px | The drawing fits, the sky goes on at its sides |
+| The sleeping letters lay on the moon | The moon moves to the other side |
+| The figure and the open padlock crossed while the core opened | The padlock comes later |
+| Two rings round the name field | One |
+| Phone, both languages: the fixed vault covered half of a card | Smaller vault and text |
+
+Still open: at 1440 by 1000 the vault is whole only after scrolling about 360 px, because the heading of the page stands above it; on a phone the first view ends at the vault; with both languages at 360 px the refused card is taller than the part that scrolls; a canvas-only button at the bottom edge of the phone shortens its words.
+
+# Earlier rehearsal: you are in control, and super high expectations
 
 Design review of the canvas only. It is not evidence about the running app.
 

@@ -2,13 +2,28 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 119 boards (117 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 120 boards (118 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: you are in control
+## What changed in this pass: the key confirmation as a vault
+
+Design is not implementation. The app was being built to the same description in another lane; nothing here is evidence about it.
+
+- **Key confirmation, four and five keys** (redrawn, page `danger`, file `FourKey`): the status of the brother and the vault on the left, one card per key on the right, then Cancel and the turn button. The old board (a switch, a choice of three routers, a dial) is gone; the keys are those of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed.
+- **Phone: key confirmation** (new, page `phone`, file `PhoneKeys`): the same in one part that scrolls, with the vault staying at the top and a foot that always shows Cancel and the turn button.
+- **Vault**: a core of five segments (four at Levels 1 to 3) and a cylinder for each. A finished key turns its cylinder by 90 degrees with a spring, sends a beam to the core and lights its segment; undoing the key reverses it. Holding key 3 fills a ring round the core from the same number as the button. When every key is turned the segments slide apart, twelve bolts draw back, one soft ring spreads over 1.4 s and the button is enabled. Nothing strobes.
+- **Cards**: the next one is raised and open, done cards are one line with a tick and open again, later cards are dimmed and can be used in any order.
+- **Brother status**: a small house in five states (home, working, asleep, away, cannot tell) and a small shake in a war; where he is, the schedule, his devices on the Wi-Fi, what is allowed now (Level 1 at home, 0 asleep, 3 away, 1 when the app cannot tell, 0 in a war) against the level of the change, the record, and two sentences.
+- **Real input**: press and hold, the key combination, Escape and typing work on the board. They are read by one listener of the page, so two boards in one document do not answer together.
+- **Motion**: expressive has everything, standard keeps the turns and folds, calm, off and reduced motion are still and complete. The fill of the hold is progress, so it stays.
+- **Record**: the sentence says 105 days of peace, as the strip of the same board does.
+
+Generator files added: `boards21.mjs`, `theme12.mjs`. The key part of `boards7.mjs` was removed.
+
+## What changed in the pass before: you are in control
 
 Design is not implementation. Nothing here is evidence about the app.
 
@@ -23,7 +38,7 @@ Kept as they were: the three-word screen, what the app never writes over SSH, th
 
 Generator files added: `boards20.mjs`, `theme11.mjs`.
 
-## What changed in the pass before: the permanent brother record
+## Two passes before: the permanent brother record
 
 Design is not implementation. The app work was going on in another lane at the same time; nothing here is evidence about it.
 
@@ -45,7 +60,7 @@ Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, fo
 
 Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
 
-## Two passes before: split view
+## Three passes before: split view
 
 Design is not implementation. The app screen was being built on dockview in another lane at the same time; nothing here is evidence about it.
 
@@ -60,7 +75,7 @@ No older board said that split panes were missing; the card that says so is in t
 
 Generator files added: `boards17.mjs`, `theme8.mjs`.
 
-## Three passes before: made-up words at Levels 2, 3 and 4
+## Four passes before: made-up words at Levels 2, 3 and 4
 
 Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
 
@@ -76,7 +91,7 @@ A change can drop a meeting while he is at work through this network, so the inv
 
 Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
 
-## Four passes before: Level 4
+## Five passes before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
@@ -93,7 +108,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## Five passes before: drama, history and live pages
+## Six passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -108,7 +123,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Six passes before: the Signal line
+## Seven passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
@@ -977,15 +992,15 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the two-key confirmation the app already asks for before a destructive action.
 - Still unbuilt in the real app: The full-screen scene, the cylinders and the sliding bolt are design only. On the canvas the hold is one click; the app uses a real press and hold, with the Space key for keyboards.
 
-**Four-key confirmation** (`FourKey.dc.html`, 1440 wide, fills, interactive)
+**Key confirmation, four and five keys** (`FourKey.dc.html`, 1440 wide, fills, interactive)
 
-- Shows: The confirmation for actions that cannot be undone (restart, firmware, factory reset): four keys in a row, each a different real control so that no single slip or habit gets through. Key 1 is a switch saying you know what will happen, key 2 is picking this router out of three, key 3 is setting a dial to the number shown, key 4 only turns after the other three. An arming bar fills as they turn, and the launch pad opens only when all four are on. At Level 4 key 1 asks for five ticks, the fifth being that it stays changed until somebody changes it back, and key 4 is held for 4 seconds instead of 1.5. Over the keys a calm line says that the owner is in control and why the keys are there.
-- Try: Level 4 in the header of the keys (key 1 becomes five ticks, key 4 a four-second hold), turn key 1 off and on, pick a wrong router (key 2 goes back and says so), step the dial to 7 (key 3 turns), then Turn the last key (the bar fills and the launch pad opens), Pull all keys; Tweaks > role operator (owner only: the keys lock), stage success and failure, motion calm, lang.
-- Tweaks: accent, dark, motion, firmware, role, record, lang, plus `stage` (loading, empty, ready, success, failure; default ready).
-- Dramatic motion: Each key rotates a quarter turn in its lock and its card lifts and turns green; the next key to turn pulses; the arming bar grows through green, amber and red; the open launch pad action is the one filled button.
-- Normal motion: staggered spring entrances for every tile and row, hover lift and tilt, press ripple and scale, spring switch thumbs, sliding segmented indicators, expanding chips, animated focus rings.
-- Stands for: the two-key confirmation for destructive actions that the app already has.
-- Still unbuilt in the real app: Four keys, the three different key controls, the arming bar and the expiry are design only.
+- Shows: The confirmation before a change at home, drawn as a vault. Left: the status of the brother and under it the vault; right: one card per key. Five keys at Level 4, four at Levels 1 to 3, the keys of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed. Turning a key turns its cylinder by a quarter with a spring, sends a beam to the core and lights its segment; undoing it turns it back. Holding key 3 fills a ring round the core in step with the button. With every key turned the core opens, one soft ring goes out, and the one dangerous button is enabled. The card that is next is raised; done cards are one line with a tick and can be opened again; later cards are dimmed and can be used in any order. The brother card has a small house (Wi-Fi waves when he is home, a meeting light when he works, a dimmed lamp when he sleeps, dark windows when he is away, a question mark when the app cannot tell, a small shake in a war), where he is, what the schedule says, his devices on the Wi-Fi, what is allowed now against the level of this change, the record, and the two sentences. Cancel is always the first button.
+- Try: turn all five keys for real: tick, type RT-AX86U (a wrong letter shakes the card), press and hold key 3 (letting go drains it), Ctrl+Shift+Enter or the three taps (wrong order starts again), tick key 5, then Turn all five keys; open a done card and turn its key back; Cancel and Escape; under the cards the states, the level (1 to 4) and where he is; Tweaks > record peace, settling and war, motion standard and off, role operator, lang both, dark.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: Cylinders spring round by a quarter, a beam and a spark run to the core, segments light; at the end the segments slide apart, the twelve bolts draw back and one soft ring spreads over 1.4 s. Nothing strobes. A wrong name shakes its card once.
+- Normal motion: Cards raise and fold; the house moves slowly. Standard keeps the turns and folds only; off and reduced motion are still.
+- Stands for: the key confirmation of the app before a guarded change, and the household status.
+- Still unbuilt in the real app: Drawn while the app was being built to the same description in another lane; not evidence about it. A second person for the last key is design only.
 
 **Prepare for brother mad** (`BrotherMad.dc.html`, 1440 wide, fills, interactive)
 
@@ -1460,6 +1475,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: A row opens under itself.
 - Stands for: logs at phone width.
 - Still unbuilt in the real app: Design only.
+
+**Phone: key confirmation** (`PhoneKeys.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The key confirmation at phone width: the level and the change, then one part that scrolls with the brother status, the vault (which stays at the top while the cards pass under it) and the key cards, and a foot that always shows Cancel and the turn button beside each other. Same keys, same states, every control at least 48 px.
+- Try: scroll down, tick, type RT-AX86U, hold key 3, tap 1, 2, 3 in order, tick key 5, turn; Cancel; the three canvas-only buttons at the bottom edge step through the states, the level and where he is; Tweaks > record war, motion off, lang both, role operator.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same cylinders, beams, hold ring and opening core, smaller.
+- Normal motion: Cards raise and fold; the house moves slowly.
+- Stands for: the key confirmation at phone width.
+- Still unbuilt in the real app: Drawn while the app was being built to the same description in another lane; not evidence about it.
 
 ### Shared shell components (page id `components`)
 

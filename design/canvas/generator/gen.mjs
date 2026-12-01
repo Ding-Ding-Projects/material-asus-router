@@ -24,6 +24,8 @@ import { B15 } from './boards15.mjs';
 import { CSS10 } from './theme10.mjs';
 import { B19 } from './boards19.mjs';
 import { CSS11 } from './theme11.mjs';
+import { B21 } from './boards21.mjs';
+import { CSS12 } from './theme12.mjs';
 import { CSS9 } from './theme9.mjs';
 import { B18 } from './boards18.mjs';
 import { CSS8 } from './theme8.mjs';
@@ -40,10 +42,10 @@ import { LCSS } from './line.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PROJ = path.join(here, '..', 'project');
 const PREV = process.env.PREVIEW_DIR || '';
-const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16, ...B17, ...B18, ...B19];
+const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16, ...B17, ...B18, ...B19, ...B21];
 const errors = [];
 
-fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11);
+fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11 + CSS12);
 fs.writeFileSync(path.join(PROJ, 'Rail.dc.html'), rail());
 fs.writeFileSync(path.join(PROJ, 'TopBar.dc.html'), topbar());
 const keep = new Set(['Rail.dc.html', 'TopBar.dc.html', ...SPECS.map(s => s.file)]);
@@ -147,7 +149,7 @@ const PAGES = [
   ['history5', 'Full history and logs', 'pink', ['FullHistory', 'WanHistory', 'Logs', 'Recorder']], ['motion5', 'Motion', 'purple', ['MotionLanguage', 'LiveNoRedraw']],
   ['household', 'Household and who is using the most', 'teal', ['Household', 'Leaderboard']], ['wdiag', 'Wi-Fi diagnostics', 'teal', ['WifiDiag']], ['hardware', 'Ports and hardware', 'orange', ['PortsHardware']],
   ['services', 'Network services, web access and cloud', 'green', ['Services', 'Cloud']], ['fwint', 'Firewall internals', 'red', ['FirewallInternals']], ['guest', 'Guest Pro and captive portal', 'purple', ['GuestPro']], ['dsl', 'DSL', 'gray', ['Dsl']], ['addon', 'The router add-on page', 'orange', ['RouterAddon']],
-  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneSplitView', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad', 'PhoneLevel4', 'PhoneNuclear', 'PhoneRecord', 'PhoneRecordLevel1', 'PhoneHistory', 'PhoneWan', 'PhoneLogs']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
+  ['phone', 'Phone boards: where every desktop feature lands', 'pink', ['Phone', 'PhoneWifi', 'PhoneNav', 'PhoneSplitView', 'PhoneDevices', 'PhoneGuard', 'PhoneTools', 'PhoneSetup', 'PhoneSettings', 'PhoneSuper', 'PhoneMad', 'PhoneLevel4', 'PhoneNuclear', 'PhoneRecord', 'PhoneRecordLevel1', 'PhoneHistory', 'PhoneWan', 'PhoneLogs', 'PhoneKeys']], ['components', 'Shared shell components', 'gray', ['Rail', 'TopBar']]
 ];
 const heights = fs.existsSync(path.join(here, 'heights.json')) ? JSON.parse(fs.readFileSync(path.join(here, 'heights.json'), 'utf8')) : {};
 const meta = {

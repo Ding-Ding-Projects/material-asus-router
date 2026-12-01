@@ -2,13 +2,28 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 119 boards (117 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 120 boards (118 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: you are in control
+## What changed in this pass: the key confirmation as a vault
+
+Design is not implementation. The app was being built to the same description in another lane; nothing here is evidence about it.
+
+- **Key confirmation, four and five keys** (redrawn, page `danger`, file `FourKey`): the status of the brother and the vault on the left, one card per key on the right, then Cancel and the turn button. The old board (a switch, a choice of three routers, a dial) is gone; the keys are those of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed.
+- **Phone: key confirmation** (new, page `phone`, file `PhoneKeys`): the same in one part that scrolls, with the vault staying at the top and a foot that always shows Cancel and the turn button.
+- **Vault**: a core of five segments (four at Levels 1 to 3) and a cylinder for each. A finished key turns its cylinder by 90 degrees with a spring, sends a beam to the core and lights its segment; undoing the key reverses it. Holding key 3 fills a ring round the core from the same number as the button. When every key is turned the segments slide apart, twelve bolts draw back, one soft ring spreads over 1.4 s and the button is enabled. Nothing strobes.
+- **Cards**: the next one is raised and open, done cards are one line with a tick and open again, later cards are dimmed and can be used in any order.
+- **Brother status**: a small house in five states (home, working, asleep, away, cannot tell) and a small shake in a war; where he is, the schedule, his devices on the Wi-Fi, what is allowed now (Level 1 at home, 0 asleep, 3 away, 1 when the app cannot tell, 0 in a war) against the level of the change, the record, and two sentences.
+- **Real input**: press and hold, the key combination, Escape and typing work on the board. They are read by one listener of the page, so two boards in one document do not answer together.
+- **Motion**: expressive has everything, standard keeps the turns and folds, calm, off and reduced motion are still and complete. The fill of the hold is progress, so it stays.
+- **Record**: the sentence says 105 days of peace, as the strip of the same board does.
+
+Generator files added: `boards21.mjs`, `theme12.mjs`. The key part of `boards7.mjs` was removed.
+
+## What changed in the pass before: you are in control
 
 Design is not implementation. Nothing here is evidence about the app.
 
@@ -23,7 +38,7 @@ Kept as they were: the three-word screen, what the app never writes over SSH, th
 
 Generator files added: `boards20.mjs`, `theme11.mjs`.
 
-## What changed in the pass before: the permanent brother record
+## Two passes before: the permanent brother record
 
 Design is not implementation. The app work was going on in another lane at the same time; nothing here is evidence about it.
 
@@ -45,7 +60,7 @@ Rules shown on the boards: in war Level 0 is allowed, while settling Level 1, fo
 
 Generator files added: `record.mjs` (entries, strip, row lines, the block, the Level 1 sheet), `boards18.mjs`, `theme9.mjs`, `boards19.mjs` (the World War 3 warning), `theme10.mjs`.
 
-## Two passes before: split view
+## Three passes before: split view
 
 Design is not implementation. The app screen was being built on dockview in another lane at the same time; nothing here is evidence about it.
 
@@ -60,7 +75,7 @@ No older board said that split panes were missing; the card that says so is in t
 
 Generator files added: `boards17.mjs`, `theme8.mjs`.
 
-## Three passes before: made-up words at Levels 2, 3 and 4
+## Four passes before: made-up words at Levels 2, 3 and 4
 
 Design is not implementation. The app already shows invented lines at Level 4; the rest here is design only.
 
@@ -76,7 +91,7 @@ A change can drop a meeting while he is at work through this network, so the inv
 
 Generator files added: `words.mjs` (the pool, the stamp, the questions), `boards16.mjs`, `theme7.mjs`.
 
-## Four passes before: Level 4
+## Five passes before: Level 4
 
 Design is not implementation. Every board below is design only and says so in its note. The app work for Level 4 was going on in another lane; nothing here is evidence about it.
 
@@ -93,7 +108,7 @@ Level 4 is for a change that does not heal by itself: the main Wi-Fi name, passw
 
 Generator files added: `level4.mjs` (the levels and the scene), `boards15.mjs`, `theme6.mjs`. Level 4 has its own colours, deep plum and black with one hot accent; they do not follow the accent Tweak, as the red of Level 3 does not.
 
-## Five passes before: drama, history and live pages
+## Six passes before: drama, history and live pages
 
 Design is not implementation. Every board below is design only and says so in its note.
 
@@ -108,7 +123,7 @@ Design is not implementation. Every board below is design only and says so in it
 
 Generator files added: `boards13.mjs`, `boards14.mjs`, `theme5.mjs`, `feet.mjs`. A board may list `states`; the generator renders each one and fails on an unresolved value.
 
-## Six passes before: the Signal line
+## Seven passes before: the Signal line
 
 Design is not implementation. Nothing on this canvas says that the app does it; each board names what is unbuilt.
 
