@@ -106,6 +106,9 @@ class Element extends Node {
     this.parent.children[at] = next;
   }
   focus() {}
+  contains(node) {
+    return node === this || this.children.some((c) => c === node || c.contains?.(node));
+  }
   showModal() {
     this.open = true;
   }
@@ -134,7 +137,7 @@ class Element extends Node {
     return this.all(sel)[0] ?? null;
   }
 }
-const document = { body: new Element("body"), documentElement: new Element("html"), createElement: (t) => new Element(t), createElementNS: (ns, t) => new Element(t), createTextNode: (s) => new Text(s), querySelector: () => null };
+const document = { body: new Element("body"), documentElement: new Element("html"), createElement: (t) => new Element(t), createElementNS: (ns, t) => new Element(t), createTextNode: (s) => new Text(s), querySelector: () => null, addEventListener() {}, removeEventListener() {} };
 export { Element, Node, Text, document };
 
 // Makes the stand-in the page's globals for the rest of this process.

@@ -5,6 +5,7 @@
 import { api, bus, clear, getLang, h, icon, openDialog, patch, t, tt, toast } from "../../core.js";
 import { OUTAGE_SECONDS, PERMANENT, buildProof, chipText, chordMatches, keyState, levelOf, outageText, refusalText, SHORTCUTS } from "./model.js";
 import { PATIENCE_SECONDS, enoughLine, enoughNote, isNuclear, loadRecord, lots, pastBlock, record, tooLong, whyLine } from "./record.js";
+import { brotherStatus, vault } from "./five-keys.js";
 import { riceLine } from "./rice.js";
 import { nextTurn, pickWords, someoneAtWork, thinkFirst, wordsOn } from "./words.js";
 import { simulateChange } from "./sims/index.js";
@@ -120,32 +121,6 @@ export async function guarded(call, context = {}, firstError = null) {
     }
   }
   throw new Error(t("The confirmation did not go through. Try again.", "確認唔成功，請再試。"));
-}
-
-// ---- who is affected: the banner -----------------------------------------------------------
-
-function impactBanner(level, reboot) {
-  const box = h("div", { class: `impact-banner lv${level}` });
-  const render = () => {
-    clear(box);
-    const members = safety.presence?.members ?? [];
-    const lines = [];
-    for (const m of members.filter((x) => x.configured)) {
-      const wifi = (m.sources ?? []).find((s) => s.source === "wifi");
-      const online = (wifi?.devices ?? []).map((d) => d.label);
-      const text = online.length
-        ? t(`${m.name}: ${online.join(", ")} ${online.length === 1 ? "is" : "are"} online on Wi-Fi now and will drop.`, `${m.nameYue ?? m.name}：${online.join("、")} 而家連住 Wi-Fi，會斷線。`)
-        : m.state === "away"
-          ? t(`${m.name} has no device on the home Wi-Fi right now.`, `${m.nameYue ?? m.name}而家冇裝置連住屋企 Wi-Fi。`)
-          : t(`Cannot tell which of ${m.name}'s devices are online: only wired devices, or the list is not set up.`, `睇唔到${m.nameYue ?? m.name}邊部裝置喺線：可能只有有線裝置，或者仲未設定。`);
-      lines.push(h("div", { class: "row" }, icon(online.length ? "devices" : "help", "sm"), h("div", { class: "grow" }, text)));
-    }
-    if (!lines.length) lines.push(h("div", { class: "row" }, icon("groups", "sm"), h("div", { class: "grow" }, t("Nobody is set up in the household yet, so every device at home counts as affected.", "屋企仲未設定任何人，所以所有裝置都當係受影響。"))));
-    box.append(h("div", { class: "ib-head" }, levelBadge(level), h("b", {}, t("Who will notice", "邊個會留意到"))), ...lines, h("div", { class: "t2" }, icon("timer", "sm"), tt(outageText(level, reboot))));
-  };
-  render();
-  refreshAllowance().then(render);
-  return box;
 }
 
 // ---- the brother mad warnings ---------------------------------------------------------------
@@ -395,84 +370,121 @@ export async function confirmDialog(detail, context = {}) {
   const level = detail.impact ?? context.level ?? 1;
   if (!context.skipWarning && !context.warned && (await warnBrother(level, { name: detail.steps?.typeName?.shortName ?? "" })) !== true) return null;
   const people = detail.steps?.acknowledge?.people ?? [];
-  const input = { acked: [], typed: "", holdMs: 0, chord: false, tapNext: 1, noPeopleAck: people.length === 0 ? false : true };
+  const input = { acked: [], typed: "", holdMs: 0, chord: false, permanent: false, noPeopleAck: people.length > 0 };
   const minMs = detail.steps?.hold?.minMs ?? 1500;
-  const keys = detail.steps?.chord?.keys ?? SHORTCUTS.confirm;
+  const combo = detail.steps?.chord?.keys ?? SHORTCUTS.confirm;
+  const five = Boolean(detail.steps?.permanent);
+  const ORDER = ["acknowledge", "typeName", "hold", "chord", ...(five ? ["permanent"] : [])];
+  const scene = vault(ORDER.length);
+  const brother = brotherStatus(safety, level);
+  const shortName = keyState(detail, input).shortName;
+  let tapNext = 1;
   let holdStart = 0;
   let holdTimer = null;
-  let holdFill;
-  let dialog;
-  const status = () => keyState(detail, input);
 
-  const dlg = openDialog((close, render) => {
-    const s = status();
-    const mark = (ok) => h("span", { class: `key-ok ${ok ? "on" : ""}`, "aria-hidden": "true" }, icon(ok ? "check_circle" : "radio_button_unchecked", "sm"));
-    const ackBox = people.length
-      ? people.map((p) => h("label", { class: "row" }, h("input", { type: "checkbox", checked: input.acked.includes(p.id), onChange: (e) => { input.acked = e.target.checked ? [...input.acked, p.id] : input.acked.filter((x) => x !== p.id); render(); } }), h("span", {}, p.id === "household" ? t("I know every device at home will be affected.", "我知道屋企所有裝置都會受影響。") : t(`I know ${p.name.replace(/^Your /, "your ").replace(/^My /, "my ")}'s devices will be affected.`, `我知道${p.nameYue ?? p.name}嘅裝置會受影響。`))))
-      : [h("label", { class: "row" }, h("input", { type: "checkbox", checked: input.noPeopleAck, onChange: (e) => { input.noPeopleAck = e.target.checked; render(); } }), h("span", {}, t("I know everyone at home may be affected.", "我知道屋企所有人都可能受影響。")))];
-    holdFill = h("span", { class: "hold-fill" });
-    const holdBtn = h("button", { class: `btn hold ${s.keys.hold ? "ok" : ""}`, type: "button", "aria-describedby": "hold-help",
-      onPointerdown: (e) => { e.preventDefault(); beginHold(); }, onPointerup: endHold, onPointerleave: endHold, onPointercancel: endHold,
-      onKeydown: (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat && !e.ctrlKey) { e.preventDefault(); beginHold(); } },
-      onKeyup: (e) => { if (e.key === " " || e.key === "Enter") endHold(); } }, holdFill, h("span", { class: "hold-text" }, icon("touch_app", "sm"), s.keys.hold ? t("Held long enough", "撳得夠耐") : t("Press and hold", "撳住唔好放")));
-    const typed = h("input", { type: "text", value: input.typed, autocomplete: "off", spellcheck: "false", "aria-label": t(`Type ${s.shortName}`, `輸入 ${s.shortName}`), placeholder: s.shortName, onInput: (e) => { input.typed = e.target.value; refreshGo(); } });
-    const go = h("button", { class: `btn ${level >= 3 ? "d" : "f"}`, disabled: !s.ready, onClick: () => close(buildProof(detail, input)) }, icon("lock_open", "sm"), detail.steps?.permanent ? t("Turn all five keys", "五把匙一齊轉") : t("Turn all four keys", "四把匙一齊轉"));
-    const refreshGo = () => { const st = status(); go.disabled = !st.ready; typedMark.replaceWith((typedMark = mark(st.keys.typeName))); };
-    let typedMark = mark(s.keys.typeName);
+  // Everything is built once; update() only changes what state it is in, so no animation restarts.
+  const box = (checked, text, onChange) => h("label", { class: "fk-tick" }, h("input", { type: "checkbox", checked, onChange: (e) => { onChange(e.target.checked); update(); } }), h("span", {}, text));
+  const card = (n, ic, title, ...kids) => {
+    const head = h("button", { type: "button", class: "fk-head", "aria-expanded": "true", onClick: () => { el.classList.toggle("reopened"); update(); } }, h("span", { class: "fk-n", "aria-hidden": "true" }, h("i", {}, String(n)), icon("check", "sm")), h("span", { class: "fk-t" }, h("small", {}, t(`Key ${n}`, `第 ${n} 把`)), h("b", {}, title)), icon(ic));
+    const el = h("section", { class: `fk-card ${n === 5 ? "fk-5" : ""}` }, head, h("div", { class: "fk-body" }, h("div", {}, kids)));
+    return Object.assign(el, { head });
+  };
+  const holdFill = h("span", { class: "hold-fill" });
+  const holdText = h("span", {}, t("Press and hold", "撳住唔好放"));
+  const holdBtn = h("button", { class: "btn hold", type: "button", "aria-describedby": "hold-help" }, holdFill, h("span", { class: "hold-text" }, icon("touch_app", "sm"), holdText));
+  const name = h("input", { type: "text", class: "field", autocomplete: "off", spellcheck: "false", "aria-label": t(`Type ${shortName}`, `輸入 ${shortName}`), placeholder: shortName, onInput: (e) => { input.typed = e.target.value; nameWrong.hidden = true; update(); }, onChange: () => { if (input.typed.trim() && !keyState(detail, input).keys.typeName) { nameWrong.hidden = false; cards[1].classList.remove("wrong"); void cards[1].offsetWidth; cards[1].classList.add("wrong"); } } });
+  const nameWrong = h("p", { class: "fk-wrong", role: "alert", hidden: true }, icon("error", "sm"), t("That is not the name. Type it exactly.", "個名唔啱，要原字輸入。"));
+  const taps = [3, 1, 2].map((n) => h("button", { type: "button", class: "btn o", "aria-label": t(`Tap ${n}`, `撳 ${n}`), onClick: () => { if (n === tapNext) tapNext += 1; else tapNext = n === 1 ? 2 : 1; if (tapNext > 3) input.chord = true; update(); } }, String(n)));
+  const cards = [
+    card(1, "groups", t("Who it touches", "影響到邊個"), people.length
+      ? people.map((p) => box(false, p.id === "household" ? t("I know every device at home will be affected.", "我知道屋企所有裝置都會受影響。") : t(`I know ${p.name.replace(/^Your /, "your ").replace(/^My /, "my ")}'s devices will be affected.`, `我知道${p.nameYue ?? p.name}嘅裝置會受影響。`), (on) => { input.acked = on ? [...input.acked, p.id] : input.acked.filter((x) => x !== p.id); }))
+      : box(false, t("I know everyone at home may be affected.", "我知道屋企所有人都可能受影響。"), (on) => { input.noPeopleAck = on; })),
+    card(2, "keyboard", t("Type the name", "輸入名稱"), h("p", { class: "t2" }, t("Type exactly:", "請原字輸入："), " ", h("span", { class: "mono" }, shortName)), name, nameWrong),
+    card(3, "touch_app", t("Hold", "撳住"), h("p", { id: "hold-help", class: "t2" }, t(`Hold for ${(minMs / 1000).toFixed(1)} seconds.`, `撳住 ${(minMs / 1000).toFixed(1)} 秒。`)), holdBtn),
+    card(4, "keyboard_command_key", t("Key combination", "組合鍵"), h("p", { class: "t2" }, t("Press", "撳"), " ", h("kbd", {}, combo), t(" together.", " 一齊。")),
+      // A phone has no keyboard: tapping 1, 2 and 3 in order is the touch form of the same key.
+      // A wrong tap starts the sequence again, so it still takes a deliberate effort.
+      h("div", { class: "tap-seq", role: "group", "aria-label": t("On a touch screen: tap 1, 2 and 3 in order", "觸控螢幕：順序撳 1、2、3") }, h("span", { class: "t2" }, t("No keyboard? Tap in order:", "冇鍵盤？順序撳：")), taps)),
+    ...(five ? [card(5, "all_inclusive", t("It stays changed", "會一直存在"), box(false, t("I know this stays changed until somebody changes it back, and I will hear about it.", "我知道呢項會一直存在，直到有人改返，而且我一定會俾人鬧。"), (on) => { input.permanent = on; }))] : []),
+  ];
+  const status = h("p", { class: "fk-status", role: "status" });
+  const pips = ORDER.map(() => h("i", {}));
+  const go = h("button", { class: `btn fk-go ${level >= 3 ? "d" : "f"}`, disabled: true }, icon("lock_open", "sm"), five ? t("Turn all five keys", "五把匙一齊轉") : t("Turn all four keys", "四把匙一齊轉"));
+
+  function update() {
+    const s = keyState(detail, input);
+    const done = ORDER.map((k) => s.keys[k] === true);
+    const current = done.indexOf(false);
+    let lost = false;
+    scene.set(done);
+    pips.forEach((p, n) => p.classList.toggle("on", done[n]));
+    cards.forEach((c, n) => {
+      c.classList.toggle("done", done[n]);
+      c.classList.toggle("now", n === current);
+      if (!done[n]) c.classList.remove("reopened");
+      c.head.setAttribute("aria-expanded", String(!done[n] || c.classList.contains("reopened")));
+      c.head.setAttribute("aria-label", `${t(`Key ${n + 1}`, `第 ${n + 1} 把`)}, ${done[n] ? t("turned", "轉咗") : t("not turned", "未轉")}`);
+      // A folded card's controls are out of reach of the Tab key too.
+      const body = c.querySelector(".fk-body");
+      const fold = done[n] && !c.classList.contains("reopened");
+      // Focus never falls out of the dialog when the card it was in folds: it goes to the next key.
+      if (fold && body.contains(document.activeElement)) lost = true;
+      body.inert = fold;
+    });
+    taps.forEach((b, n) => b.classList.toggle("ok", tapNext > [3, 1, 2][n] || input.chord));
+    holdText.textContent = s.keys.hold ? t("Held long enough", "撳得夠耐") : t("Press and hold", "撳住唔好放");
+    holdBtn.classList.toggle("ok", s.keys.hold);
+    go.disabled = !s.ready;
+    if (lost) (current < 0 ? go : cards[current].head).focus({ preventScroll: true });
+    const left = done.filter((x) => !x).length;
+    status.textContent = left ? t(`${left} ${left === 1 ? "key" : "keys"} to go`, `仲有 ${left} 把匙`) : t("Every key is turned. It is your call.", "所有匙都轉咗，你話事。");
+  }
+
+  const dlg = openDialog((close) => {
+    go.addEventListener("click", () => { if (keyState(detail, input).ready) close(buildProof(detail, input)); });
     return [
-      h("div", { class: "sheet-head" }, levelBadge(level), h("h2", { class: "h2" }, detail.steps?.permanent ? t("Five keys to turn", "要轉五把匙") : t("Four keys to turn", "要轉四把匙"))),
-      impactBanner(level, detail.target === "action:reboot"),
-      enoughNote(level),
-      whyLine(safety.owner === true),
-      detail.steps ? null : h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router did not ask for any keys.", "路由器冇要求任何匙。"))),
-      h("div", { class: "keys" },
-        h("section", { class: "key" }, h("div", { class: "key-h" }, mark(s.keys.acknowledge), h("b", {}, t("Key 1 · Acknowledge", "第 1 把 · 確認"))), ackBox),
-        h("section", { class: "key" }, h("div", { class: "key-h" }, typedMark, h("b", {}, t("Key 2 · Type the name", "第 2 把 · 輸入名稱"))), h("div", { class: "t2" }, t("Type exactly:", "請原字輸入："), " ", h("span", { class: "mono" }, s.shortName)), typed),
-        h("section", { class: "key" }, h("div", { class: "key-h" }, mark(s.keys.hold), h("b", {}, t("Key 3 · Hold", "第 3 把 · 撳住"))), h("div", { id: "hold-help", class: "t2" }, t(`Hold for ${(minMs / 1000).toFixed(1)} seconds.`, `撳住 ${(minMs / 1000).toFixed(1)} 秒。`)), holdBtn),
-        h("section", { class: "key" }, h("div", { class: "key-h" }, mark(s.keys.chord), h("b", {}, t("Key 4 · Key combination", "第 4 把 · 組合鍵"))), h("div", { class: "t2" }, t("Press", "撳"), " ", h("kbd", {}, keys), t(" together.", " 一齊。")),
-          h("button", { class: `btn ${s.keys.chord ? "ok" : "t"}`, type: "button", onClick: () => { toast(t(`Press ${keys} on the keyboard.`, `用鍵盤撳 ${keys}。`)); } }, icon("keyboard", "sm"), s.keys.chord ? t("Pressed", "已撳") : t("Waiting for the keys", "等緊組合鍵")),
-          // A phone has no keyboard: tapping 1, 2 and 3 in order is the touch form of the same key.
-          // A wrong tap starts the sequence again, so it still takes a deliberate effort.
-          s.keys.chord ? null : h("div", { class: "tap-seq", role: "group", "aria-label": t("On a touch screen: tap 1, 2 and 3 in order", "觸控螢幕：順序撳 1、2、3") },
-            h("span", { class: "t2" }, t("No keyboard? Tap in order:", "冇鍵盤？順序撳：")),
-            [3, 1, 2].map((n) => h("button", { type: "button", class: `btn sm ${input.tapNext > n ? "ok" : "o"}`, "aria-label": t(`Tap ${n}`, `撳 ${n}`), onClick: () => {
-              if (n === input.tapNext) input.tapNext += 1;
-              else input.tapNext = n === 1 ? 2 : 1;
-              if (input.tapNext > 3) input.chord = true;
-              render();
-            } }, String(n))))),
-        detail.steps?.permanent ? h("section", { class: "key key5" }, h("div", { class: "key-h" }, mark(s.keys.permanent), h("b", {}, t("Key 5 · It stays changed", "第 5 把 · 會一直存在"))),
-          h("label", { class: "row" }, h("input", { type: "checkbox", checked: input.permanent === true, onChange: (e) => { input.permanent = e.target.checked; render(); } }), h("span", {}, t("I know this stays changed until somebody changes it back, and I will hear about it.", "我知道呢項會一直存在，直到有人改返，而且我一定會俾人鬧。")))) : null),
-      simulateChange ? simulationHost(context) : null,
-      h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => close(null) }, icon("close", "sm"), t("Cancel", "取消")), go),
+      h("div", { class: "fk-top" }, levelBadge(level), h("h2", { class: "h2" }, five ? t("Five keys to turn", "要轉五把匙") : t("Four keys to turn", "要轉四把匙"))),
+      h("div", { class: `fk ${reducedMotion() ? "still" : ""} lv${level}` },
+        h("div", { class: "fk-left" }, brother.el, scene.el, h("p", { class: "t2 fk-out" }, icon("timer", "sm"), tt(outageText(level, detail.target === "action:reboot")))),
+        h("div", { class: "fk-cards" }, detail.steps ? null : h("div", { class: "note warn" }, icon("info"), h("div", {}, t("The router did not ask for any keys.", "路由器冇要求任何匙。"))), cards, simulateChange ? simulationHost(context) : null)),
+      h("div", { class: `fk-foot lv${level}` }, h("div", { class: "fk-say" }, h("span", { class: "fk-pips", "aria-hidden": "true" }, pips), status), h("div", { class: "actions" }, h("button", { class: "btn o", onClick: () => close(null) }, icon("close", "sm"), t("Cancel", "取消")), go)),
     ];
   }, { label: t("Confirm the change", "確認改動") });
-  dialog = dlg.sheet.parentNode;
+  const dialog = dlg.sheet.parentNode;
   dlg.sheet.classList.add("keys-sheet");
+  update();
+  if (!safety.allowance || !safety.presence) refreshAllowance();
 
-  function beginHold() {
-    if (holdStart) return;
-    holdStart = performance.now();
-    holdFill?.classList.add("going");
-    holdTimer = setInterval(() => {
-      const ratio = Math.min((performance.now() - holdStart) / minMs, 1);
-      holdFill?.style.setProperty("--p", String(ratio));
-    }, 50);
-  }
-  function endHold() {
+  const endHold = () => {
     if (!holdStart) return;
     clearInterval(holdTimer);
     input.holdMs = Math.max(input.holdMs, performance.now() - holdStart);
     holdStart = 0;
-    dlg.render();
-  }
-  const onKey = (e) => {
-    if (chordMatches(e, keys)) { e.preventDefault(); input.chord = true; dlg.render(); }
+    holdBtn.classList.remove("going");
+    if (input.holdMs < minMs) { scene.hold(0); holdFill.style.setProperty("--p", "0"); }
+    update();
   };
-  dialog.addEventListener("keydown", onKey);
+  const beginHold = () => {
+    if (holdStart || input.holdMs >= minMs) return;
+    holdStart = performance.now();
+    holdBtn.classList.add("going");
+    holdTimer = setInterval(() => {
+      const ratio = Math.min((performance.now() - holdStart) / minMs, 1);
+      holdFill.style.setProperty("--p", String(ratio));
+      scene.hold(ratio);
+      if (ratio >= 1) endHold();
+    }, 50);
+  };
+  holdBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); beginHold(); });
+  for (const ev of ["pointerup", "pointerleave", "pointercancel", "blur"]) holdBtn.addEventListener(ev, endHold);
+  holdBtn.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.ctrlKey) { e.preventDefault(); if (!e.repeat) beginHold(); } });
+  holdBtn.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") endHold(); });
+  const onKey = (e) => { if (dialog.open && chordMatches(e, combo)) { e.preventDefault(); input.chord = true; update(); } };
+  document.addEventListener("keydown", onKey);
   const result = await dlg.closed;
-  dialog.removeEventListener("keydown", onKey);
+  document.removeEventListener("keydown", onKey);
   clearInterval(holdTimer);
+  brother.stop();
   return result ?? null;
 }
 

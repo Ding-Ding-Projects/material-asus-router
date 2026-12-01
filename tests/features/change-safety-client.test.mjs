@@ -50,6 +50,22 @@ test("four keys: the proof is complete only when all four are done", () => {
   assert.equal(chordMatches({ key: "Enter", ctrlKey: true, shiftKey: true, altKey: true }, "Ctrl+Shift+Enter"), false);
 });
 
+test("the five keys: the brother's status says only what is known, and the vault has a place for each key", async () => {
+  const { SKY_HIGH, angles, statusOf } = await load("five-keys.js");
+  const person = { id: "a", name: "Alex", nameYue: "阿力", presence: "home", allowed: 1, block: { kind: "work", from: "09:00", to: "18:00" } };
+  const presence = { members: [{ id: "a", sources: [{ source: "wifi", devices: [{ label: "Laptop" }] }, { source: "homeAssistant", devices: [{ label: "never shown" }] }] }] };
+  const s = statusOf({ allowance: { configured: true, allowed: 1, people: [person] }, presence, level: 4 });
+  assert.deepEqual([s.configured, s.mood, s.over, s.people[0].devices], [true, "work", true, ["Laptop"]]);
+  const mood = (presence_, kind) => statusOf({ allowance: { configured: true, allowed: 3, people: [{ ...person, presence: presence_, block: { kind } }] }, presence: null, level: 3 }).mood;
+  assert.deepEqual([mood("home", "sleep"), mood("home", "home"), mood("away", "work"), mood("unknown", "home"), mood("nonsense", "nonsense")], ["sleep", "home", "away", "unknown", "unknown"]);
+  const nobody = statusOf({ allowance: null, presence: null, level: 4 });
+  assert.deepEqual([nobody.configured, nobody.over, nobody.mood, nobody.people.length], [false, false, "unknown", 0], "nothing is claimed when nothing is known");
+  assert.match(SKY_HIGH.en, /Even an atom growing wrong will start a war!/);
+  assert.ok(SKY_HIGH.yue.includes("原子"));
+  assert.deepEqual(angles(5), [0, 72, 144, 216, 288]);
+  assert.equal(angles(4).length, 4);
+});
+
 test("every refusal the server can send has an English and a Cantonese sentence", () => {
   const codes = ["CONFIRM_NONCE", "CONFIRM_ACK", "CONFIRM_TYPED", "CONFIRM_HOLD", "CONFIRM_CHORD", "ALLOWANCE", "OVERRIDE_OWNER", "LIVE_MODE_OFF", "STACK_EMPTY", "LAUNCH_REQUIRED", "LAUNCH_ORDER", "LAUNCH_CODE", "LAUNCH_KEYS", "LAUNCH_TOO_EARLY", "LAUNCH_ABORTED", "LAUNCH_DONE"];
   for (const code of codes) {

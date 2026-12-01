@@ -46,7 +46,9 @@ A change above the level your household chose, or above what it allows right now
 3. **Hold** the button for the time the server asks for (1.5 seconds).
 4. Press **Ctrl+Shift+Enter**.
 
-The dialog first says who will notice: which of your brother's devices are on the home Wi-Fi right now and will drop, and an estimate of the outage. It also draws a picture of what the change does.
+The dialog is a vault. Each key you finish turns its cylinder, sends a beam to the core and lights its part of the ring; the last one opens it. A finished key folds to one line and can be opened again. A Level 4 change has a fifth key, and holding takes four seconds. With less motion every state stands still.
+
+**Brother status** stands beside it: whether he is home, what the schedule says now, which of his devices are on the home Wi-Fi, what keeps the peace against what this change is, the state of the permanent record, and an estimate of the outage. It says only what is known. The dialog also draws a picture of what the change does.
 
 If the household does not allow this much disturbance right now, the dialog says who limits it and why. Only the owner can override that, and the override still needs the four keys.
 
