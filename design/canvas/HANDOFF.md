@@ -2,13 +2,49 @@
 
 This folder holds the design canvas for Material Asus Router, a self-hosted web app and Windows desktop app that manages an Asus router (stock ASUS or Asuswrt-Merlin) over SSH.
 
-- `design/canvas/project` is the canvas project: 124 boards (122 screens plus the two shared shell components), `theme.css` and `canvas.json`.
+- `design/canvas/project` is the canvas project: 130 boards (128 screens plus the two shared shell components), `theme.css` and `canvas.json`.
 - `design/canvas/generator` writes all of it. Run `node gen.mjs` in that folder. Nothing in `project` is edited by hand.
 - `HANDOFF.md` (this file) is also written by the generator, from `handoff-head.md`, the board specifications and `handoff-tail.md`.
 
 Demo data throughout: an RT-AX86U at 198.51.100.1 on the documentation network 198.51.100.0/24, outside addresses in 203.0.113.0/24 and 192.0.2.0/24, people named Pat and Alex.
 
-## What changed in this pass: how mad he gets in a meeting
+## What changed in this pass: the one purpose
+
+Design is not implementation. The words are a copy of the app's own (`purposewords.mjs`, taken from `public/js/features/change-safety/purpose.js` while that file was on its way to main; replace it with an import then, as `words.mjs` does).
+
+- **The line with his face** is in the shared top bar, under the page heading, so every desktop board has it, with the line of its own screen or of its group (`purpose.mjs` holds the map). The face reddens, drops its brows and lets off steam over 7 s; standard has no steam; calm, off and reduced motion show it angry and still. On a phone it is the first thing of the page; with both languages the phone line keeps the mad line only, and a page that has the line scrolls.
+- **Bandwidth note**, with Unlock for 10 minutes for the owner: Traffic priority, Priority board, Channel spectrum, Speed lab, Who's using the most, and Kick and ban (there it is behind the open sheet).
+- **Locked setting tag**: Locked so brother stays calm, Super confirmation required, on its own line in the Level 4 rows of Wi-Fi; on the phone the lock mark keeps its size and the words are its accessible name.
+- **Short line**: the rail brand, Set up, and Start-up. The setup boards have the line with the purpose only. **Two-key confirmation** (desktop and phone) says why it is locked.
+- **One purpose** (new, page `record`, file `Purpose`) and **Phone: one purpose** (new, page `phone`, file `PhonePurpose`): the poster with the face through five levels.
+- **Left off**, because the line would push facts out of a full frame: Phone overview, Phone menu, Phone split view, Lock IP, Saved routers. The full-screen warnings and the pages outside the signed-in app have no page heading and no line. Boards with a full-screen scene have the line behind it.
+- Taller frames: Wi-Fi, Traffic priority, Priority board, Channel spectrum, Speed lab, Who's using the most.
+- **Looked at**: the poster at all five levels, in Cantonese dark still, both languages, dark standard, 1024 px, and on the phone in English, both languages and Cantonese dark; Wi-Fi in English, both, Cantonese dark; phone Wi-Fi, phone Devices; Traffic priority, Priority board, Channel spectrum, Speed lab, Who's using the most, Set up, Start-up, the two-key boards, Level 1. Every other board was rendered and measured (no sideways overflow in both languages), not looked at.
+- **Not checked**: the live canvas runtime, the climbing of the level by itself, the unlock button being pressed in a browser, Kick and ban with its sheet closed, the phone poster at 360 px, staged variants of the other boards. Filmed as stills only: the two posters, Traffic priority, Priority board and Wi-Fi.
+
+Generator files added: `purposewords.mjs`, `purpose.mjs`, `theme17.mjs`, `boards25.mjs`.
+
+### The permanent narcissism meter
+
+A household joke, not a diagnosis, and it says so. The words and points are a copy of `public/js/features/change-safety/narcissism-model.js` (`narcissismwords.mjs`; replace with an import once that file is on main).
+
+- **Narcissism meter** (new, page `record`, file `Narcissism`) and **Phone: narcissism meter** (new, page `phone`, file `PhoneNarcissism`): the mirror with its crown, the dial, the number, the bar, the points per level, Reset is not possible, and What he will bring up by year back to 2021, whose points add up to the number. The seven ranks are a canvas-only control; the seventh adds five changes dated 2027. On the phone the dial is left out.
+- **The gain line** (+1, +5, +20, +100) is part of the meeting meter: the warnings and their stills, Level 4, the World War 3 warning, the keys, War prevented, Warnings everywhere, Level 1 (desktop and phone) and the phone keys.
+- **Left off**: the phone Level 3 and Level 4 warnings (it pushed lines out), the phone World War 3 warning and phone War prevented (no meeting meter there), and every phone board with both languages.
+- **The card** is on the Permanent brother record; its number is the demo of the meter board, also in the settling and war states.
+- Taller frames: the warnings and their stills, Level 4, the World War 3 warning, War prevented, the record.
+- **Looked at**: the meter at ranks 1, 3, 5, 6 and 7, both languages, Cantonese dark still, 1440 px; the phone in English, both and Cantonese dark; the record in English, both, dark standard; the warnings in English and both with reduced motion; Level 4, the World War 3 warning and War prevented in English and both; the phone Level 1 sheet. **Not looked at**: ranks 2 and 4, 1024 and 360 px, the gain line inside the scrolling part of the keys (desktop and phone), the orbit and the rays as motion, the altered-outside note of the app (not drawn).
+
+Generator files added: `narcissismwords.mjs`, `narcissism.mjs`, `theme18.mjs`, `boards26.mjs`.
+
+### Before he finds out
+
+- **Before he finds out** (new, page `record`, file `FoundOut`) and **Phone: before he finds out** (new, page `phone`, file `PhoneFoundOut`): the list of router problems nobody looked at and settings that were played with, the line every page gets while something is open, the sleeping eye when there is nothing, and the HE FOUND OUT scene for a problem and for a setting. The words are those of the app; the items are demo data.
+- **Looked at**: the list in English and both, nothing to find, the scene for both kinds, on the phone the list in English and both, the scene and nothing to find. **Not looked at**: list not read, router not read, not the owner, dark, the phone scene in both languages, 360 and 1024 px.
+
+Generator files added: `boards27.mjs`, `theme19.mjs`.
+
+## The pass before: how mad he gets in a meeting
 
 Design is not implementation. The app was being built to the same sentences in another lane; nothing here is evidence about it.
 
@@ -33,7 +69,7 @@ Design is not implementation. The app was being built to the same sentences in a
 
 Generator files added: `boards23.mjs`, `theme14.mjs`, `theme15.mjs`, `boards24.mjs`, `theme16.mjs`.
 
-## What changed in the pass before: the key confirmation as a vault
+## Two passes before: the key confirmation as a vault
 
 Design is not implementation. The app was being built to the same description in another lane; nothing here is evidence about it.
 
@@ -52,7 +88,7 @@ Design is not implementation. The app was being built to the same description in
 
 Generator files added: `boards21.mjs`, `theme12.mjs`, `boards22.mjs`, `lock22.mjs`, `theme13.mjs`. The key part of `boards7.mjs` was removed.
 
-## Two passes before: you are in control
+## Three passes before: you are in control
 
 Design is not implementation. Nothing here is evidence about the app.
 
@@ -1111,7 +1147,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the war prevented screen of the app and the Level 4 lock.
 - Still unbuilt in the real app: Drawn while the app was being built to the same description in another lane; not evidence about it. What happens after the keys (the unlocked screen) is a design; the app says it in a short message and in the strip.
 
-### The permanent brother record and the warnings it puts everywhere (page id `record`)
+### The one purpose, the permanent brother record and the warnings it puts everywhere (page id `record`)
 
 **Permanent brother record** (`BrotherRecord.dc.html`, 1440 wide, fills, interactive)
 
@@ -1122,6 +1158,36 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: Entries rise 55 ms apart; the links of the chain close in order; the hero changes colour over 500 ms.
 - Stands for: the record screen that is being built in the app.
 - Still unbuilt in the real app: Drawn while the app work was going on; not evidence about it. The peace, war and settling states use three different sets of demo data. Escape closes the form without writing.
+
+**One purpose** (`Purpose.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The poster of the one purpose. A big face on a mountain goes through the five levels: calm, annoyed, mad, furious and volcanic. Beside it the purpose in both languages, whatever the language Tweak says, and the line of the level. Under it why bandwidth controls are locked, that the owner is in control, and the tag of a locked setting; then every area of the side bar with its line and the line of each screen that has one; then what the app says after a change. His mood is a guess and the poster says so. The same face, small, stands under the heading of the other boards.
+- Try: the five levels, Let it climb and Stop on this level; Tweaks > accent, motion standard, calm and off, dark, lang yue and both, role operator (the sentence about control is the owner's).
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The face changes colour, brows, eyes and mouth on one spring of 700 ms; steam leaves the ears from Level 2; at Level 4 the crown opens, lava runs down, rocks fly on arcs over 2.6 s and smoke rises. The level climbs by itself every 3.6 s until somebody picks one. Nothing flashes: the glow breathes over 4 s.
+- Normal motion: The area cards rise 40 ms apart.
+- Stands for: the purpose line, the bandwidth note, the locked tag and the after lines, which the app was being given in another lane.
+- Still unbuilt in the real app: The poster itself is a design. The app has the small face and the lines.
+
+**Narcissism meter** (`Narcissism.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The permanent narcissism meter. He stands in a golden mirror and gets a crown, rays, a world that turns round him and at last a universe; beside it the rank in words, the number, for good, the dial, and the bar to the next rank. Under it the seven ranks, what a change of each level adds (nothing, 1, 5, 20, 100), that a reset is not possible, with a button that cannot be pressed, and What he will bring up: every change with its date and points, by year, back to 2021. The numbers add up to the total. It is stamped a household joke, not a diagnosis.
+- Try: the seven ranks (the list, number, dial and bar follow); Tweaks > accent, motion standard, calm and off, dark, lang yue and both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The rays turn in 60 s, the crown drops on with a spring and then sways over 4 s, the needle swings to its place, the bar fills, the world goes round him in 14 s, stars breathe over 4 s. Nothing flashes.
+- Normal motion: The rows of the list rise 35 ms apart.
+- Stands for: the meter and its list, which the app was being given in another lane.
+- Still unbuilt in the real app: The page is a design; the app has the card and a list. The seven ranks are a canvas-only control, and the last one adds five changes dated 2027.
+
+**Before he finds out** (`FoundOut.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: Router problems the owner may not know about and settings that were played with past the household limit, as a list to get through before he does. An eye that opens and looks about counts what is still open; each row has its level, what it is, why it is on the list and its date, and I know now, Fix it or Change history, and He found out. He found out opens the scene: searchlights over the house at night, an eye, a router in the beam, footsteps, HE FOUND OUT, the thing, what he says with the stamp Made up, and twice the madness for good. The line over the list is the one every page gets while something is open; under the list the narcissism card and what one change adds. States: the list, nothing to find, the list not read, the router not read, not the owner, and the scene for a problem and for a setting.
+- Try: I know now (the count falls), He found out on any row, Not yet, hurry or Put it on the record (the row is marked), the states at the foot; Tweaks > role operator, motion standard, calm and off, dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The searchlights swing over 4.5 s and meet on the router, the eye opens and looks left and right over 5 s, footsteps come one after another, the title lands once. Nothing flashes.
+- Normal motion: Rows rise 55 ms apart and lift on hover.
+- Stands for: the screen Before he finds out and its scene in the app.
+- Still unbuilt in the real app: The layout of the list, the night scene and the sleeping eye are a design; the app has a smaller scene. The items are demo data.
 
 **Warnings everywhere** (`RecordWarnings.dc.html`, 1440 wide, fills, interactive)
 
@@ -1555,6 +1621,36 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the designer at phone width.
 - Still unbuilt in the real app: Design only, as on the desktop board. Blocks are moved with the arrows here; dragging is a desktop thing.
 
+**Phone: one purpose** (`PhonePurpose.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The poster at phone width: the face and the purpose in both languages first, the five levels under the thumb, then why bandwidth is locked, the nine areas and the after lines. The page scrolls. The lines of the single screens are on the desktop poster only; on a phone they stand under the heading of their own screen.
+- Try: the five levels, Let it climb, scroll; Tweaks > accent, motion, dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same face, smaller.
+- Normal motion: The area cards rise.
+- Stands for: the purpose line, the bandwidth note and the after lines at phone width.
+- Still unbuilt in the real app: The poster is a design.
+
+**Phone: narcissism meter** (`PhoneNarcissism.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The narcissism meter at phone width: the mirror and the number first, the rank, the bar, then the seven ranks, the points per level, that a reset is not possible, and What he will bring up by year. The page scrolls. The dial is left out; the bar says the same.
+- Try: the seven ranks, scroll; Tweaks > motion, dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same mirror, smaller.
+- Normal motion: The rows rise.
+- Stands for: the meter at phone width.
+- Still unbuilt in the real app: A design, as on the desktop.
+
+**Phone: before he finds out** (`PhoneFoundOut.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The same list at phone width, one card per thing with its three actions under it, and the scene as a full sheet with Not yet, hurry and Put it on the record under the thumb. The page scrolls. The narcissism card is left to its own board.
+- Try: I know now, He found out, the two buttons of the scene; Tweaks > motion, dark, lang both, role operator.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same scene, smaller.
+- Normal motion: Cards rise.
+- Stands for: the screen and its scene at phone width.
+- Still unbuilt in the real app: A design, as on the desktop.
+
 ### Shared shell components (page id `components`)
 
 **Navigation (shared component)** (`Rail.dc.html`, 264 px wide component, interactive)
@@ -1569,7 +1665,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Top bar (shared component)** (`TopBar.dc.html`, 1176 px wide component, interactive)
 
-- Shows: The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; the strip of the permanent brother record (peace calm, settling amber, war red, with the count and the link); then the page title with the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen.
+- Shows: The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; the strip of the permanent brother record (peace calm, settling amber, war red, with the count and the link); then the page title, the line with his face (what he would say about this screen, then the one purpose), on bandwidth screens the note why they are locked with Unlock for the owner, and the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen.
 - Try: More (the menu opens), Live and Review, the regex button, Unlock for 10 minutes with Tweaks > policy on, the sections; Tweaks > record (peace, settling, war), seg (which part of the line is lit), title, tabs, active, role, lang, dark.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus its content props.
 - Dramatic motion: None; traffic runs along the lit part of the small line.

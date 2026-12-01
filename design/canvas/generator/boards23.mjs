@@ -2,6 +2,7 @@
 // window that freezes and catches fire. One level in the warnings, all five side by side
 // on The five levels and Household. A guess, and it says so. Styles are in theme14.mjs.
 
+import { gain28 } from './narcissism.mjs';
 // [flames lit, the sentence]; the app uses the same sentences
 export const MEET = [
   [0, 'Calm. Nobody in the meeting notices.|冷靜。開會冇人察覺。'],
@@ -29,7 +30,7 @@ const flames = (C, n) => `<span class="fl23" role="img" aria-label="${C.L(`${MEE
 const guess = (C) => `<em class="gu23">${C.L(GUESS)}</em>`;
 
 // one level, with its title
-export const mad = (C, n, cls = '') => `<section class="mm23 m${n} ${cls}"><div class="mb23">${call(n)}<div class="mt23"><h4>${C.L(TITLE)}</h4>${flames(C, n)}<p>${C.L(MEET[n][1])}</p>${guess(C)}</div></div></section>`;
+export const mad = (C, n, cls = '') => `<section class="mm23 m${n} ${cls}"><div class="mb23">${call(n)}<div class="mt23"><h4>${C.L(TITLE)}</h4>${flames(C, n)}<p>${C.L(MEET[n][1])}</p>${guess(C)}</div></div>${C.noGain28 ? '' : gain28(C, n)}</section>`;
 // the level follows the board: k is a list of four booleans in its values
 export const madBy = (C, k, def, cls = '') => [1, 2, 3, 4].map(n => `<sc-if value="{{${k}.${n - 1}}}" hint-placeholder-val="{{ ${n === def} }}">${mad(C, n, cls)}</sc-if>`).join('');
 // all five side by side
