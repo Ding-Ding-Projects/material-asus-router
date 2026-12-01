@@ -32,7 +32,6 @@ export const SCREEN_MAD = {
   "mode-builder": w("Build a mode he never finds out about.", "整一個佢永遠唔會發現嘅模式。"),
   household: w("The house rules have one author: his temper.", "屋企規矩得一個作者：佢個脾氣。"),
   "brother-record": w("This is why the app exists. Nothing on this page is ever forgotten.", "呢頁就係呢個程式存在嘅原因。呢度冇嘢會畀人唔記得。"),
-  "found-out": w("He always finds out. The only question is who looks first.", "佢實會發現。問題係邊個先睇。"),
   "brother-watch": w("He is mad already. This page says why.", "佢已經嬲咗。呢頁講點解。"),
   "bandwidth-control": w("Kick his device and you will meet him in person.", "踢走佢部機，你就會見到佢真人。"),
   history: w("Every change you ever made, in case he asks. He will ask.", "你改過嘅嘢全部喺度，防佢問。佢一定會問。"),

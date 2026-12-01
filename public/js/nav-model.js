@@ -2,7 +2,7 @@
 // belongs to. Plain data and pure functions, so the side bar, the phone menu,
 // the command palette and the tests all read the same map.
 export const NAV_GROUPS = [
-  { id: "home", icon: "home", label: { en: "Home", yue: "主頁" }, ids: ["overview", "split-view", "modes", "mode-builder", "household", "brother-record", "found-out", "bandwidth-control", "history", "full-history", "notifications", "map"] },
+  { id: "home", icon: "home", label: { en: "Home", yue: "主頁" }, ids: ["overview", "split-view", "modes", "mode-builder", "household", "brother-record", "bandwidth-control", "history", "full-history", "notifications", "map"] },
   { id: "devices", icon: "devices", label: { en: "Devices", yue: "裝置" }, ids: ["devices", "device-traffic", "top-talkers", "dhcp-map", "wol-schedules"] },
   { id: "wifi", icon: "wifi", label: { en: "Wi-Fi", yue: "Wi-Fi" }, ids: ["wifi", "wifi-diagnostics", "slow-wifi", "wifi-qr", "channel-analyser", "spectrum-editor", "wifi-pro", "wifi-advanced-gaps", "wifi-band-extras", "wifi-multilink", "wifi-guest-plus", "portal-designer", "guest-pro", "guest-network-pro", "captive-portal", "wifi-wps-macfilter", "aimesh", "aimesh-pro", "map-editor"] },
   { id: "internet", icon: "public", label: { en: "Internet", yue: "互聯網" }, ids: ["internet", "internet-pro", "wan-ipv6-extras", "ipv6", "dual-wan", "dsl", "dns-pro", "dns-benchmark", "cloud"] },

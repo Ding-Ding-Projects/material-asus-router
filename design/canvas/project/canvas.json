@@ -116,7 +116,7 @@
     },
     {
       "id": "record",
-      "name": "The one purpose, the permanent brother record and the warnings it puts everywhere"
+      "name": "The permanent brother record and the warnings it puts everywhere"
     },
     {
       "id": "history5",
@@ -277,7 +277,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1760,
+      "h": 1550,
       "title": "Wi-Fi",
       "page": "wifi",
       "is_interactive": true,
@@ -317,7 +317,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1560,
+      "h": 1440,
       "title": "Traffic priority",
       "page": "network",
       "is_interactive": true,
@@ -397,7 +397,7 @@
       "x": 0,
       "y": 1950,
       "w": 1440,
-      "h": 1760,
+      "h": 1640,
       "title": "Editor: drag-to-order traffic priority board",
       "page": "editors",
       "is_interactive": true,
@@ -407,7 +407,7 @@
       "x": 2080,
       "y": 1950,
       "w": 1440,
-      "h": 1540,
+      "h": 1420,
       "title": "Editor: Wi-Fi channel spectrum",
       "page": "editors",
       "is_interactive": true,
@@ -425,7 +425,7 @@
     },
     "VpnDirector.dc.html": {
       "x": 0,
-      "y": 3910,
+      "y": 3790,
       "w": 1440,
       "h": 1640,
       "title": "Editor: VPN Director routing canvas",
@@ -435,7 +435,7 @@
     },
     "DhcpMap.dc.html": {
       "x": 2080,
-      "y": 3910,
+      "y": 3790,
       "w": 1440,
       "h": 1390,
       "title": "Editor: DHCP address-space map",
@@ -467,7 +467,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1630,
+      "h": 1510,
       "title": "Speed lab",
       "page": "tools",
       "is_interactive": true,
@@ -485,7 +485,7 @@
     },
     "Jobs.dc.html": {
       "x": 0,
-      "y": 1830,
+      "y": 1710,
       "w": 1440,
       "h": 1710,
       "title": "Scheduled jobs",
@@ -887,7 +887,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 5640,
+      "h": 5240,
       "title": "Prepare for brother mad",
       "page": "danger",
       "is_interactive": true,
@@ -895,9 +895,9 @@
     },
     "Level4.dc.html": {
       "x": 0,
-      "y": 5840,
+      "y": 5440,
       "w": 1440,
-      "h": 1520,
+      "h": 1410,
       "title": "Level 4: permanent",
       "page": "danger",
       "is_interactive": true,
@@ -905,9 +905,9 @@
     },
     "Nuclear.dc.html": {
       "x": 2080,
-      "y": 5840,
+      "y": 5440,
       "w": 1440,
-      "h": 1230,
+      "h": 1180,
       "title": "World War 3 warning",
       "page": "danger",
       "is_interactive": true,
@@ -915,7 +915,7 @@
     },
     "LevelScale.dc.html": {
       "x": 4160,
-      "y": 5840,
+      "y": 5440,
       "w": 1440,
       "h": 1960,
       "title": "The five levels",
@@ -925,7 +925,7 @@
     },
     "MadeUpWords.dc.html": {
       "x": 0,
-      "y": 8000,
+      "y": 7600,
       "w": 1440,
       "h": 1810,
       "title": "Made-up words",
@@ -935,7 +935,7 @@
     },
     "MissileLaunch.dc.html": {
       "x": 2080,
-      "y": 8000,
+      "y": 7600,
       "w": 1440,
       "h": 1510,
       "title": "Reboot missile launch sequence",
@@ -945,7 +945,7 @@
     },
     "RebootTimeline.dc.html": {
       "x": 4160,
-      "y": 8000,
+      "y": 7600,
       "w": 1440,
       "h": 1730,
       "title": "Live reboot timeline",
@@ -955,9 +955,9 @@
     },
     "WarPrevented.dc.html": {
       "x": 0,
-      "y": 10010,
+      "y": 9610,
       "w": 1440,
-      "h": 1160,
+      "h": 1120,
       "title": "War prevented",
       "page": "danger",
       "is_interactive": true,
@@ -967,45 +967,15 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2880,
+      "h": 2640,
       "title": "Permanent brother record",
-      "page": "record",
-      "is_interactive": true,
-      "expand": "fill"
-    },
-    "Purpose.dc.html": {
-      "x": 2080,
-      "y": 0,
-      "w": 1440,
-      "h": 2970,
-      "title": "One purpose",
-      "page": "record",
-      "is_interactive": true,
-      "expand": "fill"
-    },
-    "Narcissism.dc.html": {
-      "x": 4160,
-      "y": 0,
-      "w": 1440,
-      "h": 2520,
-      "title": "Narcissism meter",
-      "page": "record",
-      "is_interactive": true,
-      "expand": "fill"
-    },
-    "FoundOut.dc.html": {
-      "x": 0,
-      "y": 3170,
-      "w": 1440,
-      "h": 1500,
-      "title": "Before he finds out",
       "page": "record",
       "is_interactive": true,
       "expand": "fill"
     },
     "RecordWarnings.dc.html": {
       "x": 2080,
-      "y": 3170,
+      "y": 0,
       "w": 1440,
       "h": 2120,
       "title": "Warnings everywhere",
@@ -1015,7 +985,7 @@
     },
     "RecordLevel1.dc.html": {
       "x": 4160,
-      "y": 3170,
+      "y": 0,
       "w": 1440,
       "h": 1350,
       "title": "Level 1: a small blip is enough",
@@ -1025,7 +995,7 @@
     },
     "RecordRefusal.dc.html": {
       "x": 0,
-      "y": 5490,
+      "y": 2840,
       "w": 1440,
       "h": 1290,
       "title": "Not right now",
@@ -1107,7 +1077,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1780,
+      "h": 1660,
       "title": "Who's using the most",
       "page": "household",
       "is_interactive": true,
@@ -1391,33 +1361,6 @@
       "page": "phone",
       "is_interactive": true
     },
-    "PhonePurpose.dc.html": {
-      "x": 1030,
-      "y": 6500,
-      "w": 390,
-      "h": 844,
-      "title": "Phone: one purpose",
-      "page": "phone",
-      "is_interactive": true
-    },
-    "PhoneNarcissism.dc.html": {
-      "x": 2060,
-      "y": 6500,
-      "w": 390,
-      "h": 844,
-      "title": "Phone: narcissism meter",
-      "page": "phone",
-      "is_interactive": true
-    },
-    "PhoneFoundOut.dc.html": {
-      "x": 3090,
-      "y": 6500,
-      "w": 390,
-      "h": 844,
-      "title": "Phone: before he finds out",
-      "page": "phone",
-      "is_interactive": true
-    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1519,9 +1462,6 @@
     "RebootTimeline.dc.html",
     "WarPrevented.dc.html",
     "BrotherRecord.dc.html",
-    "Purpose.dc.html",
-    "Narcissism.dc.html",
-    "FoundOut.dc.html",
     "RecordWarnings.dc.html",
     "RecordLevel1.dc.html",
     "RecordRefusal.dc.html",
@@ -1563,9 +1503,6 @@
     "PhoneKeys.dc.html",
     "PhoneWarPrevented.dc.html",
     "PhonePortalDesigner.dc.html",
-    "PhonePurpose.dc.html",
-    "PhoneNarcissism.dc.html",
-    "PhoneFoundOut.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
@@ -1861,7 +1798,7 @@
     },
     "s_vpndirector": {
       "x": 1500,
-      "y": 3910,
+      "y": 3790,
       "w": 440,
       "page": "editors",
       "fill": "purple",
@@ -1869,7 +1806,7 @@
     },
     "s_dhcpmap": {
       "x": 3580,
-      "y": 3910,
+      "y": 3790,
       "w": 440,
       "page": "editors",
       "fill": "purple",
@@ -1927,7 +1864,7 @@
     },
     "s_jobs": {
       "x": 1500,
-      "y": 1830,
+      "y": 1710,
       "w": 440,
       "page": "tools",
       "fill": "purple",
@@ -2381,7 +2318,7 @@
     },
     "s_level4": {
       "x": 1500,
-      "y": 5840,
+      "y": 5440,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2389,7 +2326,7 @@
     },
     "s_nuclear": {
       "x": 3580,
-      "y": 5840,
+      "y": 5440,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2397,7 +2334,7 @@
     },
     "s_levelscale": {
       "x": 5660,
-      "y": 5840,
+      "y": 5440,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2405,7 +2342,7 @@
     },
     "s_madeupwords": {
       "x": 1500,
-      "y": 8000,
+      "y": 7600,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2413,7 +2350,7 @@
     },
     "s_missilelaunch": {
       "x": 3580,
-      "y": 8000,
+      "y": 7600,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2421,7 +2358,7 @@
     },
     "s_reboottimeline": {
       "x": 5660,
-      "y": 8000,
+      "y": 7600,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2429,7 +2366,7 @@
     },
     "s_warprevented": {
       "x": 1500,
-      "y": 10010,
+      "y": 9610,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2452,33 +2389,9 @@
       "fill": "red",
       "text": "The record of every time a change started something at home. The hero says one of three things: Peace with the days since the last incident, War with the hours since an incident nobody made peace about, or Settling with the strict days that are left; beside it the last twelve months, one mark per entry, and the stamp of the last event. A ruled strip says what that means now: what goes through, when keys are asked, who may go past it, and that waiting until nobody is on the Wi-Fi is always allowed; under it a calm line says that the owner is in control and why the limit is there. The timeline mixes incidents, stamped Really happened with the date and what he really said, with past changes of Level 2 and above out of the change history, which say He may bring this up. Nothing can be deleted: the actions are Make peace, Add a note and Mark as a mistake, which stays, struck through, and is never mentioned in a warning. An incident is about the Router or about Cleanliness: a choice in the form, a mark on each row, and three chips that filter. Super high expectations draws both side by side: a bowl of rice in which one grain turns around, and a router whose light goes out for 0.1 s, with the same alarm rings. Beside the timeline the cleanliness check (six things before he sees it, empty again every day), the chain check, the settings, the exports and the rule. Seven states: peace, war, settling, add an incident, empty, nothing found, altered outside the app. Try: the state switch at the foot; Add an incident (day, time, level, the two texts, the related change; empty the first text), then Put it on the record: the war starts and the stamp hits the new entry; Make peace; mark the open incident as a mistake, and the war is over; It started something on a past change; Add a note; Mark as a mistake; Cleanliness in the form; the area chips; tick all six of the check; search, the regex button and the kinds; JSON and CSV; Lots, the strict switch and the days; Tweaks > record, dark, lang both, motion off, role viewer. Stands for: the record screen that is being built in the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. The peace, war and settling states use three different sets of demo data. Escape closes the form without writing."
     },
-    "s_purpose": {
-      "x": 3580,
-      "y": 0,
-      "w": 440,
-      "page": "record",
-      "fill": "red",
-      "text": "The poster of the one purpose. A big face on a mountain goes through the five levels: calm, annoyed, mad, furious and volcanic. Beside it the purpose in both languages, whatever the language Tweak says, and the line of the level. Under it why bandwidth controls are locked, that the owner is in control, and the tag of a locked setting; then every area of the side bar with its line and the line of each screen that has one; then what the app says after a change. His mood is a guess and the poster says so. The same face, small, stands under the heading of the other boards. Try: the five levels, Let it climb and Stop on this level; Tweaks > accent, motion standard, calm and off, dark, lang yue and both, role operator (the sentence about control is the owner's). Stands for: the purpose line, the bandwidth note, the locked tag and the after lines, which the app was being given in another lane. Unbuilt in the app: The poster itself is a design. The app has the small face and the lines."
-    },
-    "s_narcissism": {
-      "x": 5660,
-      "y": 0,
-      "w": 440,
-      "page": "record",
-      "fill": "red",
-      "text": "The permanent narcissism meter. He stands in a golden mirror and gets a crown, rays, a world that turns round him and at last a universe; beside it the rank in words, the number, for good, the dial, and the bar to the next rank. Under it the seven ranks, what a change of each level adds (nothing, 1, 5, 20, 100), that a reset is not possible, with a button that cannot be pressed, and What he will bring up: every change with its date and points, by year, back to 2021. The numbers add up to the total. It is stamped a household joke, not a diagnosis. Try: the seven ranks (the list, number, dial and bar follow); Tweaks > accent, motion standard, calm and off, dark, lang yue and both. Stands for: the meter and its list, which the app was being given in another lane. Unbuilt in the app: The page is a design; the app has the card and a list. The seven ranks are a canvas-only control, and the last one adds five changes dated 2027."
-    },
-    "s_foundout": {
-      "x": 1500,
-      "y": 3170,
-      "w": 440,
-      "page": "record",
-      "fill": "red",
-      "text": "Router problems the owner may not know about and settings that were played with past the household limit, as a list to get through before he does. An eye that opens and looks about counts what is still open; each row has its level, what it is, why it is on the list and its date, and I know now, Fix it or Change history, and He found out. He found out opens the scene: searchlights over the house at night, an eye, a router in the beam, footsteps, HE FOUND OUT, the thing, what he says with the stamp Made up, and twice the madness for good. The line over the list is the one every page gets while something is open; under the list the narcissism card and what one change adds. States: the list, nothing to find, the list not read, the router not read, not the owner, and the scene for a problem and for a setting. Try: I know now (the count falls), He found out on any row, Not yet, hurry or Put it on the record (the row is marked), the states at the foot; Tweaks > role operator, motion standard, calm and off, dark, lang both. Stands for: the screen Before he finds out and its scene in the app. Unbuilt in the app: The layout of the list, the night scene and the sleeping eye are a design; the app has a smaller scene. The items are demo data."
-    },
     "s_recordwarnings": {
       "x": 3580,
-      "y": 3170,
+      "y": 0,
       "w": 440,
       "page": "record",
       "fill": "red",
@@ -2486,7 +2399,7 @@
     },
     "s_recordlevel1": {
       "x": 5660,
-      "y": 3170,
+      "y": 0,
       "w": 440,
       "page": "record",
       "fill": "red",
@@ -2494,7 +2407,7 @@
     },
     "s_recordrefusal": {
       "x": 1500,
-      "y": 5490,
+      "y": 2840,
       "w": 440,
       "page": "record",
       "fill": "red",
@@ -2507,7 +2420,7 @@
       "w": 1900,
       "maxW": 6100,
       "page": "record",
-      "text": "The one purpose, the permanent brother record and the warnings it puts everywhere"
+      "text": "The permanent brother record and the warnings it puts everywhere"
     },
     "s_fullhistory": {
       "x": 1500,
@@ -2903,30 +2816,6 @@
       "fill": "pink",
       "text": "The same designer on a phone, the page first. Top: back, the page name with its saved state, undo, redo, More. The page fills the middle with its selection and toolbar. Below: the truth about /portal in one line that opens nothing, then Add, Layers, Pages, Edit, Preview and Publish; Add, Layers, Pages (with Templates) and the inspector come as bottom sheets over the lower part, so the page stays in view. Try: tap something on the page, then Edit; Add a block; the eyes in Layers; Templates under Pages; undo; Preview; Publish; More; the canvas-only button at the bottom edge steps through the nine states; Tweaks > lang both, dark, role viewer, motion off. Stands for: the designer at phone width. Unbuilt in the app: Design only, as on the desktop board. Blocks are moved with the arrows here; dragging is a desktop thing."
     },
-    "s_phonepurpose": {
-      "x": 1480,
-      "y": 6500,
-      "w": 440,
-      "page": "phone",
-      "fill": "pink",
-      "text": "The poster at phone width: the face and the purpose in both languages first, the five levels under the thumb, then why bandwidth is locked, the nine areas and the after lines. The page scrolls. The lines of the single screens are on the desktop poster only; on a phone they stand under the heading of their own screen. Try: the five levels, Let it climb, scroll; Tweaks > accent, motion, dark, lang both. Stands for: the purpose line, the bandwidth note and the after lines at phone width. Unbuilt in the app: The poster is a design."
-    },
-    "s_phonenarcissism": {
-      "x": 2510,
-      "y": 6500,
-      "w": 440,
-      "page": "phone",
-      "fill": "pink",
-      "text": "The narcissism meter at phone width: the mirror and the number first, the rank, the bar, then the seven ranks, the points per level, that a reset is not possible, and What he will bring up by year. The page scrolls. The dial is left out; the bar says the same. Try: the seven ranks, scroll; Tweaks > motion, dark, lang both. Stands for: the meter at phone width. Unbuilt in the app: A design, as on the desktop."
-    },
-    "s_phonefoundout": {
-      "x": 3540,
-      "y": 6500,
-      "w": 440,
-      "page": "phone",
-      "fill": "pink",
-      "text": "The same list at phone width, one card per thing with its three actions under it, and the scene as a full sheet with Not yet, hurry and Put it on the record under the thumb. The page scrolls. The narcissism card is left to its own board. Try: I know now, He found out, the two buttons of the scene; Tweaks > motion, dark, lang both, role operator. Stands for: the screen and its scene at phone width. Unbuilt in the app: A design, as on the desktop."
-    },
     "t_phone": {
       "kind": "title1",
       "x": 0,
@@ -2950,7 +2839,7 @@
       "w": 440,
       "page": "components",
       "fill": "gray",
-      "text": "The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; the strip of the permanent brother record (peace calm, settling amber, war red, with the count and the link); then the page title, the line with his face (what he would say about this screen, then the one purpose), on bandwidth screens the note why they are locked with Unlock for the owner, and the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen. Try: More (the menu opens), Live and Review, the regex button, Unlock for 10 minutes with Tweaks > policy on, the sections; Tweaks > record (peace, settling, war), seg (which part of the line is lit), title, tabs, active, role, lang, dark. Stands for: the app header, which was two rows of icons. Unbuilt in the app: The small line and the More menu were design only when this was drawn."
+      "text": "The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; the strip of the permanent brother record (peace calm, settling amber, war red, with the count and the link); then the page title with the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen. Try: More (the menu opens), Live and Review, the regex button, Unlock for 10 minutes with Tweaks > policy on, the sections; Tweaks > record (peace, settling, war), seg (which part of the line is lit), title, tabs, active, role, lang, dark. Stands for: the app header, which was two rows of icons. Unbuilt in the app: The small line and the More menu were design only when this was drawn."
     },
     "t_components": {
       "kind": "title1",

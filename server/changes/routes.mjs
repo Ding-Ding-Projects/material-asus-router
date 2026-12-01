@@ -121,20 +121,6 @@ export function defineSafetyRoutes(app, route, { liveContext, readDevices, actio
 
   const record = () => app.safety.record;
   route("GET", "/api/safety/record/summary", async ({ who }) => ({ ...(await record().summary(who)), narcissism: await app.safety.narcissism.total() }));
-  // What he could find out before the owner looks.
-  const foundOut = () => app.safety.foundOut;
-  route("GET", "/api/safety/found-out", async ({ who }) => {
-    ownerOnly(who);
-    return foundOut().view();
-  });
-  route("POST", "/api/safety/found-out/:id/know", async ({ params, who }) => {
-    ownerOnly(who);
-    return foundOut().know(params.id);
-  });
-  route("POST", "/api/safety/found-out/:id/found", async ({ params, body, who }) => {
-    ownerOnly(who);
-    return foundOut().found(params.id, body, who);
-  });
   // The narcissism meter is only ever read here: nothing lowers it.
   route("GET", "/api/safety/narcissism", async ({ who }) => {
     ownerOnly(who);

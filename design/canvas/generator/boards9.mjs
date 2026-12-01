@@ -3,7 +3,6 @@
 // router's own page for the add-on. All six are drawn at phone width, because
 // that is where these screens are hardest to get right; the styles are in
 // theme3.mjs and every one of them also reads at 360 px.
-import { SHORT17 } from './purpose.mjs';
 import { ic } from './kit.mjs';
 import { IC } from './icons.mjs';
 import { S } from './boards1.mjs';
@@ -247,7 +246,7 @@ export const B9 = [
     dram: 'The error card shakes once when it appears.', norm: 'The spinner turns; the progress bar grows with a spring and shimmers; the card rises in.',
     build: (C) => `<div class="b9">`
       + `<div class="stagebar"><span>Preview a state|預覽狀態</span>${C.seg('_bs', ['Loading|載入中', 'Could not start|啟動唔到'], 0, 'State|狀態')}</div>`
-      + when('x.loading', `<section class="boot9" aria-live="polite" aria-busy="true"><span class="spin9" aria-hidden="true"></span><h1>Opening your router|打開緊你嘅路由器</h1><p class="pm-short in17">${SHORT17}</p><div class="prog" role="progressbar" aria-label="Loading features|載入緊功能" aria-valuemin="0" aria-valuemax="{{x.total}}" aria-valuenow="{{x.now}}"><i style="--p:{{x.pct}}"></i></div><div class="t1">{{x.line}}</div>${when('x.cleared', `<div class="t2">Saved settings on this browser were cleared. Your sign-in and the router were not touched.|呢個瀏覽器儲存嘅設定已經清除。你嘅登入同路由器冇受影響。</div>`)}</section>`
+      + when('x.loading', `<section class="boot9" aria-live="polite" aria-busy="true"><span class="spin9" aria-hidden="true"></span><h1>Opening your router|打開緊你嘅路由器</h1><div class="prog" role="progressbar" aria-label="Loading features|載入緊功能" aria-valuemin="0" aria-valuemax="{{x.total}}" aria-valuenow="{{x.now}}"><i style="--p:{{x.pct}}"></i></div><div class="t1">{{x.line}}</div>${when('x.cleared', `<div class="t2">Saved settings on this browser were cleared. Your sign-in and the router were not touched.|呢個瀏覽器儲存嘅設定已經清除。你嘅登入同路由器冇受影響。</div>`)}</section>`
         + `<div class="colx" style="gap:4px"><span class="t2">Canvas only: move the count|只限畫布：郁個數目</span>${C.slider('_ld', 120, 0, 182, 1, '', 'Features loaded|已載入功能')}</div>`, true)
       + when('x.failed', `<section class="boot9 bad dr" role="alert"><span class="av b" style="width:64px;height:64px;border-radius:22px;background:var(--bad-c);color:var(--on-bad-c)">${ic('alert', 34, 2.2)}</span><h1>The app could not start|應用程式啟動唔到</h1><div class="err9">TypeError: Cannot read properties of undefined (reading 'tabs')
     at restoreTabs (main.js:212:18)</div><div class="acts9"><button class="btn fill" onClick="{{x.clear}}">${ic('trash', 20)}<span>Clear saved settings and retry|清除已儲存設定再試</span></button><button class="btn out" onClick="{{x.again}}">${ic('refresh', 20)}<span>Try again|再試</span></button></div></section>`)

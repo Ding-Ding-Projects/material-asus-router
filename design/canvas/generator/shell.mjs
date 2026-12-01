@@ -4,7 +4,6 @@ import { ic, page, TWEAKS } from './kit.mjs';
 import { IC } from './icons.mjs';
 import { MINI } from './line.mjs';
 import { STRIPD } from './record.mjs';
-import { BAND, SAY, TABLE, face17 } from './purpose.mjs';
 
 // group: [id, English, Cantonese, icon, tab colour hue, rows]
 // row: [id, English, Cantonese, file, icon, count, merlinOnly]
@@ -34,7 +33,7 @@ export function rail() {
   const icons = {}; NAV.forEach(n => { icons[n[4]] = IC[n[4]]; }); GROUPS.forEach(g => { icons[g[3]] = IC[g[3]]; });
   const row = (cls) => `<a class="{{n.cls}}${cls}" href="{{n.href}}" aria-current="{{n.cur}}" style="{{n.style}}">${gi('n.d', 18)}<span class="nl">{{n.label}}</span><sc-if value="{{n.hasCt}}" hint-placeholder-val="{{ false }}"><span class="ct">{{n.ct}}</span></sc-if><span class="cls" aria-hidden="true">${ic('x', 14, 2)}</span></a>`;
   const markup = `<nav class="mx rail {{motionCls}} {{miniCls}}" aria-label="{{navLabel}}" style="--accent:{{accent}};--dark:{{darkNum}}">
-<sc-if value="{{full}}" hint-placeholder-val="{{ true }}"><div class="brandrow"><span class="logo">${ic('wifi', 19, 2)}</span><div class="brand">RT-AX86U<small>{{fwShort}}</small><small class="pm-short">{{pmShort}}</small></div></div>
+<sc-if value="{{full}}" hint-placeholder-val="{{ true }}"><div class="brandrow"><span class="logo">${ic('wifi', 19, 2)}</span><div class="brand">RT-AX86U<small>{{fwShort}}</small></div></div>
 <div class="rfil">${ic('search', 16)}<input type="text" placeholder="{{filter}}" aria-label="{{filter}}" value="{{q}}" onInput="{{onQ}}"><button class="rx" aria-label="{{rxLabel}}" aria-pressed="{{rxOn}}" onClick="{{flipRx}}">.*</button></div>
 <div class="rhead"><span>{{tabsWord}}</span><a class="rib" href="Tabs.dc.html" aria-label="{{newTab}}">${ic('plus', 17, 2)}</a><a class="rib" href="Tabs.dc.html" aria-label="{{findTabs}}">${ic('tabs', 17)}</a></div>
 <sc-for list="{{pins}}" as="n" hint-placeholder-count="2">${row('')}</sc-for>
@@ -68,7 +67,7 @@ export function rail() {
     return Object.assign(base, { pins, groups, full: !mini, isMini: !!mini, miniCls: mini ? 'mini2' : '', q, rxOn: rx ? 'true' : 'false', noHit: groups.length === 0, noHitWord: T('Nothing matches', '搵唔到'),
       flipRx: () => this.setState({ rx: !rx }), onQ: (e) => this.setState({ q: e && e.target ? String(e.target.value || '') : '' }), flipMini: () => this.setState({ mini: !mini }),
       navLabel: T('Screens and tabs', '畫面同分頁'), filter: T('Filter screens', '篩選畫面'), rxLabel: T('Regular expression', '正則表達式'), tabsWord: T('Pinned', '已釘選'), newTab: T('New tab', '新分頁'), findTabs: T('Find tabs', '搵分頁'), collapse: T('Collapse the navigation', '收埋導覽'), expand: T('Expand the navigation', '打開導覽'),
-      pmShort: T(${JSON.stringify(SAY.short[0])}, ${JSON.stringify(SAY.short[1])}), fwShort: firmware === 'merlin' ? 'Asuswrt-Merlin 388.8_4' : T('Stock ASUS 388.24198', '原廠 ASUS 388.24198'), version: T('App 0.1.0', '應用程式 0.1.0') });
+      fwShort: firmware === 'merlin' ? 'Asuswrt-Merlin 388.8_4' : T('Stock ASUS 388.24198', '原廠 ASUS 388.24198'), version: T('App 0.1.0', '應用程式 0.1.0') });
   }
 }`;
   return page('Navigation', markup, PR(264, NAVH, { page: { editor: 'string', default: 'overview', section: 'Navigation' }, pending: { editor: 'number', default: 2, section: 'Navigation' }, mode: { editor: 'enum', options: ['expanded', 'collapsed'], default: 'expanded', section: 'Navigation' } }), script);
@@ -89,8 +88,6 @@ export function topbar() {
 <a class="rs9 {{record}}" href="BrotherRecord.dc.html" aria-label="{{recW}}, {{recN}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{recD}}"/></svg><b>{{recW}}</b><span class="grow">{{recS}}</span><em>{{recN}}</em><u>{{recL}}</u></a>
 <sc-if value="{{l4Open}}" hint-placeholder-val="{{ false }}"><div class="ul22" role="status"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 7.6-1.8"/></svg><span>{{l4T}}</span><button onClick="{{l4Lock}}">{{l4B}}</button></div></sc-if>
 <div class="phead"><h1>{{title}}</h1><div class="mini"><svg viewBox="0 0 248 40" aria-hidden="true"><path class="l0" d="${MINI.P.all}"/><path class="l1" d="{{litD}}"/><path class="fl" d="{{litD}}"/><sc-for list="{{nodes}}" as="n" hint-placeholder-count="7"><circle class="{{n.c}}" cx="{{n.x}}" cy="{{n.y}}" r="{{n.r}}"/></sc-for></svg><span>{{affects}} <b>{{segName}}</b></span></div></div>
-<sc-if value="{{pmOn}}" hint-placeholder-val="{{ true }}"><div class="pm-line" title="{{pmGuess}}">${face17}<div class="pm-words"><sc-if value="{{pmHas}}" hint-placeholder-val="{{ true }}"><b>{{pmLine}}</b></sc-if><span>{{pmPurpose}}</span></div></div></sc-if>
-<sc-if value="{{bwOn}}" hint-placeholder-val="{{ false }}"><div class="pm-lock">${ic('lock', 18)}<span class="grow">{{bwWhy}} <b>{{bwCtl}}</b></span><sc-if value="{{bwOwner}}" hint-placeholder-val="{{ true }}"><button class="btn ton sm" onClick="{{bwFlip}}">{{bwBtn}}</button></sc-if></div></sc-if>
 <sc-if value="{{viewer}}" hint-placeholder-val="{{ false }}"><div class="ro robar" role="status">${ic('lock', 18)}<span><b>{{roT}}</b> {{roWhy}}</span></div></sc-if>
 <sc-if value="{{locked}}" hint-placeholder-val="{{ false }}"><div class="ro robar" role="status">${ic('lock', 18)}<span><b>{{polT}}</b> {{polWhy}}</span><button class="btn ton sm" onClick="{{unlock}}">{{polBtn}}</button></div></sc-if>
 <div class="tabs" role="tablist" aria-label="{{title}}"><sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3"><button role="tab" aria-selected="{{tb.sel}}" onClick="{{tb.pick}}">{{tb.label}}</button></sc-for></div>
@@ -114,9 +111,7 @@ export function topbar() {
     const l4Open = p.l4 === 'unlocked' && !s.re, left = s.left ?? 598;
     if (typeof window !== 'undefined') { if (l4Open && !this._l4) this._l4 = setInterval(() => { const q = (this.state || {}).left ?? 598; this.setState(q > 1 ? { left: q - 1 } : { re: 1 }); }, 1000); if (!l4Open && this._l4) { clearInterval(this._l4); this._l4 = 0; } }
     const l4C = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
-    const PM = ${JSON.stringify(TABLE)}, SAY = ${JSON.stringify(SAY)}, pm = p.pm || '', pl = PM[pm], bwOpen = !!s.bw, own = role === 'owner';
-    return Object.assign(base, { pmOn: pm in PM, pmHas: !!pl, pmLine: pl ? T(pl[0], pl[1]) : '', pmPurpose: T(...SAY.purpose), pmGuess: T(...SAY.guess), bwOn: ${JSON.stringify([...BAND])}.includes(pm), bwOwner: own, bwWhy: bwOpen && own ? T('Unlocked for 10 minutes.', '已解鎖 10 分鐘。') : T(...SAY.band), bwCtl: own && !bwOpen ? T(...SAY.ctl) : '', bwBtn: bwOpen ? T('Lock now', '而家鎖返') : T('Unlock for 10 minutes', '解鎖 10 分鐘'), bwFlip: () => this.setState({ bw: bwOpen ? 0 : 1 }),
-      l4Open, l4T: T('Level 4 unlocked, ' + l4C + ' left', '第 4 級解鎖咗，仲有 ' + l4C), l4B: T('Lock now', '而家鎖返'), l4Lock: () => this.setState({ re: 1 }), title: p.title || 'Overview', tabs, nodes, litD: M.P[seg] || 'M0 0', segName: SN[lang === 'yue' ? 1 : 0], affects: T('Affects', '影響'), m, mv,
+    return Object.assign(base, { l4Open, l4T: T('Level 4 unlocked, ' + l4C + ' left', '第 4 級解鎖咗，仲有 ' + l4C), l4B: T('Lock now', '而家鎖返'), l4Lock: () => this.setState({ re: 1 }), title: p.title || 'Overview', tabs, nodes, litD: M.P[seg] || 'M0 0', segName: SN[lang === 'yue' ? 1 : 0], affects: T('Affects', '影響'), m, mv,
       search: T('Search settings and screens', '搜尋設定同畫面'), rxLabel: T('Regular expression', '正則表達式'), rxOn: s.rx ? 'true' : 'false', flipRx: () => this.setState({ rx: !s.rx }),
       record, recD: RS.d, recW: T(RS.w[0], RS.w[1]), recS: T(RS.s[0], RS.s[1]), recN: RS.n + ' ' + T('on record', '單記錄'), recL: T('Open the record', '睇記錄'), alwC: record === 'war' ? 'r3' : record === 'settling' ? 'r2' : 'r1',
       alw: record === 'war' ? T('Allowance: level 0', '容許：第 0 級') : T('Allowance: level 1', '容許：第 1 級'), lrLabel: T('When changes are written', '幾時寫入變更'), review: T('Review', '檢視'), lri: rev ? 1 : 0, live: rev ? 'false' : 'true', rev: rev ? 'true' : 'false', setLive: () => this.setState({ rev: false }), setRev: () => this.setState({ rev: true }),
@@ -126,5 +121,5 @@ export function topbar() {
       who: T('Account: Pat, ', '帳戶：Pat，') + (role === 'owner' ? T('owner', '擁有人') : role === 'operator' ? T('operator', '操作員') : T('viewer', '檢視者')) });
   }
 }`;
-  return page('Top bar', markup, PR(1176, 200, { title: { editor: 'string', default: 'Overview', section: 'Content' }, pm: { editor: 'string', default: 'overview', section: 'Content' }, tabs: { editor: 'string', default: 'Overview,Traffic,Health', section: 'Content' }, active: { editor: 'number', default: 0, section: 'Content' }, l4: { editor: 'enum', options: ['off', 'locked', 'unlocked'], default: 'off', section: 'Content' }, seg: { editor: 'enum', options: ['all', 'internet', 'router', 'radio', 'wired', 'devices', 'app'], default: 'all', section: 'Content' }, policy: { editor: 'boolean', default: false, section: 'Content' } }), script);
+  return page('Top bar', markup, PR(1176, 200, { title: { editor: 'string', default: 'Overview', section: 'Content' }, tabs: { editor: 'string', default: 'Overview,Traffic,Health', section: 'Content' }, active: { editor: 'number', default: 0, section: 'Content' }, l4: { editor: 'enum', options: ['off', 'locked', 'unlocked'], default: 'off', section: 'Content' }, seg: { editor: 'enum', options: ['all', 'internet', 'router', 'radio', 'wired', 'devices', 'app'], default: 'all', section: 'Content' }, policy: { editor: 'boolean', default: false, section: 'Content' } }), script);
 }

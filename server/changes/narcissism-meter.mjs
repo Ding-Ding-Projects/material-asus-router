@@ -36,7 +36,7 @@ export class NarcissismMeter {
       let prev = chain.head;
       let text = "";
       for (const e of await make()) {
-        const points = (POINTS[e.level] ?? 0) * (e.times ?? 1);
+        const points = POINTS[e.level] ?? 0;
         if (!points || seen.has(e.ref)) continue;
         seen.add(e.ref);
         const event = { ref: e.ref, kind: e.kind, at: e.at, level: e.level, points, what: String(e.what ?? "").slice(0, 160), keys: e.keys ?? [], addedAt: new Date(this.now()).toISOString(), prev };
@@ -68,8 +68,8 @@ export class NarcissismMeter {
   }
 
   // Something that is not a setting, such as a reboot.
-  action({ ref, level, what, times = 1 }) {
-    return this.#add(async () => [{ ref: `action:${ref}`, kind: "action", at: new Date(this.now()).toISOString(), level, what, times }]);
+  action({ ref, level, what }) {
+    return this.#add(async () => [{ ref: `action:${ref}`, kind: "action", at: new Date(this.now()).toISOString(), level, what }]);
   }
 
   async total() {

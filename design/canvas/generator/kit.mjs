@@ -7,7 +7,6 @@ import { line } from './line.mjs';
 import { foot } from './feet.mjs';
 import { STRIPD, DOCKW } from './record.mjs';
 import { line22 } from './lock22.mjs';
-import { BAND, phoneLine, phoneNote, pmId } from './purpose.mjs';
 
 export const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -125,7 +124,7 @@ const RUNTIME = `class Component extends DCLogic {
       motionCls: motion === 'calm' || motion === 'off' ? 'calm' : motion === 'standard' ? 'std' : '',
       rootCls: 'role-' + role + ' fw-' + firmware + ' lang-' + lang + ' st-' + stage,
       record: RS === D.rs.peace ? 'peace' : record, recD: RS.d, recW: T(RS.w[0], RS.w[1]), recS: T(RS.s[0], RS.s[1]), recN: RS.n + ' ' + T('on record', '單記錄'), recE: T('0.1 s is enough', '0.1 秒就夠'), recDock: T(RS.k[0], RS.k[1]),
-      owner: role === 'owner', viewer: role === 'viewer', canWrite, notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
+      viewer: role === 'viewer', canWrite, notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
       fwName: firmware === 'merlin' ? 'Asuswrt-Merlin 388.8_4' : T('Stock ASUS 388.24198', '原廠 ASUS 388.24198'),
       readOnly: T('Ask the owner to change something. Router controls are off for this role.', '想改嘢就搵擁有人。呢個角色嘅路由器控制項閂咗。'),
       ctl: role === 'owner' ? T("You are in control. This limit is only here so your brother doesn't get mad.", '話事嘅係你。呢個限制淨係為咗你兄弟唔好嬲。') : T('This limit is here so nobody at home gets mad. The owner can go past it.', '呢個限制係為咗屋企人唔好嬲。擁有人可以越過。'),
@@ -186,18 +185,17 @@ export function emit(spec) {
   const root = 'style="position:relative;--accent:{{accent}};--dark:{{darkNum}}"';
   const ro = `<sc-if value="{{viewer}}" hint-placeholder-val="{{ false }}"><div class="ro" role="status">${ic('lock', 18)}<span>{{readOnly}}</span></div></sc-if>`;
   let markup;
-  const pm = pmId(spec), pmPh = spec.kind === 'phone' && pm && !spec.noPm && !spec.bare ? phoneLine(L, pm) + (BAND.has(pm) ? phoneNote(L, ic) : '') : '';
   if (spec.kind === 'phone') {
     // spec.bare: a page outside the signed-in app, so no app bar, bottom bar or read-only banner
     const sb = `<div class="sb" aria-hidden="true"><span>19:49</span><span style="display:flex;gap:6px;align-items:center">${ic('wifi', 16, 2.4)}<svg width="26" height="13" viewBox="0 0 26 13"><rect x=".7" y=".7" width="22" height="11.6" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2.4" y="2.4" width="15" height="8.2" rx="2" fill="currentColor"/></svg></span></div>`;
     const ab = `<header class="ab"><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Menu|選單')}">${ic('menu')}</a><h1>{{title}}</h1><a class="icb" href="PhoneNav.dc.html" aria-label="${L('Search everything|搜尋所有嘢')}">${ic('search', 20)}</a><a class="icb" href="PhoneSettings.dc.html" aria-label="${L('Notifications, 4 unread|通知，4 則未讀')}">${ic('bell', 20)}<span class="dotb">4</span></a><a class="avb" href="PhoneSettings.dc.html" aria-label="${L('Account: Pat|帳戶：Pat')}">P</a></header>`;
     const bn = `<nav class="bn" aria-label="${L('Main areas|主要功能')}">${PNAV.map((n, i) => `<a class="${i === spec.bn ? 'on' : ''}" href="${n[2]}"${i === spec.bn ? ' aria-current="page"' : ''}><span class="pl">${ic(n[0], 22)}</span>${L(n[1])}</a>`).join('')}</nav>`;
-    markup = `<div class="mx ph {{motionCls}} {{rootCls}}" ${root}>${sb}${spec.bare ? '' : ab}${spec.bare || spec.noRec ? '' : `<a class="rs9 ph9 {{record}}" href="PhoneRecord.dc.html"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{recD}}"/></svg><b>{{recW}}</b><span class="grow">{{recN}}, {{recE}}</span>${ic('chev', 16, 2.2)}</a>`}${spec.l4 ? line22(L) : ''}<main class="pc">${spec.bare ? '' : ro}${pmPh}${body}</main>${spec.noNav || spec.bare ? '' : bn}${C.over}</div>`;
+    markup = `<div class="mx ph {{motionCls}} {{rootCls}}" ${root}>${sb}${spec.bare ? '' : ab}${spec.bare || spec.noRec ? '' : `<a class="rs9 ph9 {{record}}" href="PhoneRecord.dc.html"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{recD}}"/></svg><b>{{recW}}</b><span class="grow">{{recN}}, {{recE}}</span>${ic('chev', 16, 2.2)}</a>`}${spec.l4 ? line22(L) : ''}<main class="pc">${spec.bare ? '' : ro}${body}</main>${spec.noNav || spec.bare ? '' : bn}${C.over}</div>`;
   } else {
     const imp = 'lang="{{lang}}" role="{{role}}" firmware="{{firmware}}" motion="{{motion}}" accent="{{accent}}" dark="{{dark}}" record="{{record}}"' + (spec.l4 ? ' l4="{{x.l4}}"' : '');
     markup = `<div class="mx shell {{motionCls}} {{rootCls}}" ${root}>
 <div class="railwrap"><dc-import name="Rail" page="${spec.nav}" pending="{{pendCount}}" ${imp} hint-size="264px,900px"></dc-import></div>
-<div class="main"><dc-import name="TopBar" title="{{title}}" pm="${pm}" tabs="{{tabsStr}}" active="0" seg="${spec.seg || SEG[spec.nav] || 'app'}" policy="${spec.policy ? 1 : 0}" ${imp} hint-size="1176px,200px"></dc-import>
+<div class="main"><dc-import name="TopBar" title="{{title}}" tabs="{{tabsStr}}" active="0" seg="${spec.seg || SEG[spec.nav] || 'app'}" policy="${spec.policy ? 1 : 0}" ${imp} hint-size="1176px,200px"></dc-import>
 <main class="content">${body}</main></div>${C.over}
 </div>`;
   }

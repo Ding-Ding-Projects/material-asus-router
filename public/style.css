@@ -697,4 +697,3 @@ details[open]>:not(summary){animation:cardin .3s both}
 @media (max-width:700px){.nm-head{flex-wrap:wrap;gap:10px}.nm-head .grow{flex:1 1 180px}.nm-dial{display:none}.nm-mirror{zoom:.78}.nm-num b{font-size:34px}.nm-gain{font-size:13px;padding:6px 10px}.nm-plus{font-size:17px;min-width:46px}.nm-chip .ms{display:none}}
 .still .nm-card *,.still .nm-plus{animation:none!important}
 @media (prefers-reduced-motion:reduce){.nm-card *,.nm-plus{animation:none!important}}
-@media (max-width:700px){.rec-strip{flex-wrap:wrap;row-gap:2px}.rec-strip>.grow{flex:1 1 calc(100% - 44px)}.rec-strip>.nm-chip{margin-left:30px}.rec-strip>.rec-count{margin-left:auto}}
