@@ -698,3 +698,132 @@ details[open]>:not(summary){animation:cardin .3s both}
 .still .nm-card *,.still .nm-plus{animation:none!important}
 @media (prefers-reduced-motion:reduce){.nm-card *,.nm-plus{animation:none!important}}
 @media (max-width:700px){.rec-strip{flex-wrap:wrap;row-gap:2px}.rec-strip>.grow{flex:1 1 calc(100% - 44px)}.rec-strip>.nm-chip{margin-left:30px}.rec-strip>.rec-count{margin-left:auto}}
+
+/* ==== Material Design 3 Expressive ==============================================================
+   The whole app in Material 3: tonal surface containers instead of outlines, a light navigation
+   drawer with pill active indicators, a full-round search bar, pill buttons that morph to a
+   rounded square when pressed, connected button groups, filled text fields, 28 px dialogs, an
+   M3 navigation bar on phones and emphasised type. Colours still come from --accent. */
+:root{
+  --m3-sc-lowest:oklch(from var(--accent) calc(1 - var(--dark) * .845) calc(.004 + var(--dark) * .004) h);
+  --m3-sc-low:oklch(from var(--accent) calc(.968 - var(--dark) * .765) calc(.008 + var(--dark) * .004) h);
+  --m3-sc:oklch(from var(--accent) calc(.952 - var(--dark) * .74) calc(.011 + var(--dark) * .004) h);
+  --m3-sc-high:oklch(from var(--accent) calc(.936 - var(--dark) * .70) calc(.014 + var(--dark) * .004) h);
+  --m3-sc-highest:oklch(from var(--accent) calc(.918 - var(--dark) * .655) calc(.017 + var(--dark) * .004) h);
+  --m3-outline:oklch(from var(--accent) calc(.62 - var(--dark) * .02) .02 h);
+  --m3-outline-v:oklch(from var(--accent) calc(.86 - var(--dark) * .52) .014 h);
+  --m3-spring:cubic-bezier(.42,1.67,.21,.9);
+  --m3-ease:cubic-bezier(.2,0,0,1);
+  --bg:oklch(from var(--accent) calc(.985 - var(--dark) * .83) .006 h);
+  --surf:var(--m3-sc-low);--surf-low:var(--m3-sc);--surf-high:var(--m3-sc-highest);--line:var(--m3-outline-v);
+  --e1:0 1px 2px rgba(8,16,24,calc(.12 + var(--dark) * .2)),0 1px 3px 1px rgba(8,16,24,calc(.06 + var(--dark) * .1));
+  --e2:0 1px 2px rgba(8,16,24,calc(.14 + var(--dark) * .2)),0 2px 6px 2px rgba(8,16,24,calc(.08 + var(--dark) * .12));
+  --e3:0 4px 8px 3px rgba(8,16,24,calc(.1 + var(--dark) * .15)),0 1px 3px rgba(8,16,24,calc(.2 + var(--dark) * .15));
+  --barh:72px;
+}
+/* Navigation drawer: a tonal surface, not a dark slab. */
+.rail{background:var(--m3-sc-low);border-right:0;padding:16px 12px 12px;gap:10px;--text:inherit;--sub:inherit;--bg:inherit;--surf:inherit;--surf-low:inherit;--surf-high:inherit;--line:inherit;--primary:inherit;--on-primary:inherit;--secondary-c:inherit;--on-secondary-c:inherit;--primary-c:inherit;--on-primary-c:inherit;color-scheme:inherit;color:var(--text)}
+.logo{width:44px;height:44px;border-radius:16px;background:var(--primary-c);color:var(--on-primary-c)}
+.brand{font-size:16px;font-weight:700;font-stretch:108%}
+.rail .icb{width:40px;height:40px;border-radius:999px}
+.railfind{min-height:48px;border-radius:999px;background:var(--m3-sc-highest);padding:0 6px 0 16px}
+.navsec{min-height:48px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:650;letter-spacing:.1px}
+button.navsec:hover{background:color-mix(in oklab,var(--text) 8%,transparent)}
+.navgroup{padding-left:12px}
+.navgroup::before{display:none}
+.navi{min-height:52px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:550;gap:14px}
+.navi:hover{background:color-mix(in oklab,var(--text) 8%,transparent);color:var(--text)}
+.navi.on{background:var(--secondary-c);color:var(--on-secondary-c);font-weight:700}
+.navi .ct{border-radius:999px;background:var(--primary);color:var(--on-primary)}
+.rail .mar-tabs[data-dock=rail] .mar-bar{background:var(--m3-sc-low)}
+.rail .mar-tabs[data-dock=rail] .mar-tab{border-radius:999px}
+.rail .mar-tabs[data-dock=rail] .mar-tab.on{box-shadow:none;background:var(--secondary-c);color:var(--on-secondary-c)}
+/* Top app bar and the search bar. */
+.bar{background:color-mix(in oklab,var(--bg) 94%,transparent);border-bottom:0;padding:12px 24px;gap:10px}
+.search{height:56px;border-radius:999px;background:var(--m3-sc-high);box-shadow:none;padding:0 8px 0 20px;gap:14px;max-width:720px}
+.search:focus-within{box-shadow:none;background:var(--m3-sc-highest);outline:2px solid var(--primary);outline-offset:0}
+.results{border-radius:28px;background:var(--m3-sc-high);box-shadow:var(--e2);padding:8px}
+.results button{border-radius:999px;padding:12px 16px}
+.barpop{border-radius:28px;background:var(--m3-sc-high);box-shadow:var(--e2);padding:12px}
+.icb{width:48px;height:48px;border-radius:999px}
+.icb:hover{background:color-mix(in oklab,var(--text) 8%,transparent)}
+.icb.moreitem{border-radius:999px;min-height:48px;padding:6px 16px}
+/* Tabs: M3 primary tabs. */
+.tabs{background:var(--bg);padding:0 16px;gap:0;border-bottom:1px solid var(--m3-outline-v)}
+.tab{height:48px;padding:0 12px 0 16px;border-radius:0;font-size:14px;letter-spacing:.1px}
+.tab.on{box-shadow:none;color:var(--primary)}
+.tabcell{border-radius:0;position:relative}
+.tabcell.on{background:none}
+.tabcell.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.tabcell.on .tab{color:var(--primary)}
+.tabcell .x{border-radius:999px}
+/* Page head: emphasised headline type. */
+.page{gap:24px;padding-top:28px}
+.disp{font-size:clamp(28px,2.2vw + 14px,40px);line-height:1.12;font-weight:600;font-stretch:112%;letter-spacing:-.6px}
+.lede{font-size:16px;line-height:1.5;margin-top:8px}
+.h2{font-size:20px;font-weight:650;letter-spacing:0;font-stretch:104%}
+.sigmini>span{width:40px;height:40px;background:var(--m3-sc-high);box-shadow:none}
+.sigmini>span.on{background:var(--primary-c);color:var(--on-primary-c)}
+.sigmini i{background:var(--m3-outline-v);height:3px;border-radius:2px}
+.sigmini i.on{background:var(--primary)}
+.policybar{border-radius:20px;background:var(--m3-sc-high);box-shadow:none;min-height:52px;padding:6px 8px 6px 18px}
+/* Cards: tonal containers with the large shape. */
+.card{border-radius:24px;background:var(--m3-sc-low);box-shadow:none;padding:24px;gap:12px}
+.card.tone{background:var(--m3-sc)}
+.card.hero{background:var(--primary-c);color:var(--on-primary-c)}
+.card.hero .t2,.card.hero .muted{color:var(--on-primary-c);opacity:.85}
+.tbl{border-radius:24px;background:var(--m3-sc-low);box-shadow:none}
+.tbl tr:hover td{background:color-mix(in oklab,var(--text) 4%,transparent)}
+.note{border-radius:20px;padding:16px 18px}
+.row{border-top-color:var(--m3-outline-v)}
+.setting{border-top-color:var(--m3-outline-v)}
+.setting.edited{border-radius:20px;margin:0 -14px;padding:14px}
+.setting .help{border-radius:16px;background:var(--m3-sc)}
+/* Buttons: pills that become rounded squares when pressed. */
+.btn{min-height:48px;padding:0 24px;border-radius:999px;font-size:14.5px;font-weight:600;letter-spacing:.1px;transition:border-radius .32s var(--m3-spring),transform .16s var(--m3-spring),background-color .2s,box-shadow .2s,color .2s}
+.btn:not(:disabled):active{border-radius:14px;transform:none}
+.btn.f{box-shadow:none}
+.btn.f:hover{box-shadow:var(--e1)}
+.btn.o{border:1px solid var(--m3-outline)}
+.btn:hover:not(.f):not(.d){background-image:linear-gradient(color-mix(in oklab,currentColor 8%,transparent),color-mix(in oklab,currentColor 8%,transparent))}
+.btn.sm{min-height:40px;padding:0 16px}
+.btn.icon{width:48px;min-width:48px;min-height:48px;border-radius:999px}
+.btn.icon.sm{width:40px;min-width:40px;min-height:40px}
+button.info{width:40px;height:40px;border-radius:999px;background:transparent}
+button.info:hover{background:color-mix(in oklab,var(--text) 8%,transparent)}
+/* Connected button group (segmented). */
+.seg{gap:2px;padding:0;border-radius:999px;background:none}
+.seg button{min-height:40px;padding:0 16px;border-radius:8px;background:var(--m3-sc-highest);color:var(--text);font-weight:600;transition:border-radius .3s var(--m3-spring),background-color .2s,color .2s}
+.seg button:first-child{border-radius:999px 8px 8px 999px}
+.seg button:last-child{border-radius:8px 999px 999px 8px}
+.seg button:only-child{border-radius:999px}
+.seg button.on,.seg button[aria-checked=true]{background:var(--secondary-c);color:var(--on-secondary-c);box-shadow:none;border-radius:999px}
+.chip{min-height:32px;border-radius:8px;border:1px solid var(--m3-outline-v);background:transparent;padding:0 14px}
+.chip.on{background:var(--secondary-c);border-color:transparent}
+.tag{border-radius:8px;background:var(--m3-sc-highest)}
+.pill{border-radius:999px;background:var(--m3-sc-high);box-shadow:none;min-height:36px;padding:2px 14px}
+/* Filled text fields. */
+.field,.ipv4{height:56px;border:0;border-radius:4px 4px 0 0;background:var(--m3-sc-highest);box-shadow:inset 0 -1px 0 var(--m3-outline);padding:0 16px}
+.field:focus,.ipv4:focus-within{box-shadow:inset 0 -2px 0 var(--primary);border:0}
+textarea.field{padding:14px 16px}
+.field.num,.field.prefix,.field.hex{padding:0 10px}
+.sw{width:52px;height:32px;border-radius:999px}
+.meter{height:8px;border-radius:999px}.meter i{border-radius:999px}
+/* Dialogs, toasts. */
+.sheet{border-radius:28px;background:var(--m3-sc-high);box-shadow:var(--e3);padding:24px 24px 20px}
+.toast{border-radius:12px;background:oklch(from var(--accent) calc(.3 + var(--dark) * .6) .02 h);color:oklch(from var(--accent) calc(.95 - var(--dark) * .75) .01 h);font-weight:500;min-height:48px}
+@media (max-width:720px){
+  .botbar{min-height:80px;background:var(--m3-sc);border-top:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  .botbar button{border-radius:16px;gap:4px;font-size:12px;font-weight:600;color:var(--sub)}
+  .botbar button .ms{width:64px;height:32px;display:grid;place-items:center;border-radius:999px;padding:0;transition:background-color .2s}
+  .botbar button.on{color:var(--text)}
+  .botbar button.on .ms{background:var(--secondary-c);color:var(--on-secondary-c);padding:0}
+  .bar{padding:8px 12px}
+  .search{height:48px}
+  .card{border-radius:20px;padding:18px}
+  .page{padding-top:20px}
+}
+@media (prefers-reduced-motion:reduce){.btn,.seg button{transition:none}}
+.still .btn,.still .seg button{transition:none}
+/* The signal line stays a dark panel: its own colours are drawn for it. */
+.card.sig,.sig{background:var(--ink);color:oklch(from var(--accent) .96 .01 h);border-radius:28px}
