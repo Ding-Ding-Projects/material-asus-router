@@ -6,6 +6,8 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- Level 4 is locked while a household device is on the Wi-Fi; five keys unlock it for ten minutes, and trying anyway shows War prevented. (4ecc7a20410d7ef92cb3a4285c3f7e23ae56b804)
+- The key confirmation is a vault with the brother status beside it. (4d42cc821c8f78f54d63047f3c6dd7b8f8c7cfce)
 - Super high expectations: an animated grain of rice and router light, cleanliness incidents, and a daily cleanliness check. (4d1b44dde6eb23732976c528e1b9e61b626de380)
 - Every limit says it is there to keep the peace and that the owner is in control. (930573b67687ceffdfb97a11884f02b33296e884)
 - Full history leaves four busy settings out of the timeline; they are still recorded. (930573b67687ceffdfb97a11884f02b33296e884)
