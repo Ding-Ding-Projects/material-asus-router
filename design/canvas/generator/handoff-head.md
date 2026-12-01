@@ -19,6 +19,15 @@ Design is not implementation. The app was being built to the same sentences in a
 - **Motion**: the flames light one after another, 140 ms apart, then breathe; the call runs over 8 s: talk, freeze, burn. Nothing strobes. Standard, calm, off and reduced motion show the end.
 - The frames of the warnings, Level 4 and the World War 3 warning are taller to make room.
 
+### The key confirmation is a dialog
+
+- **Key confirmation** (`FourKey`) is no longer a page: a dialog 880 px wide and at most 84% of the height (756 px at 1440 by 900) over the dimmed Wi-Fi screen it was asked from. The head (level, change, setting, x) and the foot (the two minutes, Cancel, the turn button) stay; one part scrolls. Left the vault, smaller, and the brother status, both sticky; right the cards, how mad he gets in a meeting, and About the keys.
+- **Phone** (`PhoneKeys`): a centred sheet with a margin of 14 px over phone Wi-Fi, with the same head and foot; the vault stays at the top of the scrolling part as before.
+- **About the keys**, folded, keeps what stood on the page: what each key proves, what needs the keys, and the three rules.
+- The vault, the brother status, the keys and their input are the same. The screen behind is the real Wi-Fi board, inert. Escape, the x and Cancel turn every key back.
+
+Generator files added: `boards23.mjs`, `theme14.mjs`, `theme15.mjs`.
+
 ## What changed in the pass before: the key confirmation as a vault
 
 Design is not implementation. The app was being built to the same description in another lane; nothing here is evidence about it.

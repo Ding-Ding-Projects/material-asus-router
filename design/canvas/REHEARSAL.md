@@ -17,6 +17,18 @@ Looked at: The five levels in English, Household dark, the warnings board in Eng
 
 Still open: with both languages the phone Level 3 warning shows fewer made-up lines before it scrolls; the flames and the call start with the board, so on a long board they have already run when it is scrolled into view; in the small stills the sentence is too small to read.
 
+## The key confirmation as a dialog
+
+Operated on both boards at Level 4 and 3: every key with mouse, keyboard and taps, the early press, unticking, a wrong name, letting go of the hold, the wrong order, turning, Show it again, Cancel. Looked at: 1440 by 900 in English, both languages (refused), dark Cantonese in a war while held, reduced motion with everything turned and About the keys open; 1024 by 768 empty; phone at 390 in English and both, at 360, dark Cantonese while held.
+
+| Found | Fixed |
+| --- | --- |
+| The brother status and the vault one over the other were 830 px tall | The compact forms of the phone board; about 590 px together |
+| The phone screen behind lost its margins | Margins back |
+| What each key proves and the rules had no place in a dialog | Folded under About the keys |
+
+Still open: the last two sentences of the brother status are reached by scrolling; at 1024 by 768 and with both languages the canvas-only strip takes two rows and the dialog moves up; the small vault has no numbers on its cylinders.
+
 # Earlier rehearsal: the key confirmation as a vault
 
 Design review of the canvas only. It is not evidence about the running app.
