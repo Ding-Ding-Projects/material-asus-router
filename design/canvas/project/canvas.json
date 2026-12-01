@@ -877,7 +877,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1760,
+      "h": 2160,
       "title": "Key confirmation, four and five keys",
       "page": "danger",
       "is_interactive": true,
@@ -887,7 +887,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 4660,
+      "h": 5240,
       "title": "Prepare for brother mad",
       "page": "danger",
       "is_interactive": true,
@@ -895,9 +895,9 @@
     },
     "Level4.dc.html": {
       "x": 0,
-      "y": 4860,
+      "y": 5440,
       "w": 1440,
-      "h": 1340,
+      "h": 1410,
       "title": "Level 4: permanent",
       "page": "danger",
       "is_interactive": true,
@@ -905,9 +905,9 @@
     },
     "Nuclear.dc.html": {
       "x": 2080,
-      "y": 4860,
+      "y": 5440,
       "w": 1440,
-      "h": 1120,
+      "h": 1180,
       "title": "World War 3 warning",
       "page": "danger",
       "is_interactive": true,
@@ -915,9 +915,9 @@
     },
     "LevelScale.dc.html": {
       "x": 4160,
-      "y": 4860,
+      "y": 5440,
       "w": 1440,
-      "h": 1620,
+      "h": 1960,
       "title": "The five levels",
       "page": "danger",
       "is_interactive": true,
@@ -925,7 +925,7 @@
     },
     "MadeUpWords.dc.html": {
       "x": 0,
-      "y": 6680,
+      "y": 7600,
       "w": 1440,
       "h": 1810,
       "title": "Made-up words",
@@ -935,7 +935,7 @@
     },
     "MissileLaunch.dc.html": {
       "x": 2080,
-      "y": 6680,
+      "y": 7600,
       "w": 1440,
       "h": 1510,
       "title": "Reboot missile launch sequence",
@@ -945,7 +945,7 @@
     },
     "RebootTimeline.dc.html": {
       "x": 4160,
-      "y": 6680,
+      "y": 7600,
       "w": 1440,
       "h": 1730,
       "title": "Live reboot timeline",
@@ -955,7 +955,7 @@
     },
     "WarPrevented.dc.html": {
       "x": 0,
-      "y": 8690,
+      "y": 9610,
       "w": 1440,
       "h": 1120,
       "title": "War prevented",
@@ -987,7 +987,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1240,
+      "h": 1350,
       "title": "Level 1: a small blip is enough",
       "page": "record",
       "is_interactive": true,
@@ -1067,7 +1067,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1230,
+      "h": 1570,
       "title": "Household",
       "page": "household",
       "is_interactive": true,
@@ -2285,7 +2285,7 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The confirmation before a change at home, drawn as a vault. Left: the status of the brother and under it the vault; right: one card per key. Five keys at Level 4, four at Levels 1 to 3, the keys of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed. Turning a key turns its cylinder by a quarter with a spring, sends a beam to the core and lights its segment; undoing it turns it back. Holding key 3 fills a ring round the core in step with the button. With every key turned the core opens, one soft ring goes out, and the one dangerous button is enabled. The card that is next is raised; done cards are one line with a tick and can be opened again; later cards are dimmed and can be used in any order. The brother card has a small house (Wi-Fi waves when he is home, a meeting light when he works, a dimmed lamp when he sleeps, dark windows when he is away, a question mark when the app cannot tell, a small shake in a war), where he is, what the schedule says, his devices on the Wi-Fi, what is allowed now against the level of this change, the record, and the two sentences. Cancel is always the first button. Try: turn all five keys for real: tick, type RT-AX86U (a wrong letter shakes the card), press and hold key 3 (letting go drains it), Ctrl+Shift+Enter or the three taps (wrong order starts again), tick key 5, then Turn all five keys; open a done card and turn its key back; Cancel and Escape; under the cards the states, the level (1 to 4) and where he is; Tweaks > record peace, settling and war, motion standard and off, role operator, lang both, dark. Stands for: the key confirmation of the app before a guarded change, and the household status. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it. A second person for the last key is design only."
+      "text": "The confirmation before a change at home, drawn as a vault. Left: the status of the brother and under it the vault; right: one card per key. Five keys at Level 4, four at Levels 1 to 3, the keys of the app: tick each person, type the exact name, press and hold (1.5 s, 4 s at Level 4), Ctrl+Shift+Enter or tap 1, 2, 3 in order, and at Level 4 tick that it stays changed. Turning a key turns its cylinder by a quarter with a spring, sends a beam to the core and lights its segment; undoing it turns it back. Holding key 3 fills a ring round the core in step with the button. With every key turned the core opens, one soft ring goes out, and the one dangerous button is enabled. The card that is next is raised; done cards are one line with a tick and can be opened again; later cards are dimmed and can be used in any order. The brother card has a small house (Wi-Fi waves when he is home, a meeting light when he works, a dimmed lamp when he sleeps, dark windows when he is away, a question mark when the app cannot tell, a small shake in a war), where he is, what the schedule says, his devices on the Wi-Fi, what is allowed now against the level of this change, the record, and the two sentences. Cancel is always the first button. How mad he gets in a meeting follows the level: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: turn all five keys for real: tick, type RT-AX86U (a wrong letter shakes the card), press and hold key 3 (letting go drains it), Ctrl+Shift+Enter or the three taps (wrong order starts again), tick key 5, then Turn all five keys; open a done card and turn its key back; Cancel and Escape; under the cards the states, the level (1 to 4) and where he is; Tweaks > record peace, settling and war, motion standard and off, role operator, lang both, dark. Stands for: the key confirmation of the app before a guarded change, and the household status. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it. A second person for the last key is design only."
     },
     "s_brothermad": {
       "x": 5660,
@@ -2293,35 +2293,35 @@
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The warning about the brother in its four strengths, each playing inside a small picture of the app. In each of them a small grain of rice turns around beside the sentence about super high expectations. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a small sheet in the corner (Lots mode). Levels 2, 3 and 4 have a block He will bring up with three to five dated past changes, each stamped Really happened, the same setting first, and a third button, Wait until nobody is on the Wi-Fi, between Back out and going on. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and two questions, Level 3 five and three, Level 4 eight (five drawn, three counted) and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out. Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
+      "text": "The warning about the brother in its four strengths, each playing inside a small picture of the app. In each of them a small grain of rice turns around beside the sentence about super high expectations. Level 4 is for a change that stays: the line through the house goes dark device by device, invented accusations pile up, and a ledger says what stays changed. Level 1 is a small sheet in the corner (Lots mode). Levels 2, 3 and 4 have a block He will bring up with three to five dated past changes, each stamped Really happened, the same setting first, and a third button, Wait until nobody is on the Wi-Fi, between Back out and going on. Level 2 is a card that shakes, throws rings and says who is home and what they are doing. Level 3 takes the whole screen: sirens, hazard stripes, the line snapping between the router and the devices it feeds, the list of what each person loses, a slow hold to continue, and Back out as the large easy choice. Below them, the same four as calm stills. Level 2 has three made-up lines and two questions, Level 3 five and three, Level 4 eight (five drawn, three counted) and three; every line is stamped Made up. A switch puts him at work, where the meeting words take their place, and another hides the words while the warnings and the questions stay. Back out is there from the first frame and holds the focus. Nothing blocks input for longer than the three-second hold, and Escape always backs out. How mad he gets in a meeting stands in each of the four: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: He is at work now; Made-up words off; Play again on each; on Level 4 Back out, Show it again and the four-second hold; Hold 3 seconds to continue (it fills, click again to let go); Back out; Fill the whole board; Tweaks > motion standard and off (the picture stays complete), dark, accent, lang both, role viewer. Stands for: the warning the app shows when an action would disturb somebody. Unbuilt in the app: The four strengths and the snapping line are design only; knowing what each person is doing needs the household screen."
     },
     "s_level4": {
       "x": 1500,
-      "y": 4860,
+      "y": 5440,
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark; meanwhile three honest questions stand large in the middle, and stay above the rest as a strip. Act two: speech bubbles with things he may make up land on each other, and five of the eight are drawn and the other three counted, every one is stamped Made up; under them is what the change history says. While he is at work the meeting words take their place, and the words can be hidden without hiding the warning. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Above the bubbles stands He will bring up: five dated things out of the record and the change history, the same setting first, every one stamped Really happened; they are facts, the bubbles are not. Then Back out, large and first, Wait until nobody is on the Wi-Fi, and a four-second hold. Seven states: playing, settled, holding, continued, backed out, calm still, waiting. Try: At work and Hide the words at the foot; Back out (the house lights up again), Show it again, Wait until nobody is on the Wi-Fi, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark. Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network. Unbuilt in the app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts, the block of past changes, the wait button and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out."
+      "text": "The warning for a change that does not heal by itself, here a new main Wi-Fi name. Act one: the line runs from the router through five rooms and goes dark device by device, and stays dark; meanwhile three honest questions stand large in the middle, and stay above the rest as a strip. Act two: speech bubbles with things he may make up land on each other, and five of the eight are drawn and the other three counted, every one is stamped Made up; under them is what the change history says. While he is at work the meeting words take their place, and the words can be hidden without hiding the warning. The heading says they are invented; none of them is the opinion of the app. Act three: the ledger of what stays changed, the old name and the new one, 31 devices to rejoin by hand with how long each kind takes, and what undo will and will not bring back. Above the bubbles stands He will bring up: five dated things out of the record and the change history, the same setting first, every one stamped Really happened; they are facts, the bubbles are not. Then Back out, large and first, Wait until nobody is on the Wi-Fi, and a four-second hold. Seven states: playing, settled, holding, continued, backed out, calm still, waiting. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: At work and Hide the words at the foot; Back out (the house lights up again), Show it again, Wait until nobody is on the Wi-Fi, Hold 4 seconds (it fills and goes on to the four keys; click again to let go), the state switch at the foot, Play again; Tweaks > motion standard, calm and off, role operator (only the owner can go on), lang both, dark. Stands for: the confirmation the app asks for before changing the name, the password or the security of the main network. Unbuilt in the app: Drawn while the app work for Level 4 was in progress; the scene, the ledger counts, the block of past changes, the wait button and the invented lines are design only here. The hold is one click on the canvas; the app uses a real press and hold, with the Space key for keyboards. Escape backs out."
     },
     "s_nuclear": {
       "x": 3580,
-      "y": 4860,
+      "y": 5440,
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. A small turning grain of rice carries the sentence about super high expectations. Under the meter a calm line says that the owner is in control and why the limit is there. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers. Try: wait three seconds and Launch anyway; Stand down; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both. Stands for: the World War 3 warning of the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. Escape backs out."
+      "text": "The last scene before a change that cuts somebody off, after the Level 2, 3 and 4 scenes, and after Level 1 while there is a war. A turning radiation sign sends out hazard rings like a shock wave. Beside it a meter drawn to scale: he puts up with 0.1 s, this change takes about so many seconds, which is marked as an estimate (5, 15 and 90 by level, as in the app; Level 4 is for good), and that is so many times too long; 0.1 seconds offline is enough for World War 3. A small turning grain of rice carries the sentence about super high expectations. Under the meter a calm line says that the owner is in control and why the limit is there. Stand down is large, first and focused, Wait until nobody is on the Wi-Fi is beside it, and Launch anyway unlocks after a three-second countdown drawn in the button. Launch goes on to the keys; nothing is written. States: counting, unlocked, during a war, calm still, and the three answers. How mad he gets in a meeting follows the level: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: wait three seconds and Launch anyway; Stand down; Wait; Show it again; at the foot the states, the level (1 to 4) and During a war; Tweaks > motion standard, calm and off, record war, role operator and viewer (locked), lang both. Stands for: the World War 3 warning of the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. Escape backs out."
     },
     "s_levelscale": {
       "x": 5660,
-      "y": 4860,
+      "y": 5440,
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "Every level beside the others: its number, icon and colour, what it means for the people at home, what the app asks before it goes on, and the settings and actions at that level. A line under the columns shows how far the household scale goes: it ends at 3, and Level 4 is outside it. The search filters all five lists at once. Try: type in the search, the regex button, Clear; Tweaks > dark, lang yue and both, accent, motion off. Stands for: the levels the app works out for each setting. Unbuilt in the app: One page with all of them, and the search, are design only."
+      "text": "Every level beside the others: its number, icon and colour, what it means for the people at home, what the app asks before it goes on, and the settings and actions at that level. A line under the columns shows how far the household scale goes: it ends at 3, and Level 4 is outside it. The search filters all five lists at once. Under that, how mad he gets in a meeting at all five levels side by side, 0, 7, 8, 9 and 10 flames of ten (10 grow out of their row), each with a small call window, stamped a guess, not a measurement. Try: type in the search, the regex button, Clear; Tweaks > dark, lang yue and both, accent, motion off. Stands for: the levels the app works out for each setting. Unbuilt in the app: One page with all of them, and the search, are design only."
     },
     "s_madeupwords": {
       "x": 1500,
-      "y": 6680,
+      "y": 7600,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2329,7 +2329,7 @@
     },
     "s_missilelaunch": {
       "x": 3580,
-      "y": 6680,
+      "y": 7600,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2337,7 +2337,7 @@
     },
     "s_reboottimeline": {
       "x": 5660,
-      "y": 6680,
+      "y": 7600,
       "w": 440,
       "page": "danger",
       "fill": "red",
@@ -2345,11 +2345,11 @@
     },
     "s_warprevented": {
       "x": 1500,
-      "y": 8690,
+      "y": 9610,
       "w": 440,
       "page": "danger",
       "fill": "red",
-      "text": "What appears when somebody tries a Level 4 change while his devices are on and the lock is on. Full screen: an angry brother on a cracking globe, everything at once. Energy beams come from every side and fizzle out on a shield dome, his missiles stop against its inside, mushroom clouds stand on the horizon, radiation signs turn. WAR PREVENTED is the largest word. His line is in a big bubble with the stamp Made up, because nobody said it. Under it three facts: his devices are on, Level 4 is locked while they are on, nothing was changed; then why the lock is there. Good, keep the peace is first, largest and focused; then Wait until nobody is on the Wi-Fi; the owner also has Unlock for 10 minutes with five keys. States: war prevented, for an operator (no unlock button), unlocked with 10:00 counting down, calm still, the five keys first, and the two answers. Try: the three buttons; Unlock, then Open the five keys; at the foot the states (Unlocked really counts) and As an operator; Tweaks > motion standard, calm and off, role operator, lang both. Stands for: the war prevented screen of the app and the Level 4 lock. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it. What happens after the keys (the unlocked screen) is a design; the app says it in a short message and in the strip."
+      "text": "What appears when somebody tries a Level 4 change while his devices are on and the lock is on. Full screen: an angry brother on a cracking globe, everything at once. Energy beams come from every side and fizzle out on a shield dome, his missiles stop against its inside, mushroom clouds stand on the horizon, radiation signs turn. WAR PREVENTED is the largest word. His line is in a big bubble with the stamp Made up, because nobody said it. Under it three facts: his devices are on, Level 4 is locked while they are on, nothing was changed; then why the lock is there. Good, keep the peace is first, largest and focused; then Wait until nobody is on the Wi-Fi; the owner also has Unlock for 10 minutes with five keys. States: war prevented, for an operator (no unlock button), unlocked with 10:00 counting down, calm still, the five keys first, and the two answers. How mad he gets in a meeting stands at Level 4: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: the three buttons; Unlock, then Open the five keys; at the foot the states (Unlocked really counts) and As an operator; Tweaks > motion standard, calm and off, role operator, lang both. Stands for: the war prevented screen of the app and the Level 4 lock. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it. What happens after the keys (the unlocked screen) is a design; the app says it in a short message and in the strip."
     },
     "t_danger": {
       "kind": "title1",
@@ -2382,7 +2382,7 @@
       "w": 440,
       "page": "record",
       "fill": "red",
-      "text": "The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now; over the buttons stands the short line that the owner can still do it. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level. Try: Lots and Only when it matters; the three buttons; Show it again; Tweaks > motion off (the gap stands still), dark, lang both, role viewer. Stands for: the Level 1 sheet of the app. Unbuilt in the app: Design only. Escape backs out."
+      "text": "The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now; over the buttons stands the short line that the owner can still do it. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: Lots and Only when it matters; the three buttons; Show it again; Tweaks > motion off (the gap stands still), dark, lang both, role viewer. Stands for: the Level 1 sheet of the app. Unbuilt in the app: Design only. Escape backs out."
     },
     "s_recordrefusal": {
       "x": 1500,
@@ -2473,7 +2473,7 @@
       "w": 440,
       "page": "household",
       "fill": "teal",
-      "text": "The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home. Try: Lock Level 4 while his devices are on and its Unlock button, Tweaks > level4 unlocked and off, the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer. Stands for: the household screen. Unbuilt in the app: The day bars are design only; the app has the hours as fields."
+      "text": "The household day as bars: one row per person, asleep, at work and at home across 24 hours with the present moment marked, and what the app may do to each of them right now. Below, the most brother madness the household allows as four plain levels, with the calm line that says who is in control over them and, under them, Level 4 as a row that says how the owner goes on, and the first person with the devices that say he is home. At the end, how mad he gets in a meeting at all five levels side by side, 0, 7, 8, 9 and 10 flames of ten (10 grow out of their row), each with a small call window, stamped a guess, not a measurement. Try: Lock Level 4 while his devices are on and its Unlock button, Tweaks > level4 unlocked and off, the four levels, the presence buttons, the two names, the device chips, Tweaks > lang both, dark, role viewer. Stands for: the household screen. Unbuilt in the app: The day bars are design only; the app has the hours as fields."
     },
     "s_leaderboard": {
       "x": 3580,
@@ -2705,7 +2705,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line, five stamped lines, who loses what, four dated past changes and three questions, in a part that scrolls. At work the meeting words take over. Back out is the large button under the thumb; Wait until nobody is on the Wi-Fi and the slow hold are above it, and nothing covers them. Try: Level 4, At work and Hide words (canvas only, at the foot), the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
+      "text": "Level 3 and Level 4 at phone width. Level 3: the stripes, sirens and the snapping line, five stamped lines, who loses what, four dated past changes and three questions, in a part that scrolls. At work the meeting words take over. Back out is the large button under the thumb; Wait until nobody is on the Wi-Fi and the slow hold are above it, and nothing covers them. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: Level 4, At work and Hide words (canvas only, at the foot), the hold, Back out, Tweaks > motion off, dark, lang both. Stands for: the warning at phone width. Unbuilt in the app: Design only. The phone also vibrates twice when the line snaps, unless vibration is off."
     },
     "s_phonelevel4": {
       "x": 3540,
@@ -2713,7 +2713,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "Level 4 at phone width: the house in one row, the three questions, the dated past changes stamped Really happened, the stamped bubbles, then the ledger, in a part that scrolls. Below it, never covered: the four-second hold, Wait until nobody is on the Wi-Fi, and Back out, the large one under the thumb, which holds the focus. Try: scroll the middle; At work and Hide words (canvas only); Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer. Stands for: the Level 4 warning at phone width. Unbuilt in the app: Design only here. The phone also vibrates once for the stamp, unless vibration is off."
+      "text": "Level 4 at phone width: the house in one row, the three questions, the dated past changes stamped Really happened, the stamped bubbles, then the ledger, in a part that scrolls. Below it, never covered: the four-second hold, Wait until nobody is on the Wi-Fi, and Back out, the large one under the thumb, which holds the focus. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: scroll the middle; At work and Hide words (canvas only); Back out, Show it again, the hold (click again to let go), Open the four keys; Tweaks > motion off, lang both, role viewer. Stands for: the Level 4 warning at phone width. Unbuilt in the app: Design only here. The phone also vibrates once for the stamp, unless vibration is off."
     },
     "s_phonenuclear": {
       "x": 450,
@@ -2721,7 +2721,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "The World War 3 warning at phone width: the sign, the line, the turning grain, the meter, the short line that the owner can still do it, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown. Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer. Stands for: the World War 3 warning at phone width. Unbuilt in the app: Design only. The phone vibrates once when it opens, unless vibration is off."
+      "text": "The World War 3 warning at phone width: the sign, the line, the turning grain, the meter, the short line that the owner can still do it, and the three buttons under each other. Stand down is the lowest and the largest, under the thumb, and has the focus; Launch anyway is the smallest and the farthest, with its countdown. How mad he gets in a meeting is left out here for lack of room. Try: wait three seconds; the buttons; During a war (canvas only, at the foot); Tweaks > motion off, lang both, role viewer. Stands for: the World War 3 warning at phone width. Unbuilt in the app: Design only. The phone vibrates once when it opens, unless vibration is off."
     },
     "s_phonerecord": {
       "x": 1480,
@@ -2737,7 +2737,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "The Level 1 sheet at phone width, over Wi-Fi: the row it came from with its warning line, the two things he will bring up, the short line that the owner can still do it, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus. Try: the three buttons, Show it again, Tweaks > record, dark, lang both, motion off. Stands for: the Level 1 sheet at phone width. Unbuilt in the app: Design only."
+      "text": "The Level 1 sheet at phone width, over Wi-Fi: the row it came from with its warning line, the two things he will bring up, the short line that the owner can still do it, and the three buttons under each other. Back out is the lowest and the largest, under the thumb, and has the focus. How mad he gets in a meeting stands in it: ten flames and a small call window (left out with both languages) that freezes and catches fire, stamped a guess, not a measurement. Try: the three buttons, Show it again, Tweaks > record, dark, lang both, motion off. Stands for: the Level 1 sheet at phone width. Unbuilt in the app: Design only."
     },
     "s_phonehistory": {
       "x": 3540,
@@ -2769,7 +2769,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "The key confirmation at phone width: the level and the change, then one part that scrolls with the brother status, the vault (which stays at the top while the cards pass under it) and the key cards, and a foot that always shows Cancel and the turn button beside each other. Same keys, same states, every control at least 48 px. Try: scroll down, tick, type RT-AX86U, hold key 3, tap 1, 2, 3 in order, tick key 5, turn; Cancel; the three canvas-only buttons at the bottom edge step through the states, the level and where he is; Tweaks > record war, motion off, lang both, role operator. Stands for: the key confirmation at phone width. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it."
+      "text": "The key confirmation at phone width: the level and the change, then one part that scrolls with the brother status, the vault (which stays at the top while the cards pass under it) and the key cards, and a foot that always shows Cancel and the turn button beside each other. Same keys, same states, every control at least 48 px. How mad he gets in a meeting follows the level, after the last card: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: scroll down, tick, type RT-AX86U, hold key 3, tap 1, 2, 3 in order, tick key 5, turn; Cancel; the three canvas-only buttons at the bottom edge step through the states, the level and where he is; Tweaks > record war, motion off, lang both, role operator. Stands for: the key confirmation at phone width. Unbuilt in the app: Drawn while the app was being built to the same description in another lane; not evidence about it."
     },
     "s_phonewarprevented": {
       "x": 3540,
@@ -2777,7 +2777,7 @@
       "w": 440,
       "page": "phone",
       "fill": "pink",
-      "text": "War prevented at phone width: the scene at the top, the word across it, his line with its stamp, the three facts and the reason, and the buttons under each other with Good, keep the peace largest and focused. Try: the buttons; the two canvas-only buttons at the bottom edge (state, operator); Tweaks > motion off, lang both, role operator. Stands for: the war prevented screen at phone width. Unbuilt in the app: Design only; the app was built in another lane."
+      "text": "War prevented at phone width: the scene at the top, the word across it, his line with its stamp, the three facts and the reason, and the buttons under each other with Good, keep the peace largest and focused. How mad he gets in a meeting is left out here for lack of room. Try: the buttons; the two canvas-only buttons at the bottom edge (state, operator); Tweaks > motion off, lang both, role operator. Stands for: the war prevented screen at phone width. Unbuilt in the app: Design only; the app was built in another lane."
     },
     "t_phone": {
       "kind": "title1",

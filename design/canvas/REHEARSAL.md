@@ -1,4 +1,23 @@
-# Rehearsal: the key confirmation as a vault
+# Rehearsal: how mad he gets in a meeting
+
+Design review of the canvas only. It is not evidence about the running app.
+
+How: the generator checks, then a stand-in for the canvas runtime in headless Microsoft Edge with the script that looks for cut text and small buttons. Stageshow was not read again for this pass. No fresh-eye reviewer and no film gate.
+
+Looked at: The five levels in English, Household dark, the warnings board in English and both languages and its full board, Level 4 in English and both and at work at 1024 px, the Level 1 sheet in both, the World War 3 warning in English and both (Level 4, war, reduced motion), War prevented in English and both, the keys dark in both at Level 2; on a phone the Level 1, 3 and 4 warnings and the keys in English, both, and dark Cantonese or motion off. Counted the running animations of the part with each motion Tweak and reduced motion.
+
+| Found | Fixed |
+| --- | --- |
+| The tenth flame left its card | The row shares the width of the card |
+| The flames of Level 4 hid the whole call window | Smaller ones at its edges, his face stays visible |
+| The lost signal and the red button of the call were behind the flames | Moved up, smaller flames |
+| The ledger of Level 4 ran under the buttons, Level 3 under its hazard band, Level 1 and 2 past their pictures | Taller frames |
+| Phone World War 3 warning and War prevented: the part pushed facts out of view | Left out on these two |
+| Phone Level 1 in both languages: the sheet filled the screen | Without the call window there |
+
+Still open: with both languages the phone Level 3 warning shows fewer made-up lines before it scrolls; the flames and the call start with the board, so on a long board they have already run when it is scrolled into view; in the small stills the sentence is too small to read.
+
+# Earlier rehearsal: the key confirmation as a vault
 
 Design review of the canvas only. It is not evidence about the running app.
 

@@ -2,6 +2,7 @@
 // "He will bring up" inside the warnings, the small Level 1 sheet, and the words of
 // the strip and of the rows. Everything in the block really happened and says so;
 // the made-up words keep their own stamp (words.mjs). Styles are in theme9.mjs.
+import { mad } from './boards23.mjs';
 import { ic } from './kit.mjs';
 import { IC } from './icons.mjs';
 import { ctlS, grain } from './boards20.mjs';
@@ -34,7 +35,7 @@ export const BRING = {
   3: [['2026-11-21', 'Router restarted|重啟過路由器', 1], ['2026-09-26', 'Restarted for new firmware|為咗新韌體重啟', 1], ['2026-08-17', 'Main Wi-Fi name changed|改過主 Wi-Fi 名', 0], ['2026-06-02', 'Channel changed during his film|佢睇緊戲，轉咗頻道', 0]],
   4: [['2026-08-17', 'Name changed, 31 devices joined by hand|改名，31 部裝置人手連返', 1], ['2026-05-03', 'Name changed|改過名', 1], ['2026-01-09', 'Name changed|改過名', 1], ['2026-11-30', 'Password and security changed|改過密碼同保安', 0], ['2026-11-21', 'Router restarted|重啟過路由器', 0]]
 };
-export const bring = (C, n, cls = '') => `<div class="bup9 u${n} ${cls}"><b>${ic('history', 18, 2.1)}${C.L('He will bring up|佢會翻舊帳')}</b>${grain(C)}<div class="bul9">${BRING[n].map((e, j) => `<div class="bui9${e[2] ? ' same' : ''}" style="--j:${j}"><time>${e[0]}</time><span>${C.L(e[1])}</span>${e[2] ? `<small>${C.L('same setting|同一項')}</small>` : ''}${really(C)}</div>`).join('')}</div></div>`;
+export const bring = (C, n, cls = '') => `<div class="bup9 u${n} ${cls}"><b>${ic('history', 18, 2.1)}${C.L('He will bring up|佢會翻舊帳')}</b>${grain(C)}${C.no23 ? '' : mad(C, n)}<div class="bul9">${BRING[n].map((e, j) => `<div class="bui9${e[2] ? ' same' : ''}" style="--j:${j}"><time>${e[0]}</time><span>${C.L(e[1])}</span>${e[2] ? `<small>${C.L('same setting|同一項')}</small>` : ''}${really(C)}</div>`).join('')}</div></div>`;
 
 export const WAIT = 'Wait until nobody is on the Wi-Fi|等到冇人用 Wi-Fi 先';
 export const BACK = 'Back out|退返出去';
