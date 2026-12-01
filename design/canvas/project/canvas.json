@@ -116,7 +116,7 @@
     },
     {
       "id": "record",
-      "name": "The permanent brother record and the warnings it puts everywhere"
+      "name": "The one purpose, the permanent brother record and the warnings it puts everywhere"
     },
     {
       "id": "history5",
@@ -277,7 +277,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1550,
+      "h": 1760,
       "title": "Wi-Fi",
       "page": "wifi",
       "is_interactive": true,
@@ -317,7 +317,7 @@
       "x": 4160,
       "y": 0,
       "w": 1440,
-      "h": 1440,
+      "h": 1560,
       "title": "Traffic priority",
       "page": "network",
       "is_interactive": true,
@@ -397,7 +397,7 @@
       "x": 0,
       "y": 1950,
       "w": 1440,
-      "h": 1640,
+      "h": 1760,
       "title": "Editor: drag-to-order traffic priority board",
       "page": "editors",
       "is_interactive": true,
@@ -407,7 +407,7 @@
       "x": 2080,
       "y": 1950,
       "w": 1440,
-      "h": 1420,
+      "h": 1540,
       "title": "Editor: Wi-Fi channel spectrum",
       "page": "editors",
       "is_interactive": true,
@@ -425,7 +425,7 @@
     },
     "VpnDirector.dc.html": {
       "x": 0,
-      "y": 3790,
+      "y": 3910,
       "w": 1440,
       "h": 1640,
       "title": "Editor: VPN Director routing canvas",
@@ -435,7 +435,7 @@
     },
     "DhcpMap.dc.html": {
       "x": 2080,
-      "y": 3790,
+      "y": 3910,
       "w": 1440,
       "h": 1390,
       "title": "Editor: DHCP address-space map",
@@ -467,7 +467,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1510,
+      "h": 1630,
       "title": "Speed lab",
       "page": "tools",
       "is_interactive": true,
@@ -485,7 +485,7 @@
     },
     "Jobs.dc.html": {
       "x": 0,
-      "y": 1710,
+      "y": 1830,
       "w": 1440,
       "h": 1710,
       "title": "Scheduled jobs",
@@ -973,8 +973,18 @@
       "is_interactive": true,
       "expand": "fill"
     },
-    "RecordWarnings.dc.html": {
+    "Purpose.dc.html": {
       "x": 2080,
+      "y": 0,
+      "w": 1440,
+      "h": 2970,
+      "title": "One purpose",
+      "page": "record",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "RecordWarnings.dc.html": {
+      "x": 4160,
       "y": 0,
       "w": 1440,
       "h": 2120,
@@ -984,8 +994,8 @@
       "expand": "fill"
     },
     "RecordLevel1.dc.html": {
-      "x": 4160,
-      "y": 0,
+      "x": 0,
+      "y": 3170,
       "w": 1440,
       "h": 1350,
       "title": "Level 1: a small blip is enough",
@@ -994,8 +1004,8 @@
       "expand": "fill"
     },
     "RecordRefusal.dc.html": {
-      "x": 0,
-      "y": 2840,
+      "x": 2080,
+      "y": 3170,
       "w": 1440,
       "h": 1290,
       "title": "Not right now",
@@ -1077,7 +1087,7 @@
       "x": 2080,
       "y": 0,
       "w": 1440,
-      "h": 1660,
+      "h": 1780,
       "title": "Who's using the most",
       "page": "household",
       "is_interactive": true,
@@ -1361,6 +1371,15 @@
       "page": "phone",
       "is_interactive": true
     },
+    "PhonePurpose.dc.html": {
+      "x": 1030,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "Phone: one purpose",
+      "page": "phone",
+      "is_interactive": true
+    },
     "Rail.dc.html": {
       "x": 0,
       "y": 0,
@@ -1462,6 +1481,7 @@
     "RebootTimeline.dc.html",
     "WarPrevented.dc.html",
     "BrotherRecord.dc.html",
+    "Purpose.dc.html",
     "RecordWarnings.dc.html",
     "RecordLevel1.dc.html",
     "RecordRefusal.dc.html",
@@ -1503,6 +1523,7 @@
     "PhoneKeys.dc.html",
     "PhoneWarPrevented.dc.html",
     "PhonePortalDesigner.dc.html",
+    "PhonePurpose.dc.html",
     "Rail.dc.html",
     "TopBar.dc.html"
   ],
@@ -1798,7 +1819,7 @@
     },
     "s_vpndirector": {
       "x": 1500,
-      "y": 3790,
+      "y": 3910,
       "w": 440,
       "page": "editors",
       "fill": "purple",
@@ -1806,7 +1827,7 @@
     },
     "s_dhcpmap": {
       "x": 3580,
-      "y": 3790,
+      "y": 3910,
       "w": 440,
       "page": "editors",
       "fill": "purple",
@@ -1864,7 +1885,7 @@
     },
     "s_jobs": {
       "x": 1500,
-      "y": 1710,
+      "y": 1830,
       "w": 440,
       "page": "tools",
       "fill": "purple",
@@ -2389,8 +2410,16 @@
       "fill": "red",
       "text": "The record of every time a change started something at home. The hero says one of three things: Peace with the days since the last incident, War with the hours since an incident nobody made peace about, or Settling with the strict days that are left; beside it the last twelve months, one mark per entry, and the stamp of the last event. A ruled strip says what that means now: what goes through, when keys are asked, who may go past it, and that waiting until nobody is on the Wi-Fi is always allowed; under it a calm line says that the owner is in control and why the limit is there. The timeline mixes incidents, stamped Really happened with the date and what he really said, with past changes of Level 2 and above out of the change history, which say He may bring this up. Nothing can be deleted: the actions are Make peace, Add a note and Mark as a mistake, which stays, struck through, and is never mentioned in a warning. An incident is about the Router or about Cleanliness: a choice in the form, a mark on each row, and three chips that filter. Super high expectations draws both side by side: a bowl of rice in which one grain turns around, and a router whose light goes out for 0.1 s, with the same alarm rings. Beside the timeline the cleanliness check (six things before he sees it, empty again every day), the chain check, the settings, the exports and the rule. Seven states: peace, war, settling, add an incident, empty, nothing found, altered outside the app. Try: the state switch at the foot; Add an incident (day, time, level, the two texts, the related change; empty the first text), then Put it on the record: the war starts and the stamp hits the new entry; Make peace; mark the open incident as a mistake, and the war is over; It started something on a past change; Add a note; Mark as a mistake; Cleanliness in the form; the area chips; tick all six of the check; search, the regex button and the kinds; JSON and CSV; Lots, the strict switch and the days; Tweaks > record, dark, lang both, motion off, role viewer. Stands for: the record screen that is being built in the app. Unbuilt in the app: Drawn while the app work was going on; not evidence about it. The peace, war and settling states use three different sets of demo data. Escape closes the form without writing."
     },
-    "s_recordwarnings": {
+    "s_purpose": {
       "x": 3580,
+      "y": 0,
+      "w": 440,
+      "page": "record",
+      "fill": "red",
+      "text": "The poster of the one purpose. A big face on a mountain goes through the five levels: calm, annoyed, mad, furious and volcanic. Beside it the purpose in both languages, whatever the language Tweak says, and the line of the level. Under it why bandwidth controls are locked, that the owner is in control, and the tag of a locked setting; then every area of the side bar with its line and the line of each screen that has one; then what the app says after a change. His mood is a guess and the poster says so. The same face, small, stands under the heading of the other boards. Try: the five levels, Let it climb and Stop on this level; Tweaks > accent, motion standard, calm and off, dark, lang yue and both, role operator (the sentence about control is the owner's). Stands for: the purpose line, the bandwidth note, the locked tag and the after lines, which the app was being given in another lane. Unbuilt in the app: The poster itself is a design. The app has the small face and the lines."
+    },
+    "s_recordwarnings": {
+      "x": 5660,
       "y": 0,
       "w": 440,
       "page": "record",
@@ -2398,16 +2427,16 @@
       "text": "Where the record shows up on every other screen, in its three states under each other: the strip under the top bar with the count and the link, the line under every row of Level 1 and above with You changed this before and the date, the bar of waiting changes, and the Undo toast, which after a change of Level 2 and above also offers It started something: put it on the record. Below them six places that carry the same line: the review dialog, the four keys, Apply later, the reboot launch, and Undo and Redo, which ask too. Back out comes first in each of them and has the focus, and over them stands the line that says who is in control. Try: It started something in each toast; Peace, Settling and War over the six places; Tweaks > record (the strip of this page and of every other board follows), dark, lang both, motion off. Stands for: the strip, the row lines, the waiting bar, the toast and the dialogs of the app. Unbuilt in the app: Design only. The strip and the waiting bar are also drawn on the other boards through the shared parts, the row lines on Wi-Fi; the other boards do not have the row lines yet. The buttons of the six places are pictures."
     },
     "s_recordlevel1": {
-      "x": 5660,
-      "y": 0,
+      "x": 1500,
+      "y": 3170,
       "w": 440,
       "page": "record",
       "fill": "red",
       "text": "The smallest warning. With warnings on Lots a change of Level 1 opens a small sheet: what changes, a line with one gap running along it, what he will bring up with its dates and the stamp Really happened, and three buttons: Back out, first and focused, Wait until nobody is on the Wi-Fi, and Change it now; over the buttons stands the short line that the owner can still do it. With Only when it matters the change is written and a nudge with Undo is all. No made-up words at this level. How mad he gets in a meeting stands in it: ten flames and a small call window that freezes and catches fire, stamped a guess, not a measurement. Try: Lots and Only when it matters; the three buttons; Show it again; Tweaks > motion off (the gap stands still), dark, lang both, role viewer. Stands for: the Level 1 sheet of the app. Unbuilt in the app: Design only. Escape backs out."
     },
     "s_recordrefusal": {
-      "x": 1500,
-      "y": 2840,
+      "x": 3580,
+      "y": 3170,
       "w": 440,
       "page": "record",
       "fill": "red",
@@ -2420,7 +2449,7 @@
       "w": 1900,
       "maxW": 6100,
       "page": "record",
-      "text": "The permanent brother record and the warnings it puts everywhere"
+      "text": "The one purpose, the permanent brother record and the warnings it puts everywhere"
     },
     "s_fullhistory": {
       "x": 1500,
@@ -2816,6 +2845,14 @@
       "fill": "pink",
       "text": "The same designer on a phone, the page first. Top: back, the page name with its saved state, undo, redo, More. The page fills the middle with its selection and toolbar. Below: the truth about /portal in one line that opens nothing, then Add, Layers, Pages, Edit, Preview and Publish; Add, Layers, Pages (with Templates) and the inspector come as bottom sheets over the lower part, so the page stays in view. Try: tap something on the page, then Edit; Add a block; the eyes in Layers; Templates under Pages; undo; Preview; Publish; More; the canvas-only button at the bottom edge steps through the nine states; Tweaks > lang both, dark, role viewer, motion off. Stands for: the designer at phone width. Unbuilt in the app: Design only, as on the desktop board. Blocks are moved with the arrows here; dragging is a desktop thing."
     },
+    "s_phonepurpose": {
+      "x": 1480,
+      "y": 6500,
+      "w": 440,
+      "page": "phone",
+      "fill": "pink",
+      "text": "The poster at phone width: the face and the purpose in both languages first, the five levels under the thumb, then why bandwidth is locked, the nine areas and the after lines. The page scrolls. The lines of the single screens are on the desktop poster only; on a phone they stand under the heading of their own screen. Try: the five levels, Let it climb, scroll; Tweaks > accent, motion, dark, lang both. Stands for: the purpose line, the bandwidth note and the after lines at phone width. Unbuilt in the app: The poster is a design."
+    },
     "t_phone": {
       "kind": "title1",
       "x": 0,
@@ -2839,7 +2876,7 @@
       "w": 440,
       "page": "components",
       "fill": "gray",
-      "text": "The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; the strip of the permanent brother record (peace calm, settling amber, war red, with the count and the link); then the page title with the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen. Try: More (the menu opens), Live and Review, the regex button, Unlock for 10 minutes with Tweaks > policy on, the sections; Tweaks > record (peace, settling, war), seg (which part of the line is lit), title, tabs, active, role, lang, dark. Stands for: the app header, which was two rows of icons. Unbuilt in the app: The small line and the More menu were design only when this was drawn."
+      "text": "The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; the strip of the permanent brother record (peace calm, settling amber, war red, with the count and the link); then the page title, the line with his face (what he would say about this screen, then the one purpose), on bandwidth screens the note why they are locked with Unlock for the owner, and the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen. Try: More (the menu opens), Live and Review, the regex button, Unlock for 10 minutes with Tweaks > policy on, the sections; Tweaks > record (peace, settling, war), seg (which part of the line is lit), title, tabs, active, role, lang, dark. Stands for: the app header, which was two rows of icons. Unbuilt in the app: The small line and the More menu were design only when this was drawn."
     },
     "t_components": {
       "kind": "title1",

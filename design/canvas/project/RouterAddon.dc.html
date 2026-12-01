@@ -64,7 +64,7 @@ class Component extends DCLogic {
       motionCls: motion === 'calm' || motion === 'off' ? 'calm' : motion === 'standard' ? 'std' : '',
       rootCls: 'role-' + role + ' fw-' + firmware + ' lang-' + lang + ' st-' + stage,
       record: RS === D.rs.peace ? 'peace' : record, recD: RS.d, recW: T(RS.w[0], RS.w[1]), recS: T(RS.s[0], RS.s[1]), recN: RS.n + ' ' + T('on record', '單記錄'), recE: T('0.1 s is enough', '0.1 秒就夠'), recDock: T(RS.k[0], RS.k[1]),
-      viewer: role === 'viewer', canWrite, notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
+      owner: role === 'owner', viewer: role === 'viewer', canWrite, notOwner: role !== 'owner', stock: firmware !== 'merlin', merlin: firmware === 'merlin',
       fwName: firmware === 'merlin' ? 'Asuswrt-Merlin 388.8_4' : T('Stock ASUS 388.24198', '原廠 ASUS 388.24198'),
       readOnly: T('Ask the owner to change something. Router controls are off for this role.', '想改嘢就搵擁有人。呢個角色嘅路由器控制項閂咗。'),
       ctl: role === 'owner' ? T("You are in control. This limit is only here so your brother doesn't get mad.", '話事嘅係你。呢個限制淨係為咗你兄弟唔好嬲。') : T('This limit is here so nobody at home gets mad. The owner can go past it.', '呢個限制係為咗屋企人唔好嬲。擁有人可以越過。'),

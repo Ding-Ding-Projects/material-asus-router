@@ -1111,7 +1111,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the war prevented screen of the app and the Level 4 lock.
 - Still unbuilt in the real app: Drawn while the app was being built to the same description in another lane; not evidence about it. What happens after the keys (the unlocked screen) is a design; the app says it in a short message and in the strip.
 
-### The permanent brother record and the warnings it puts everywhere (page id `record`)
+### The one purpose, the permanent brother record and the warnings it puts everywhere (page id `record`)
 
 **Permanent brother record** (`BrotherRecord.dc.html`, 1440 wide, fills, interactive)
 
@@ -1122,6 +1122,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Normal motion: Entries rise 55 ms apart; the links of the chain close in order; the hero changes colour over 500 ms.
 - Stands for: the record screen that is being built in the app.
 - Still unbuilt in the real app: Drawn while the app work was going on; not evidence about it. The peace, war and settling states use three different sets of demo data. Escape closes the form without writing.
+
+**One purpose** (`Purpose.dc.html`, 1440 wide, fills, interactive)
+
+- Shows: The poster of the one purpose. A big face on a mountain goes through the five levels: calm, annoyed, mad, furious and volcanic. Beside it the purpose in both languages, whatever the language Tweak says, and the line of the level. Under it why bandwidth controls are locked, that the owner is in control, and the tag of a locked setting; then every area of the side bar with its line and the line of each screen that has one; then what the app says after a change. His mood is a guess and the poster says so. The same face, small, stands under the heading of the other boards.
+- Try: the five levels, Let it climb and Stop on this level; Tweaks > accent, motion standard, calm and off, dark, lang yue and both, role operator (the sentence about control is the owner's).
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The face changes colour, brows, eyes and mouth on one spring of 700 ms; steam leaves the ears from Level 2; at Level 4 the crown opens, lava runs down, rocks fly on arcs over 2.6 s and smoke rises. The level climbs by itself every 3.6 s until somebody picks one. Nothing flashes: the glow breathes over 4 s.
+- Normal motion: The area cards rise 40 ms apart.
+- Stands for: the purpose line, the bandwidth note, the locked tag and the after lines, which the app was being given in another lane.
+- Still unbuilt in the real app: The poster itself is a design. The app has the small face and the lines.
 
 **Warnings everywhere** (`RecordWarnings.dc.html`, 1440 wide, fills, interactive)
 
@@ -1555,6 +1565,16 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 - Stands for: the designer at phone width.
 - Still unbuilt in the real app: Design only, as on the desktop board. Blocks are moved with the arrows here; dragging is a desktop thing.
 
+**Phone: one purpose** (`PhonePurpose.dc.html`, 390 by 844, fixed root, interactive)
+
+- Shows: The poster at phone width: the face and the purpose in both languages first, the five levels under the thumb, then why bandwidth is locked, the nine areas and the after lines. The page scrolls. The lines of the single screens are on the desktop poster only; on a phone they stand under the heading of their own screen.
+- Try: the five levels, Let it climb, scroll; Tweaks > accent, motion, dark, lang both.
+- Tweaks: accent, dark, motion, firmware, role, record, lang.
+- Dramatic motion: The same face, smaller.
+- Normal motion: The area cards rise.
+- Stands for: the purpose line, the bandwidth note and the after lines at phone width.
+- Still unbuilt in the real app: The poster is a design.
+
 ### Shared shell components (page id `components`)
 
 **Navigation (shared component)** (`Rail.dc.html`, 264 px wide component, interactive)
@@ -1569,7 +1589,7 @@ A drag is two clicks on the canvas (pick, then place) because the canvas runtime
 
 **Top bar (shared component)** (`TopBar.dc.html`, 1176 px wide component, interactive)
 
-- Shows: The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; the strip of the permanent brother record (peace calm, settling amber, war red, with the count and the link); then the page title with the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen.
+- Shows: The top bar every desktop board imports: one 64 px row with search and its regex button, the household allowance, Live or Review, undo, redo, notifications, More and the account; the strip of the permanent brother record (peace calm, settling amber, war red, with the count and the link); then the page title, the line with his face (what he would say about this screen, then the one purpose), on bandwidth screens the note why they are locked with Unlock for the owner, and the small line that lights the part of the network this screen affects, the slim read-only bar when the policy locks the router, and the sections of the screen.
 - Try: More (the menu opens), Live and Review, the regex button, Unlock for 10 minutes with Tweaks > policy on, the sections; Tweaks > record (peace, settling, war), seg (which part of the line is lit), title, tabs, active, role, lang, dark.
 - Tweaks: accent, dark, motion, firmware, role, record, lang, plus its content props.
 - Dramatic motion: None; traffic runs along the lit part of the small line.
