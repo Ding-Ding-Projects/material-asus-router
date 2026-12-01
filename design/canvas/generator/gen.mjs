@@ -35,6 +35,7 @@ import { CSS16 } from './theme16.mjs';
 import { B25 } from './boards25.mjs';
 import { B27 } from './boards27.mjs';
 import { CSS19 } from './theme19.mjs';
+import { CSSF } from './themefresh.mjs';
 import { B26 } from './boards26.mjs';
 import { CSS18 } from './theme18.mjs';
 import { CSS17 } from './theme17.mjs';
@@ -57,7 +58,7 @@ const PREV = process.env.PREVIEW_DIR || '';
 const SPECS = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B11, ...B12, ...B13, ...B14, ...B15, ...B16, ...B17, ...B18, ...B19, ...B21, ...B22, ...B24, ...B25, ...B26, ...B27];
 const errors = [];
 
-fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11 + CSS12 + CSS13 + CSS14 + CSS15 + CSS16 + CSS17 + CSS18 + CSS19);
+fs.writeFileSync(path.join(PROJ, 'theme.css'), CSS + LCSS + CSS2 + CSS3 + CSS4 + CSS5 + CSS6 + CSS7 + CSS8 + CSS9 + CSS10 + CSS11 + CSS12 + CSS13 + CSS14 + CSS15 + CSS16 + CSS17 + CSS18 + CSS19 + CSSF);
 fs.writeFileSync(path.join(PROJ, 'Rail.dc.html'), rail());
 fs.writeFileSync(path.join(PROJ, 'TopBar.dc.html'), topbar());
 const keep = new Set(['Rail.dc.html', 'TopBar.dc.html', ...SPECS.map(s => s.file)]);
