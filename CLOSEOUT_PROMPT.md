@@ -37,6 +37,8 @@ State on 2026-11-30:
 - Waiting on the owner: wipe the old recorder values left in the first commit's message and the event rows (cannot be undone).
 - Five-key vault with the brother status (4d42cc8) and the Level 4 lock with War prevented (4ecc7a2); 1020 of 1024 tests passed, one fixed
   after, merlin-pro was red before, entware fails about every other run. Boards: 122.
+- Meeting meter (c4c783f), keys as a dialog (3d3d7c1) and the portal creator (2cf472d, served at /portal, no router writes). 1030 of 1031
+  tests passed, merlin-pro was red before. Boards for these three are on design/meeting-mad-boards, not merged yet.
 
 Open:
 0. Level 4 on the real router. The app has no remove-node button. The boards show what stays changed in more detail than

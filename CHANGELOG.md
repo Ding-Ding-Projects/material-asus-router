@@ -6,6 +6,9 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- Portal creator: design the guest welcome page by dragging blocks, see it on a phone, publish it at /portal. (2cf472d7fcfb85884312d58f2819251a4871e11e)
+- The keys are a dialog over the screen. (3d3d7c1746ef4c1aee8bf4b8bb8bc891c8d9d551)
+- How mad he gets in a meeting, a meter on every level. (c4c783f8073ad3e868ac33db2bef946b3ae4042e)
 - Level 4 is locked while a household device is on the Wi-Fi; five keys unlock it for ten minutes, and trying anyway shows War prevented. (4ecc7a20410d7ef92cb3a4285c3f7e23ae56b804)
 - The key confirmation is a vault with the brother status beside it. (4d42cc821c8f78f54d63047f3c6dd7b8f8c7cfce)
 - Super high expectations: an animated grain of rice and router light, cleanliness incidents, and a daily cleanliness check. (4d1b44dde6eb23732976c528e1b9e61b626de380)
