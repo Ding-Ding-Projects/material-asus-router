@@ -55,6 +55,12 @@ State of the project for whoever picks it up next. See `ROADMAP.md` for the full
 - The full test run takes about three minutes. If the run seems to hang, check that nothing else
   heavy runs at the same time; the control check (`tests/real-controls.test.mjs`) is the long one.
 
+## Changelog calendar
+
+- Each change is dated by its commit through `server/features/changelog/commit-dates.json`, written by `node scripts/changelog-dates.mjs` (the container has no Git history). Re-run it after adding a changelog line; `tests/features/changelog.test.mjs` fails when it is stale.
+- The calendar (`public/js/features/changelog/calendar.js` for the date logic) supports ranges, several days, weeks, months, weekdays, leaving days out, ready-made ranges, kinds of change and keyboard control. Checked in the demo at desktop and 375 pixel width.
+- Live since 2026-12-07 18:54 UTC as image sha-b20d19c7a676 through the updater, healthy, serving the calendar files. The signed-in calendar on the live app has not been looked at. No design board exists for it yet.
+
 ## Router diagnostics
 
 - `GET /api/diagnostics` uses the existing session and viewer permissions to return recent router logs and a bounded, read-only ping round. It does not update the latency monitor history.
