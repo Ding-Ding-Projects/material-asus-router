@@ -119,3 +119,5 @@ real browser. Unticked items say what is still missing.
 - [x] README with current captures of the demo at desktop and phone size (`docs/captures/`, provenance in `docs/evidence/`)
 - [x] Postman collection for the HTTP API, generated from the source and checked against every live route (`docs/api/`)
 - [x] "Who changed what" page, titled "My brother is mad": a read-only join of the router change ledger, the app settings revisions, the accounts and the live sessions, with a person and kind filter, plain or regex search, a details dialog with the exact before and after values, and a JSON export that keeps secrets hidden
+- [x] Changelog calendar: each change dated by its commit, range, several days, week, month, weekday and exclude selections, ready-made ranges, kinds of change and keyboard control (checked against the demo at desktop and phone width)
+- [ ] A design board for the changelog calendar

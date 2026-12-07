@@ -6,6 +6,7 @@ Every release of Material Asus Router, newest first. Each change names the full 
 
 ### Added
 
+- Changelog calendar: every change is dated by its commit; pick a range by clicking, dragging or Shift-clicking, several days with Ctrl, a whole week or month, weekdays, ready-made ranges, leave picked days out, filter by kind of change, all from the keyboard too. (11ed3c9d708431d30d488ed59bfc7f76bf1f4aa5)
 - Before he finds out: unseen router problems and played-with settings, for the owner. (d5d19d913cc8ae9643cf31a4902501e317578dad)
 - Narcissism meter: permanent, per level, undo never lowers it; interactive on the website. (3a38c780199214be406293fdee3ba1c922f90a5f)
 - The app says everywhere that its one purpose is to stop your brother getting mad, and bandwidth controls give that one reason for being locked. (036d389d9e5f31d22887cdf6ed2e2b129c07194e)
