@@ -1,6 +1,7 @@
 // The changelog viewer's server half. It reads CHANGELOG.md (served by the app
 // from the project folder), turns it into releases with version, date,
-// categorised changes and full commit SHAs, filters by typed dates, and checks
+// categorised changes and full commit SHAs, dates each change by its commit,
+// filters changes by typed dates, and checks
 // each SHA against GitHub when the computer is online. A commit that GitHub
 // does not know is reported as not found; offline it is reported as unverified,
 // never as verified.
@@ -62,6 +63,41 @@ async function load() {
   }
 }
 
+// Commit dates for the SHAs CHANGELOG.md names, written by
+// scripts/changelog-dates.mjs. A change takes the date of its first commit
+// that has a known date, and falls back to its release date, saying so.
+const DATES = path.join(path.dirname(fileURLToPath(import.meta.url)), "commit-dates.json");
+async function loadDates() {
+  try {
+    return JSON.parse(await readFile(DATES, "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+export function dateChanges(releases, dates) {
+  for (const r of releases) {
+    for (const c of r.categories) {
+      for (const x of c.changes) {
+        const at = x.shas.map((s) => dates[s]).find((v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T/.test(v));
+        x.date = at ? at.slice(0, 10) : r.date;
+        x.at = at ?? null;
+        x.dateSource = at ? "commit" : "release";
+      }
+    }
+  }
+  return releases;
+}
+
+// Keeps the changes whose date is inside the range, and the releases that
+// still have a change.
+export function filterByDate(releases, from, to) {
+  const inside = (d) => (!from || d >= from) && (!to || d <= to);
+  return releases
+    .map((r) => ({ ...r, categories: r.categories.map((c) => ({ ...c, changes: c.changes.filter((x) => inside(x.date ?? r.date)) })).filter((c) => c.changes.length) }))
+    .filter((r) => r.categories.length);
+}
+
 export async function verifySha(sha) {
   const known = verdicts.get(sha);
   if (known && Date.now() - known.at < 10 * 60 * 1000 && known.state !== "unverified") return known.state;
@@ -89,8 +125,8 @@ export default {
       if (!errors.length && from.value && to.value && from.value > to.value) errors.push({ field: "toDate", message: "The end date is before the start date." });
       const { markdown, present } = await load();
       if (!present) return { present: false, releases: [], errors, repo: REPO };
-      const all = parseChangelog(markdown);
-      const releases = errors.length ? [] : all.filter((r) => (!from.value || r.date >= from.value) && (!to.value || r.date <= to.value));
+      const all = dateChanges(parseChangelog(markdown), await loadDates());
+      const releases = errors.length ? [] : filterByDate(all, from.value, to.value);
       return { present: true, releases, total: all.length, errors, repo: REPO, range: { from: from.value, to: to.value } };
     });
 

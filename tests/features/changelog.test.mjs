@@ -7,7 +7,8 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import feature from "../../public/js/features/changelog/index.js";
 import { checkFeatureModule } from "../../public/js/features/validate.js";
-import { checkDate, parseChangelog, verifySha } from "../../server/features/changelog/index.mjs";
+import { checkDate, dateChanges, filterByDate, parseChangelog, verifySha } from "../../server/features/changelog/index.mjs";
+import * as cal from "../../public/js/features/changelog/calendar.js";
 import { startApp } from "../helpers.mjs";
 
 const base = "/api/x/changelog";
@@ -45,7 +46,11 @@ test("changelog: typed dates are checked, partial or invalid ones are reported i
     const all = (await t.owner.get(`${base}/releases`)).data;
     assert.equal(all.present, true);
     assert.ok(all.releases.length >= 2);
-    assert.deepEqual((await t.owner.get(`${base}/releases?from=2026-11-25&to=2026-11-25`)).data.releases.map((r) => r.date), all.releases.map((r) => r.date));
+    const changes = all.releases.flatMap((r) => r.categories.flatMap((c) => c.changes));
+    assert.ok(changes.every((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.date) && ["commit", "release"].includes(x.dateSource)), "every change carries a day");
+    const day = changes.find((x) => x.dateSource === "commit").date;
+    const oneDay = (await t.owner.get(`${base}/releases?from=${day}&to=${day}`)).data.releases.flatMap((r) => r.categories.flatMap((c) => c.changes));
+    assert.ok(oneDay.length >= 1 && oneDay.every((x) => x.date === day), "the range keeps only changes made inside it");
     assert.equal((await t.owner.get(`${base}/releases?from=2099-01-01`)).data.releases.length, 0);
     const partial = (await t.owner.get(`${base}/releases?from=2026-1`)).data;
     assert.deepEqual([partial.releases.length, partial.errors[0].field], [0, "fromDate"]);
@@ -91,4 +96,42 @@ test("changelog: the viewer can copy or save its filtered view with the range an
   assert.match(source, /range = `\$\{view\.from \|\| "start"\} to \$\{view\.to \|\| "now"\}`/, "and the date range");
   assert.match(source, /view\.regex/, "regex search composes with the dates");
   assert.match(source, /target: "_blank", rel: "noopener noreferrer"/, "commit links are real links");
+});
+
+test("changelog: every named commit has its date recorded for the calendar, and changes take that date", async () => {
+  assert.doesNotThrow(() => execFileSync(process.execPath, ["scripts/changelog-dates.mjs", "--check"], { stdio: "pipe" }), "run node scripts/changelog-dates.mjs");
+  const dates = JSON.parse(await readFile("server/features/changelog/commit-dates.json", "utf8"));
+  const sha = "a".repeat(40);
+  const releases = dateChanges(parseChangelog(`## [1.0] - 2026-11-25\n### Added\n- One (${sha})\n- Two\n`), { [sha]: "2026-11-27T10:00:00-05:00" });
+  const [one, two] = releases[0].categories[0].changes;
+  assert.deepEqual([one.date, one.dateSource, two.date, two.dateSource], ["2026-11-27", "commit", "2026-11-25", "release"]);
+  assert.equal(filterByDate(releases, "2026-11-26", "").at(0).categories[0].changes.length, 1);
+  assert.equal(filterByDate(releases, "", "2026-11-24").length, 0);
+  assert.ok(Object.keys(dates).length >= 4);
+});
+
+test("changelog: the calendar's dates, weeks, ready-made ranges and selections are worked out correctly", () => {
+  assert.equal(cal.weekday("2026-11-30"), 0, "30 November 2026 is a Monday");
+  assert.equal(cal.startOfWeek("2026-12-06"), "2026-11-30");
+  assert.equal(cal.endOfMonth("2028-02-10"), "2028-02-29");
+  assert.equal(cal.addMonths("2026-01-31", 1), "2026-02-28");
+  assert.equal(cal.isoWeek("2026-01-01"), 1);
+  assert.equal(cal.isoWeek("2026-12-28"), 53);
+  const grid = cal.monthGrid("2026-11-15");
+  assert.deepEqual([grid.length, grid[0].length, grid[0][0], grid.flat().includes("2026-11-30")], [6, 7, "2026-10-26", true]);
+  const p = Object.fromEntries(cal.presets("2026-12-07").map((x) => [x.id, [x.from, x.to]]));
+  assert.deepEqual(p["7d"], ["2026-12-01", "2026-12-07"]);
+  assert.deepEqual(p.lastmonth, ["2026-11-01", "2026-11-30"]);
+  assert.deepEqual(p.lastweek, ["2026-11-30", "2026-12-06"], "7 December 2026 is a Monday");
+  const sel = cal.emptySelection();
+  assert.equal(cal.dayMatches(sel, "2026-11-25"), true);
+  sel.from = "2026-11-01";
+  sel.to = "2026-11-30";
+  sel.weekdays = new Set([5, 6]);
+  assert.deepEqual(["2026-11-28", "2026-11-27", "2026-12-05"].map((d) => cal.dayMatches(sel, d)), [true, false, false]);
+  const pick = { ...cal.emptySelection(), days: new Set(["2026-11-25"]) };
+  assert.deepEqual([cal.dayMatches(pick, "2026-11-25"), cal.dayMatches(pick, "2026-11-26")], [true, false]);
+  pick.exclude = true;
+  assert.deepEqual([cal.dayMatches(pick, "2026-11-25"), cal.dayMatches(pick, "2026-11-26")], [false, true]);
+  assert.equal(cal.describe(sel), "2026-11-01 to 2026-11-30; on Sat, Sun");
 });
